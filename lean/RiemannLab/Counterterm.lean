@@ -107,7 +107,12 @@ lemma H_eq (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : s ≠ 0) :
   linear_combination (Gamma s * (phi χ s - Cχ χ)) * hs'
 
 /-- **The counterterm** `𝓒(α) = (1/2π) ∫ |H(1-α+iy)|² dy`: a number computed from `L(·, χ)` on the
-line `Re w = 2α − 1`, with no cutoff. -/
+line `Re w = 2α − 1`, with no cutoff.
+
+This is the true `C(α)` only when `L(·, χ)` has no zero on that line, which GRH guarantees for
+`α ∈ (3/4, 1)`. Otherwise Lean's `1/0 = 0` and the junk value of a non-integrable integral can
+make it a different finite number. The theorems that use it are unaffected: the GRH direction
+assumes GRH, and the converse only needs some finite bound. -/
 def counterterm (χ : DirichletCharacter ℂ N) (α : ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖H χ ((1 - α : ℝ) + y * I)‖ ^ 2
 

@@ -138,7 +138,9 @@ C(α) stays finite but stops matching the norm, and Δ_T turns positive at a fin
 
 Lean (`Counterterm.lean`, no `sorry`): `normF_eq_counterterm` (GRH ⇒ N_∞ = C) and `grh_iff_counterterm`: GRH(χ) ⟺
 N_T(α) ≤ C(α) for every α ∈ (3/4, 1) and every T ≥ 0. Each inequality compares two finite numbers at a fixed cutoff,
-and `not_grh_of_cutoff_excess` says that one violation refutes GRH. `tower_bessel_le_counterterm` gives the same bound
+and `not_grh_of_cutoff_excess` says that one violation refutes GRH. The Lean value `counterterm χ α` equals the
+true C(α) only when L has no zero on Re w = 2α − 1 (guaranteed under GRH); without that, `1/0 = 0` in Lean can make
+it a different finite number, so a computed C(α) is a refutation target only together with that check. `tower_bessel_le_counterterm` gives the same bound
 for the Majorana tower sums Σ_{m<n}|c_m|² under GRH (Bessel), given a named identification of the D⁺_α vector.
 
 Numerically (`python -m riemann_lab majorana-ct`, χ4 and χ3_1, T up to 10⁸):
