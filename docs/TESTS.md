@@ -547,3 +547,18 @@ no zeros. The models are χ4 with its first pair 1/2 ± 6.0209i moved to β ± 6
    now reported instead of tested (amendment 2).
 4. Full pass 2: 5/5 consistent.
 
+## Majorana's tower as a concrete orthonormal basis (fifteenth run, Lean)
+
+`lean/RiemannLab/MajoranaBasis.lean`, 6 audited theorems on standard axioms only (`python -m riemann_lab lean`:
+PASS, 52 proved, 1 open). Python cross-check in `tests/test_majorana_counterterm.py`: Lean's ψ_n for n < 4 at
+α = 0.85 have a Gram matrix equal to the identity to 10⁻¹⁰. ∫ ψ_n f_χ x^{1−2α} dx agrees with the FFT tower
+coefficients of `majorana_counterterm.tower_coeffs_f` to 10⁻¹⁴ for χ4 (n < 6 in the scouting run, n < 4 in the test).
+
+### Convergence log (Lean basis run)
+
+1. Mathlib (v4.36) has no Laguerre polynomials. Orthogonality is proved from `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`
+   and `Polynomial.fwdDiff_iter_degree_eq_factorial` applied to `ascPochhammer`, with Γ(x+i) = (x)_i Γ(x).
+2. CI build 1 failed on two names: `integral_finset_sum` and `integrable_finset_sum` are now spelled `…finsetSum`.
+   `integrableOn_Ioi_comp_mul_left_iff` takes the form a·x with Ioi (a·c).
+3. CI build 2: PASS.
+
