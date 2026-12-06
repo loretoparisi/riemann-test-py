@@ -97,7 +97,7 @@ theorem exists_factor_zeros {f : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hf : Differe
   refine ⟨g, hg, fun u hu => hg0 ⟨u, hu⟩, fun w hw => ?_⟩
   have hwU : w ∈ U := ball_subset_closedBall hw
   have hD : 0 ≤ MeromorphicOn.divisor f U w :=
-    (fun z _ => hf.analyticAt z : AnalyticOnNhd ℂ f U).divisor_nonneg w
+    AnalyticOnNhd.divisor_nonneg (U := U) (fun z _ => hf.analyticAt z) w
   have hP : AnalyticAt ℂ (∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) w :=
     Function.FactorizedRational.analyticAt hD
   have hPg : AnalyticAt ℂ ((∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) • g) w :=
@@ -109,5 +109,67 @@ theorem exists_factor_zeros {f : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hf : Differe
   rw [diff_eq, nhdsWithin_inter_of_mem hUn] at h1
   have h2 := ((hf.analyticAt w).frequently_eq_iff_eventually_eq hPg).mp h1.frequently
   simpa using h2.self_of_nhds
+
+/-! ### Lower bound for a zero-free function (Borel–Carathéodory) -/
+
+/-- **A zero-free holomorphic function is not too small.** If `g` is holomorphic and zero-free on
+`ball c ρ` with `|g| ≤ e^M` there, then for `‖w - c‖ ≤ r < ρ`,
+`|1/g(w)| ≤ exp ((2 M r + (|log |g c|| + π)(ρ + r)) / (ρ - r))`. -/
+theorem norm_inv_le_of_zeroFree {g : ℂ → ℂ} {c w : ℂ} {ρ r M : ℝ} (hr : 0 ≤ r) (hrρ : r < ρ)
+    (hM : 0 < M) (hg : DifferentiableOn ℂ g (ball c ρ)) (hg0 : ∀ z ∈ ball c ρ, g z ≠ 0)
+    (hgM : ∀ z ∈ ball c ρ, ‖g z‖ ≤ Real.exp M) (hw : ‖w - c‖ ≤ r) :
+    ‖(g w)⁻¹‖ ≤
+      Real.exp ((2 * M * r + (|Real.log ‖g c‖| + Real.pi) * (ρ + r)) / (ρ - r)) := by
+  have hρ : 0 < ρ := by linarith
+  obtain ⟨F, hFd, hFc, hFexp⟩ := exists_log_on_ball hρ hg hg0
+  have hReF : ∀ z ∈ ball c ρ, (F z).re ≤ M := by
+    intro z hz
+    have h := hgM z hz
+    rw [← hFexp z hz, Complex.norm_exp] at h
+    exact Real.exp_le_exp.mp h
+  set f' : ℂ → ℂ := fun z => F (c + z) with hf'
+  have hmaps : MapsTo (fun z : ℂ => c + z) (ball 0 ρ) (ball c ρ) := by
+    intro z hz
+    rw [mem_ball, dist_eq_norm] at hz ⊢
+    simpa using hz
+  have hf'd : DifferentiableOn ℂ f' (ball 0 ρ) :=
+    hFd.comp ((differentiableOn_const _).add differentiableOn_id) hmaps
+  have hf'maps : MapsTo f' (ball 0 ρ) {z | z.re ≤ M} := fun z hz => hReF _ (hmaps hz)
+  set z0 : ℂ := w - c with hz0
+  have hz0mem : z0 ∈ ball (0 : ℂ) ρ := by
+    rw [mem_ball, dist_zero_right]
+    linarith
+  have hbc := Complex.borelCaratheodory hM hf'd hf'maps hρ hz0mem
+  have hf'z0 : f' z0 = F w := by simp [hf', hz0]
+  have hf'0 : f' 0 = F c := by simp [hf']
+  rw [hf'z0, hf'0] at hbc
+  have hwmem : w ∈ ball c ρ := by
+    rw [mem_ball, dist_eq_norm]
+    linarith
+  have hcmem : c ∈ ball c ρ := mem_ball_self hρ
+  set a : ℝ := |Real.log ‖g c‖| + Real.pi with ha
+  have hFc_le : ‖F c‖ ≤ a := by
+    rw [hFc]
+    refine (norm_le_abs_re_add_abs_im _).trans ?_
+    rw [log_re, log_im, ha]
+    linarith [abs_arg_le_pi (g c)]
+  have ha0 : 0 ≤ a := by positivity
+  set t : ℝ := ‖z0‖ with ht
+  have ht0 : 0 ≤ t := norm_nonneg _
+  have htr : t ≤ r := hw
+  have hden : 0 < ρ - t := by linarith
+  have hFw : ‖F w‖ ≤ (2 * M * r + a * (ρ + r)) / (ρ - r) := by
+    refine hbc.trans ?_
+    rw [div_add_div_same]
+    refine div_le_div₀ (by positivity) ?_ (by linarith) (by linarith)
+    have h1 : ‖F c‖ * (ρ + t) ≤ a * (ρ + r) :=
+      mul_le_mul hFc_le (by linarith) (by linarith) ha0
+    nlinarith
+  have hinv : ‖(g w)⁻¹‖ = Real.exp (-(F w).re) := by
+    rw [← hFexp w hwmem, ← Complex.exp_neg, Complex.norm_exp, neg_re]
+  rw [hinv]
+  refine Real.exp_le_exp.mpr ?_
+  have := abs_re_le_norm (F w)
+  linarith [neg_abs_le (F w).re]
 
 end RiemannLab
