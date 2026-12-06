@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -77,6 +77,11 @@ def main(argv=None):
     mr.add_argument("--quick", action="store_true")
     mr.add_argument("--only", nargs="*", help="subset, e.g. tower_coefficients tower_cutoff_true tower_cutoff_offline "
                     "tikhonov_critical verdict")
+    mc = sub.add_parser("majorana-ct", help="Majorana counterterm at a fixed cutoff: Delta_T = N_T - C(alpha), C read off L "
+                        "on Re w = 2alpha - 1; sign test for off-line zeros (Lean: grh_iff_counterterm)")
+    mc.add_argument("--quick", action="store_true")
+    mc.add_argument("--only", nargs="*", help="subset, e.g. counterterm_plancherel cutoff_true_below cutoff_offline_sign "
+                    "tower_counterterm verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -110,6 +115,9 @@ def main(argv=None):
     elif a.cmd == "majorana-reg":
         from . import majorana_reg_checks
         majorana_reg_checks.run(a.quick, a.only)
+    elif a.cmd == "majorana-ct":
+        from . import majorana_counterterm_checks
+        majorana_counterterm_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge

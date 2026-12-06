@@ -68,8 +68,8 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 123 tests pass (the Lean audit test skips when lake is absent) |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (37 proved, 1 open) |
+| Unit tests | `pytest -q` | 127 tests pass (the Lean audit test skips when lake is absent) |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (46 proved, 1 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -78,6 +78,7 @@ theorem listed as open stops needing it.
 | Combined norm | `python -m riemann_lab combined` | 5/5 consistent |
 | Majorana tower as Hilbert–Pólya frame | `python -m riemann_lab majorana-hp` | 5/5 consistent |
 | Majorana regularisation of the norm | `python -m riemann_lab majorana-reg` | 5/5 consistent |
+| Majorana counterterm at a fixed cutoff | `python -m riemann_lab majorana-ct` | 5/5 consistent |
 
 Raw output is in [`results/`](results/); what each check measures, and the convergence log of every run, is in
 [docs/TESTS.md](docs/TESTS.md).
@@ -121,6 +122,38 @@ cut-off: `truncNorm_integrable` (∫₀^T |M_χ|² x^{1−2α} < ∞ for every �
 
 So the term is rejected. Lean also checks the tower itself: the D⁺_k commutators, the Casimir k(k − 1)
 and Majorana's decreasing mass spectrum (`MajoranaTower.lean`).
+
+### 5. A counterterm that keeps the cutoff fixed and still sees off-line zeros
+
+The term that works sits between the two above. Keep the x-side cutoff T fixed and finite, and subtract the boost-side
+expectation in D⁺_{1−α}, read off L on the line Re w = 2α − 1 with no cutoff and no ε:
+
+    f_χ(x) = M_χ(x) − e^{−x}/L(1, χ),      N_T(α) = ∫₀^T |f_χ|² x^{1−2α} dx,
+    C(α) = (1/2π) ∫ |Γ(1−α+iy) (1/L(2α−1−2iy, χ) − 1/L(1, χ))|² dy,      Δ_T(α) = N_T(α) − C(α).
+
+Subtracting e^{−x}/L(1) removes the constant M_χ(0) that made the tower cut-off slow, and changes no finiteness.
+C(α) does not depend on T, so it leaves the T-dependence of N_T alone, including an off-line divergence
+T^{β+1−2α}. Under GRH, Plancherel gives C(α) = N_∞(α), so Δ_T < 0 at every cutoff. With an off-line zero β > 2α − 1,
+C(α) stays finite but stops matching the norm, and Δ_T turns positive at a finite T.
+
+Lean (`Counterterm.lean`, no `sorry`): `normF_eq_counterterm` (GRH ⇒ N_∞ = C) and `grh_iff_counterterm`: GRH(χ) ⟺
+N_T(α) ≤ C(α) for every α ∈ (3/4, 1) and every T ≥ 0. Each inequality compares two finite numbers at a fixed cutoff,
+and `not_grh_of_cutoff_excess` says that one violation refutes GRH. `tower_bessel_le_counterterm` gives the same bound
+for the Majorana tower sums Σ_{m<n}|c_m|² under GRH (Bessel), given a named identification of the D⁺_α vector.
+
+Numerically (`python -m riemann_lab majorana-ct`, χ4 and χ3_1, T up to 10⁸):
+
+- C(α) equals the full x-side norm to 10⁻¹⁴. For the true L, Δ_T < 0 at every T and rises to 0 like T^{−(2α−3/2)}.
+- With χ4's first zero pair moved off the line, Δ_T > 0 from T = 10³ (β = 0.8, α = 0.8) or 10⁴ (β = 0.8 at α = 0.85,
+  β = 0.7 at α = 0.8, β = 0.6 at α = 0.76). After that it grows like T^{β+1−2α}. With no crossed zero (β = 0.8,
+  α = 0.95) it stays negative.
+- With the same counterterm, the Majorana tower changes sign for the model by level n = 256 (α = 0.8) and
+  n = 4096 (α = 0.85), and never for the true L. The plain tower cut-off could not separate the two at any n.
+
+Limits: a finite T with Δ_T ≤ 0 never proves GRH, it only fails to refute it. The crossing cutoff grows without
+bound as β → 1/2 or α → (1+β)/2: (β, α) = (0.6, 0.79) has not crossed by T = 10⁸. That an off-line zero forces
+Δ_T > 0 at an explicit T is numerical here, not proved. Criteria:
+[docs/majorana_counterterm_done_criteria.md](docs/majorana_counterterm_done_criteria.md).
 
 ## Methodology
 
@@ -209,6 +242,7 @@ python -m riemann_lab hlr                # Hardy-Littlewood-Ramanujan investigat
 python -m riemann_lab combined           # Ramanujan + Majorana + Masullo combined norm, ~60 min (results/combined_report.txt)
 python -m riemann_lab majorana-hp        # Majorana tower as a Hilbert-Polya frame, ~10 min (results/majorana_hp_report.txt)
 python -m riemann_lab majorana-reg       # Majorana regularisation of the norm, ~6 min (results/majorana_reg_report.txt)
+python -m riemann_lab majorana-ct        # Majorana counterterm at a fixed cutoff, ~5 min (results/majorana_ct_report.txt)
 python -m riemann_lab lean             # Lean 4: lake build + axiom audit + numerics (needs elan)
 python -m riemann_lab turing 1e6 1.0005e6 # Turing's method on one window
 python -m riemann_lab verify 100000 102000  # Turing-style check of one window
@@ -246,6 +280,8 @@ python -m riemann_lab plots --out docs/plots
 | `majorana_hp_checks` | Runs the five checks ([docs/majorana_hp_done_criteria.md](docs/majorana_hp_done_criteria.md)) | `run` |
 | `majorana_reg` | Regularisations of the combined norm by the Majorana tower: coefficients of M_χ in the D⁺ basis by FFT of a generating function, cut-off norms, an off-line-zero model with exact binomial coefficients, Tikhonov on the boost | `tower_coeffs_true`, `tower_coeffs_model`, `partial_norms`, `tikhonov_critical` |
 | `majorana_reg_checks` | Runs the five checks ([docs/majorana_reg_done_criteria.md](docs/majorana_reg_done_criteria.md)) | `run` |
+| `majorana_counterterm` | Fixed-cutoff norm of f_χ = M_χ − e^{−x}/L(1) from the Möbius sum, the Mellin-side counterterm C(α), tower coefficients of f_χ, off-line models | `counterterm`, `truncated_norms`, `tower_coeffs_f`, `first_crossing` |
+| `majorana_counterterm_checks` | Runs the five checks ([docs/majorana_counterterm_done_criteria.md](docs/majorana_counterterm_done_criteria.md)) | `run` |
 | `lean_bridge` | Launcher for the Lean 4 project in `lean/`: `lake build`, `#print axioms` audit (proved vs `sorry`), mpmath checks of the Lean statements | `build`, `audit`, `classify`, `numerics`, `run` |
 | `plots` | The figures below | `make_all` |
 

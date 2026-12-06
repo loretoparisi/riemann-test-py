@@ -89,14 +89,12 @@ theorem weighted_norm_eq_of_mellinInv {h : ℝ → ℂ} (hi : Integrable h) (h2 
         refine integral_congr_ae (Eventually.of_forall fun u => ?_)
         simp only [smul_eq_mul, Real.log_exp, abs_of_pos (Real.exp_pos u)]
         field_simp
-        try ring
     _ = k * ((2 * Real.pi) * ∫ v : ℝ, ‖𝓕 h v‖ ^ 2) := by
         have hcd := Measure.integral_comp_div (fun v => ‖𝓕 h v‖ ^ 2) (2 * Real.pi)
         rw [integral_const_mul, hcd, smul_eq_mul, abs_of_pos hpi]
     _ = (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖h y‖ ^ 2 := by
         rw [plancherel hi h2, hk]
         field_simp
-        try ring
 
 /-! ### The counterterm -/
 
