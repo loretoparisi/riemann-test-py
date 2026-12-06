@@ -68,8 +68,8 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 127 tests: 126 pass, the Lean audit test skips when lake is absent |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (46 proved, 1 open) |
+| Unit tests | `pytest -q` | 128 tests: 127 pass, the Lean audit test skips when lake is absent |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (52 proved, 1 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -154,6 +154,28 @@ Limits: a finite T with Δ_T ≤ 0 never proves GRH, it only fails to refute it.
 bound as β → 1/2 or α → (1+β)/2: (β, α) = (0.6, 0.79) has not crossed by T = 10⁸. That an off-line zero forces
 Δ_T > 0 at an explicit T is numerical here, not proved. Criteria:
 [docs/majorana_counterterm_done_criteria.md](docs/majorana_counterterm_done_criteria.md).
+
+### 6. Majorana's tower as a concrete orthonormal basis (Lean)
+
+Level n of Majorana's tower D⁺_α on L²((0, ∞), x^{1−2α} dx) is
+ψ_n(x) = K_n x^{2α−1} e^{−x} λ_n(2x), where K_n = √(2^{2α} Γ(n+2α)/n!) and
+λ_n(y) = Σ_{j≤n} (−1)^j C(n, j) y^j / Γ(2α + j). This is the generalised Laguerre polynomial
+L_n^{(2α−1)} rescaled by n!/Γ(n+2α). `MajoranaBasis.lean` proves the following with no `sorry`:
+
+- `lag_orthogonal`: ∫₀^∞ y^a e^{−y} λ_m λ_n dy = δ_{mn} n!/Γ(n+a+1) for a > −1. Mathlib has no Laguerre
+  polynomials, so this is proved from scratch. The inner sums are n-th forward differences of Pochhammer
+  polynomials, which vanish below degree n and give (−1)^n n! at degree n.
+- `levelFun_orthonormal` and `levelVec_orthonormal`: the ψ_n are orthonormal in L²(x^{1−2α} dx), as concrete
+  vectors in Lean's L²((0, ∞)).
+- `tower_sum_le_counterterm`: under GRH, for α ∈ (3/4, 1) and every level n,
+  Σ_{m<n} |c_m|² ≤ C(α), where c_m = ∫₀^∞ ψ_m f_χ x^{1−2α} dx. The identification hypothesis of
+  `tower_bessel_le_counterterm` is gone.
+
+These ψ_n are the functions whose coefficients the Python FFT computes: the two agree to 10⁻¹⁴ in
+`tests/test_majorana_counterterm.py`. The tower criterion is still one-sided, like Δ_T: a single level with
+Σ|c_m|² > C(α) would refute GRH, and no finite level proves it. Two steps would make it an equivalence:
+completeness of the Laguerre system, and an argument that bounded tower sums force f_χ into L². Neither is
+formalised.
 
 ## Methodology
 

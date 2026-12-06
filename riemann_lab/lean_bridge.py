@@ -90,6 +90,15 @@ PROVED = {
     "RiemannLab.not_grh_of_cutoff_excess": "one (alpha, T) with N_T(alpha) > C(alpha) => not GRH(chi)",
     "RiemannLab.tower_bessel_le_counterterm": "GRH(chi) => sum_{m<n} |<e_m, v>|^2 <= C(alpha) for any orthonormal "
                                               "tower e, given the named identification ||v||^2 = norm of f_chi",
+    "RiemannLab.Gamma_add_nat_eq": "Gamma(x + i) = (x)_i Gamma(x) for x > 0 (Pochhammer)",
+    "RiemannLab.alt_sum_eq_fwdDiff": "sum_k (-1)^k C(n,k) f(y+k) = (-1)^n Delta^n f(y)",
+    "RiemannLab.lag_orthogonal": "int_0^oo y^a e^-y lambda_m lambda_n dy = delta_mn n!/Gamma(n+a+1), a > -1 "
+                                 "(Laguerre orthogonality, lambda_n = n!/Gamma(n+a+1) L_n^(a))",
+    "RiemannLab.levelFun_orthonormal": "Majorana levels psi_n = K_n x^(2 alpha-1) e^-x lambda_n(2x): "
+                                       "int psi_m psi_n x^(1-2 alpha) dx = delta_mn, alpha > 0",
+    "RiemannLab.levelVec_orthonormal": "x^((1-2 alpha)/2) psi_n is an orthonormal family in L^2((0, oo))",
+    "RiemannLab.tower_sum_le_counterterm": "GRH(chi) => sum_{m<n} |int psi_m f_chi x^(1-2 alpha)|^2 <= C(alpha) "
+                                           "for every n, alpha in (3/4, 1) (no identification hypothesis)",
 }
 OPEN = {
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
