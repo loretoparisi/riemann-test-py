@@ -27,9 +27,8 @@ scratch:
 * `tower_sum_le_counterterm`: under GRH, for `α ∈ (3/4, 1)` and every level `n`,
   `Σ_{m<n} |c_m|² ≤ C(α)` with `c_m = ∫₀^∞ ψ_m f_χ x^{1-2α} dx`. No identification hypothesis.
 
-**Not proved.** Completeness of the Laguerre system (so that the tower sums tend to the full norm);
-with it the tower bound would be an equivalence with GRH. As it stands the tower gives the one-sided
-statement, like `Δ_T`.
+Completeness of the Laguerre system and the converse (`grh_iff_tower`) are proved in
+`MajoranaComplete.lean`.
 -/
 
 open MeasureTheory Set Filter Finset Polynomial

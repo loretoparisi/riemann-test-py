@@ -69,7 +69,7 @@ theorem listed as open stops needing it.
 | Suite | Command | Result |
 | --- | --- | --- |
 | Unit tests | `pytest -q` | 128 tests: 127 pass, the Lean audit test skips when lake is absent |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (52 proved, 1 open) |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (59 proved, 1 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -172,10 +172,30 @@ L_n^{(2α−1)} rescaled by n!/Γ(n+2α). `MajoranaBasis.lean` proves the follow
   `tower_bessel_le_counterterm` is gone.
 
 These ψ_n are the functions whose coefficients the Python FFT computes: the two agree to 10⁻¹⁴ in
-`tests/test_majorana_counterterm.py`. The tower criterion is still one-sided, like Δ_T: a single level with
-Σ|c_m|² > C(α) would refute GRH, and no finite level proves it. Two steps would make it an equivalence:
-completeness of the Laguerre system, and an argument that bounded tower sums force f_χ into L². Neither is
-formalised.
+`tests/test_majorana_counterterm.py`.
+
+### 7. The Majorana tower is equivalent to GRH (Lean)
+
+`MajoranaComplete.lean` closes the converse, with no `sorry` and standard axioms only:
+
+- `ae_eq_zero_of_moments` (moment uniqueness on the half-line): if u ∈ L²(0, ∞), ∫|u| e^{δx} < ∞ for some
+  δ > 0, and ∫ x^k u = 0 for every k, then u = 0 a.e. The twisted moments ∫ x^k e^{isx} u are carried from
+  s = 0 to every real s in steps shorter than δ by expanding e^{itx} under the integral (dominated convergence),
+  so the Fourier transform of u·1_{x>0} vanishes and Plancherel gives ∫|u|² = 0. No complex analysis.
+- `levelVec_orthogonal_eq_bot`, `levelBasis`: completeness of the generalised Laguerre system. For every α > 0
+  the ψ_n form a Hilbert basis of L²((0, ∞), x^{1−2α} dx). A vector orthogonal to all levels has all moments
+  ∫ x^{(2α−1)/2} e^{−x} x^k g = 0 (triangular elimination: λ_m has degree m and a nonzero leading coefficient),
+  and moment uniqueness applied to x^{(2α+1)/2} e^{−x} g gives g = 0.
+- `memLp_fVecFun_of_bounded`: the coefficients c_m = ∫ ψ_m f_χ x^{1−2α} dx exist for every χ (|f_χ| grows at
+  most linearly). If sup_n Σ_{m<n} |c_m|² < ∞, Riesz–Fischer gives G = Σ c_m φ_m in L², and f_χ − G has every
+  tower coefficient zero, so f_χ ∈ L²((0, ∞), x^{1−2α} dx).
+- `grh_iff_tower`: for primitive χ ≠ 1, **GRH(χ) ⟺ Σ_{m<n} |c_m(α)|² ≤ C(α) for every α ∈ (3/4, 1) and every
+  level n**. `grh_of_tower_bounded` needs only some finite bound for each α.
+- `tower_hasSum_counterterm` (Parseval): under GRH, Σ_m |c_m(α)|² = C(α) exactly.
+
+The proof uses no zero expansion of L(s, χ). What remains is the same as for every equivalent form here: an
+equivalence is not a proof. A finite computation can refute GRH (one level above C(α)) but cannot confirm it,
+because the tower sums approach C(α) from below at a rate set by the zeros.
 
 ## Methodology
 

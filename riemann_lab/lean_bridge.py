@@ -99,6 +99,16 @@ PROVED = {
     "RiemannLab.levelVec_orthonormal": "x^((1-2 alpha)/2) psi_n is an orthonormal family in L^2((0, oo))",
     "RiemannLab.tower_sum_le_counterterm": "GRH(chi) => sum_{m<n} |int psi_m f_chi x^(1-2 alpha)|^2 <= C(alpha) "
                                            "for every n, alpha in (3/4, 1) (no identification hypothesis)",
+    "RiemannLab.ae_eq_zero_of_moments": "u in L^2(0, oo), int |u| e^(delta x) < oo, all moments int x^k u = 0 "
+                                        "=> u = 0 a.e. (power series + Plancherel)",
+    "RiemannLab.ae_eq_zero_of_admissible": "a function orthogonal to every Majorana level is 0 a.e. "
+                                           "(triangular elimination + moment uniqueness)",
+    "RiemannLab.levelVec_orthogonal_eq_bot": "completeness: the Majorana levels (generalised Laguerre functions) "
+                                             "span a dense subspace of L^2((0, oo)), alpha > 0",
+    "RiemannLab.memLp_fVecFun_of_bounded": "sup_n sum_{m<n} |c_m|^2 < oo => f_chi in L^2((0, oo), x^(1-2 alpha) dx)",
+    "RiemannLab.grh_of_tower_bounded": "bounded tower sums for every alpha in (3/4, 1) => GRH(chi)",
+    "RiemannLab.grh_iff_tower": "GRH(chi) <=> sum_{m<n} |c_m(alpha)|^2 <= C(alpha) for all alpha in (3/4, 1), all n",
+    "RiemannLab.tower_hasSum_counterterm": "GRH(chi) => sum_m |c_m(alpha)|^2 = C(alpha) (Parseval)",
 }
 OPEN = {
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
