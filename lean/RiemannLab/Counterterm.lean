@@ -92,7 +92,6 @@ theorem weighted_norm_eq_of_mellinInv {h : ℝ → ℂ} (hi : Integrable h) (h2 
         try ring
     _ = k * ((2 * Real.pi) * ∫ v : ℝ, ‖𝓕 h v‖ ^ 2) := by
         have hcd := Measure.integral_comp_div (fun v => ‖𝓕 h v‖ ^ 2) (2 * Real.pi)
-        simp only at hcd
         rw [integral_const_mul, hcd, smul_eq_mul, abs_of_pos hpi]
     _ = (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖h y‖ ^ 2 := by
         rw [plancherel hi h2, hk]
@@ -324,6 +323,6 @@ theorem tower_bessel_le_counterterm {E : Type*} [NormedAddCommGroup E] [InnerPro
     (hv : ‖v‖ ^ 2 = ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (n : ℕ) :
     ∑ m ∈ Finset.range n, ‖⟪e m, v⟫_ℂ‖ ^ 2 ≤ counterterm χ α := by
   rw [← normF_eq_counterterm χ hχ hGRH hα, ← hv]
-  exact he.sum_inner_products_le (Finset.range n)
+  exact Orthonormal.sum_inner_products_le v he
 
 end RiemannLab
