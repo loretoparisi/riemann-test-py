@@ -562,3 +562,17 @@ coefficients of `majorana_counterterm.tower_coeffs_f` to 10⁻¹⁴ for χ4 (n <
    `integrableOn_Ioi_comp_mul_left_iff` takes the form a·x with Ioi (a·c).
 3. CI build 2: PASS.
 
+## Majorana's tower: completeness and the two-sided criterion (sixteenth run, Lean)
+
+`lean/RiemannLab/MajoranaComplete.lean`, 7 audited theorems on standard axioms only (`python -m riemann_lab lean`:
+PASS, 59 proved, 1 open). No Python change: the numerical tower already matches the Lean basis to 10⁻¹⁴
+(fifteenth run), and the new statements are about the full infinite tower.
+
+### Convergence log (completeness run)
+
+1. Route chosen to avoid complex analysis: moment uniqueness by power-series propagation of the Fourier
+   transform plus the repository's `plancherel`, then triangular elimination against the Laguerre levels.
+2. CI build 1 failed on 5 errors: `Real.pow_div_factorial_le_exp` takes `x` explicitly; `MemLp` is no longer a
+   structure, so `.1` becomes `.aestronglyMeasurable`; one trailing `rfl` after a closing `rw`.
+3. CI build 2: PASS (59 proved, 1 open).
+

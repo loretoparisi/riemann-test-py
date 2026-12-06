@@ -128,7 +128,7 @@ lemma pow_mul_exp_le {k : ℕ} {r δ x : ℝ} (hr : r < δ) (hx : 0 ≤ x) :
     ring
   calc x ^ k * Real.exp (r * x)
       = ((δ - r) ^ k * x ^ k) * Real.exp (r * x) / (δ - r) ^ k := by
-        field_simp <;> ring
+        field_simp
     _ ≤ (Real.exp ((δ - r) * x) * k !) * Real.exp (r * x) / (δ - r) ^ k := by
         gcongr
     _ = (k ! / (δ - r) ^ k) * Real.exp (δ * x) := by
@@ -708,7 +708,7 @@ GRH holds iff for every `α ∈ (3/4, 1)` and every level `n`, `Σ_{m<n} |c_m(α
 theorem grh_iff_tower (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) :
     GRH χ ↔ ∀ α ∈ Ioo (3 / 4 : ℝ) 1, ∀ n,
       ∑ m ∈ Finset.range n, ‖towerCoeff χ α m‖ ^ 2 ≤ counterterm χ α :=
-  ⟨fun h α hα n => tower_sum_le_counterterm χ hχ h hα n,
+  ⟨fun h _ hα n => tower_sum_le_counterterm χ hχ h hα n,
     fun h => grh_of_tower_bounded χ hprim hχ fun α hα => ⟨counterterm χ α, h α hα⟩⟩
 
 /-- **Parseval for the tower.** Under GRH the tower sums converge to the counterterm:
