@@ -56,3 +56,10 @@ import RiemannLab
 #print axioms RiemannLab.levelFun_orthonormal
 #print axioms RiemannLab.levelVec_orthonormal
 #print axioms RiemannLab.tower_sum_le_counterterm
+#print axioms RiemannLab.ae_eq_zero_of_moments
+#print axioms RiemannLab.ae_eq_zero_of_admissible
+#print axioms RiemannLab.levelVec_orthogonal_eq_bot
+#print axioms RiemannLab.memLp_fVecFun_of_bounded
+#print axioms RiemannLab.grh_of_tower_bounded
+#print axioms RiemannLab.grh_iff_tower
+#print axioms RiemannLab.tower_hasSum_counterterm
