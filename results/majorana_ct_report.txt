@@ -1,0 +1,53 @@
+== riemann-lab: Majorana counterterm at a fixed cutoff (criteria in docs/majorana_counterterm_done_criteria.md) ==
+   (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
+
+[counterterm-plancherel] CONSISTENT  (85.6s)
+    chi4   alpha = 0.8: C = 0.110460611273 (dps 25, y_max 50: rel. 0.0e+00); N_(1e6) = 0.110256778863 + zero tail 2.038e-04 = 0.110460611273 (rel. to C 2.0e-15)
+    chi4   alpha = 0.9: C = 0.089046392708 (dps 25, y_max 50: rel. 0.0e+00); N_(1e6) = 0.089042263604 + zero tail 4.129e-06 = 0.089046392708 (rel. to C 2.1e-14)
+    chi3_1 alpha = 0.8: C = 0.393912686728 (dps 25, y_max 50: rel. 0.0e+00); N_(1e6) = 0.393903268145 + zero tail 9.419e-06 = 0.393912686728 (rel. to C 1.1e-15)
+    chi3_1 alpha = 0.9: C = 0.327187110886 (dps 25, y_max 50: rel. 0.0e+00); N_(1e6) = 0.327186915984 + zero tail 1.949e-07 = 0.327187110886 (rel. to C 2.5e-14)
+    The counterterm, read off L on Re w = 2alpha - 1, is the full x-side norm of f_chi (Lean: normF_eq_counterterm). 
+
+[cutoff-true-below] CONSISTENT  (71.4s)
+    chi4   alpha = 0.76: Delta_T at T = 1e0 ... 1e8: -1.13e-01, -1.75e-02, -4.03e-03, -3.59e-03, -3.45e-03, -3.28e-03, -3.12e-03, -2.99e-03, -2.87e-03
+    chi4   alpha = 0.8: Delta_T at T = 1e0 ... 1e8: -9.87e-02, -1.13e-02, -6.87e-04, -4.06e-04, -3.33e-04, -2.61e-04, -2.04e-04, -1.64e-04, -1.33e-04; decay exponent 0.093 vs 2alpha - 3/2 = 0.100
+    chi4   alpha = 0.85: Delta_T at T = 1e0 ... 1e8: -8.62e-02, -8.25e-03, -2.60e-04, -9.95e-05, -6.70e-05, -4.11e-05, -2.51e-05, -1.62e-05, -1.07e-05
+    chi4   alpha = 0.9: Delta_T at T = 1e0 ... 1e8: -7.60e-02, -6.14e-03, -1.25e-04, -3.25e-05, -1.80e-05, -8.66e-06, -4.13e-06, -2.14e-06, -1.14e-06; decay exponent 0.279 vs 2alpha - 3/2 = 0.300
+    chi4   alpha = 0.95: Delta_T at T = 1e0 ... 1e8: -6.74e-02, -4.60e-03, -6.55e-05, -1.19e-05, -5.42e-06, -2.05e-06, -7.63e-07, -3.17e-07, -1.37e-07
+    chi3_1 alpha = 0.76: Delta_T at T = 1e0 ... 1e8: -3.79e-01, -4.41e-02, -1.66e-03, -1.98e-04, -1.60e-04, -1.50e-04, -1.43e-04, -1.37e-04, -1.30e-04
+    chi3_1 alpha = 0.8: Delta_T at T = 1e0 ... 1e8: -3.42e-01, -3.47e-02, -1.00e-03, -3.68e-05, -1.65e-05, -1.18e-05, -9.42e-06, -7.49e-06, -5.88e-06; decay exponent 0.102 vs 2alpha - 3/2 = 0.100
+    chi3_1 alpha = 0.85: Delta_T at T = 1e0 ... 1e8: -3.02e-01, -2.59e-02, -5.90e-04, -1.30e-05, -3.55e-06, -1.83e-06, -1.17e-06, -7.41e-07, -4.58e-07
+    chi3_1 alpha = 0.9: Delta_T at T = 1e0 ... 1e8: -2.69e-01, -1.94e-02, -3.51e-04, -5.43e-06, -1.01e-06, -3.79e-07, -1.95e-07, -9.77e-08, -4.75e-08; decay exponent 0.307 vs 2alpha - 3/2 = 0.300
+    chi3_1 alpha = 0.95: Delta_T at T = 1e0 ... 1e8: -2.40e-01, -1.45e-02, -2.10e-04, -2.39e-06, -3.20e-07, -8.83e-08, -3.64e-08, -1.45e-08, -5.54e-09
+    Every fixed cutoff of the true L stays strictly below the counterterm and approaches it from below. 
+
+[cutoff-offline-sign] CONSISTENT  (81.1s)
+    beta = 0.8, alpha = 0.8 (norm infinite for alpha < 0.90): Delta_T = -9.84e-02, -1.08e-02, -1.69e-04, +1.70e-04, +4.41e-04, +9.10e-04, +1.60e-03, +2.57e-03, +4.05e-03; first T with Delta_T > 0: 1e3; increment exponent 0.189 vs beta + 1 - 2alpha = 0.200
+    beta = 0.8, alpha = 0.85 (norm infinite for alpha < 0.90): Delta_T = -8.64e-02, -8.22e-03, -2.73e-04, -8.35e-05, +3.70e-05, +2.02e-04, +3.94e-04, +6.07e-04, +8.72e-04; first T with Delta_T > 0: 1e4; increment exponent 0.096 vs beta + 1 - 2alpha = 0.100
+    beta = 0.7, alpha = 0.8 (norm infinite for alpha < 0.85): Delta_T = -9.85e-02, -1.10e-02, -3.43e-04, -4.25e-05, +9.61e-05, +2.83e-04, +4.95e-04, +7.23e-04, +9.93e-04; first T with Delta_T > 0: 1e4; increment exponent 0.076 vs beta + 1 - 2alpha = 0.100
+    beta = 0.6, alpha = 0.76 (norm infinite for alpha < 0.80): Delta_T = -1.10e-01, -1.40e-02, -5.65e-04, -1.17e-04, +4.93e-05, +2.63e-04, +4.94e-04, +7.21e-04, +9.62e-04; first T with Delta_T > 0: 1e4; increment exponent 0.029 vs beta + 1 - 2alpha = 0.080
+    beta = 0.8, alpha = 0.95 (norm infinite for alpha < 0.90): Delta_T = -6.75e-02, -4.67e-03, -1.74e-04, -1.14e-04, -9.00e-05, -6.92e-05, -5.43e-05, -4.38e-05, -3.52e-05; first T with Delta_T > 0: none
+    beta = 0.6, alpha = 0.79 (norm infinite for alpha < 0.80): Delta_T = -1.02e-01, -1.26e-02, -1.27e-03, -9.46e-04, -8.44e-04, -7.29e-04, -6.22e-04, -5.30e-04, -4.44e-04; first T with Delta_T > 0: none; increment exponent -0.027 vs beta + 1 - 2alpha = 0.020
+    At a fixed finite cutoff the sign of Delta_T separates the off-line models from the true L, and the
+    counterterm, independent of T, leaves the T^(beta+1-2alpha) divergence as it is. The crossing cutoff grows
+    without bound as alpha -> (1+beta)/2 or beta -> 1/2: (0.6, 0.79) has not crossed by 1e8. 
+
+[tower-counterterm] CONSISTENT  (68.9s)
+    chi4 alpha = 0.8: FFT 2^16 vs 2^17 1.8e-14; tower Delta_n at n = 16, 64, 256, 1024, 4096, 8192: true -2.53e-03, -5.95e-04, -4.81e-04, -3.87e-04, -3.37e-04, -3.10e-04; model beta = 0.8 -2.15e-03, -9.74e-05, +6.86e-05, +2.41e-04, +4.08e-04, +5.49e-04; true vs model tower sums differ by 4.3e-03 relative
+    chi4 alpha = 0.85: FFT 2^16 vs 2^17 1.6e-14; tower Delta_n at n = 16, 64, 256, 1024, 4096, 8192: true -1.49e-03, -2.03e-04, -1.39e-04, -9.06e-05, -6.85e-05, -5.80e-05; model beta = 0.8 -1.60e-03, -2.28e-04, -1.37e-04, -4.91e-05, +2.36e-05, +7.90e-05; true vs model tower sums differ by 2.5e-03 relative
+    The tower sums of the model and of the true L differ by a few 1e-3 (what majorana-reg check 3 compared, there
+    for M_chi); measured against their own counterterms, the sign of sum_(m<n) |c_m|^2 - C flips for the model
+    at a finite level n and never for the true L. 
+
+[verdict] CONSISTENT  (0.0s)
+    term                      | finite at fixed cutoff | sees beta at fixed cutoff | keeps the divergence | GRH-equivalent
+    decay factor e^(-eps x)   | yes                    | no                        | no (changes integrand)| only as eps -> 0
+    tower cut-off N_n         | yes (Lean)             | no (majorana-reg 3)       | yes                  | bounded in n (Lean)
+    Tikhonov at Re w = 1/2    | yes                    | no (on-line zeros only)   | no                   | no
+    counterterm Delta_T       | yes (Lean)             | yes, sign (checks 3, 4)   | yes (T-independent)  | Delta_T <= 0 for all T (Lean)
+    Proved (Lean, no sorry): normF_eq_counterterm, grh_iff_counterterm, not_grh_of_cutoff_excess, truncF_mono,
+    truncF_integrable, tower_bessel_le_counterterm (given the named D+_alpha identification).
+    Numerical: the crossing cutoffs T* and n*, the exponents, the models. Not proved: an explicit T* for a given zero.
+    Honest limit: Delta_T <= 0 at finite T never proves GRH; one Delta_T > 0 would refute it. T* -> oo as beta -> 1/2. 
+
+5/5 checks consistent; done in 307.0s

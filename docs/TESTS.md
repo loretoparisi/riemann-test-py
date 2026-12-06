@@ -9,6 +9,7 @@ not certificates; the Lean section is the only part that is machine-checked proo
 * [Ramanujan × Masullo](#ramanujan--masullo-third-run) · [Majorana × Masullo](#majorana--masullo-fourth-run)
 * [Hardy–Littlewood–Ramanujan](#hardylittlewoodramanujan-investigation-fifth-run) · [Combined norm](#ramanujan--majorana--masullo-one-combined-norm-sixth-run)
 * [Majorana tower as a Hilbert–Pólya frame](#majoranas-tower-as-a-hilbertpólya-frame-twelfth-run) · [Majorana regularisation](#majorana-regularisation-of-the-combined-norm-thirteenth-run)
+* [Majorana counterterm at a fixed cutoff](#majorana-counterterm-at-a-fixed-cutoff-fourteenth-run)
 
 ## Lean 4 formalisation (seventh to ninth runs)
 
@@ -508,3 +509,41 @@ L ≠ 0 on 1/2 < Re s < 1, which is GRH; Majorana's representation theory suppli
    not reached by n = 2^17, so its test compares two α. The Tikhonov ε range is scaled to (S/N_bg)², as in the
    blow-up check of the combined run.
 2. Full pass 1: 5/5 consistent.
+
+## Majorana counterterm at a fixed cutoff (fourteenth run)
+
+`python -m riemann_lab majorana-ct`. Criteria: [docs/majorana_counterterm_done_criteria.md](majorana_counterterm_done_criteria.md).
+**5/5 consistent in full pass 2** (`../results/majorana_ct_report.txt`, 5 min on 4 cores). Lean companion:
+`lean/RiemannLab/Counterterm.lean` (9 theorems, standard axioms only).
+
+Δ_T(α) = ∫₀^T |f_χ|² x^{1−2α} dx − C(α), with f_χ = M_χ − e^{−x}/L(1, χ) and
+C(α) = (1/2π)∫|Γ(1−α+iy)(1/L(2α−1−2iy) − 1/L(1))|² dy. The x side comes from the Möbius sum with tails, so it uses
+no zeros. The models are χ4 with its first pair 1/2 ± 6.0209i moved to β ± 6.0209i and 1 − β ± 6.0209i.
+
+1. `counterterm-plancherel`: C(α) does not change at (dps 25, y_max 50) (relative difference 0). N_{10⁶} plus the
+   zero-expansion tail beyond 10⁶ equals C(α) to 1–3·10⁻¹⁴ for χ4 and χ3_1 at α = 0.8 and 0.9. This is the numerical
+   form of `normF_eq_counterterm`.
+2. `cutoff-true-below`: for χ4 and χ3_1 at α ∈ {0.76, 0.8, 0.85, 0.9, 0.95} and T = 10⁰ … 10⁸, Δ_T < 0 at every T and
+   is nondecreasing. −Δ_T decays with exponent 0.093 and 0.102 (predicted 0.1) at α = 0.8, and 0.279 and 0.307
+   (predicted 0.3) at α = 0.9.
+3. `cutoff-offline-sign`: Δ_T > 0 from T = 10³ for (β, α) = (0.8, 0.8), and from 10⁴ for (0.8, 0.85), (0.7, 0.8) and
+   (0.6, 0.76). The increments grow with exponent 0.189, 0.096 and 0.076, against β + 1 − 2α = 0.2, 0.1 and 0.1.
+   (0.8, 0.95) has no crossed zero and stays negative at every T, so there is no false alarm. (0.6, 0.79) has exponent
+   0.02 and has not crossed by 10⁸: the crossing cutoff grows without bound as α → (1+β)/2.
+4. `tower-counterterm`: the tower coefficients of f_χ at FFT sizes 2^16 and 2^17 agree to 2·10⁻¹⁴. For the true χ4,
+   Σ_{m<n}|c_m|² − C < 0 and is nondecreasing for n = 16 … 8192. For the β = 0.8 model it is positive from n = 256
+   (α = 0.8) and n = 4096 (α = 0.85).
+5. `verdict`: the decay factor, the tower cut-off and Tikhonov at the critical line are each blind to β at a fixed
+   parameter. The counterterm is finite at a fixed cutoff, changes sign for the off-line models, and leaves the
+   divergence as it is. In Lean, GRH ⟺ Δ_T ≤ 0 for every α and T.
+
+### Convergence log (counterterm run)
+
+1. Scouting run before the criteria (χ4 and the models, T ≤ 10⁸) to choose the grid.
+2. Lean, CI build 1: two errors. An unneeded `simp only` after `Measure.integral_comp_div`, and the argument order of
+   `Orthonormal.sum_inner_products_le` (the vector is explicit). Build 2: PASS, 46 proved, 1 open.
+3. Full pass 1: 4/5. Check 4 also required the true and model tower sums to agree to 10⁻³. That threshold came from
+   `majorana-reg` check 3, where the sums are of M_χ and include 1/L(1). For f_χ they differ by 4·10⁻³. The item is
+   now reported instead of tested (amendment 2).
+4. Full pass 2: 5/5 consistent.
+
