@@ -71,4 +71,43 @@ theorem sum_divisor_LFunction_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
   rw [div_le_iff₀ hLcpos]
   nlinarith [mul_le_mul_of_nonneg_left hlow (by linarith : (0 : ℝ) ≤ M)]
 
+/-! ### Factoring out the zeros on a closed disc -/
+
+/-- **Factoring out the zeros.** If `f` is entire and `f c ≠ 0`, then on the closed disc
+`closedBall c ρ` it factors as `∏ᶠ u, (w - u)^{d(u)} · g(w)`, with `d` the divisor of `f` on the disc
+and `g` analytic and zero-free there; the identity holds at every point of the open disc. -/
+theorem exists_factor_zeros {f : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hf : Differentiable ℂ f)
+    (hfc : f c ≠ 0) :
+    ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (closedBall c ρ) ∧ (∀ u ∈ closedBall c ρ, g u ≠ 0) ∧
+      ∀ w ∈ ball c ρ,
+        f w = (∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f (closedBall c ρ) u) w * g w := by
+  set U : Set ℂ := closedBall c ρ with hU
+  have hfu : AnalyticOnNhd ℂ f univ := fun z _ => hf.analyticAt z
+  have hfm : MeromorphicOn f U := fun z _ => (hf.analyticAt z).meromorphicAt
+  have hc : meromorphicOrderAt f c ≠ ⊤ := by
+    rw [(hf.analyticAt c).meromorphicOrderAt_eq,
+      (hf.analyticAt c).analyticOrderAt_eq_zero.mpr hfc]
+    simp
+  have h₂ : ∀ u : U, meromorphicOrderAt f u ≠ ⊤ := fun u =>
+    hfu.meromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
+      (mem_univ c) (mem_univ (u : ℂ)) hc
+  have h₃ : (MeromorphicOn.divisor f U).support.Finite :=
+    (MeromorphicOn.divisor f U).finiteSupport (isCompact_closedBall c ρ)
+  obtain ⟨g, hg, hg0, heq⟩ := hfm.extract_zeros_poles h₂ h₃
+  refine ⟨g, hg, fun u hu => hg0 ⟨u, hu⟩, fun w hw => ?_⟩
+  have hwU : w ∈ U := ball_subset_closedBall hw
+  have hD : 0 ≤ MeromorphicOn.divisor f U w :=
+    (fun z _ => hf.analyticAt z : AnalyticOnNhd ℂ f U).divisor_nonneg w
+  have hP : AnalyticAt ℂ (∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) w :=
+    Function.FactorizedRational.analyticAt hD
+  have hPg : AnalyticAt ℂ ((∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) • g) w :=
+    hP.smul (hg w hwU)
+  have h1 : f =ᶠ[𝓝[U \ {w}] w] ((∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) • g) :=
+    (eventuallyEq_codiscreteWithin_iff_forall_eventuallyEq_nhdsWithin.mp heq) w hwU
+  have hUn : U ∈ 𝓝[≠] w := mem_nhdsWithin_of_mem_nhds
+    (mem_of_superset (isOpen_ball.mem_nhds hw) ball_subset_closedBall)
+  rw [diff_eq, nhdsWithin_inter_of_mem hUn] at h1
+  have h2 := ((hf.analyticAt w).frequently_eq_iff_eventually_eq hPg).mp h1.frequently
+  simpa using h2.self_of_nhds
+
 end RiemannLab
