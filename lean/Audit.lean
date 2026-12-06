@@ -41,3 +41,12 @@ import RiemannLab
 #print axioms RiemannLab.restMass_strictAnti
 #print axioms RiemannLab.truncNorm_integrable
 #print axioms RiemannLab.grh_iff_truncNorm_bounded
+#print axioms RiemannLab.weighted_norm_eq_of_mellinInv
+#print axioms RiemannLab.H_eq
+#print axioms RiemannLab.normF_eq_counterterm
+#print axioms RiemannLab.truncF_integrable
+#print axioms RiemannLab.truncF_mono
+#print axioms RiemannLab.truncF_le_counterterm_of_GRH
+#print axioms RiemannLab.grh_iff_counterterm
+#print axioms RiemannLab.not_grh_of_cutoff_excess
+#print axioms RiemannLab.tower_bessel_le_counterterm

@@ -77,6 +77,19 @@ PROVED = {
     "RiemannLab.truncNorm_integrable": "int_0^T |M_chi|^2 x^(1-2 alpha) < oo for every chi, alpha < 1, T (unconditional: "
                                        "a fixed cut-off cannot decide GRH)",
     "RiemannLab.grh_iff_truncNorm_bounded": "GRH(chi) <=> for all alpha in (3/4, 1) the cut-off norms are bounded in T",
+    "RiemannLab.weighted_norm_eq_of_mellinInv": "f = inverse Mellin of h in L1 n L2 on Re s = c => "
+                                                "int |f|^2 x^(2c-1) dx = (1/2pi) int |h|^2",
+    "RiemannLab.H_eq": "H(s) = Gamma(s) (1/L(1-2s, chi) - 1/L(1, chi)) for s != 0",
+    "RiemannLab.normF_eq_counterterm": "GRH(chi) => int_0^oo |f_chi|^2 x^(1-2 alpha) = C(alpha) := (1/2pi) int "
+                                       "|H(1-alpha+iy)|^2 dy, f_chi = M_chi - e^-x/L(1)",
+    "RiemannLab.truncF_integrable": "N_T(alpha) = int_0^T |f_chi|^2 x^(1-2 alpha) < oo for every chi, alpha < 1, T",
+    "RiemannLab.truncF_mono": "T -> N_T(alpha) is nondecreasing (Delta_T = N_T - C can only grow)",
+    "RiemannLab.truncF_le_counterterm_of_GRH": "GRH(chi) => N_T(alpha) <= C(alpha) for every fixed T >= 0",
+    "RiemannLab.grh_iff_counterterm": "GRH(chi) <=> N_T(alpha) <= C(alpha) for all alpha in (3/4, 1), T >= 0 "
+                                      "(fixed finite cut-off against a Mellin-side counterterm)",
+    "RiemannLab.not_grh_of_cutoff_excess": "one (alpha, T) with N_T(alpha) > C(alpha) => not GRH(chi)",
+    "RiemannLab.tower_bessel_le_counterterm": "GRH(chi) => sum_{m<n} |<e_m, v>|^2 <= C(alpha) for any orthonormal "
+                                              "tower e, given the named identification ||v||^2 = norm of f_chi",
 }
 OPEN = {
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
