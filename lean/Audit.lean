@@ -50,3 +50,9 @@ import RiemannLab
 #print axioms RiemannLab.grh_iff_counterterm
 #print axioms RiemannLab.not_grh_of_cutoff_excess
 #print axioms RiemannLab.tower_bessel_le_counterterm
+#print axioms RiemannLab.Gamma_add_nat_eq
+#print axioms RiemannLab.alt_sum_eq_fwdDiff
+#print axioms RiemannLab.lag_orthogonal
+#print axioms RiemannLab.levelFun_orthonormal
+#print axioms RiemannLab.levelVec_orthonormal
+#print axioms RiemannLab.tower_sum_le_counterterm
