@@ -87,7 +87,7 @@ lemma rpow_mul_exp_neg_le {p x : ℝ} (hp : 0 < p) (hx : 0 ≤ x) :
   have hy0 : 0 ≤ y := div_nonneg hx (by positivity)
   have hxy : x = 2 * p * y := by
     rw [hy]
-    field_simp <;> ring
+    field_simp
   have h1 : y ≤ Real.exp y := by linarith [Real.add_one_le_exp y]
   have h2 : y ^ p ≤ Real.exp (x / 2) := by
     calc y ^ p ≤ Real.exp y ^ p := Real.rpow_le_rpow hy0 h1 hp.le
@@ -118,7 +118,7 @@ lemma pow_mul_exp_le {k : ℕ} {r δ x : ℝ} (hr : r < δ) (hx : 0 ≤ x) :
   have hdk : 0 < (δ - r) ^ k := pow_pos hd k
   have hdk' : (δ - r) ^ k ≠ 0 := hdk.ne'
   have hf : (0 : ℝ) < k ! := by exact_mod_cast Nat.factorial_pos k
-  have h := Real.pow_div_factorial_le_exp (mul_nonneg hd.le hx) k
+  have h := Real.pow_div_factorial_le_exp ((δ - r) * x) (mul_nonneg hd.le hx) k
   have h' : (δ - r) ^ k * x ^ k ≤ Real.exp ((δ - r) * x) * k ! := by
     rw [← mul_pow]
     exact (div_le_iff₀ hf).mp h
@@ -171,7 +171,7 @@ lemma momF_shift {u : ℝ → ℂ} {δ : ℝ} (hu : AEStronglyMeasurable u νpos
     apply le_of_eq
     simp only [momTerm, momIntegrand, momBound, norm_mul, norm_div, norm_pow, Complex.norm_I,
       Complex.norm_real, Complex.norm_natCast, Complex.norm_exp_ofReal_mul_I, Real.norm_eq_abs,
-      one_mul, mul_one, abs_pow, abs_of_nonneg hx0]
+      one_mul, mul_one, abs_of_nonneg hx0]
     ring
   have hsumm : ∀ᵐ x ∂νpos, Summable fun n => momBound u t k n x := by
     refine Eventually.of_forall fun x => ?_
@@ -247,12 +247,12 @@ lemma momF_eq_zero {u : ℝ → ℂ} {δ : ℝ} (hδ : 0 < δ) (hu : AEStronglyM
         rw [abs_mul, abs_of_nonneg hq0]
         calc |s| * (N / (N + 1)) ≤ (N + 1) * (δ / 2) * (N / (N + 1)) :=
               mul_le_mul_of_nonneg_right hs' hq0
-          _ = N * (δ / 2) := by field_simp <;> ring
+          _ = N * (δ / 2) := by field_simp
       have h2 : |s / (N + 1)| < δ := by
         rw [abs_div, abs_of_pos hN, div_lt_iff₀ hN]
         nlinarith [abs_nonneg s, mul_pos hN hδ]
       have h := momF_shift hu hint h2 (ih _ h1) k
-      rwa [show s * (N / (N + 1)) + s / (N + 1) = s by field_simp <;> ring] at h
+      rwa [show s * (N / (N + 1)) + s / (N + 1) = s by field_simp] at h
   obtain ⟨N, hN⟩ := exists_nat_ge (|s| / (δ / 2))
   exact key N s (by rwa [div_le_iff₀ (by positivity)] at hN) k
 
@@ -293,7 +293,7 @@ theorem ae_eq_zero_of_moments {u : ℝ → ℂ} {δ : ℝ} (hδ : 0 < δ) (hu2 :
   have hz : ∫ ξ, ‖𝓕 ((Ioi (0 : ℝ)).indicator u) ξ‖ ^ 2 = 0 := by simp [hF]
   rw [hz] at hp
   have hint2 : Integrable (fun x => ‖(Ioi (0 : ℝ)).indicator u x‖ ^ 2) :=
-    (memLp_two_iff_integrable_sq_norm hv2.1).mp hv2
+    (memLp_two_iff_integrable_sq_norm hv2.aestronglyMeasurable).mp hv2
   have hae := (integral_eq_zero_iff_of_nonneg
     (fun x => sq_nonneg ‖(Ioi (0 : ℝ)).indicator u x‖) hint2).mp hp.symm
   have h' := ae_restrict_of_ae (s := Ioi (0 : ℝ)) hae
@@ -392,7 +392,7 @@ lemma admissible_of_memLp {α : ℝ} (hα : 0 < α) {G : ℝ → ℂ} (hG : MemL
     have hC0 : 0 ≤ (2 * ((2 * α - 1) / 2 + 1)) ^ ((2 * α - 1) / 2 + 1) :=
       Real.rpow_nonneg (by linarith) _
     refine (hG.const_mul (((2 * ((2 * α - 1) / 2 + 1)) ^ ((2 * α - 1) / 2 + 1) : ℝ) : ℂ)).of_le
-      (((continuousOn_wfun α 1).aestronglyMeasurable measurableSet_Ioi).mul hG.1) ?_
+      (((continuousOn_wfun α 1).aestronglyMeasurable measurableSet_Ioi).mul hG.aestronglyMeasurable) ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
     have hx0 : (0 : ℝ) < x := hx
     have hw0 := wfun_nonneg α 1 hx0
@@ -673,7 +673,6 @@ theorem memLp_fVecFun_of_bounded (χ : DirichletCharacter ℂ N) {α : ℝ} (hα
     intro m
     rw [← inner_levelVec hα m G, ← levelBasis_coe hα, ← HilbertBasis.repr_apply_apply, hGdef,
       LinearIsometryEquiv.apply_symm_apply]
-    rfl
   have hGadm := admissible_of_memLp hα (Lp.memLp G)
   have hFadm := admissible_fVecFun χ α
   have horth : ∀ m, ∫ x, levelVecFun α m x * (fVecFun χ α - ⇑G) x ∂νpos = 0 := by
@@ -700,7 +699,7 @@ theorem grh_of_tower_bounded (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
   obtain ⟨C, hC⟩ := hb α hα
   have hF := memLp_fVecFun_of_bounded χ (by linarith [hα.1] : 0 < α) hC
   have hw : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 0) := by
-    have h := (memLp_two_iff_integrable_sq_norm hF.1).mp hF
+    have h := (memLp_two_iff_integrable_sq_norm hF.aestronglyMeasurable).mp hF
     exact IntegrableOn.congr_fun h (fun x hx => norm_fVecFun_sq χ α hx) measurableSet_Ioi
   exact integrableOn_M_of_fM χ hα.2 hw
 
