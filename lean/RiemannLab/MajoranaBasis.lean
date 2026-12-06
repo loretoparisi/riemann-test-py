@@ -126,7 +126,7 @@ lemma lag_term_integrable (a : ℝ) (ha : -1 < a) (m n i j : ℕ) :
 lemma integrableOn_lag_prod (a : ℝ) (ha : -1 < a) (m n : ℕ) :
     IntegrableOn (fun y : ℝ => y ^ a * Real.exp (-y) * (lag a m y * lag a n y)) (Ioi 0) := by
   refine IntegrableOn.congr_fun ?_ (fun y hy => (lag_prod_expand a m n hy).symm) measurableSet_Ioi
-  exact integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ =>
+  exact integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
     lag_term_integrable a ha m n i j
 
 lemma gram_eq (a : ℝ) (ha : -1 < a) (m n : ℕ) :
@@ -134,10 +134,10 @@ lemma gram_eq (a : ℝ) (ha : -1 < a) (m n : ℕ) :
       = ∑ i ∈ range (m + 1), lagC a m i *
           ∑ j ∈ range (n + 1), lagC a n j * Real.Gamma (a + i + j + 1) := by
   rw [setIntegral_congr_fun measurableSet_Ioi (fun y hy => lag_prod_expand a m n hy),
-    integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun j _ =>
+    integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ =>
       lag_term_integrable a ha m n i j)]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [integral_finset_sum _ (fun j _ => lag_term_integrable a ha m n i j), Finset.mul_sum]
+  rw [integral_finsetSum _ (fun j _ => lag_term_integrable a ha m n i j), Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   have hi := (Nat.cast_nonneg i : (0 : ℝ) ≤ i)
   have hj := (Nat.cast_nonneg j : (0 : ℝ) ≤ j)
@@ -210,10 +210,10 @@ lemma integrableOn_levelFun_prod {α : ℝ} (hα : 0 < α) (m n : ℕ) :
     IntegrableOn (fun x : ℝ => levelFun α m x * levelFun α n x * x ^ (1 - 2 * α)) (Ioi 0) := by
   have ha : -1 < 2 * α - 1 := by linarith
   have hg := integrableOn_lag_prod (2 * α - 1) ha m n
-  rw [← zero_mul (2 : ℝ), ← integrableOn_Ioi_comp_mul_left_iff _ _ two_pos] at hg
+  rw [← mul_zero (2 : ℝ), ← integrableOn_Ioi_comp_mul_left_iff _ _ two_pos] at hg
   refine IntegrableOn.congr_fun ((hg.const_mul (levelNorm α m * levelNorm α n *
     (2 : ℝ) ^ (-(2 * α - 1))))) (fun x hx => ?_) measurableSet_Ioi
-  rw [levelFun_prod_eq α m n hx, mul_comm x 2]
+  rw [levelFun_prod_eq α m n hx]
 
 /-- **Majorana's level functions are orthonormal** in `L²((0,∞), x^{1-2α} dx)`, `α > 0`. -/
 theorem levelFun_orthonormal {α : ℝ} (hα : 0 < α) (m n : ℕ) :
