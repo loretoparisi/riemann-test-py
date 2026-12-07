@@ -156,8 +156,8 @@ theorem lag_orthogonal (a : ℝ) (ha : -1 < a) (m n : ℕ) :
     ∫ y in Ioi (0 : ℝ), y ^ a * Real.exp (-y) * (lag a m y * lag a n y)
       = if m = n then (n ! : ℝ) / Real.Gamma (a + n + 1) else 0 := by
   rcases lt_trichotomy m n with h | h | h
-  · rw [if_neg h.ne, gram_lt a ha h]
-  · rw [if_pos h, h]
+  · rw [ite_eq_right h.ne, gram_lt a ha h]
+  · rw [ite_eq_left h, h]
     have hz : ∑ i ∈ range n, lagC a n i *
         ∑ j ∈ range (n + 1), lagC a n j * Real.Gamma (a + i + j + 1) = 0 :=
       Finset.sum_eq_zero fun i hi => by
@@ -166,7 +166,7 @@ theorem lag_orthogonal (a : ℝ) (ha : -1 < a) (m n : ℕ) :
       lagC, Nat.choose_self, Nat.cast_one]
     have h1 : ((-1 : ℝ) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; norm_num
     linear_combination ((n ! : ℝ) / Real.Gamma (a + n + 1)) * h1
-  · rw [if_neg h.ne']
+  · rw [ite_eq_right h.ne']
     exact (setIntegral_congr_fun measurableSet_Ioi (fun y _ => by ring)).trans (gram_lt a ha h)
 
 /-! ### Majorana's level functions -/

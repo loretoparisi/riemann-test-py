@@ -212,7 +212,7 @@ lemma decay_aux {m T g D P0 : ℝ} (hm : 1 ≤ m) (hT1 : m - 1 / 4 ≤ |T|) (hT2
     _ = 12 * Real.exp (Real.pi / 8) * (E + P0) / m := by ring
 
 /-- `|x^{-s} H(s)|` on a horizontal segment at a height where `|1/L| ≤ E`. -/
-lemma norm_Fx_horizontal (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+lemma norm_Fx_horizontal (χ : DirichletCharacter ℂ N) (_hχ : χ ≠ 1) :
     ∃ W : ℝ, 0 ≤ W ∧ ∀ x : ℝ, 1 ≤ x → ∀ T τ E : ℝ, τ = -2 * T →
       (∀ σ ∈ Icc (1 / 4 : ℝ) 3, ‖(LFunction χ ((σ : ℂ) + τ * I))⁻¹‖ ≤ E) →
       ∀ t ∈ Icc (1 / 8 : ℝ) (3 / 8), ‖Fx χ x ((t : ℂ) + T * I)‖ ≤
@@ -289,10 +289,12 @@ set_option maxHeartbeats 4000000 in
 `f(x) = (1/2π) ∫ x^{-(3/8+iy)} H(3/8+iy) dy + Σ_ρ c_ρ x^{-(1-ρ)/2}`. -/
 theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
     (hGRH : GRH χ) (hsimple : ∀ ρ ∈ zeros χ, deriv (LFunction χ) ρ ≠ 0)
-    (hsum : Summable fun ρ : zeros χ => ‖resCoef χ ρ‖) {x : ℝ} (hx : 1 < x) :
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (LFunction χ) ρ‖) {x : ℝ} (hx : 1 < x) :
     fM χ x = ((1 / (2 * Real.pi) : ℝ) : ℂ) * (∫ y : ℝ, Fx χ x (((3 / 8 : ℝ) : ℂ) + y * I)) +
       ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)) := by
   classical
+  have hsum := summable_resCoef χ habs
   have hx0 : 0 < x := by linarith
   have hx' : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx0.ne'
   have hpi := Real.pi_pos
@@ -315,7 +317,7 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
       Subtype.val_injective.injOn).subset fun ρ hρ => ⟨ρ.2, hρ.1.le, hρ.2.le⟩
   set Fk : ℕ → Finset (zeros χ) := fun k => (hfin k).toFinset with hFk
   have hmemF : ∀ k (ρ : zeros χ), ρ ∈ Fk k ↔ -2 * T₂ k < (ρ : ℂ).im ∧ (ρ : ℂ).im < -2 * T₁ k :=
-    fun k ρ => by simp only [hFk, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    fun k ρ => by simp only [hFk, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   set g : zeros χ → ℂ := fun ρ => resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)) with hg
   have hgsum : Summable g := by
     refine Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun ρ => ?_) hsum)
@@ -353,7 +355,7 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
         have hσ : (1 - 2 * s.re) ∈ Icc (1 / 4 : ℝ) 3 := ⟨by linarith, by linarith⟩
         have hw : ∀ τ : ℝ, s.im = -τ / 2 → 1 - 2 * s = ((1 - 2 * s.re : ℝ) : ℂ) + τ * I := by
           intro τ hτ
-          apply Complex.ext <;> simp [hτ] <;> ring
+          apply Complex.ext <;> simp [hτ]; ring
         rcases eq_or_lt_of_le hi1 with h1 | h1
         · exact (hτb k _ hσ).1 (by rw [← hw (τb k) (by rw [← h1])]; exact hz)
         rcases eq_or_lt_of_le hi2 with h2 | h2
@@ -464,7 +466,6 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
   have hmono : Monotone Fk := by
     refine monotone_nat_of_le_succ fun k ρ hρ => ?_
     rw [hmemF] at hρ ⊢
-    push_cast at hρ ⊢
     have h1 := (hT₂ k).2; have h2 := (hT₂ (k + 1)).1
     have h3 := (hT₁ k).1; have h4 := (hT₁ (k + 1)).2
     push_cast at h2 h4
@@ -522,12 +523,9 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
       ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (LFunction χ) ρ‖) :
     ZeroExpansion χ := by
   have hre_half : ∀ ρ ∈ zeros χ, ρ.re = 1 / 2 := fun ρ hρ => hGRH ρ hρ.1 hρ.2.1 hρ.2.2
-  have hsum : Summable fun ρ : zeros χ => ‖resCoef χ ρ‖ := by
-    refine (habs.div_const 2).congr fun ρ => ?_
-    simp only [resCoef, norm_div, norm_mul, Complex.norm_ofNat]
-    ring
+  have hsum := summable_resCoef χ habs
   set r : ℝ → ℂ := fun x => M χ x -
-    ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2) with hr
+    ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)) with hr
   refine ⟨r, ?_, fun x _ => by simp only [hr]; ring⟩
   -- `r = C_χ e^{-x} + R(x)` on `x > 1`
   set IH := ∫ y : ℝ, ‖H χ (((3 / 8 : ℝ) : ℂ) + y * I)‖ with hIH
@@ -536,18 +534,15 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
   have hbound : ∀ x : ℝ, 1 < x → ‖r x‖ ≤ B * x ^ (-(3 / 8 : ℝ)) := by
     intro x hx
     have hx0 : 0 < x := by linarith
-    have hfM := fM_eq_zeroSum χ hprim hχ hGRH hsimple hsum hx
+    have hfM := fM_eq_zeroSum χ hprim hχ hGRH hsimple habs hx
     have hMf : M χ x = fM χ x + Cχ χ * Real.exp (-x) := by
       simp only [M, fM, g, Cχ]
       push_cast
       ring
-    have hts : (∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2)) =
-        ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)) := by
-      simp only [neg_div]
     have hrx : r x = Cχ χ * Real.exp (-x) +
         ((1 / (2 * Real.pi) : ℝ) : ℂ) * ∫ y : ℝ, Fx χ x (((3 / 8 : ℝ) : ℂ) + y * I) := by
       simp only [hr]
-      rw [hts, hMf, hfM]
+      rw [hMf, hfM]
       ring
     have hR : ‖((1 / (2 * Real.pi) : ℝ) : ℂ) * ∫ y : ℝ, Fx χ x (((3 / 8 : ℝ) : ℂ) + y * I)‖ ≤
         1 / (2 * Real.pi) * IH * x ^ (-(3 / 8 : ℝ)) := by
@@ -579,14 +574,14 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
     exact ((continuousOn_Mt χ).mono fun x (hx : x ∈ Ioi (1 : ℝ)) =>
       mem_Ioi.mpr (lt_trans one_pos (mem_Ioi.mp hx))).add continuousOn_const
   have hcontS : ContinuousOn (fun x : ℝ =>
-      ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2)) (Ioi 1) := by
+      ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2))) (Ioi 1) := by
     refine continuousOn_tsum (u := fun ρ : zeros χ => ‖resCoef χ ρ‖) (fun ρ => ?_) hsum ?_
     · refine continuousOn_const.mul fun x (hx : 1 < x) => ?_
       exact ((continuousAt_cpow_const (ofReal_mem_slitPlane.mpr (by linarith))).comp
         continuous_ofReal.continuousAt).continuousWithinAt
     · intro ρ x (hx : 1 < x)
       rw [norm_mul, norm_cpow_eq_rpow_re_of_pos (by linarith)]
-      have hre : (-(1 - (ρ : ℂ)) / 2).re = -1 / 4 := by
+      have hre : (-((1 - (ρ : ℂ)) / 2)).re = -1 / 4 := by
         simp [hre_half _ ρ.2]; norm_num
       rw [hre]
       have : x ^ (-1 / 4 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx.le (by norm_num)

@@ -50,7 +50,7 @@ lemma divisor_LFunction_ne_zero_iff (χ : DirichletCharacter ℂ N) (hχ : χ �
   rw [MeromorphicOn.AnalyticOnNhd.divisor_apply ha hu]
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp htop
   rw [← hn] at hz ⊢
-  simp only [ENat.map_coe, WithTop.untop₀_coe, ne_eq, Nat.cast_eq_zero]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe, ne_eq, Nat.cast_eq_zero]
   constructor
   · intro h
     by_contra h'
@@ -80,7 +80,7 @@ lemma norm_LFunction_le_near (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (�
   nlinarith [mul_le_mul_of_nonneg_left hnorm hN0, mul_le_mul_of_nonneg_left hre hτ8]
 
 /-- The exponent in the good-height bound: `O(log²(|τ| + 8))`. -/
-def goodExp (χ : DirichletCharacter ℂ N) (τ : ℝ) : ℝ :=
+def goodExp (_χ : DirichletCharacter ℂ N) (τ : ℝ) : ℝ :=
   2000 * (Real.log (10 * N * (|τ| + 8)) + |Real.log (Z (3 / 2))| + 5 +
     (Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) + 1) *
       Real.log (400 * (Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) + 1)))
@@ -102,7 +102,7 @@ theorem sum_divisor_LFunction_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
   have hLcpos : 0 < ‖LFunction χ c‖ := norm_pos_iff.mpr hLc
   have hZ : 0 < Z (3 / 2) := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [norm_nonneg (LFunction χ c)]
   set M : ℝ := 10 * N * (|τ| + 8) with hM
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
@@ -187,7 +187,7 @@ theorem exists_factor_zeros {f : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hf : Differe
     (eventuallyEq_codiscreteWithin_iff_forall_eventuallyEq_nhdsWithin.mp heq) w hwU
   have hUn : U ∈ 𝓝[≠] w := mem_nhdsWithin_of_mem_nhds
     (mem_of_superset (isOpen_ball.mem_nhds hw) ball_subset_closedBall)
-  rw [diff_eq, nhdsWithin_inter_of_mem hUn] at h1
+  rw [sdiff_eq, nhdsWithin_inter_of_mem hUn] at h1
   have h2 := ((hf.analyticAt w).frequently_eq_iff_eventually_eq hPg).mp h1.frequently
   simpa using h2.self_of_nhds
 
@@ -262,7 +262,7 @@ theorem exists_far_point (S : Finset ℝ) {a ℓ : ℝ} (hℓ : 0 < ℓ) :
   set δ : ℝ := ℓ / (2 * (S.card + 1)) with hδ
   have hδ0 : 0 < δ := by positivity
   by_contra h
-  push_neg at h
+  push Not at h
   have hsub : Icc a (a + ℓ) ⊆ ⋃ s ∈ S, ball s δ := by
     intro x hx
     obtain ⟨s, hs, hlt⟩ := h x hx
@@ -334,7 +334,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
   have hLcpos : 0 < ‖L c‖ := norm_pos_iff.mpr hLc
   have hZ : 0 < Z' := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith [norm_nonneg (L c)]
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
   have hB1 : 1 ≤ B := by
@@ -382,7 +382,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     intro u hu
     have hre : u.re < 1 := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (s := u) (Or.inl hχ) h hu
     have := abs_re_le_norm (c - u)
     rw [sub_re, hcre] at this
