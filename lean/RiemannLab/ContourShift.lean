@@ -33,6 +33,7 @@ def Fx (χ : DirichletCharacter ℂ N) (x : ℝ) (s : ℂ) : ℂ := (x : ℂ) ^ 
 
 /-! ### The residues -/
 
+set_option maxHeartbeats 2000000 in
 /-- **Residue at `(1-ρ)/2`.** -/
 theorem tendsto_residue (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : ℝ} (hx : 0 < x) {ρ : ℂ}
     (hL : LFunction χ ρ = 0) (hd : deriv (LFunction χ) ρ ≠ 0) (hre1 : ρ.re < 1) :
@@ -576,7 +577,7 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
   -- continuity of `r` on `(1, ∞)`
   have hcontM : ContinuousOn (M χ) (Ioi 1) := by
     exact ((continuousOn_Mt χ).mono fun x (hx : x ∈ Ioi (1 : ℝ)) =>
-      show x ∈ Ioi (0 : ℝ) from lt_trans one_pos hx).add continuousOn_const
+      mem_Ioi.mpr (lt_trans one_pos (mem_Ioi.mp hx))).add continuousOn_const
   have hcontS : ContinuousOn (fun x : ℝ =>
       ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2)) (Ioi 1) := by
     refine continuousOn_tsum (u := fun ρ : zeros χ => ‖resCoef χ ρ‖) (fun ρ => ?_) hsum ?_
