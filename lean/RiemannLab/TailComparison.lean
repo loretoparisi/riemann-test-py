@@ -602,4 +602,125 @@ lemma fM_deriv_decay (χ : DirichletCharacter ℂ N) :
       _ ≤ _ := by nlinarith [mul_nonneg hA1 hw, mul_nonneg (mul_nonneg (norm_nonneg (Cχ χ))
             (show (0:ℝ) ≤ E1 by positivity)) hw]
 
+/-! ### The smooth cutoff at scale `ν` -/
+
+/-- `S'` and `S''` for `S = smoothTransition`. -/
+def st1 : ℝ → ℝ := deriv Real.smoothTransition
+def st2 : ℝ → ℝ := deriv st1
+
+lemma contDiff_st : ContDiff ℝ 3 Real.smoothTransition := Real.smoothTransition.contDiff
+
+lemma contDiff_st1 : ContDiff ℝ 2 st1 := contDiff_st.deriv'
+
+lemma hasDerivAt_st (t : ℝ) : HasDerivAt Real.smoothTransition (st1 t) t :=
+  ((contDiff_st.differentiable (by norm_num)) t).hasDerivAt
+
+lemma hasDerivAt_st1 (t : ℝ) : HasDerivAt st1 (st2 t) t :=
+  ((contDiff_st1.differentiable (by norm_num)) t).hasDerivAt
+
+lemma continuous_st2 : Continuous st2 := contDiff_st1.continuous_deriv (by norm_num)
+
+lemma st1_eq_zero {t : ℝ} (ht : t < 0 ∨ 1 < t) : st1 t = 0 := by
+  rcases ht with ht | ht
+  · have : Real.smoothTransition =ᶠ[𝓝 t] fun _ => 0 :=
+      Filter.eventually_of_mem (Iio_mem_nhds ht) fun y hy => Real.smoothTransition.zero_of_nonpos (le_of_lt hy)
+    rw [st1, this.deriv_eq, deriv_const]
+  · have : Real.smoothTransition =ᶠ[𝓝 t] fun _ => 1 :=
+      Filter.eventually_of_mem (Ioi_mem_nhds ht) fun y hy => Real.smoothTransition.one_of_one_le (le_of_lt hy)
+    rw [st1, this.deriv_eq, deriv_const]
+
+lemma st2_eq_zero {t : ℝ} (ht : t < 0 ∨ 1 < t) : st2 t = 0 := by
+  rcases ht with ht | ht
+  · have : st1 =ᶠ[𝓝 t] fun _ => 0 :=
+      Filter.eventually_of_mem (Iio_mem_nhds ht) fun y hy => st1_eq_zero (Or.inl hy)
+    rw [st2, this.deriv_eq, deriv_const]
+  · have : st1 =ᶠ[𝓝 t] fun _ => 0 :=
+      Filter.eventually_of_mem (Ioi_mem_nhds ht) fun y hy => st1_eq_zero (Or.inr hy)
+    rw [st2, this.deriv_eq, deriv_const]
+
+lemma st_deriv_bound : ∃ c : ℝ, 0 ≤ c ∧ ∀ t, |st1 t| ≤ c ∧ |st2 t| ≤ c := by
+  obtain ⟨c1, hc1⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
+    (contDiff_st1.continuous).continuousOn
+  obtain ⟨c2, hc2⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
+    continuous_st2.continuousOn
+  refine ⟨max (max c1 c2) 0, le_max_right _ _, fun t => ?_⟩
+  by_cases ht : t ∈ Icc (0:ℝ) 1
+  · exact ⟨(hc1 t ht).trans (le_trans (le_max_left _ _) (le_max_left _ _)),
+      (hc2 t ht).trans (le_trans (le_max_right _ _) (le_max_left _ _))⟩
+  · have ht' : t < 0 ∨ 1 < t := by
+      simp only [Set.mem_Icc, not_and_or, not_le] at ht; exact ht
+    rw [st1_eq_zero ht', st2_eq_zero ht', abs_zero]
+    exact ⟨le_max_right _ _, le_max_right _ _⟩
+
+/-- The cutoff `ψ_ν(x) = S(2 - x/(2ν))`: `1` for `x ≤ 2ν`, `0` for `x ≥ 4ν`. -/
+def cut (ν x : ℝ) : ℝ := Real.smoothTransition (2 - x / (2 * ν))
+def cut1 (ν x : ℝ) : ℝ := -(st1 (2 - x / (2 * ν)) / (2 * ν))
+def cut2 (ν x : ℝ) : ℝ := st2 (2 - x / (2 * ν)) / (2 * ν) ^ 2
+
+lemma hasDerivAt_cut (ν x : ℝ) : HasDerivAt (cut ν) (cut1 ν x) x := by
+  have hl : HasDerivAt (fun y : ℝ => 2 - y / (2 * ν)) (-(1 / (2 * ν))) x := by
+    simpa using ((hasDerivAt_id x).div_const (2 * ν)).const_sub 2
+  have := (hasDerivAt_st _).comp x hl
+  convert this using 1
+  all_goals first | rfl | (unfold cut1; ring)
+
+lemma hasDerivAt_cut1 (ν x : ℝ) : HasDerivAt (cut1 ν) (cut2 ν x) x := by
+  have hl : HasDerivAt (fun y : ℝ => 2 - y / (2 * ν)) (-(1 / (2 * ν))) x := by
+    simpa using ((hasDerivAt_id x).div_const (2 * ν)).const_sub 2
+  have := (((hasDerivAt_st1 _).comp x hl).div_const (2 * ν)).neg
+  convert this using 1
+  all_goals first | rfl | (unfold cut2; ring)
+
+lemma continuous_cut2 (ν : ℝ) : Continuous (cut2 ν) := by
+  unfold cut2; have := continuous_st2; fun_prop
+
+lemma cut_eq_one {ν x : ℝ} (hν : 0 < ν) (hx : x ≤ 2 * ν) : cut ν x = 1 := by
+  apply Real.smoothTransition.one_of_one_le
+  have : x / (2 * ν) ≤ 1 := (div_le_one (by positivity)).mpr hx
+  linarith
+
+lemma cut_out {ν x : ℝ} (hν : 0 < ν) (hx : 5 * ν ≤ x) :
+    cut ν x = 0 ∧ cut1 ν x = 0 ∧ cut2 ν x = 0 := by
+  have h : 2 - x / (2 * ν) < 0 := by
+    have : 5 / 2 ≤ x / (2 * ν) := by rw [le_div_iff₀ (by positivity)]; linarith
+    linarith
+  refine ⟨Real.smoothTransition.zero_of_nonpos h.le, ?_, ?_⟩
+  · simp [cut1, st1_eq_zero (Or.inl h)]
+  · simp [cut2, st2_eq_zero (Or.inl h)]
+
+lemma cut_deriv_zero_of_le {ν x : ℝ} (hν : 0 < ν) (hx : x < 2 * ν) :
+    cut1 ν x = 0 ∧ cut2 ν x = 0 := by
+  have h : 1 < 2 - x / (2 * ν) := by
+    have : x / (2 * ν) < 1 := (div_lt_one (by positivity)).mpr hx
+    linarith
+  exact ⟨by simp [cut1, st1_eq_zero (Or.inr h)], by simp [cut2, st2_eq_zero (Or.inr h)]⟩
+
+/-- The truncated `f_χ`: `h = f_χ ψ_ν`, with its two derivatives. -/
+def hcut (χ : DirichletCharacter ℂ N) (ν x : ℝ) : ℂ := fM χ x * (cut ν x : ℂ)
+def hcut1 (χ : DirichletCharacter ℂ N) (ν x : ℝ) : ℂ :=
+  fM1 χ x * (cut ν x : ℂ) + fM χ x * (cut1 ν x : ℂ)
+def hcut2 (χ : DirichletCharacter ℂ N) (ν x : ℝ) : ℂ :=
+  fM2 χ x * (cut ν x : ℂ) + 2 * (fM1 χ x * (cut1 ν x : ℂ)) + fM χ x * (cut2 ν x : ℂ)
+
+lemma testFun_hcut (χ : DirichletCharacter ℂ N) {ν : ℝ} (hν : 0 < ν) :
+    TestFun (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) (5 * ν) where
+  d x := (hasDerivAt_fM χ x).mul (hasDerivAt_cut ν x).ofReal_comp
+  d1 x := by
+    have := ((hasDerivAt_fM1 χ x).mul (hasDerivAt_cut ν x).ofReal_comp).add
+      ((hasDerivAt_fM χ x).mul (hasDerivAt_cut1 ν x).ofReal_comp)
+    convert this using 1
+    all_goals first | rfl | (unfold hcut2; ring)
+  c2 := by
+    unfold hcut2 cut
+    have := continuous_fM χ; have := continuous_fM1 χ; have := continuous_fM2 χ
+    have := continuous_cut2 ν
+    have : Continuous (cut1 ν) := continuous_iff_continuousAt.mpr fun x =>
+      (hasDerivAt_cut1 ν x).continuousAt
+    have := Real.smoothTransition.continuous
+    fun_prop
+  zero := by simp [hcut, fM_zero]
+  out x hx := by
+    obtain ⟨e0, e1, e2⟩ := cut_out hν hx
+    simp [hcut, hcut1, hcut2, e0, e1, e2]
+
 end RiemannLab
