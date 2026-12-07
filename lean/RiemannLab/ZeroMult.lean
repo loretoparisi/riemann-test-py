@@ -94,7 +94,7 @@ lemma analyticAt_Lfac_comp (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (ρ 
     rw [show (1 : ℂ) - 2 * ((1 - ρ) / 2) = ρ by ring]
     exact (Lfac_spec χ hχ ρ).1
   have hl : AnalyticAt ℂ (fun s : ℂ => 1 - 2 * s) ((1 - ρ) / 2) := by fun_prop
-  exact ha.comp hl
+  exact AnalyticAt.comp (g := Lfac χ ρ) (f := fun s : ℂ => 1 - 2 * s) ha hl
 
 lemma Lfac_comp_ne_zero (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (ρ : ℂ) :
     Lfac χ ρ (1 - 2 * ((1 - ρ) / 2)) ≠ 0 := by
@@ -159,14 +159,14 @@ lemma analyticAt_phiZ (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ
 /-! ### Taylor's theorem at `p` and the iterated derivatives of `x^{-s}` -/
 
 /-- Taylor's theorem at `p` with remainder `(s - p)^n F(s)`, `F` continuous at `p`. -/
-lemma exists_taylor {φ : ℂ → ℂ} {p : ℂ} (hφ : AnalyticAt ℂ φ p) (n : ℕ) :
-    ∃ F : ℂ → ℂ, ContinuousAt F p ∧ ∀ s, φ s =
-      (∑ i ∈ Finset.range n, (s - p) ^ i / (i ! : ℂ) * iteratedDeriv i φ p) +
+lemma exists_taylor {u : ℂ → ℂ} {p : ℂ} (hu : AnalyticAt ℂ u p) (n : ℕ) :
+    ∃ F : ℂ → ℂ, ContinuousAt F p ∧ ∀ s, u s =
+      (∑ i ∈ Finset.range n, (s - p) ^ i / (i ! : ℂ) * iteratedDeriv i u p) +
         (s - p) ^ n * F s := by
-  have h0 : AnalyticAt ℂ (fun t => φ (t + p)) 0 := by
-    have hφ' : AnalyticAt ℂ φ (0 + p) := by rwa [zero_add]
+  have h0 : AnalyticAt ℂ (fun t => u (t + p)) 0 := by
+    have hu' : AnalyticAt ℂ u (0 + p) := by rwa [zero_add]
     have hl : AnalyticAt ℂ (fun t : ℂ => t + p) 0 := by fun_prop
-    exact hφ'.comp hl
+    exact hu'.comp hl
   obtain ⟨F, hF, hFeq⟩ := h0.exists_eq_sum_add_pow_mul n
   refine ⟨fun s => F (s - p), ?_, fun s => ?_⟩
   · have hc : ContinuousAt F (p - p) := by rw [sub_self]; exact hF.continuousAt
@@ -194,16 +194,15 @@ lemma iteratedDeriv_cpow_neg {c : ℂ} (hc : c ≠ 0) (n : ℕ) :
     funext s
     have h := iteratedDeriv_const_mul_field (n := n) (x := s) (-Complex.log c)
       (fun s : ℂ => c ^ (-s))
-    simp only at h
     rw [h, ih, pow_succ]
     ring
 
 /-! ### The principal part -/
 
 /-- Algebra for `principalPart_Fx`. -/
-private lemma pp_alg {X G D φ0 A P F s : ℂ} (hs : s ≠ 0) (hP : P ≠ 0) (hD : D ≠ 0)
+private lemma pp_alg {X G D y0 A P F s : ℂ} (hs : s ≠ 0) (hP : P ≠ 0) (hD : D ≠ 0)
     (h : X * (G / D) = A + P * F) :
-    X * (s * G * (((P * D)⁻¹ - φ0) / s)) - P⁻¹ * A = F - X * G * φ0 := by
+    X * (s * G * (((P * D)⁻¹ - y0) / s)) - P⁻¹ * A = F - X * G * y0 := by
   obtain rfl : A = X * (G / D) - P * F := by rw [h]; ring
   field_simp
   ring
@@ -284,6 +283,7 @@ theorem ppCoef_zero (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : ℝ} (
     exact_mod_cast Nat.choose_mul_factorial_mul_factorial hin
   have hi0 : (i ! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero i
   have hni0 : ((n - i) ! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero (n - i)
+  have hc0 : (n.choose i : ℂ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hin).ne'
   rw [← hfac, neg_pow (Real.log x : ℂ)]
   field_simp
   ring
