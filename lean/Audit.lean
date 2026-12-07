@@ -80,3 +80,7 @@ import RiemannLab
 #print axioms RiemannLab.zeroExpansion_of_GRH
 #print axioms RiemannLab.tendsto_sub_mul_div_nhdsNE_of_hasDerivAt
 #print axioms RiemannLab.tendsto_sub_mul_nhdsNE_of_hasDerivAt
+#print axioms RiemannLab.abs_counterterm_sub_normSq_le
+#print axioms RiemannLab.counterterm_blowup
+#print axioms RiemannLab.tower_blowup
+#print axioms RiemannLab.tower_partial_blowup

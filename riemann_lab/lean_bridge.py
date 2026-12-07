@@ -134,6 +134,12 @@ PROVED = {
     "RiemannLab.tendsto_sub_mul_nhdsNE_of_hasDerivAt": "same, with the residue written as (s - p) (f/g)(s)",
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
                                "given GRH, simple zeros, absolute convergence, chi primitive",
+    "RiemannLab.abs_counterterm_sub_normSq_le": "GRH(chi), 3/4 < alpha < 1, t > 0 => |C(alpha) - ||M_chi||^2| "
+                                                "<= t ||M_chi||^2 + (1 + 1/t) |C_chi|^2 Gamma(2 - 2 alpha)",
+    "RiemannLab.counterterm_blowup": "(alpha - 3/4) C(alpha) -> B_chi, hypotheses of blowup_limit",
+    "RiemannLab.tower_blowup": "(alpha - 3/4) sum_m |c_m(alpha)|^2 -> B_chi (Majorana tower, cutoff removed), "
+                               "hypotheses of blowup_limit",
+    "RiemannLab.tower_partial_blowup": "(alpha - 3/4) sup_n sum_{m<n} |c_m(alpha)|^2 -> B_chi, hypotheses of blowup_limit",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
