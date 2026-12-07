@@ -117,7 +117,6 @@ theorem integral_log_pow_cpow (m : ℕ) {w : ℂ} (hw : w.re < -1) :
       simp only
       rw [cpow_add _ _ hx0, cpow_one, ofReal_inv]
       field_simp
-      try ring
     have huv' : IntegrableOn (fun x : ℝ => (Real.log x : ℂ) ^ (m + 1) * (x : ℂ) ^ w) (Ioi 1) :=
       integrableOn_log_pow_cpow (m + 1) hw
     have hu'v : IntegrableOn (fun x : ℝ => ((m + 1 : ℕ) : ℂ) * (Real.log x : ℂ) ^ m *
@@ -146,7 +145,7 @@ theorem integral_log_pow_cpow (m : ℕ) {w : ℂ} (hw : w.re < -1) :
     push_cast
     have hw1' : -(w + 1) ≠ 0 := neg_ne_zero.mpr hw1
     field_simp
-    try ring
+    ring
 
 /-! ### The mean value with logarithmic weights -/
 
@@ -214,7 +213,6 @@ lemma integrableOn_Jlog (m : ℕ) {α : ℝ} (hα : 3 / 4 < α) :
     (integrableOn_log_pow_cpow m (w := ((1 / 2 - 2 * α : ℝ) : ℂ))
       (by rw [ofReal_re]; linarith)).norm
   refine IntegrableOn.congr_fun h (fun x (hx : 1 < x) => ?_) measurableSet_Ioi
-  try simp only
   rw [norm_log_pow_cpow _ _ hx, ofReal_re]
 
 lemma Jlog_nonneg (m : ℕ) (α : ℝ) : 0 ≤ Jlog m α :=
@@ -347,8 +345,11 @@ lemma tendsto_DtermL {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (h
       have h1 : ContinuousAt (fun α : ℝ => ((α - 3 / 4 : ℝ) : ℂ) ^ (2 * K - 1)) (3 / 4) :=
         ((continuous_ofReal.comp' hc0).pow (2 * K - 1)).continuousAt
       obtain ⟨k, hk⟩ : ∃ k, k = n p.1 + n p.2 := ⟨_, rfl⟩
+      have hpw : ContinuousAt (fun α : ℝ => den α ^ (k + 1)) (3 / 4) := hdc.continuousAt.pow _
+      have hpw0 : den (3 / 4) ^ (k + 1) ≠ 0 := pow_ne_zero _ hne
       have h2 : ContinuousAt (fun α : ℝ => ((k ! : ℕ) : ℂ) / den α ^ (k + 1)) (3 / 4) :=
-        ContinuousAt.div continuousAt_const (hdc.continuousAt.pow _) (pow_ne_zero _ hne)
+        ContinuousAt.div (f := fun _ : ℝ => ((k ! : ℕ) : ℂ)) (g := fun α : ℝ => den α ^ (k + 1))
+          continuousAt_const hpw hpw0
       have hcont := h1.mul h2
       have := hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (3 / 4)))
       simp only [sub_self, ofReal_zero, zero_pow hK1, zero_mul] at this
@@ -804,8 +805,9 @@ theorem blowup_limit_mult {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (
       have hiff : K - 1 < mult χ ρ ↔ mult χ ρ = K := by
         have := hK _ ρ.2; omega
       by_cases hm : mult χ ρ = K
-      · rw [if_pos (hiff.mpr hm), if_pos hm]
-      · rw [if_neg (fun h => hm (hiff.mp h)), if_neg hm, norm_zero]
+      · rw [ite_cond_eq_true _ _ (eq_true (hiff.mpr hm)), ite_cond_eq_true _ _ (eq_true hm)]
+      · rw [ite_cond_eq_false _ _ (eq_false fun h => hm (hiff.mp h)),
+          ite_cond_eq_false _ _ (eq_false hm), norm_zero]
         norm_num
     · intro y hy
       have : (y : ℕ) ≠ K - 1 := fun h => hy (Fin.ext h)
