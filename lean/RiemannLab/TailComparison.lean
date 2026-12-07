@@ -1141,4 +1141,141 @@ theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
       _ = _ := by ring
   linarith
 
+/-! ### The tower tail against the x-tail -/
+
+lemma norm_add_sq_le {a b : ℂ} {δ : ℝ} (hδ : 0 < δ) :
+    ‖a + b‖ ^ 2 ≤ (1 + δ) * ‖b‖ ^ 2 + (1 + 1 / δ) * ‖a‖ ^ 2 := by
+  have h := norm_add_le a b
+  have h0 := norm_nonneg (a + b)
+  have hsq : ‖a + b‖ ^ 2 ≤ (‖a‖ + ‖b‖) ^ 2 := pow_le_pow_left₀ h0 h 2
+  have key : 2 * ‖a‖ * ‖b‖ ≤ δ * ‖b‖ ^ 2 + 1 / δ * ‖a‖ ^ 2 := by
+    have : 0 ≤ (δ * ‖b‖ - ‖a‖) ^ 2 / δ := div_nonneg (sq_nonneg _) hδ.le
+    have e : (δ * ‖b‖ - ‖a‖) ^ 2 / δ = δ * ‖b‖ ^ 2 - 2 * ‖a‖ * ‖b‖ + 1 / δ * ‖a‖ ^ 2 := by
+      field_simp; ring
+    linarith
+  nlinarith
+
+/-- **The comparison at fixed `α` and `n`.** For `α ∈ (3/4, 1)`, `n ≥ 1` and `δ > 0`,
+`(C - Σ_{m<n} |c_m|²) - X_{2n} ≤ δ X_{2n} + (1 + 1/δ) ‖x^{(1-2α)/2} T(f ψ_n)‖² / (2n + 2α)²`,
+where `X_{2n} = ∫_{2n}^∞ |f|² x^{1-2α}`. -/
+theorem towerGap_sub_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α : ℝ}
+    (hα : α ∈ Ioo (3 / 4 : ℝ) 1) {n : ℕ} (hn : 1 ≤ n) {δ : ℝ} (hδ : 0 < δ) :
+    towerGap χ α n - ∫ x in Ioi (2 * n : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) ≤
+      δ * (∫ x in Ioi (2 * n : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) +
+      (1 + 1 / δ) * ((∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) *
+        ‖opT α (hcut χ n) (hcut1 χ n) (hcut2 χ n) x‖ ^ 2) / (2 * n + 2 * α) ^ 2) := by
+  have hα0 : 0 < α := by linarith [hα.1]
+  have hα1 : α < 1 := hα.2
+  have hν : (0:ℝ) < n := by exact_mod_cast hn
+  have ht := testFun_hcut χ hν
+  set X := ∫ x in Ioi (2 * n : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) with hX
+  set Wn := ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α (hcut χ (n:ℝ)) (hcut1 χ (n:ℝ)) (hcut2 χ (n:ℝ)) x‖ ^ 2
+  -- the vectors
+  have hF := memLp_fVecFun χ hχ hGRH hα
+  set Fv := hF.toLp (fVecFun χ α) with hFv
+  have hG := memLp_weight_mul hα1 ht.cont (fun x hx => (ht.out x hx).1)
+  set Gv := hG.toLp _ with hGv
+  set U := Fv - Gv with hU
+  set e := (levelBasis hα0).repr
+  have hc : ∀ m, e Fv m = towerCoeff χ α m := by
+    intro m
+    rw [HilbertBasis.repr_apply_apply, levelBasis_coe, inner_levelVec, towerCoeff_eq_integral]
+    refine integral_congr_ae ?_
+    filter_upwards [hF.coeFn_toLp] with x hx
+    rw [hx]
+  have ha : ∀ m, e Gv m = ∫ x in (0:ℝ)..(5 * (n:ℝ)), (levelQ α m x : ℂ) * hcut χ (n:ℝ) x := by
+    intro m
+    rw [HilbertBasis.repr_apply_apply, levelBasis_coe]
+    exact inner_levelVec_weight hα0 hα1 m ht.cont (by positivity) (fun x hx => (ht.out x hx).1)
+  have hcab : ∀ m, towerCoeff χ α m = e Gv m + e U m := by
+    intro m
+    rw [← hc, hU, map_sub]
+    simp
+  -- the gap as a tail sum
+  have hsum := tower_hasSum_counterterm χ hχ hGRH hα
+  have hgap : towerGap χ α n = ∑' k, ‖towerCoeff χ α (k + n)‖ ^ 2 := by
+    rw [towerGap, ← hsum.tsum_eq, ← hsum.summable.sum_add_tsum_nat_add n]
+    ring
+  -- Chebyshev for the `G` part
+  obtain ⟨hAs, hAt⟩ := tail_levelCoeff_le hα0 hα1 (by positivity : (0:ℝ) ≤ 5 * (n:ℝ)) ht n
+  simp_rw [← ha] at hAs hAt
+  -- Bessel for the `U` part
+  have hP := lp.hasSum_norm (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal) (e U)
+  rw [LinearIsometryEquiv.norm_map] at hP
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hP
+  have hBs : Summable fun k => ‖e U (k + n)‖ ^ 2 := (summable_nat_add_iff n).mpr hP.summable
+  have hBt : ∑' k, ‖e U (k + n)‖ ^ 2 ≤ ‖U‖ ^ 2 := by
+    rw [← hP.tsum_eq, ← hP.summable.sum_add_tsum_nat_add n]
+    exact le_add_of_nonneg_left (Finset.sum_nonneg fun i _ => sq_nonneg ‖e U i‖)
+  -- `‖U‖² ≤ X`
+  have hUX : ‖U‖ ^ 2 ≤ X := by
+    rw [L2_norm_sq_eq']
+    have hUc : (U : ℝ → ℂ) =ᵐ[νpos] fun x => fVecFun χ α x -
+        ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * hcut χ (n:ℝ) x := by
+      filter_upwards [Lp.coeFn_sub Fv Gv, hF.coeFn_toLp, hG.coeFn_toLp] with x h1 h2 h3
+      rw [hU, h1, Pi.sub_apply, h2, h3]
+    rw [integral_congr_ae (g := fun x => ‖fVecFun χ α x - ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) *
+      hcut χ (n:ℝ) x‖ ^ 2) (by filter_upwards [hUc] with x hx; rw [hx])]
+    have hpt : ∀ x ∈ Ioi (0:ℝ), ‖fVecFun χ α x - ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * hcut χ (n:ℝ) x‖ ^ 2
+        = ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) * (1 - cut (n:ℝ) x) ^ 2 := by
+      intro x hx
+      have hx0 : (0:ℝ) < x := hx
+      have : fVecFun χ α x - ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * hcut χ (n:ℝ) x
+          = ((x ^ ((1 - 2 * α) / 2) * (1 - cut (n:ℝ) x) : ℝ) : ℂ) * fM χ x := by
+        rw [fVecFun, hcut]; push_cast; ring
+      rw [this, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs, mul_pow,
+        sq (x ^ ((1 - 2 * α) / 2)), rpow_half_sq hx0]
+      ring
+    rw [show (∫ x, ‖fVecFun χ α x - ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * hcut χ (n:ℝ) x‖ ^ 2 ∂νpos)
+        = ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) * (1 - cut (n:ℝ) x) ^ 2 from
+      setIntegral_congr_fun measurableSet_Ioi hpt]
+    have hfi : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 0) :=
+      IntegrableOn.congr_fun ((memLp_two_iff_integrable_sq_norm hF.aestronglyMeasurable).mp hF)
+        (fun x hx => norm_fVecFun_sq χ α hx) measurableSet_Ioi
+    have hcut01 : ∀ x, 0 ≤ (1 - cut (n:ℝ) x) ^ 2 ∧ (1 - cut (n:ℝ) x) ^ 2 ≤ 1 := by
+      intro x
+      have h0 := Real.smoothTransition.nonneg (2 - x / (2 * (n:ℝ)))
+      have h1 := Real.smoothTransition.le_one (2 - x / (2 * (n:ℝ)))
+      refine ⟨sq_nonneg _, ?_⟩
+      rw [cut]; nlinarith
+    have hgi : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) * (1 - cut (n:ℝ) x) ^ 2) (Ioi 0) := by
+      refine hfi.mono' ?_ ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun x hx => ?_))
+      · refine (hfi.aestronglyMeasurable.mul ?_)
+        have hcc : Continuous fun x => (1 - cut (n:ℝ) x) ^ 2 := by
+          unfold cut; have := Real.smoothTransition.continuous; fun_prop
+        exact hcc.aestronglyMeasurable
+      · have hx0 : (0:ℝ) < x := hx
+        have hw : 0 ≤ ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) := mul_nonneg (by positivity) (Real.rpow_nonneg hx0.le _)
+        rw [Real.norm_of_nonneg (mul_nonneg hw (hcut01 x).1)]
+        nlinarith [(hcut01 x).2]
+    have h2n : (0:ℝ) ≤ 2 * n := by positivity
+    rw [← Set.Ioc_union_Ioi_eq_Ioi h2n, setIntegral_union Set.Ioc_disjoint_Ioi_same measurableSet_Ioi
+      (hgi.mono_set Set.Ioc_subset_Ioi_self) (hgi.mono_set (Ioi_subset_Ioi h2n))]
+    have hz : ∫ x in Ioc 0 (2 * n : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) * (1 - cut (n:ℝ) x) ^ 2 = 0 := by
+      refine setIntegral_eq_zero_of_forall_eq_zero fun x hx => ?_
+      rw [cut_eq_one hν hx.2]; ring
+    rw [hz, zero_add, hX]
+    refine setIntegral_mono_on (hgi.mono_set (Ioi_subset_Ioi h2n)) (hfi.mono_set (Ioi_subset_Ioi h2n))
+      measurableSet_Ioi fun x hx => ?_
+    have hx0 : (0:ℝ) < x := lt_of_le_of_lt h2n hx
+    have hw : 0 ≤ ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) := mul_nonneg (by positivity) (Real.rpow_nonneg hx0.le _)
+    nlinarith [(hcut01 x).2]
+  -- combine
+  have hpt : ∀ k, ‖towerCoeff χ α (k + n)‖ ^ 2 ≤
+      (1 + δ) * ‖e U (k + n)‖ ^ 2 + (1 + 1 / δ) * ‖e Gv (k + n)‖ ^ 2 := fun k => by
+    rw [hcab]; exact norm_add_sq_le hδ
+  have hRs : Summable fun k => (1 + δ) * ‖e U (k + n)‖ ^ 2 + (1 + 1 / δ) * ‖e Gv (k + n)‖ ^ 2 :=
+    (hBs.mul_left _).add (hAs.mul_left _)
+  have hgap_le : towerGap χ α n ≤ (1 + δ) * X + (1 + 1 / δ) * (Wn / (2 * n + 2 * α) ^ 2) := by
+    rw [hgap]
+    calc ∑' k, ‖towerCoeff χ α (k + n)‖ ^ 2
+        ≤ ∑' k, ((1 + δ) * ‖e U (k + n)‖ ^ 2 + (1 + 1 / δ) * ‖e Gv (k + n)‖ ^ 2) :=
+          Summable.tsum_le_tsum hpt (Summable.of_nonneg_of_le (fun _ => by positivity) hpt hRs) hRs
+      _ = (1 + δ) * ∑' k, ‖e U (k + n)‖ ^ 2 + (1 + 1 / δ) * ∑' k, ‖e Gv (k + n)‖ ^ 2 := by
+          rw [Summable.tsum_add (hBs.mul_left _) (hAs.mul_left _), tsum_mul_left, tsum_mul_left]
+      _ ≤ (1 + δ) * X + (1 + 1 / δ) * (Wn / (2 * n + 2 * α) ^ 2) := by
+          gcongr
+          exact hBt.trans hUX
+  linarith
+
 end RiemannLab
