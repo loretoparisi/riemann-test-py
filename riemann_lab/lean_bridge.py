@@ -140,10 +140,23 @@ PROVED = {
     "RiemannLab.tower_blowup": "(alpha - 3/4) sum_m |c_m(alpha)|^2 -> B_chi (Majorana tower, cutoff removed), "
                                "hypotheses of blowup_limit",
     "RiemannLab.tower_partial_blowup": "(alpha - 3/4) sup_n sum_{m<n} |c_m(alpha)|^2 -> B_chi, hypotheses of blowup_limit",
+    "RiemannLab.abs_meanValue_sub_le": "|h int_1^oo |sum u_i x^(s_i)|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha) "
+                                       "for every family with |u_i| = |c_i| (phase-uniform mean value)",
+    "RiemannLab.tendsto_meanErr": "meanErr(alpha) -> 0 as alpha -> 3/4+ (dominated convergence, off-diagonal pairs)",
+    "RiemannLab.abs_tail_Psum_sub_le": "|h X^(2h) int_X^oo |P|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha), X > 0",
+    "RiemannLab.abs_tail_add_sub_le": "a remainder with int_1^oo |r|^2 x^(-1/2) < oo does not change the tail law",
+    "RiemannLab.xcutoff_law": "h X^(2h) int_X^oo |f_chi|^2 x^(1-2alpha) -> B_chi uniformly in X >= 1, "
+                              "hypotheses of blowup_limit",
+    "RiemannLab.xcutoff_law_counterterm": "h X^(2h) (C(alpha) - int_0^X |f_chi|^2 x^(1-2alpha)) -> B_chi uniformly in X >= 1",
+    "RiemannLab.tower_cutoff_law_of_comparison": "TowerTailComparison => h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps "
+                                                 "for all n >= 1, alpha near 3/4",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.TowerTailComparison": "h (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) <= eps "
+                                      "for all n >= 1, alpha near 3/4 (Laguerre tail vs x-tail at the turning point); "
+                                      "open, needs Plancherel-Rotach asymptotics",
     "RiemannLab.ZeroExpansion": "M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = Gamma((1-rho)/2)/(2 L'(rho)), "
                                 "int_1^oo |r|^2 x^(-1/2) < oo; now proved (zeroExpansion_of_GRH) under GRH, simple zeros, "
                                 "sum |c_rho| < oo, chi primitive",

@@ -84,3 +84,10 @@ import RiemannLab
 #print axioms RiemannLab.counterterm_blowup
 #print axioms RiemannLab.tower_blowup
 #print axioms RiemannLab.tower_partial_blowup
+#print axioms RiemannLab.abs_meanValue_sub_le
+#print axioms RiemannLab.tendsto_meanErr
+#print axioms RiemannLab.abs_tail_Psum_sub_le
+#print axioms RiemannLab.abs_tail_add_sub_le
+#print axioms RiemannLab.xcutoff_law
+#print axioms RiemannLab.xcutoff_law_counterterm
+#print axioms RiemannLab.tower_cutoff_law_of_comparison
