@@ -134,10 +134,46 @@ PROVED = {
     "RiemannLab.tendsto_sub_mul_nhdsNE_of_hasDerivAt": "same, with the residue written as (s - p) (f/g)(s)",
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
                                "given GRH, simple zeros, absolute convergence, chi primitive",
+    "RiemannLab.abs_counterterm_sub_normSq_le": "GRH(chi), 3/4 < alpha < 1, t > 0 => |C(alpha) - ||M_chi||^2| "
+                                                "<= t ||M_chi||^2 + (1 + 1/t) |C_chi|^2 Gamma(2 - 2 alpha)",
+    "RiemannLab.counterterm_blowup": "(alpha - 3/4) C(alpha) -> B_chi, hypotheses of blowup_limit",
+    "RiemannLab.tower_blowup": "(alpha - 3/4) sum_m |c_m(alpha)|^2 -> B_chi (Majorana tower, cutoff removed), "
+                               "hypotheses of blowup_limit",
+    "RiemannLab.tower_partial_blowup": "(alpha - 3/4) sup_n sum_{m<n} |c_m(alpha)|^2 -> B_chi, hypotheses of blowup_limit",
+    "RiemannLab.abs_meanValue_sub_le": "|h int_1^oo |sum u_i x^(s_i)|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha) "
+                                       "for every family with |u_i| = |c_i| (phase-uniform mean value)",
+    "RiemannLab.tendsto_meanErr": "meanErr(alpha) -> 0 as alpha -> 3/4+ (dominated convergence, off-diagonal pairs)",
+    "RiemannLab.abs_tail_Psum_sub_le": "|h X^(2h) int_X^oo |P|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha), X > 0",
+    "RiemannLab.abs_tail_add_sub_le": "a remainder with int_1^oo |r|^2 x^(-1/2) < oo does not change the tail law",
+    "RiemannLab.xcutoff_law": "h X^(2h) int_X^oo |f_chi|^2 x^(1-2alpha) -> B_chi uniformly in X >= 1, "
+                              "hypotheses of blowup_limit",
+    "RiemannLab.xcutoff_law_counterterm": "h X^(2h) (C(alpha) - int_0^X |f_chi|^2 x^(1-2alpha)) -> B_chi uniformly in X >= 1",
+    "RiemannLab.tower_cutoff_law_of_comparison": "TowerTailComparison => h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps "
+                                                 "for all n >= 1, alpha near 3/4",
+    "RiemannLab.lag_ode": "y L'' + (a + 1 - y) L' + n L = 0 for the generalised Laguerre polynomial L_n^(a)",
+    "RiemannLab.levelQ_ode": "-x q'' - 2 alpha q' + x q = (2m + 2 alpha) q, q_m(x) = N_m e^(-x) L_m^(2alpha-1)(2x)",
+    "RiemannLab.integral_opT_mul_levelQ": "Green: int_0^L (T h) q_m = (2m + 2alpha) int_0^L h q_m, "
+                                          "T h = -x h'' - (2-2alpha) h' + x h, h(0) = h(L) = h'(L) = 0",
+    "RiemannLab.tail_levelCoeff_le": "Chebyshev: sum_{m>=n} |int_0^L q_m h|^2 <= ||x^((1-2alpha)/2) T h||^2 / (2n + 2alpha)^2",
+    "RiemannLab.fM_deriv_decay": "|f_chi'(x)| <= A x^(-7/8), |f_chi''(x)| <= A x^(-3/2), x > 0 (no hypothesis on zeros)",
+    "RiemannLab.integral_x2_fM_le": "int_1^L x^(3-2alpha) |f_chi|^2 <= K L^(7/2-2alpha), alpha in [3/4, 1], L >= 1, "
+                                    "hypotheses of blowup_limit",
+    "RiemannLab.integral_opT_hcut_le": "||x^((1-2alpha)/2) T(f_chi psi_nu)||^2 <= K0 + K1 (5 nu)^(7/2-2alpha), "
+                                       "alpha in (3/4, 7/8], nu >= 1",
+    "RiemannLab.towerGap_sub_le": "C - S_n - X_2n <= delta X_2n + (1 + 1/delta) ||T(f psi_n)||^2/(2n+2alpha)^2 "
+                                  "(Chebyshev + Bessel split at the cutoff)",
+    "RiemannLab.towerTailComparison_of_GRH": "TowerTailComparison chi, hypotheses of blowup_limit "
+                                             "(Laguerre operator + Bessel, no Plancherel-Rotach)",
+    "RiemannLab.tower_cutoff_law": "h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps for all n >= 1, alpha near 3/4, "
+                                   "hypotheses of blowup_limit",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.TowerTailComparison": "h (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) <= eps "
+                                      "for all n >= 1, alpha near 3/4 (Laguerre tail vs x-tail at the turning point); "
+                                      "now proved (towerTailComparison_of_GRH) under the hypotheses of blowup_limit, "
+                                      "via the Laguerre operator and Bessel, no Plancherel-Rotach",
     "RiemannLab.ZeroExpansion": "M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = Gamma((1-rho)/2)/(2 L'(rho)), "
                                 "int_1^oo |r|^2 x^(-1/2) < oo; now proved (zeroExpansion_of_GRH) under GRH, simple zeros, "
                                 "sum |c_rho| < oo, chi primitive",
