@@ -122,7 +122,8 @@ theorem integral_log_pow_cpow (m : ℕ) {w : ℂ} (hw : w.re < -1) :
       integrableOn_log_pow_cpow (m + 1) hw
     have hu'v : IntegrableOn (fun x : ℝ => ((m + 1 : ℕ) : ℂ) * (Real.log x : ℂ) ^ m *
         ((x⁻¹ : ℝ) : ℂ) * ((x : ℂ) ^ (w + 1) / (w + 1))) (Ioi 1) :=
-      ((integrableOn_log_pow_cpow m hw).const_mul _).congr_fun hEq.symm measurableSet_Ioi
+      IntegrableOn.congr_fun ((integrableOn_log_pow_cpow m hw).const_mul _) hEq.symm
+        measurableSet_Ioi
     have hzero : Tendsto (fun x : ℝ => (Real.log x : ℂ) ^ (m + 1) * ((x : ℂ) ^ (w + 1) / (w + 1)))
         (𝓝[>] 1) (𝓝 0) := by
       have hc : ContinuousAt (fun x : ℝ => (Real.log x : ℂ) ^ (m + 1) *
@@ -140,7 +141,6 @@ theorem integral_log_pow_cpow (m : ℕ) {w : ℂ} (hw : w.re < -1) :
       rw [zero_div] at h
       exact h.congr fun x => mul_div_assoc _ _ _
     have key := integral_Ioi_mul_deriv_eq_deriv_mul hu hv huv' hu'v hzero hinf
-    simp only at key
     rw [key, setIntegral_congr_fun measurableSet_Ioi hEq, integral_const_mul, ih]
     rw [Nat.factorial_succ]
     push_cast
