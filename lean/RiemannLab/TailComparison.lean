@@ -376,4 +376,230 @@ theorem tail_levelCoeff_le {α : ℝ} (hα : 0 < α) (hα1 : α < 1) {h h1 h2 : 
         exact le_add_of_nonneg_left (Finset.sum_nonneg fun i _ => sq_nonneg ‖(2 * (i : ℂ) + 2 * α) * c i‖)
     _ = _ := by rw [hP.tsum_eq]
 
+/-! ### Derivatives of `M̃_χ` -/
+
+variable {N : ℕ}
+
+/-- The `k`-th derivative of the `n`-th term of `M̃_χ`, `μχ(n)/n · (-b_n)^k e^{-b_n x}`. -/
+def mtTerm (χ : DirichletCharacter ℂ N) (k n : ℕ) (x : ℝ) : ℂ :=
+  coef χ n * (((-1) ^ k * b n ^ k * Real.exp (-(b n * x)) : ℝ) : ℂ)
+
+/-- `M̃_χ^{(k)}`, as a series. -/
+def Mtk (χ : DirichletCharacter ℂ N) (k : ℕ) (x : ℝ) : ℂ := ∑' n, mtTerm χ k n x
+
+lemma hasDerivAt_mtTerm (χ : DirichletCharacter ℂ N) (k n : ℕ) (x : ℝ) :
+    HasDerivAt (mtTerm χ k n) (mtTerm χ (k + 1) n x) x := by
+  have h : HasDerivAt (fun y : ℝ => (-1) ^ k * b n ^ k * Real.exp (-(b n * y)))
+      ((-1) ^ (k + 1) * b n ^ (k + 1) * Real.exp (-(b n * x))) x := by
+    have hl : HasDerivAt (fun y : ℝ => -(b n * y)) (-(b n)) x := by
+      convert (hasDerivAt_id x).const_mul (-(b n)) using 1 <;> first | (funext y; simp [id]) | simp
+    have := hl.exp.const_mul ((-1) ^ k * b n ^ k)
+    convert this using 1
+    ring
+  exact (h.ofReal_comp).const_mul (coef χ n)
+
+lemma hasDerivAt_Mt_term (χ : DirichletCharacter ℂ N) (n : ℕ) (x : ℝ) :
+    HasDerivAt (fun y => coef χ n * g (b n * y)) (mtTerm χ 1 n x) x := by
+  have h : HasDerivAt (fun y : ℝ => Real.exp (-(b n * y)) - 1)
+      ((-1) ^ 1 * b n ^ 1 * Real.exp (-(b n * x))) x := by
+    have hl : HasDerivAt (fun y : ℝ => -(b n * y)) (-(b n)) x := by
+      convert (hasDerivAt_id x).const_mul (-(b n)) using 1 <;> first | (funext y; simp [id]) | simp
+    have := hl.exp.sub_const 1
+    convert this using 1
+    ring
+  exact (h.ofReal_comp).const_mul (coef χ n)
+
+lemma b_nonneg (n : ℕ) : 0 ≤ b n := by unfold b; positivity
+
+lemma b_le_one (n : ℕ) : b n ≤ 1 := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp [b]
+  · unfold b
+    have : (1:ℝ) ≤ (n:ℝ) ^ 2 := one_le_pow₀ (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn)
+    exact inv_le_one_of_one_le₀ this
+
+lemma summable_inv_mul_b : Summable fun n : ℕ => (n : ℝ)⁻¹ * b n := by
+  have : (fun n : ℕ => (n : ℝ)⁻¹ * b n) = fun n : ℕ => ((n : ℝ) ^ 3)⁻¹ := by
+    funext n; rw [b, ← mul_inv]; ring_nf
+  rw [this]; exact Real.summable_nat_pow_inv.mpr (by norm_num)
+
+lemma norm_mtTerm_le_exp (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤ k) (n : ℕ) {R y : ℝ}
+    (hR : 0 ≤ R) (hy : -R < y) : ‖mtTerm χ k n y‖ ≤ Real.exp R * ((n : ℝ)⁻¹ * b n) := by
+  rw [mtTerm, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_mul, abs_pow, abs_neg,
+    abs_one, one_pow, one_mul, abs_of_nonneg (pow_nonneg (b_nonneg n) _), Real.abs_exp]
+  have hb0 := b_nonneg n
+  have hbk : b n ^ k ≤ b n := by
+    calc b n ^ k ≤ b n ^ 1 := pow_le_pow_of_le_one hb0 (b_le_one n) hk
+      _ = b n := pow_one _
+  have he : Real.exp (-(b n * y)) ≤ Real.exp R := by
+    apply Real.exp_le_exp.mpr
+    have : -(b n * y) ≤ b n * R := by nlinarith
+    nlinarith [b_le_one n]
+  calc ‖coef χ n‖ * (b n ^ k * Real.exp (-(b n * y))) ≤ (n : ℝ)⁻¹ * (b n * Real.exp R) :=
+        mul_le_mul (norm_coef_le χ n) (mul_le_mul hbk he (Real.exp_pos _).le hb0) (by positivity)
+          (by positivity)
+    _ = _ := by ring
+
+lemma summable_mtTerm (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤ k) (y : ℝ) :
+    Summable fun n => mtTerm χ k n y := by
+  refine Summable.of_norm_bounded (g := fun n : ℕ => Real.exp (|y| + 1) * ((n : ℝ)⁻¹ * b n))
+    (summable_inv_mul_b.mul_left _) fun n => norm_mtTerm_le_exp χ hk n (by positivity) ?_
+  linarith [neg_abs_le y]
+
+lemma hasDerivAt_Mtk (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤ k) (x : ℝ) :
+    HasDerivAt (Mtk χ k) (Mtk χ (k + 1) x) x := by
+  set R := |x| + 1 with hR
+  have hR0 : 0 ≤ R := by positivity
+  have hx : x ∈ Ioi (-R) := by show -R < x; linarith [neg_abs_le x]
+  exact hasDerivAt_tsum_of_isPreconnected (summable_inv_mul_b.mul_left (Real.exp R)) isOpen_Ioi
+    isPreconnected_Ioi (fun n y _ => hasDerivAt_mtTerm χ k n y)
+    (fun n y hy => norm_mtTerm_le_exp χ (by omega) n hR0 hy) hx (summable_mtTerm χ hk x) hx
+
+lemma hasDerivAt_Mt (χ : DirichletCharacter ℂ N) (x : ℝ) : HasDerivAt (Mt χ) (Mtk χ 1 x) x := by
+  set R := |x| + 2 with hR
+  have hR0 : 0 ≤ R := by positivity
+  have hx : x ∈ Ioi (-R) := by show -R < x; linarith [neg_abs_le x]
+  have h1 : (1:ℝ) ∈ Ioi (-R) := by show -R < 1; linarith [abs_nonneg x]
+  exact hasDerivAt_tsum_of_isPreconnected (summable_inv_mul_b.mul_left (Real.exp R)) isOpen_Ioi
+    isPreconnected_Ioi (fun n y _ => hasDerivAt_Mt_term χ n y)
+    (fun n y hy => norm_mtTerm_le_exp χ le_rfl n hR0 hy) h1
+    (summable_term χ one_pos one_pos le_rfl).of_norm hx
+
+lemma continuous_Mtk (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤ k) : Continuous (Mtk χ k) :=
+  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_Mtk χ hk x).continuousAt
+
+lemma continuous_Mt (χ : DirichletCharacter ℂ N) : Continuous (Mt χ) :=
+  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_Mt χ x).continuousAt
+
+/-- `e^{-t} ≤ (2p)^p t^{-p}` for `t > 0`, `p > 0`. -/
+lemma exp_neg_le_rpow' {p t : ℝ} (hp : 0 < p) (ht : 0 < t) :
+    Real.exp (-t) ≤ (2 * p) ^ p * t ^ (-p) := by
+  have h := rpow_mul_exp_neg_le hp ht.le
+  have h2 : Real.exp (-(t / 2)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have htp : 0 < t ^ p := Real.rpow_pos_of_pos ht p
+  rw [Real.rpow_neg ht.le, ← div_eq_mul_inv, le_div_iff₀ htp, mul_comm]
+  calc t ^ p * Real.exp (-t) ≤ (2 * p) ^ p * Real.exp (-(t / 2)) := h
+    _ ≤ (2 * p) ^ p * 1 := mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ = _ := mul_one _
+
+lemma inv_mul_b_rpow_le (n : ℕ) {q : ℝ} (_hq : 0 < q) :
+    (n : ℝ)⁻¹ * b n ^ q ≤ (n : ℝ) ^ (-1 - 2 * q) := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp only [Nat.cast_zero, inv_zero, zero_mul]; exact Real.rpow_nonneg le_rfl _
+  have hn0 : (0:ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)
+  have hbn : b n ^ q = (n : ℝ) ^ (-2 * q) := by
+    rw [b, Real.inv_rpow (by positivity), ← Real.rpow_natCast, ← Real.rpow_mul hn0.le,
+      ← Real.rpow_neg hn0.le]
+    congr 1; norm_num
+  rw [hbn, ← Real.rpow_neg_one, ← Real.rpow_add hn0]
+  exact le_of_eq (by ring_nf)
+
+/-- **Decay of the derivatives.** `|M̃_χ^{(k)}(x)| ≤ (2p)^p Z(k-p) x^{-p}` for `0 < p < k`. -/
+lemma norm_Mtk_le (χ : DirichletCharacter ℂ N) {k : ℕ} (_hk : 1 ≤ k) {p : ℝ} (hp : 0 < p)
+    (hpk : p < k) {x : ℝ} (hx : 0 < x) :
+    ‖Mtk χ k x‖ ≤ (2 * p) ^ p * Z (k - p) * x ^ (-p) := by
+  have hq : 0 < (k : ℝ) - p := by linarith
+  have hpt : ∀ n, ‖mtTerm χ k n x‖ ≤ (2 * p) ^ p * x ^ (-p) * (n : ℝ) ^ (-1 - 2 * ((k : ℝ) - p)) := by
+    intro n
+    rcases eq_or_ne n 0 with rfl | hn
+    · simp only [mtTerm, coef, Nat.cast_zero, div_zero, zero_mul, norm_zero]
+      positivity
+    have hb := b_pos hn
+    rw [mtTerm, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_mul, abs_pow, abs_neg,
+      abs_one, one_pow, one_mul, abs_of_nonneg (pow_nonneg hb.le _), Real.abs_exp]
+    have he := exp_neg_le_rpow' hp (mul_pos hb hx)
+    rw [Real.mul_rpow hb.le hx.le] at he
+    have hbk : b n ^ k * b n ^ (-p) = b n ^ ((k : ℝ) - p) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_add hb, sub_eq_add_neg]
+    calc ‖coef χ n‖ * (b n ^ k * Real.exp (-(b n * x)))
+        ≤ (n : ℝ)⁻¹ * (b n ^ k * ((2 * p) ^ p * (b n ^ (-p) * x ^ (-p)))) :=
+          mul_le_mul (norm_coef_le χ n) (mul_le_mul_of_nonneg_left he (by positivity))
+            (by positivity) (by positivity)
+      _ = (2 * p) ^ p * x ^ (-p) * ((n : ℝ)⁻¹ * (b n ^ k * b n ^ (-p))) := by ring
+      _ ≤ _ := by
+          rw [hbk]
+          exact mul_le_mul_of_nonneg_left (inv_mul_b_rpow_le n hq) (by positivity)
+  have hs : Summable fun n : ℕ => (2 * p) ^ p * x ^ (-p) * (n : ℝ) ^ (-1 - 2 * ((k : ℝ) - p)) :=
+    (summable_Z hq).mul_left _
+  calc ‖Mtk χ k x‖ ≤ ∑' n, ‖mtTerm χ k n x‖ :=
+        norm_tsum_le_tsum_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hpt hs)
+    _ ≤ ∑' n : ℕ, (2 * p) ^ p * x ^ (-p) * (n : ℝ) ^ (-1 - 2 * ((k : ℝ) - p)) :=
+        Summable.tsum_le_tsum hpt (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hpt hs) hs
+    _ = _ := by rw [tsum_mul_left, Z]; ring
+
+/-! ### Derivatives of `f_χ = M̃_χ - C_χ g` -/
+
+variable [NeZero N]
+
+/-- `f_χ'`. -/
+def fM1 (χ : DirichletCharacter ℂ N) (x : ℝ) : ℂ := Mtk χ 1 x + Cχ χ * (Real.exp (-x) : ℂ)
+
+/-- `f_χ''`. -/
+def fM2 (χ : DirichletCharacter ℂ N) (x : ℝ) : ℂ := Mtk χ 2 x - Cχ χ * (Real.exp (-x) : ℂ)
+
+lemma hasDerivAt_expC (x : ℝ) :
+    HasDerivAt (fun y : ℝ => (Real.exp (-y) : ℂ)) (-(Real.exp (-x) : ℂ)) x := by
+  have h : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
+    simpa using (hasDerivAt_neg x).exp
+  simpa using h.ofReal_comp
+
+lemma hasDerivAt_fM (χ : DirichletCharacter ℂ N) (x : ℝ) : HasDerivAt (fM χ) (fM1 χ x) x := by
+  have hg : HasDerivAt g (-(Real.exp (-x) : ℂ)) x := by
+    have : g = fun y : ℝ => (Real.exp (-y) : ℂ) - 1 := by funext y; simp [g]
+    rw [this]; exact (hasDerivAt_expC x).sub_const 1
+  have := (hasDerivAt_Mt χ x).sub (hg.const_mul (Cχ χ))
+  convert this using 1
+  all_goals first | (funext y; simp [fM, Pi.sub_apply]) | (unfold fM1; ring)
+
+lemma hasDerivAt_fM1 (χ : DirichletCharacter ℂ N) (x : ℝ) : HasDerivAt (fM1 χ) (fM2 χ x) x := by
+  have := (hasDerivAt_Mtk χ le_rfl x).add ((hasDerivAt_expC x).const_mul (Cχ χ))
+  convert this using 1
+  all_goals first | (unfold fM2; ring) | (funext y; simp [fM1, Pi.add_apply])
+
+lemma continuous_fM (χ : DirichletCharacter ℂ N) : Continuous (fM χ) :=
+  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_fM χ x).continuousAt
+
+lemma continuous_fM1 (χ : DirichletCharacter ℂ N) : Continuous (fM1 χ) :=
+  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_fM1 χ x).continuousAt
+
+lemma continuous_fM2 (χ : DirichletCharacter ℂ N) : Continuous (fM2 χ) := by
+  unfold fM2
+  have := continuous_Mtk χ (k := 2) (by norm_num)
+  fun_prop
+
+lemma fM_zero (χ : DirichletCharacter ℂ N) : fM χ 0 = 0 := by
+  simp [fM, Mt, g]
+
+/-- Decay of `f_χ'` and `f_χ''`, no hypothesis on the zeros. -/
+lemma fM_deriv_decay (χ : DirichletCharacter ℂ N) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ x : ℝ, 0 < x →
+      ‖fM1 χ x‖ ≤ A * x ^ (-(7 / 8 : ℝ)) ∧ ‖fM2 χ x‖ ≤ A * x ^ (-(3 / 2 : ℝ)) := by
+  set A1 := (2 * (7 / 8 : ℝ)) ^ (7 / 8 : ℝ) * Z ((1 : ℕ) - 7 / 8 : ℝ)
+  set A2 := (2 * (3 / 2 : ℝ)) ^ (3 / 2 : ℝ) * Z ((2 : ℕ) - 3 / 2 : ℝ)
+  set E1 := (2 * (7 / 8 : ℝ)) ^ (7 / 8 : ℝ)
+  set E2 := (2 * (3 / 2 : ℝ)) ^ (3 / 2 : ℝ)
+  have hA1 : 0 ≤ A1 := mul_nonneg (by positivity) (Z_nonneg _)
+  have hA2 : 0 ≤ A2 := mul_nonneg (by positivity) (Z_nonneg _)
+  refine ⟨A1 + A2 + ‖Cχ χ‖ * (E1 + E2), by positivity, fun x hx => ⟨?_, ?_⟩⟩
+  · have h1 := norm_Mtk_le χ (k := 1) le_rfl (p := 7 / 8) (by norm_num) (by norm_num) hx
+    have he := exp_neg_le_rpow' (p := 7 / 8) (by norm_num) hx
+    have hw : 0 ≤ x ^ (-(7 / 8 : ℝ)) := Real.rpow_nonneg hx.le _
+    calc ‖fM1 χ x‖ ≤ ‖Mtk χ 1 x‖ + ‖Cχ χ‖ * Real.exp (-x) := by
+          refine (norm_add_le _ _).trans ?_
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+      _ ≤ A1 * x ^ (-(7 / 8 : ℝ)) + ‖Cχ χ‖ * (E1 * x ^ (-(7 / 8 : ℝ))) :=
+          add_le_add h1 (mul_le_mul_of_nonneg_left he (norm_nonneg _))
+      _ ≤ _ := by nlinarith [mul_nonneg hA2 hw, mul_nonneg (mul_nonneg (norm_nonneg (Cχ χ))
+            (show (0:ℝ) ≤ E2 by positivity)) hw]
+  · have h1 := norm_Mtk_le χ (k := 2) (by norm_num) (p := 3 / 2) (by norm_num) (by norm_num) hx
+    have he := exp_neg_le_rpow' (p := 3 / 2) (by norm_num) hx
+    have hw : 0 ≤ x ^ (-(3 / 2 : ℝ)) := Real.rpow_nonneg hx.le _
+    calc ‖fM2 χ x‖ ≤ ‖Mtk χ 2 x‖ + ‖Cχ χ‖ * Real.exp (-x) := by
+          refine (norm_sub_le _ _).trans ?_
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+      _ ≤ A2 * x ^ (-(3 / 2 : ℝ)) + ‖Cχ χ‖ * (E2 * x ^ (-(3 / 2 : ℝ))) :=
+          add_le_add h1 (mul_le_mul_of_nonneg_left he (norm_nonneg _))
+      _ ≤ _ := by nlinarith [mul_nonneg hA1 hw, mul_nonneg (mul_nonneg (norm_nonneg (Cχ χ))
+            (show (0:ℝ) ≤ E1 by positivity)) hw]
+
 end RiemannLab
