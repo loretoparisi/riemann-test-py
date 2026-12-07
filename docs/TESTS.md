@@ -9,7 +9,7 @@ not certificates; the Lean section is the only part that is machine-checked proo
 * [Ramanujan × Masullo](#ramanujan--masullo-third-run) · [Majorana × Masullo](#majorana--masullo-fourth-run)
 * [Hardy–Littlewood–Ramanujan](#hardylittlewoodramanujan-investigation-fifth-run) · [Combined norm](#ramanujan--majorana--masullo-one-combined-norm-sixth-run)
 * [Majorana tower as a Hilbert–Pólya frame](#majoranas-tower-as-a-hilbertpólya-frame-twelfth-run) · [Majorana regularisation](#majorana-regularisation-of-the-combined-norm-thirteenth-run)
-* [Majorana counterterm at a fixed cutoff](#majorana-counterterm-at-a-fixed-cutoff-fourteenth-run)
+* [Majorana counterterm at a fixed cutoff](#majorana-counterterm-at-a-fixed-cutoff-fourteenth-run) · [Majorana tower cutoff law](#majorana-tower-cutoff-law-nineteenth-run)
 
 ## Lean 4 formalisation (seventh to ninth runs)
 
@@ -622,3 +622,54 @@ depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
   `Set.mem_setOf_eq`), unused tactics, unused variables and unused section instances are gone. The only warnings left
   are Mathlib's "module system" import notes.
 * `python -m riemann_lab lean`: PASS, 77 proved, 0 open.
+
+## Majorana tower cutoff law (nineteenth run)
+
+`python -m riemann_lab majorana-cl`, criteria in
+[majorana_cutoff_law_done_criteria.md](majorana_cutoff_law_done_criteria.md), raw output in
+[`results/majorana_cl_report.txt`](../results/majorana_cl_report.txt). Final pass: 8/8 consistent, about 11 minutes
+on 4 cores. The law: with h = α − 3/4, under GRH C(α) − S_n(α) ≈ (B_χ/h)(2n)^{−2h}, where S_n is the tower sum of f_χ
+below level n.
+
+1. `tower-coeffs`: S_n at FFT sizes 2^16 and 2^17 agree to 1.8·10⁻¹⁴ (χ4) and 1.1·10⁻¹³ (χ3_1) relative for
+   n ≤ 16384.
+2. `cutoff-law`: residual r_n of the law. For χ4 at n ≥ 512 the largest \|r_n\| is 0.003, 0.018, 0.037, 0.057 and 0.079
+   at α = 0.76, 0.8, 0.85, 0.9 and 0.95, with mean ≤ 0.005. The fitted scale κ is 2.005–2.024. For χ3_1 at
+   n ≥ 8192, \|r_n\| ≤ 0.035 and κ = 1.95. Below the window r_n < 0: the levels below the zero-driven regime carry
+   more than the law, for longer for χ3_1, whose B_χ = 1.9·10⁻⁶ is 20 times smaller than χ4's 4.1·10⁻⁵.
+3. `corrected-detect`: corrected excess S_n + tail − C(model) above 0.25 times the tail. For (β, α) = (0.8, 0.8),
+   (0.8, 0.85), (0.7, 0.8) and (0.6, 0.76) it fires at n = 64, 1024, 64 and 32, where the raw excess crosses zero at
+   256, 4096, 2048 and 4096. The uncrossed (0.8, 0.95) stays below zero at every n. The largest r_n of the true L at
+   any α and n is +0.079, so there is no false alarm.
+4. `richardson-free`: Richardson with the rate 2h and no B_χ, compared at each α with the true χ4's own largest
+   excess for n ≥ 512 (levels 6.4·10⁻⁴ at α = 0.8, 1.7·10⁻⁴ at 0.85, 5.4·10⁻³ at 0.76). It is above the level from
+   n = 512 for (0.8, 0.85), (0.7, 0.8) and (0.6, 0.76), which is earlier than the raw crossing. For (0.8, 0.8) it
+   fires at 512, later than the raw 256. It never fires for (0.8, 0.95). The level is calibrated on the true L, so
+   this is weaker than check 3.
+5. `counterterm-blowup`: h·C(3/4 + h) at h = 10, 1, 0.1 and 0.01 h₀ gives 12.08, 2.118, 1.112 and 1.011 B (χ4),
+   with error ratios 9.9–10.0 per decade. The quadratic Richardson limit is within 7.9·10⁻¹⁰ (χ4) and 1.4·10⁻¹³
+   (χ3_1) of B_χ. This is the numerical form of `counterterm_blowup` / `tower_blowup` (Lean, `TowerBlowup.lean`).
+6. `xside-law` (criteria #7, amendment 4): with N_X = ∫_0^X |f_χ|² x^{1−2α} dx from the Möbius sum, the residual of
+   C − N_X ≈ (B_χ/h)X^{−2h} at X = 2n, n ≥ 512, is within ±0.079 for χ4 at all five α, and the x-side scale is
+   1.002–1.012. The law holds on the x side with scale 1.
+7. `tail-comparison` (criteria #8): (C − S_n)/(C − N_{2n}) = 1 to 10⁻⁵ for n ≥ 512 at every α. The leak N_{2n} − S_n
+   is 10⁻⁹–10⁻¹⁰ absolute from n = 4096. The first n Laguerre levels carry the x-norm up to X = 2n: the factor 2 of
+   check 2 is the turning point. This is the comparison that reduces the tower law to the x-side law, which is
+   proved in Lean uniformly in X as α ↓ 3/4 (`xcutoff_law`, separate PR, from a named hypothesis for the comparison).
+8. `verdict`: what is proved in Lean (`grh_iff_tower`, `tower_hasSum_counterterm`, `tower_blowup`,
+   `tower_partial_blowup`, `xcutoff_law`) and what is numerical (the law at fixed α, its scale 2n, the comparison, the
+   detection levels; the Richardson levels are post hoc).
+
+### Convergence log (cutoff law run)
+
+1. Scouting (amendment 1): the plain M_χ tower gap decays like n^{−2(1−α)} because M_χ(0) ≠ 0 (`majorana-reg`). For
+   f_χ the local exponents of the gap drift to 2h, the zero-driven rate, and h(C − S_n)n^{2h}/B_χ levels off near
+   κ^{−2h} with κ ≈ 2. That fixed the form of the law before the checks were written.
+2. Pass 1: 6/6, but check 4 took one absolute false-alarm level over χ4 and χ3_1 together (amendment 2). Pass 2:
+   6/6, with the level now dominated by α = 0.76, where the Richardson factor is 71 (amendment 3). Pass 3: 6/6, with
+   a level per α.
+3. After pass 3, checks 7 and 8 were added (amendment 4) to locate the factor 2. An outside review found the
+   "n → 0" wording of the law wrong (it is fixed n, h ↓ 0), the κ criterion weak at small h, and the Richardson
+   levels post hoc (amendment 5). At fixed α the off-diagonal zero pairs keep r_n oscillating, with an amplitude
+   that grows with h: 0.003 at α = 0.76, 0.079 at 0.95. Pass 4: 8/8.
+

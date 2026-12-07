@@ -1,0 +1,86 @@
+== riemann-lab: Majorana tower cutoff law (criteria in docs/majorana_cutoff_law_done_criteria.md) ==
+   (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
+
+[tower-coeffs] CONSISTENT  (200.0s)
+    chi4 alpha = 0.8: S_n at FFT 2^16 vs 2^17, n = 8 ... 16384: max relative difference 1.8e-14; S_16384 = 0.1101664039, C = 0.1104606113
+    chi3_1 alpha = 0.8: S_n at FFT 2^16 vs 2^17, n = 8 ... 16384: max relative difference 1.1e-13; S_16384 = 0.3938993528, C = 0.3939126867 
+
+[cutoff-law] CONSISTENT  (0.0s)
+    chi4: B = 4.133182e-05; r_n = (S_n + (B/h)(2n)^(-2h) - C)/((B/h)(2n)^(-2h)) at n = 8 ... 16384
+      alpha = 0.76: r = -1.481, -0.701, -0.249, -0.038, -0.042, -0.017, +0.003, -0.001, -0.002, -0.001, +0.002, -0.001; window n >= 512: max |r| 0.003, mean +0.000; fitted scale kappa = 2.005 (tail factor (kappa/2)^(-2h) - 1 = -0.0000)
+      alpha = 0.8: r = -6.902, -3.322, -1.193, -0.170, -0.199, -0.086, +0.018, -0.005, -0.012, -0.003, +0.011, -0.007; window n >= 512: max |r| 0.018, mean +0.000; fitted scale kappa = 2.010 (tail factor (kappa/2)^(-2h) - 1 = -0.0005)
+      alpha = 0.85: r = -12.675, -6.224, -2.268, -0.296, -0.374, -0.170, +0.037, -0.007, -0.025, -0.005, +0.023, -0.014; window n >= 512: max |r| 0.037, mean +0.001; fitted scale kappa = 2.015 (tail factor (kappa/2)^(-2h) - 1 = -0.0015)
+      alpha = 0.9: r = -17.511, -8.770, -3.245, -0.387, -0.528, -0.254, +0.057, -0.007, -0.039, -0.006, +0.035, -0.023; window n >= 512: max |r| 0.057, mean +0.003; fitted scale kappa = 2.020 (tail factor (kappa/2)^(-2h) - 1 = -0.0029)
+      alpha = 0.95: r = -21.582, -11.010, -4.140, -0.450, -0.662, -0.336, +0.079, -0.005, -0.053, -0.007, +0.047, -0.032; window n >= 512: max |r| 0.079, mean +0.005; fitted scale kappa = 2.024 (tail factor (kappa/2)^(-2h) - 1 = -0.0047)
+    chi3_1: B = 1.891325e-06; r_n = (S_n + (B/h)(2n)^(-2h) - C)/((B/h)(2n)^(-2h)) at n = 8 ... 16384
+      alpha = 0.76: r = -118.212, -43.549, -15.816, -5.831, -1.890, -0.817, -0.193, -0.121, -0.015, -0.016, -0.001, +0.001; window n >= 8192: max |r| 0.001, mean -0.000; fitted scale kappa = 1.952 (tail factor (kappa/2)^(-2h) - 1 = +0.0005)
+      alpha = 0.8: r = -554.802, -205.561, -74.853, -27.709, -8.932, -3.904, -0.904, -0.582, -0.069, -0.076, -0.008, +0.003; window n >= 8192: max |r| 0.008, mean -0.002; fitted scale kappa = 1.954 (tail factor (kappa/2)^(-2h) - 1 = +0.0023)
+      alpha = 0.85: r = -1028.105, -383.761, -140.219, -52.187, -16.703, -7.407, -1.668, -1.109, -0.123, -0.142, -0.016, +0.007; window n >= 8192: max |r| 0.016, mean -0.005; fitted scale kappa = 1.955 (tail factor (kappa/2)^(-2h) - 1 = +0.0045)
+      alpha = 0.9: r = -1433.409, -539.043, -197.633, -73.968, -23.505, -10.576, -2.319, -1.587, -0.166, -0.200, -0.025, +0.011; window n >= 8192: max |r| 0.025, mean -0.007; fitted scale kappa = 1.955 (tail factor (kappa/2)^(-2h) - 1 = +0.0069)
+      alpha = 0.95: r = -1782.863, -675.150, -248.315, -93.467, -29.488, -13.460, -2.874, -2.024, -0.200, -0.251, -0.035, +0.016; window n >= 8192: max |r| 0.035, mean -0.010; fitted scale kappa = 1.953 (tail factor (kappa/2)^(-2h) - 1 = +0.0096)
+    The tail depends on kappa only through kappa^(-2h): at alpha = 0.76 a 10% error in kappa moves it by 0.2%,
+    so the |r_n| bound is the real test and kappa is informative only at the larger alpha (amendment 5).
+    At fixed alpha the off-diagonal zero pairs add X^(-2h+i delta)/(2h - i delta), of the same order as B/h:
+    r_n oscillates in sign and its size grows with h, so the law is not a limit in n at fixed alpha.
+    kappa = 2 is the turning point t = 2m of psi_m(t) ~ e^(-t) L_m(2t); r_n < 0 before the window is the
+    pre-asymptotic part (Laguerre levels below the zero-driven regime), larger for chi3_1 whose B is 20x smaller. 
+
+[corrected-detect] CONSISTENT  (0.0s)
+    model (beta, alpha) = (0.8, 0.8): raw S_n - C first > 0 at n = 256; corrected excess first > 0.25 tail at n = 64; corrected/tail = -6.19, -2.68, -0.27, +0.81, +0.82, +1.15, +1.41, +1.62, +1.92, +2.21, +2.75, +3.26
+    model (beta, alpha) = (0.8, 0.85): raw S_n - C first > 0 at n = 4096; corrected excess first > 0.25 tail at n = 1024; corrected/tail = -12.93, -6.75, -2.40, -0.46, -0.63, -0.15, +0.19, +0.45, +0.89, +1.35, +2.33, +3.31
+    model (beta, alpha) = (0.7, 0.8): raw S_n - C first > 0 at n = 2048; corrected excess first > 0.25 tail at n = 64; corrected/tail = -6.40, -2.84, -0.58, +0.49, +0.49, +0.71, +0.90, +0.98, +1.11, +1.25, +1.47, +1.65
+    model (beta, alpha) = (0.6, 0.76): raw S_n - C first > 0 at n = 4096; corrected excess first > 0.25 tail at n = 32; corrected/tail = -0.60, +0.19, +0.66, +0.88, +0.89, +0.93, +0.97, +0.98, +0.99, +1.01, +1.03, +1.05
+    model (beta, alpha) = (0.8, 0.95): raw S_n - C first > 0 at n = None; corrected excess first > 0.25 tail at n = None; corrected/tail = -23.44, -13.96, -7.04, -4.29, -5.88, -6.56, -7.83, -9.83, -12.22, -15.40, -18.63, -23.27
+    true chi4 and chi3_1, all alpha and n: largest r_n = +0.079 (false alarm only above +0.25)
+    The correction uses B of the true L (zeros with |gamma| < 40). For the model the moved pair is not in B,
+    which leaves its share of the tail uncorrected; the test needs B, i.e. the low zeros, to be known. 
+
+[richardson-free] CONSISTENT  (0.0s)
+    false-alarm level = largest E_n - C of the true chi4 at that alpha, n >= 512 (amendments 2, 3)
+    model (0.8, 0.8): level 6.40e-04; raw crossing n = 256; Richardson above the level from n = 512 (later)
+    model (0.8, 0.85): level 1.66e-04; raw crossing n = 4096; Richardson above the level from n = 512 (earlier)
+    model (0.7, 0.8): level 6.40e-04; raw crossing n = 2048; Richardson above the level from n = 512 (earlier)
+    model (0.6, 0.76): level 5.42e-03; raw crossing n = 4096; Richardson above the level from n = 512 (earlier)
+    model (0.8, 0.95): level 2.21e-05; raw crossing n = None; Richardson above the level from n = None (same/none)
+    Without B the rate alone does not fix the tail: the log-periodic oscillation of S_n, amplified by
+    2^(-2h)/(1 - 2^(-2h)) (14 at alpha = 0.8), sets a false-alarm level comparable to the tail itself. 
+
+[counterterm-blowup] CONSISTENT  (466.5s)
+    chi4: B = 4.133182e-05, h0 = 3.74e-04; h C(3/4 + h) at h = 10, 1, 0.1, 0.01 h0: 12.083661692 B, 2.117669063 B, 1.111860635 B, 1.011187001 B; error ratios 9.92, 9.99, 10.00; extrapolated 7.9e-10 from B
+    chi3_1: B = 1.891325e-06, h0 = 4.80e-06; h C(3/4 + h) at h = 10, 1, 0.1, 0.01 h0: 12.130530273 B, 2.113161048 B, 1.111317185 B, 1.011131729 B; error ratios 10.00, 10.00, 10.00; extrapolated 1.4e-13 from B
+    This is counterterm_blowup (Lean, TowerBlowup.lean): (alpha - 3/4) C(alpha) -> B_chi; with Parseval it is tower_blowup. 
+
+[xside-law] CONSISTENT  (0.0s)
+    chi4: r^x = (N_X + (B/h) X^(-2h) - C)/((B/h) X^(-2h)) at X = 2n, n = 512 ... 16384
+      alpha = 0.76: r^x = +0.003, -0.001, -0.002, -0.001, +0.002, -0.001; x-side scale kappa_x = 1.002
+      alpha = 0.8: r^x = +0.018, -0.005, -0.012, -0.003, +0.011, -0.007; x-side scale kappa_x = 1.005
+      alpha = 0.85: r^x = +0.037, -0.007, -0.025, -0.005, +0.023, -0.014; x-side scale kappa_x = 1.007
+      alpha = 0.9: r^x = +0.057, -0.007, -0.039, -0.006, +0.035, -0.023; x-side scale kappa_x = 1.010
+      alpha = 0.95: r^x = +0.079, -0.005, -0.054, -0.007, +0.047, -0.032; x-side scale kappa_x = 1.012
+    The law holds on the x side with scale 1: the factor 2 of check 2 is the Laguerre turning point. 
+
+[tail-comparison] CONSISTENT  (0.0s)
+    chi4: rho_n = (C - S_n)/(C - N_(2n)) and leak (N_(2n) - S_n)/(C - N_(2n)), n = 512 ... 16384
+      alpha = 0.76: max |rho_n - 1| = 6.2e-06; leak (N_2n - S_n)/tail = +1.5e-07, -1.5e-06, -6.2e-06, -1.7e-07, -4.8e-07, -6.8e-07
+      alpha = 0.8: max |rho_n - 1| = 3.5e-05; leak (N_2n - S_n)/tail = +9.2e-07, -8.7e-06, -3.5e-05, -9.9e-07, -2.8e-06, -3.9e-06
+      alpha = 0.85: max |rho_n - 1| = 8.1e-05; leak (N_2n - S_n)/tail = +3.0e-06, -2.0e-05, -8.1e-05, -2.3e-06, -6.5e-06, -9.0e-06
+      alpha = 0.9: max |rho_n - 1| = 1.4e-04; leak (N_2n - S_n)/tail = +7.8e-06, -3.3e-05, -1.4e-04, -3.8e-06, -1.1e-05, -1.5e-05
+      alpha = 0.95: max |rho_n - 1| = 2.0e-04; leak (N_2n - S_n)/tail = +1.3e-05, -5.0e-05, -2.0e-04, -5.7e-06, -1.7e-05, -2.3e-05
+    The first n Laguerre levels carry the x-norm up to X = 2n: the leak is ~1e-5 of the tail or less. This is
+    the comparison (TowerTailComparison) that reduces the tower law to the x-side law of check 7. 
+
+[verdict] CONSISTENT  (0.0s)
+    cutoff at level n           | what it gives                                   | status
+    raw S_n <= C(alpha)         | GRH <=> for all alpha, n                         | Lean: grh_iff_tower
+    S_n -> C(alpha)             | Parseval under GRH                               | Lean: tower_hasSum_counterterm
+    (alpha - 3/4) C -> B_chi    | blow-up of the full tower, = sup_n of the cutoff | Lean: tower_blowup, tower_partial_blowup
+    C - N_X uniform law, h -> 0 | x-side cutoff law, uniform in X >= 1             | Lean (separate PR): xcutoff_law
+    C - S_n ~ (B/h)(2n)^(-2h)   | the cutoff counterterm with its constant         | numerical (check 2)
+    C - N_X ~ (B/h) X^(-2h)     | x-side law, scale 1                              | numerical (check 7)
+    C - S_n = C - N_(2n)        | tower tail = x-tail at the turning point         | numerical (check 8)
+    corrected excess            | earlier sign change for off-line models, needs B | numerical (check 3)
+    Richardson, rate only       | B-free, but oscillation-limited                  | numerical (check 4), level post hoc
+    Honest limit: the law is derived from the zero expansion, i.e. under GRH; a sign change of the raw or corrected
+    excess refutes GRH for chi at a finite level, no finite level proves it. 
+
+8/8 checks consistent; done in 666.5s

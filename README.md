@@ -67,7 +67,7 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 129 tests: 128 pass, the Lean audit test skips when lake is absent |
+| Unit tests | `pytest -q` | 133 tests: 132 pass, the Lean audit test skips when lake is absent |
 | Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (77 proved, 0 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
@@ -78,6 +78,7 @@ theorem listed as open stops needing it.
 | Majorana tower as Hilbert–Pólya frame | `python -m riemann_lab majorana-hp` | 5/5 consistent |
 | Majorana regularisation of the norm | `python -m riemann_lab majorana-reg` | 5/5 consistent |
 | Majorana counterterm at a fixed cutoff | `python -m riemann_lab majorana-ct` | 5/5 consistent |
+| Majorana tower cutoff law | `python -m riemann_lab majorana-cl` | 8/8 consistent |
 
 Raw output is in [`results/`](results/); what each check measures, and the convergence log of every run, is in
 [docs/TESTS.md](docs/TESTS.md).
@@ -198,6 +199,36 @@ The proof uses no zero expansion of L(s, χ). What remains is the same as for ev
 equivalence is not a proof. A finite computation can refute GRH (one level above C(α)) but cannot confirm it,
 because the tower sums approach C(α) from below at a rate set by the zeros.
 
+### 8. The cutoff law of the Majorana tower (numerical)
+
+How much does the tower lose at level n? Put h = α − 3/4 and S_n(α) = Σ_{m<n} |c_m(α)|². Under GRH the zero expansion
+gives |f_χ(x)|² a mean of 2B_χ x^{−1/2} for large x, with B_χ = (1/8) Σ_ρ |Γ((1−ρ)/2)/L′(ρ)|². The basis function ψ_m
+lives on t ≲ 2m, the turning point of e^{−t} L_m(2t). Together these predict the **cutoff law**
+
+    C(α) − S_n(α) ≈ (B_χ / h) · (2n)^{−2h}.
+
+It is the counterterm of the cutoff with an explicit constant. At fixed n, as α ↓ 3/4, the tail is ~ B_χ/h, which is
+the blow-up (α − 3/4) C(α) → B_χ of the full tower (`tower_blowup` in `TowerBlowup.lean`, on its own PR). At fixed α it
+holds up to a bounded oscillation from pairs of zeros, not as a limit in n.
+
+Numerically (`python -m riemann_lab majorana-cl`, χ4 and χ3_1, α ∈ {0.76, 0.8, 0.85, 0.9, 0.95}, n up to 16384):
+
+- **The law holds.** For χ4 it is within 8% from n = 512 on, and the fitted scale is 2.00–2.02 at every α. χ3_1, whose
+  B is 20 times smaller, reaches the regime at n ≈ 8192, where it is within 3.5% and the scale is 1.95.
+- **The scale 2n is the Laguerre turning point.** On the x side the same law holds with X in place of 2n (scale
+  1.00–1.01), and the tower tail equals the x-tail at X = 2n to 10⁻⁵ relative from n = 512.
+- **(α − 3/4) C(α) → B_χ:** Richardson matches B_χ to 8·10⁻¹⁰ (χ4) and 10⁻¹³ (χ3_1).
+- **Earlier detection when B_χ is known.** Adding the law's tail to S_n flags χ4 with an off-line pair at
+  n = 64 (β = 0.8, α = 0.8), 1024 (β = 0.8, α = 0.85), 64 (β = 0.7, α = 0.8) and 32 (β = 0.6, α = 0.76). The raw
+  excess S_n − C crosses zero only at 256, 4096, 2048 and 4096. There is no false alarm for the true L or for the
+  uncrossed model.
+- **Without B_χ, partly.** Richardson extrapolation with the rate 2h alone, judged against the true χ4's own
+  oscillation level at the same α, fires by n = 512 for three of the four models. That is earlier than the raw
+  excess there, but later for (0.8, 0.8), and the level is calibrated on the true L itself.
+
+Limits: the law comes from the zero expansion, so it holds under GRH, and the earlier detection needs B_χ, which
+means the low zeros must be known. Criteria: [docs/majorana_cutoff_law_done_criteria.md](docs/majorana_cutoff_law_done_criteria.md).
+
 ## Methodology
 
 1. **Criteria before code.** Each run starts from a done-criteria file in [`docs/`](docs/) that fixes what
@@ -286,6 +317,7 @@ python -m riemann_lab combined           # Ramanujan + Majorana + Masullo combin
 python -m riemann_lab majorana-hp        # Majorana tower as a Hilbert-Polya frame, ~10 min (results/majorana_hp_report.txt)
 python -m riemann_lab majorana-reg       # Majorana regularisation of the norm, ~6 min (results/majorana_reg_report.txt)
 python -m riemann_lab majorana-ct        # Majorana counterterm at a fixed cutoff, ~5 min (results/majorana_ct_report.txt)
+python -m riemann_lab majorana-cl        # Majorana tower cutoff law, ~11 min (results/majorana_cl_report.txt)
 python -m riemann_lab lean             # Lean 4: lake build + axiom audit + numerics (needs elan)
 python -m riemann_lab turing 1e6 1.0005e6 # Turing's method on one window
 python -m riemann_lab verify 100000 102000  # Turing-style check of one window
