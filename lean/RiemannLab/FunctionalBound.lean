@@ -13,6 +13,7 @@ For a primitive `χ ≠ 1` with GRH:
 -/
 
 open Complex MeasureTheory Set Filter Topology DirichletCharacter
+open scoped Nat
 
 noncomputable section
 
@@ -229,9 +230,9 @@ theorem norm_inv_LFunction_quarter (χ : DirichletCharacter ℂ N) (hprim : χ.I
     rcases (norm_nonneg (LFunction χ⁻¹ u)).lt_or_eq with h | h
     · exact h
     · exfalso
-      rw [← hY, ← h] at hn
-      have : X * G = 0 := by rw [hX, hG, hn]; ring
-      exact (mul_pos hX0 hG0).ne' this
+      have h0 : ‖LFunction χ (1 - u)‖ * ‖gammaFactor χ (1 - u)‖ = 0 := by
+        rw [hn, ← h]; ring
+      exact (mul_pos hX0 hG0).ne' h0
   have hYinv : Y⁻¹ ≤ C₀ * (|t| + 8) ^ K₀ := by
     have := hbd u (by rw [hure]; norm_num) (by rw [hure]; norm_num)
     rwa [norm_inv, huim] at this
@@ -243,11 +244,11 @@ theorem norm_inv_LFunction_quarter (χ : DirichletCharacter ℂ N) (hprim : χ.I
     rw [div_le_iff₀ (by positivity)]
     linarith
   have hXeq : X = P * E * Y * Gp / G := by
-    rw [eq_div_iff hG0.ne']
-    linarith
+    rw [eq_div_iff hG0.ne', hX, hG, hP, hE, hY, hGp, hn]
+    ring
   have hexp := Real.exp_pos (-(Real.pi * |t|) / 4)
   have hQ : 0 < |t| + 8 := by positivity
-  rw [norm_inv, hXeq, inv_div]
+  rw [norm_inv, ← hX, hXeq, inv_div]
   calc G / (P * E * Y * Gp)
       ≤ G / (E * Y * Gp) := by
         apply div_le_div_of_nonneg_left hG0.le (by positivity)
