@@ -154,6 +154,7 @@ lemma gammaFactor_cases (ψ : DirichletCharacter ℂ N) (s : ℂ) :
 lemma shift_one (σ t : ℝ) : (σ : ℂ) + t * I + 1 = ((σ + 1 : ℝ) : ℂ) + t * I := by
   push_cast; ring
 
+omit [NeZero N] in
 lemma exists_gammaFactor_upper (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 0 < σ) (h1 : σ ≤ 2) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ t : ℝ,
       ‖gammaFactor ψ ((σ : ℂ) + t * I)‖ ≤ A * (1 + |t|) * Real.exp (-(Real.pi * |t|) / 4) := by
@@ -168,6 +169,7 @@ lemma exists_gammaFactor_upper (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 
   · rw [h, shift_one]
     exact (h₂ t).trans (by gcongr; exact le_max_right _ _)
 
+omit [NeZero N] in
 lemma exists_gammaFactor_lower (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 0 < σ) :
     ∃ a : ℝ, 0 < a ∧ ∀ t : ℝ,
       a * Real.exp (-(Real.pi * |t|) / 4) ≤ (1 + |t|) * ‖gammaFactor ψ ((σ : ℂ) + t * I)‖ := by
