@@ -45,50 +45,44 @@ theorem tendsto_residue (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : �
     have := congrArg re h; rw [hpre, zero_re] at this; linarith
   have hpρ : 1 - 2 * p = ρ := by rw [hp]; ring
   have hx' : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx.ne'
-  set F : ℂ → ℂ := fun s => LFunction χ (1 - 2 * s) with hF
-  have hFd : HasDerivAt F (deriv (LFunction χ) ρ * (-2)) p := by
+  have hFd : HasDerivAt (fun s => LFunction χ (1 - 2 * s)) (deriv (LFunction χ) ρ * (-2)) p := by
     have h1 : HasDerivAt (fun s : ℂ => 1 - 2 * s) (-2) p :=
       (((hasDerivAt_id' p).const_mul (2 : ℂ)).const_sub 1).congr_deriv (by ring)
     have h2 : HasDerivAt (LFunction χ) (deriv (LFunction χ) ρ) (1 - 2 * p) := by
       rw [hpρ]; exact ((differentiable_LFunction hχ) ρ).hasDerivAt
     exact h2.comp p h1
-  have hFp : F p = 0 := by simp only [hF, hpρ, hL]
+  have hFp : LFunction χ (1 - 2 * p) = 0 := by rw [hpρ, hL]
   have hne : deriv (LFunction χ) ρ * (-2) ≠ 0 := mul_ne_zero hd (by norm_num)
   have hinv := (hasDerivAt_iff_tendsto_slope.mp hFd).inv₀ hne
-  have hsl : ∀ s, (slope F p s)⁻¹ = (s - p) * phi χ s := by
+  have hsl : ∀ s, (slope (fun s => LFunction χ (1 - 2 * s)) p s)⁻¹ = (s - p) * phi χ s := by
     intro s
     rw [slope_def_field, hFp, sub_zero, inv_div, phi, div_eq_mul_inv]
-  set G : ℂ → ℂ := fun s => (x : ℂ) ^ (-s) * Gamma (s + 1) * s⁻¹ with hG
-  have hGc : ContinuousAt G p := by
-    have hΓ : ContinuousAt (fun s : ℂ => Gamma (s + 1)) p := by
-      refine (differentiableAt_Gamma (p + 1) fun m h => ?_).continuousAt.comp
-        (continuous_add_right 1).continuousAt
-      have := congrArg re h
-      simp only [add_re, one_re, neg_re, natCast_re] at this
-      have hρ0 : 0 ≤ (1 - ρ.re) / 2 := by linarith
-      linarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)]
-    exact (((differentiableAt_id.neg.const_cpow (Or.inl hx')).continuousAt).mul hΓ).mul
-      (continuousAt_inv₀ hp0)
+  have hΓ : DifferentiableAt ℂ (fun s : ℂ => Gamma (s + 1)) p := by
+    refine (differentiableAt_Gamma (p + 1) fun m h => ?_).comp p (differentiableAt_id.add_const 1)
+    have := congrArg re h
+    simp only [add_re, one_re, neg_re, natCast_re] at this
+    have hρ0 : 0 ≤ (1 - ρ.re) / 2 := by linarith
+    linarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)]
+  have hGc : ContinuousAt (fun s : ℂ => (x : ℂ) ^ (-s) * Gamma (s + 1) * s⁻¹) p :=
+    (((differentiableAt_id.neg.const_cpow (Or.inl hx')).continuousAt).mul
+      hΓ.continuousAt).mul (continuousAt_inv₀ hp0)
   have hlin : Tendsto (fun s => (s - p) * phi χ 0) (𝓝[≠] p) (𝓝 0) := by
     have : Tendsto (fun s => (s - p) * phi χ 0) (𝓝 p) (𝓝 ((p - p) * phi χ 0)) :=
       ((continuous_id.sub continuous_const).mul continuous_const).tendsto p
     rw [sub_self, zero_mul] at this
     exact this.mono_left nhdsWithin_le_nhds
   have hlim := (hGc.tendsto.mono_left nhdsWithin_le_nhds).mul (hinv.sub hlin)
-  have hval : G p * ((deriv (LFunction χ) ρ * (-2))⁻¹ - 0) =
+  have hval : (x : ℂ) ^ (-p) * Gamma (p + 1) * p⁻¹ * ((deriv (LFunction χ) ρ * (-2))⁻¹ - 0) =
       -(resCoef χ ρ) * (x : ℂ) ^ (-p) := by
-    simp only [hG]
     rw [resCoef, ← hp, Gamma_add_one p hp0]
     field_simp
     ring
   rw [hval] at hlim
   refine hlim.congr' ?_
   have hev : ∀ᶠ s in 𝓝[≠] p, s ≠ 0 :=
-    (isOpen_ne.mem_nhds hp0 |> nhdsWithin_le_nhds)
-  filter_upwards [hev, self_mem_nhdsWithin] with s hs0 hsp
-  rw [hsl s, Fx, H_eq_of_ne χ hs0]
-  simp only [hG]
-  field_simp
+    nhdsWithin_le_nhds (isOpen_ne.mem_nhds hp0)
+  filter_upwards [hev] with s hs0
+  rw [Pi.inv_apply, hsl s, Fx, H_eq_of_ne χ hs0]
   ring
 
 /-! ### Finitely many zeros in a band -/
@@ -200,7 +194,7 @@ lemma decay_aux {m T g D P0 : ℝ} (hm : 1 ≤ m) (hT1 : m - 1 / 4 ≤ |T|) (hT2
     have hE3 := Real.exp_pos (3 * m / 4)
     calc m * Real.exp (-(3 * Real.pi * m) / 8) ≤ m * Real.exp (-(3 * m / 4)) := by
           gcongr; nlinarith [Real.two_le_pi]
-      _ = m / Real.exp (3 * m / 4) := by rw [Real.exp_neg, div_eq_mul_inv]
+      _ = m / Real.exp (3 * m / 4) := by rw [Real.exp_neg]; ring
       _ ≤ 4 / m := by
           rw [div_le_div_iff₀ hE3 hm0]; nlinarith
   have hex : Real.exp (-(Real.pi * m) / 2) * Real.exp (Real.pi * m / 8) =
@@ -289,6 +283,7 @@ lemma norm_Fx_line (χ : DirichletCharacter ℂ N) {x c : ℝ} (hx : 0 < x) (y :
 
 /-! ### The contour shift -/
 
+set_option maxHeartbeats 4000000 in
 /-- **The explicit formula for `f = M̃_χ - C_χ g`.** For `x > 1`,
 `f(x) = (1/2π) ∫ x^{-(3/8+iy)} H(3/8+iy) dy + Σ_ρ c_ρ x^{-(1-ρ)/2}`. -/
 theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
@@ -308,11 +303,11 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
   set T₂ : ℕ → ℝ := fun k => -τt k / 2 with hT₂def
   have hτ1 : ∀ k, τb k = -2 * T₁ k := fun k => by simp only [hT₁def]; ring
   have hτ2 : ∀ k, τt k = -2 * T₂ k := fun k => by simp only [hT₂def]; ring
-  have hT₁ : ∀ k, -((k : ℝ) + 1) - 1 / 4 ≤ T₁ k ∧ T₁ k ≤ -((k : ℝ) + 1) + 1 / 4 := fun k => by
+  have hT₁ : ∀ k : ℕ, -((k : ℝ) + 1) - 1 / 4 ≤ T₁ k ∧ T₁ k ≤ -((k : ℝ) + 1) + 1 / 4 := fun k => by
     have := hτbm k; simp only [hT₁def]; constructor <;> linarith [this.1, this.2]
-  have hT₂ : ∀ k, ((k : ℝ) + 1) - 1 / 4 ≤ T₂ k ∧ T₂ k ≤ ((k : ℝ) + 1) + 1 / 4 := fun k => by
+  have hT₂ : ∀ k : ℕ, ((k : ℝ) + 1) - 1 / 4 ≤ T₂ k ∧ T₂ k ≤ ((k : ℝ) + 1) + 1 / 4 := fun k => by
     have := hτtm k; simp only [hT₂def]; constructor <;> linarith [this.1, this.2]
-  have hT12 : ∀ k, T₁ k ≤ T₂ k := fun k => by linarith [(hT₁ k).2, (hT₂ k).1]
+  have hT12 : ∀ k : ℕ, T₁ k ≤ T₂ k := fun k => by linarith [(hT₁ k).2, (hT₂ k).1]
   -- the zeros inside the `k`-th rectangle
   have hfin : ∀ k, {ρ : zeros χ | -2 * T₂ k < (ρ : ℂ).im ∧ (ρ : ℂ).im < -2 * T₁ k}.Finite :=
     fun k => ((finite_zeros_band χ hχ (-2 * T₂ k) (-2 * T₁ k)).preimage
@@ -423,9 +418,9 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
   set Cst := W * (12 * Real.exp (Real.pi / 8) * (Real.exp (D + Real.pi / 2) + P0)) * (1 / 4)
     with hCst
   have hhor : ∀ (T : ℕ → ℝ) (τ : ℕ → ℝ) (τ₀ : ℕ → ℝ),
-      (∀ k, τ k = -2 * T k) → (∀ k, |τ₀ k| = 2 * ((k : ℝ) + 1)) →
-      (∀ k, ((k : ℝ) + 1) - 1 / 4 ≤ |T k| ∧ |T k| ≤ ((k : ℝ) + 1) + 1 / 4) →
-      (∀ k, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, ‖(LFunction χ ((σ : ℂ) + τ k * I))⁻¹‖ ≤
+      (∀ k : ℕ, τ k = -2 * T k) → (∀ k : ℕ, |τ₀ k| = 2 * ((k : ℝ) + 1)) →
+      (∀ k : ℕ, ((k : ℝ) + 1) - 1 / 4 ≤ |T k| ∧ |T k| ≤ ((k : ℝ) + 1) + 1 / 4) →
+      (∀ k : ℕ, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, ‖(LFunction χ ((σ : ℂ) + τ k * I))⁻¹‖ ≤
         Real.exp (goodExp χ (τ₀ k))) →
       Tendsto (fun k => ∫ t in (1 / 8 : ℝ)..(3 / 8), Fx χ x ((t : ℂ) + T k * I)) atTop (𝓝 0) := by
     intro T τ τ₀ hτT hτ₀ hTk hgood
@@ -482,6 +477,7 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
     have h2 := (hT₁ ⌈|(ρ : ℂ).im|⌉₊).2
     have h3 := neg_abs_le (ρ : ℂ).im
     have h4 := le_abs_self (ρ : ℂ).im
+    have h5 := abs_nonneg (ρ : ℂ).im
     constructor <;> linarith
   have hsums : Tendsto (fun k => ∑ ρ ∈ Fk k, g ρ) atTop (𝓝 (∑' ρ, g ρ)) :=
     hgsum.hasSum.comp (tendsto_atTop_finset_of_monotone hmono hcover)
@@ -500,8 +496,9 @@ theorem fM_eq_zeroSum (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (
       ∫ y : ℝ, Fx χ x (((1 / 8 : ℝ) : ℂ) + y * I) := by
     simp only [Fx, smul_eq_mul]
   rw [hfM, hint, heq, Complex.real_smul]
-  simp only [hg]
   have hpi' : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
+  generalize (∫ y : ℝ, Fx χ x (((3 / 8 : ℝ) : ℂ) + y * I)) = A
+  generalize (∑' ρ, g ρ) = Sg
   push_cast
   field_simp
   ring
@@ -564,8 +561,7 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
           ≤ 1 / (2 * Real.pi) * (x ^ (-(3 / 8 : ℝ)) * IH) := by gcongr
         _ = 1 / (2 * Real.pi) * IH * x ^ (-(3 / 8 : ℝ)) := by ring
     have hC : ‖Cχ χ * (Real.exp (-x) : ℂ)‖ ≤ ‖Cχ χ‖ * x ^ (-(3 / 8 : ℝ)) := by
-      rw [norm_mul, ← Complex.ofReal_exp, Complex.norm_real,
-        Real.norm_of_nonneg (Real.exp_pos _).le]
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
       gcongr
       exact exp_neg_le_rpow hx.le
     rw [hrx]
@@ -579,8 +575,8 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
       _ = B * x ^ (-(3 / 8 : ℝ)) := by rw [hB]; ring
   -- continuity of `r` on `(1, ∞)`
   have hcontM : ContinuousOn (M χ) (Ioi 1) := by
-    refine ((continuousOn_Mt χ).mono fun x (hx : 1 < x) => ?_).add continuousOn_const
-    show (0:ℝ) < x; linarith
+    exact ((continuousOn_Mt χ).mono fun x (hx : x ∈ Ioi (1 : ℝ)) =>
+      show x ∈ Ioi (0 : ℝ) from lt_trans one_pos hx).add continuousOn_const
   have hcontS : ContinuousOn (fun x : ℝ =>
       ∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2)) (Ioi 1) := by
     refine continuousOn_tsum (u := fun ρ : zeros χ => ‖resCoef χ ρ‖) (fun ρ => ?_) hsum ?_
@@ -609,8 +605,7 @@ theorem zeroExpansion_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
   calc ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ) ≤ (B * x ^ (-(3 / 8 : ℝ))) ^ 2 * x ^ (-(1 / 2) : ℝ) := by
         gcongr
     _ = B ^ 2 * x ^ (-(5 / 4) : ℝ) := by
-        rw [mul_pow, ← Real.rpow_natCast, ← Real.rpow_mul hx0.le, mul_assoc,
-          ← Real.rpow_add hx0]
+        rw [mul_pow, ← Real.rpow_mul_natCast hx0.le, mul_assoc, ← Real.rpow_add hx0]
         norm_num
 
 end RiemannLab
