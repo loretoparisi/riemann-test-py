@@ -619,7 +619,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     simp only [goodExp, hB, hZ', hK, hL400]
   rw [hgoal]
   have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
-  have hpi : Real.pi ≤ 4 := by linarith [Real.pi_lt_four]
+  have hpi : Real.pi ≤ 4 := Real.pi_le_four
   nlinarith [mul_le_mul_of_nonneg_left hδ2log hn0, mul_le_mul_of_nonneg_left hδ1log hn0,
     abs_nonneg (Real.log Z')]
 
