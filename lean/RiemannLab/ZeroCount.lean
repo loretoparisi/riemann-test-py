@@ -97,7 +97,7 @@ theorem exists_factor_zeros {f : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hf : Differe
   refine ⟨g, hg, fun u hu => hg0 ⟨u, hu⟩, fun w hw => ?_⟩
   have hwU : w ∈ U := ball_subset_closedBall hw
   have hD : 0 ≤ MeromorphicOn.divisor f U w :=
-    AnalyticOnNhd.divisor_nonneg (U := U) (fun z _ => hf.analyticAt z) w
+    MeromorphicOn.AnalyticOnNhd.divisor_nonneg (U := U) (fun z _ => hf.analyticAt z) w
   have hP : AnalyticAt ℂ (∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) w :=
     Function.FactorizedRational.analyticAt hD
   have hPg : AnalyticAt ℂ ((∏ᶠ u, (· - u) ^ MeromorphicOn.divisor f U u) • g) w :=
@@ -160,7 +160,7 @@ theorem norm_inv_le_of_zeroFree {g : ℂ → ℂ} {c w : ℂ} {ρ r M : ℝ} (hr
   have hden : 0 < ρ - t := by linarith
   have hFw : ‖F w‖ ≤ (2 * M * r + a * (ρ + r)) / (ρ - r) := by
     refine hbc.trans ?_
-    rw [div_add_div_same]
+    rw [← add_div]
     refine div_le_div₀ (by positivity) ?_ (by linarith) (by linarith)
     have h1 : ‖F c‖ * (ρ + t) ≤ a * (ρ + r) :=
       mul_le_mul hFc_le (by linarith) (by linarith) ha0
