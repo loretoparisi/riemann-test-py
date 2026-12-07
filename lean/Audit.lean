@@ -78,5 +78,5 @@ import RiemannLab
 #print axioms RiemannLab.tendsto_residue
 #print axioms RiemannLab.fM_eq_zeroSum
 #print axioms RiemannLab.zeroExpansion_of_GRH
-#print axioms RiemannLab.tendsto_sub_mul_div_of_hasDerivAt
-#print axioms RiemannLab.tendsto_sub_mul_of_hasDerivAt
+#print axioms RiemannLab.tendsto_sub_mul_div_nhdsNE_of_hasDerivAt
+#print axioms RiemannLab.tendsto_sub_mul_nhdsNE_of_hasDerivAt

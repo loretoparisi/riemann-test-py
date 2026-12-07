@@ -615,7 +615,7 @@ depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
   `fM_eq_zeroSum` and `tendsto_residue`, so the `neg_div` bridge between the two is gone.
 * `fM_eq_zeroSum` takes the same hypothesis Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\| < ∞ as the main theorem; the summability of
   \|c_ρ\| comes from the new `summable_resCoef` (with `norm_resCoef`: \|c_ρ\| = \|Γ((1−ρ)/2)/L′(ρ)\|/2).
-* `SimplePole.lean`: `tendsto_sub_mul_div_of_hasDerivAt`. Over any nontrivially normed field, if f is continuous at p,
+* `SimplePole.lean`: `tendsto_sub_mul_div_nhdsNE_of_hasDerivAt`. Over any nontrivially normed field, if f is continuous at p,
   g(p) = 0 and g′(p) ≠ 0, then (s − p) f(s)/g(s) → f(p)/g′(p) as s → p, s ≠ p. This is the residue input of the
   rectangle residue theorem at a simple zero, stated without the L-function.
 * Build warnings: deprecated names (`if_pos`/`if_neg`, `if_true`, `push_neg`, `ENat.map_coe`, `Set.diff_eq`,
