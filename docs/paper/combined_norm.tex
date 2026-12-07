@@ -61,7 +61,8 @@ finiteness of the norm for all $c$ is equivalent to GRH, and we verify this equi
 norms imply GRH'' by holomorphic continuation and the identity theorem, and ``GRH implies finite norms'' by a
 polynomial bound for $1/L$ from Borel--Carath\'eodory, Mellin inversion, a contour shift and Plancherel. Neither side
 of the equivalence is proved. Under GRH and simplicity of zeros the norm blows up at $c=1/4$ with an explicit constant
-$B_\chi=\frac18\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|^2$; this is stated in Lean and left open. We report numerical evidence for every part and a visibility
+$B_\chi=\frac18\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|^2$ when this sum converges absolutely; this is also a
+Lean theorem, through a formalised contour shift past all the zeros along heights where $1/L$ is controlled. We report numerical evidence for every part and a visibility
 estimate showing why such evidence says nothing about high zeros. Nothing in this paper proves GRH.
 \end{abstract}
 
@@ -99,8 +100,8 @@ and $k=1$, $\ell=2$ is $M_\chi$.
 a \emph{reformulation}.
 \item A Lean~4 proof of the unconditional half, including Plancherel and Mellin--Plancherel, and of the
 direction ``finite norms $\Rightarrow$ GRH'' (Section~\ref{sec:lean}), the main new artefact.
-\item The blow-up constant at the critical exponent (Proposition~\ref{prop:blowup}), a short \emph{conditional
-corollary}. We have not found it stated in \cite{HL,Dixit,GM}; it is elementary and may be known elsewhere.
+\item The blow-up constant at the critical exponent (Proposition~\ref{prop:blowup}), a \emph{conditional
+corollary}, proved in Lean under its hypotheses. We have not found it stated in \cite{HL,Dixit,GM}; it is elementary and may be known elsewhere.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
 
@@ -201,7 +202,7 @@ zero of $L(\cdot,\chi)$ at $\overline{1-\rho}$, with real part in $(1/2,1)$.
 \end{proof}
 
 \begin{proposition}[Blow-up at the critical exponent]\label{prop:blowup}\status{conditional; Lean:
-\lean{blowup_limit_of_expansion} given the named hypothesis \lean{ZeroExpansion}; without it open: \lean{blowup_limit}}
+\lean{blowup_limit}, from \lean{zeroExpansion_of_GRH} and \lean{blowup_limit_of_expansion}}
 Assume GRH for primitive nonprincipal $\chi$, that all zeros $\rho$ in the strip are simple, and that
 $\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|<\infty$. Then
 \[\lim_{\alpha\to3/4^+}\Bigl(\alpha-\frac34\Bigr)\int_0^\infty|M_\chi(x)|^2x^{1-2\alpha}dx
@@ -215,19 +216,24 @@ almost periodic series. With $h=\alpha-3/4$ the left side is $h\int e^{-2hu}|f(u
 \end{proof}
 
 \begin{remark}[What Lean checks]\label{rem:blowup-lean}
-Lean proves the second half of this sketch. The first half, the expansion over the zeros, is a named hypothesis
+Lean proves both halves of this sketch, for primitive $\chi\ne1$. The first half is the expansion over the zeros,
 \lean{ZeroExpansion}: for $x>1$,
-\[M_\chi(x)=\sum_\rho c_\rho\,x^{-(1-\rho)/2}+r(x),\qquad c_\rho=-\frac{\Gamma(\frac{1-\rho}2)}{2L'(\rho,\chi)},\qquad
+\[M_\chi(x)=\sum_\rho c_\rho\,x^{-(1-\rho)/2}+r(x),\qquad c_\rho=\frac{\Gamma(\frac{1-\rho}2)}{2L'(\rho,\chi)},\qquad
 \int_1^\infty|r(x)|^2x^{-1/2}\,dx<\infty .\]
-Under GRH, this hypothesis and $\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|<\infty$, \lean{blowup_limit_of_expansion}
-proves the limit of Proposition~\ref{prop:blowup} with only the standard axioms. It needs neither primitivity nor
-simplicity: simplicity enters only through the form of $c_\rho$ in the hypothesis. The proof goes through a
-mean-value lemma, \lean{tendsto_meanValue'}: if $\sum|c_i|<\infty$, $\Re s_i=-1/4$ and the $s_i$ are distinct, then
+\lean{zeroExpansion_of_GRH} proves it from GRH, simple zeros and $\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|<\infty$,
+with $r(x)=O(x^{-3/8})$. Starting from the line $\Re s=1/8$, the contour moves to $\Re s=3/8$ through rectangles
+$[\frac18,\frac38]\times[T_1,T_2]$. The residue of $x^{-s}\Gamma(s)/L(1-2s,\chi)$ at $(1-\rho)/2$ is $-c_\rho x^{-(1-\rho)/2}$
+(\lean{tendsto_residue}, from the generic simple-pole lemma \lean{tendsto_sub_mul_div_nhdsNE_of_hasDerivAt}), and
+moving the line to the right subtracts residues, which gives the sign of $c_\rho$. The heights $T_1,T_2$ are chosen by
+Jensen's formula and Borel--Carath\'eodory so that $|1/L(1-2s,\chi)|\le\exp(O(\log^2|T|))$ on the horizontal sides,
+which the decay $|\Gamma(\sigma+iT)|\le3\,\Gamma(\sigma)(1+|T|)e^{-\pi|T|/2}$ (\path{GammaBounds.lean}) beats. The line
+$\Re s=3/8$ lies left of the critical line for $1-2s$ and is reached through the functional equation; the root number is
+nonzero by GRH itself. The second half is \lean{blowup_limit_of_expansion}, through a mean-value lemma,
+\lean{tendsto_meanValue'}: if $\sum|c_i|<\infty$, $\Re s_i=-1/4$ and the $s_i$ are distinct, then
 $(\alpha-\frac34)\int_1^\infty|\sum c_ix^{s_i}|^2x^{1-2\alpha}dx\to\frac12\sum|c_i|^2$. Expanding the square gives
 $\sum_{i,j}c_i\bar c_j(\alpha-\frac34)/(2\alpha-\frac32-i(\Im s_i-\Im s_j))$, and dominated convergence for the double
 series keeps the diagonal only. The remainder and the range $(0,1]$ contribute $o(1)$ after multiplication by
-$\alpha-\frac34$. Proving \lean{ZeroExpansion} itself needs a contour shift to the right past all the zeros, with
-bounds for $1/L$ on horizontal lines that avoid them. That part is not formalised, and so \lean{blowup_limit} stays open.
+$\alpha-\frac34$. Both halves use only the standard axioms.
 \end{remark}
 
 \begin{remark}[Coarse and fine spaces]
@@ -273,8 +279,11 @@ Plancherel theorems, \path{RiemannLab/MtBounds.lean} the bounds on $\Mt$,
 \path{RiemannLab/LGrowth.lean}, \path{RiemannLab/InvLBound.lean} and \path{RiemannLab/GRHToNorm.lean} the
 direction ``GRH $\Rightarrow$ finite norms'', \path{RiemannLab/GRHIff.lean} the equivalence, and
 \path{RiemannLab/MuSum.lean} Theorem~\ref{thm:musum}, and \path{RiemannLab/Blowup.lean} the blow-up given
-\lean{ZeroExpansion} (Remark~\ref{rem:blowup-lean}).
-\path{RiemannLab/Open.lean} contains the one open statement, ending in \texttt{sorry}.
+\lean{ZeroExpansion}. \path{RiemannLab/ZeroCount.lean} (good heights), \path{RiemannLab/RectResidue.lean} (the
+residue theorem for rectangles), \path{RiemannLab/SimplePole.lean}, \path{RiemannLab/GammaBounds.lean},
+\path{RiemannLab/FunctionalBound.lean} and \path{RiemannLab/ContourShift.lean} prove \lean{ZeroExpansion}, and
+\path{RiemannLab/BlowupLimit.lean} the blow-up (Remark~\ref{rem:blowup-lean}).
+\path{RiemannLab/Open.lean} contains only definitions; no theorem uses \texttt{sorry}.
 The main statements, verbatim:
 
 \begin{Verbatim}
@@ -324,6 +333,12 @@ The main statements, verbatim:
 \kw{theorem} grh_iff_finite_norm ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) :
     GRH $\chi$ $\leftrightarrow$ $\forall$ $\alpha$ $\in$ Ioo (3 / 4 : $\mathbb{R}$) 1,
       IntegrableOn (\kw{fun} x : $\mathbb{R}$ => $\Vert$M $\chi$ x$\Vert$ ^ 2 * x ^ (1 - 2 * $\alpha$)) (Ioi 0)
+
+\kw{theorem} blowup_limit ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1)
+    (hGRH : GRH $\chi$) (hsimple : $\forall$ $\rho$ $\in$ zeros $\chi$, deriv (LFunction $\chi$) $\rho$ $\ne$ 0)
+    (habs : Summable \kw{fun} $\rho$ : zeros $\chi$ => $\Vert$Gamma ((1 - $\rho$) / 2) / deriv (LFunction $\chi$) $\rho\Vert$) :
+    Tendsto (\kw{fun} $\alpha$ : $\mathbb{R}$ => ($\alpha$ - 3 / 4) * normSq $\chi$ $\alpha$) (nhdsWithin (3 / 4) (Ioi (3 / 4)))
+      (nhds ((1 / 8) * $\sum$' $\rho$ : zeros $\chi$, $\Vert$Gamma ((1 - $\rho$) / 2) / deriv (LFunction $\chi$) $\rho\Vert$ ^ 2))
 \end{Verbatim}
 
 The proof of \lean{mellin_g} uses Mathlib's integration by parts on $(0,\infty)$
@@ -335,7 +350,9 @@ and \lean{ae_eq_of_integral_contDiff_smul_eq}; \lean{grh_of_finiteNorms} uses
 and \lean{IsPrimitive.completedLFunction_one_sub}. \lean{finiteNorms_of_GRH} uses Mathlib's Abel summation
 \lean{LSeries_eq_mul_integral}, primitives on discs (\lean{DifferentiableOn.isExactOn_ball}),
 \lean{Complex.borelCaratheodory}, \lean{integral_boundary_rect_eq_zero_of_differentiableOn},
-\lean{mellinInv_mellin_eq} and \lean{differentiableOn_dslope}. In total about 2200 lines.
+\lean{mellinInv_mellin_eq} and \lean{differentiableOn_dslope}. \lean{zeroExpansion_of_GRH} uses Mathlib's Jensen formula
+(\lean{AnalyticOnNhd.sum_divisor_le}), \lean{Complex.GammaSeq_tendsto_Gamma} and
+\lean{Complex.Gamma_mul_Gamma_one_sub}. In total about 7400 lines.
 
 \subsection*{What Lean checks and what it does not}
 \begin{center}
@@ -358,7 +375,11 @@ twisted PNT, Landau and the $L(1)$ tail bound (\path{MuSum.lean}) & proved & sta
 \lean{tendsto_sum_mu_div}, \lean{tendsto_M_partial} & proved & standard three \\
 \lean{tendsto_meanValue'} & proved & standard three \\
 \lean{blowup_limit_of_expansion} & proved from \lean{ZeroExpansion} & standard three \\
-\lean{blowup_limit} & open & includes \texttt{sorryAx} \\
+\lean{tendsto_sub_mul_div_nhdsNE_of_hasDerivAt}, \lean{tendsto_residue} & proved & standard three \\
+\lean{norm_Gamma_mul_le}, \lean{norm_Gamma_le_poly}, \lean{norm_Gamma_ge} & proved & standard three \\
+\lean{GRH_inv}, \lean{norm_inv_LFunction_quarter}, \lean{fM_eq_zeroSum} & proved & standard three \\
+\lean{zeroExpansion_of_GRH} & proved & standard three \\
+\lean{blowup_limit} & proved & standard three \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -410,7 +431,8 @@ about high zeros, and none of the numbers above bear on GRH beyond the zeros alr
 The Hardy--Littlewood--Ramanujan criterion has a natural Hilbert-scale form in which Ramanujan's Master Theorem,
 Majorana's discrete-series norm and Masullo's line seminorms compute the same number. Its unconditional half is now a
 Lean theorem with no hypothesis, and so is the equivalence between GRH and finiteness of the norms on $(3/4,1)$.
-Both sides of that equivalence remain open. The blow-up constant $B_\chi$ gives a quantitative form of the criterion, and the coarse/fine analysis shows
+Both sides of that equivalence remain open. Under GRH, simple zeros and absolute convergence, the blow-up constant
+$B_\chi$ is a Lean theorem too and gives a quantitative form of the criterion, and the coarse/fine analysis shows
 that no coarse member of the scale can exclude off-line zeros.
 
 \begin{thebibliography}{9}
