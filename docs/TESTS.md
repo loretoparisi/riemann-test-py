@@ -608,3 +608,17 @@ depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
 3. CI rounds: GammaBounds 3 builds (factorial notation, a `0 * I` cast, rewrite order), FunctionalBound 4 builds,
    ContourShift 5 builds (heartbeats in `tendsto_residue`, `k : ℕ` binders, `ring` normalizing under an integral
    binder fixed by `generalize`).
+
+## Cleanup and a generic residue lemma (eighteenth run, Lean)
+
+* `ZeroExpansion` and `zeroExpansion_of_GRH` now write the exponent as x^{−((1−ρ)/2)}, the form used by
+  `fM_eq_zeroSum` and `tendsto_residue`, so the `neg_div` bridge between the two is gone.
+* `fM_eq_zeroSum` takes the same hypothesis Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\| < ∞ as the main theorem; the summability of
+  \|c_ρ\| comes from the new `summable_resCoef` (with `norm_resCoef`: \|c_ρ\| = \|Γ((1−ρ)/2)/L′(ρ)\|/2).
+* `SimplePole.lean`: `tendsto_sub_mul_div_of_hasDerivAt`. Over any nontrivially normed field, if f is continuous at p,
+  g(p) = 0 and g′(p) ≠ 0, then (s − p) f(s)/g(s) → f(p)/g′(p) as s → p, s ≠ p. This is the residue input of the
+  rectangle residue theorem at a simple zero, stated without the L-function.
+* Build warnings: deprecated names (`if_pos`/`if_neg`, `if_true`, `push_neg`, `ENat.map_coe`, `Set.diff_eq`,
+  `Set.mem_setOf_eq`), unused tactics, unused variables and unused section instances are gone. The only warnings left
+  are Mathlib's "module system" import notes.
+* `python -m riemann_lab lean`: PASS, 77 proved, 0 open.
