@@ -261,8 +261,7 @@ lemma norm_DtermL_le {K : ℕ} (hs : ∀ a, (s a).re = -1 / 4) (hn : ∀ a, n a 
   calc h ^ (2 * K - 1) * ((m ! : ℝ) / ‖E‖ ^ (m + 1))
       ≤ h ^ (2 * K - 1) * ((m ! : ℝ) / h ^ (m + 1)) := by
         gcongr
-        calc h ^ (m + 1) ≤ (2 * h) ^ (m + 1) := by gcongr; linarith
-          _ ≤ ‖E‖ ^ (m + 1) := by gcongr
+        linarith
     _ = (m ! : ℝ) * h ^ (2 * K - 2 - m) := by
         rw [← hmK, pow_add]
         field_simp
@@ -290,10 +289,10 @@ lemma tendsto_DtermL {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (h
     have hne : ((α - 3 / 4 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by linarith : α - 3 / 4 ≠ 0)
     have hm : n p.1 + n p.2 = 2 * K - 2 := by rw [← hp]; omega
     have hm1 : 2 * K - 2 + 1 = 2 * K - 1 := by omega
-    rw [DtermL, hm, hm1, ← hp, hcs, topConst]
     have hden : -(((-1 / 2 : ℝ) : ℂ) + ((1 - 2 * α : ℝ) : ℂ) + 1) =
         2 * ((α - 3 / 4 : ℝ) : ℂ) := by push_cast; ring
-    rw [hden, mul_pow]
+    rw [DtermL, hm, hm1, ← hp, hcs, topConst, hden, mul_pow]
+    generalize ((α - 3 / 4 : ℝ) : ℂ) = t at hne ⊢
     push_cast
     field_simp
   · by_cases hsp : s p.1 = s p.2
@@ -323,6 +322,7 @@ lemma tendsto_DtermL {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (h
       have hden : -(((-1 / 2 : ℝ) : ℂ) + ((1 - 2 * α : ℝ) : ℂ) + 1) =
           2 * ((α - 3 / 4 : ℝ) : ℂ) := by push_cast; ring
       rw [hden, mul_pow]
+      generalize ((α - 3 / 4 : ℝ) : ℂ) = t at hne ⊢
       field_simp
     · -- distinct ordinates: the denominator stays away from `0`
       obtain ⟨den, hden⟩ : ∃ den : ℝ → ℂ,
@@ -342,10 +342,13 @@ lemma tendsto_DtermL {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (h
         exact ((continuous_const.add (Complex.continuous_ofReal.comp
           (continuous_const.sub (continuous_const.mul continuous_id)))).add continuous_const).neg
       have hK1 : 2 * K - 1 ≠ 0 := by omega
-      have hcont : ContinuousAt (fun α : ℝ => ((α - 3 / 4 : ℝ) : ℂ) ^ (2 * K - 1) *
-          (((n p.1 + n p.2) ! : ℂ) / den α ^ (n p.1 + n p.2 + 1))) (3 / 4) :=
-        ((continuous_ofReal.comp (continuous_id.sub continuous_const)).continuousAt.pow _).mul
-          (continuousAt_const.div (hdc.continuousAt.pow _) (pow_ne_zero _ hne))
+      have hc0 : Continuous fun α : ℝ => α - 3 / 4 := continuous_id.sub continuous_const
+      have h1 : ContinuousAt (fun α : ℝ => ((α - 3 / 4 : ℝ) : ℂ) ^ (2 * K - 1)) (3 / 4) :=
+        ((continuous_ofReal.comp' hc0).pow (2 * K - 1)).continuousAt
+      have h2 : ContinuousAt (fun α : ℝ => ((n p.1 + n p.2) ! : ℂ) / den α ^ (n p.1 + n p.2 + 1))
+          (3 / 4) :=
+        continuousAt_const.div (hdc.continuousAt.pow _) (pow_ne_zero _ hne)
+      have hcont := h1.mul h2
       have := hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (3 / 4)))
       simp only [sub_self, ofReal_zero, zero_pow hK1, zero_mul] at this
       refine this.congr fun α => ?_
