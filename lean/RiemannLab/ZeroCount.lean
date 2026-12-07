@@ -309,7 +309,7 @@ theorem norm_finprod_zpow_bounds {D : ℂ → ℤ} {s : Finset ℂ} {w : ℂ} {�
   · gcongr with u hu
     exact hnear u hu
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **Good heights.** For every `τ₀` there is a height `τ ∈ [τ₀ - 1/2, τ₀ + 1/2]` such that on the
 whole horizontal segment `1/4 ≤ σ ≤ 3`, `L(σ + iτ, χ) ≠ 0` and
 `|1/L(σ + iτ, χ)| ≤ exp (goodExp χ τ₀)`, where `goodExp χ τ₀ = O(log²(|τ₀| + 8))`. No hypothesis
@@ -432,7 +432,6 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     have hf1 := hρfar (‖u - c‖) (Finset.mem_image_of_mem _ huT)
     have hf2 := hτfar u.im (Finset.mem_image_of_mem _ huT)
     refine ⟨((hTmem u).mp huT).2, ?_, hf2⟩
-    rw [abs_sub_comm] at hf1
     have := le_abs_self (ρ - ‖u - c‖)
     rcases le_or_gt ‖u - c‖ (ρ - δ1) with h | h
     · exact h
@@ -477,7 +476,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
         linarith
       have hP := norm_finprod_zpow_bounds hsupp hDρnn (half_pos hδ1pos) hfar_z hnear_z
       have hPpos : 0 < ‖∏ᶠ u, (z - u) ^ Dρ u‖ :=
-        lt_of_lt_of_le (by positivity) hP.1
+        lt_of_lt_of_le (pow_pos (half_pos hδ1pos) _) hP.1
       have hLz : ‖L z‖ ≤ B := hLnear z (by linarith)
       have heq := hfac' z hzb
       have hgz : ‖g z‖ = ‖L z‖ / ‖∏ᶠ u, (z - u) ^ Dρ u‖ := by
@@ -580,7 +579,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     rw [show w - c - (u - c) = w - u by ring] at h2
     linarith
   have hPw := norm_finprod_zpow_bounds hsupp hDρnn hδ2pos hfar_w hnear_w
-  have hPwpos : 0 < ‖∏ᶠ u, (w - u) ^ Dρ u‖ := lt_of_lt_of_le (by positivity) hPw.1
+  have hPwpos : 0 < ‖∏ᶠ u, (w - u) ^ Dρ u‖ := lt_of_lt_of_le (pow_pos hδ2pos _) hPw.1
   have hgw0 : g w ≠ 0 := hg0 w (ball_subset_closedBall hwb)
   have hLw := hfac' w hwb
   refine ⟨?_, ?_⟩
@@ -589,8 +588,9 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
   -- final estimate
   rw [hLw, mul_inv, norm_mul]
   have hPinv : ‖(∏ᶠ u, (w - u) ^ Dρ u)⁻¹‖ ≤ Real.exp (n * Real.log (1 / δ2)) := by
-    rw [norm_inv, ← Real.log_pow, Real.exp_log (by positivity), one_div_pow, one_div]
-    exact inv_anti₀ (by positivity) hPw.1
+    rw [norm_inv, ← Real.log_pow, Real.exp_log (pow_pos (one_div_pos.mpr hδ2pos) _), one_div_pow,
+      one_div]
+    exact inv_anti₀ (pow_pos hδ2pos _) hPw.1
   refine (mul_le_mul hPinv hginv (norm_nonneg _) (Real.exp_pos _).le).trans ?_
   rw [← Real.exp_add]
   refine Real.exp_le_exp.mpr ?_
@@ -608,7 +608,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     field_simp
     nlinarith
   have hMx_eq : Mx = Real.log B + n * Real.log (2 / δ1) + 1 := by
-    rw [hMx, Real.log_mul (by linarith) (by positivity), Real.log_pow]
+    rw [hMx, Real.log_mul (by linarith) (pow_pos (div_pos two_pos hδ1pos) _).ne', Real.log_pow]
   have hlog2δ1 : 0 ≤ Real.log (2 / δ1) := Real.log_nonneg (by rw [le_div_iff₀ hδ1pos]; linarith)
   have hBC : (2 * Mx * (379 / 100) + a * (ρ' + 379 / 100)) / (ρ' - 379 / 100) ≤
       758 * Mx + 764 * a := by
