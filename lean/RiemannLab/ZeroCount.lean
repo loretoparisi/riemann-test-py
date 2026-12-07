@@ -309,6 +309,7 @@ theorem norm_finprod_zpow_bounds {D : ℂ → ℤ} {s : Finset ℂ} {w : ℂ} {�
   · gcongr with u hu
     exact hnear u hu
 
+set_option maxHeartbeats 1000000 in
 /-- **Good heights.** For every `τ₀` there is a height `τ ∈ [τ₀ - 1/2, τ₀ + 1/2]` such that on the
 whole horizontal segment `1/4 ≤ σ ≤ 3`, `L(σ + iτ, χ) ≠ 0` and
 `|1/L(σ + iτ, χ)| ≤ exp (goodExp χ τ₀)`, where `goodExp χ τ₀ = O(log²(|τ₀| + 8))`. No hypothesis
@@ -325,10 +326,10 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
   have hLd : Differentiable ℂ L := differentiable_LFunction hχ
   have hcre : c.re = 4 := by simp [hc]
   have hcim : c.im = τ₀ := by simp [hc]
-  have hlow := one_le_norm_LFunction_mul_Z χ hcre
+  have hlow : 1 ≤ ‖L c‖ * Z' := one_le_norm_LFunction_mul_Z χ hcre
   have hLc : L c ≠ 0 := by
     intro h
-    rw [hLdef, h, norm_zero, zero_mul] at hlow
+    rw [h, norm_zero, zero_mul] at hlow
     linarith
   have hLcpos : 0 < ‖L c‖ := norm_pos_iff.mpr hLc
   have hZ : 0 < Z' := by
@@ -436,7 +437,7 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     rcases le_or_gt ‖u - c‖ (ρ - δ1) with h | h
     · exact h
     · exfalso
-      rw [abs_of_nonneg (by linarith)] at hf1
+      rw [abs_of_nonneg (show (0 : ℝ) ≤ ρ - ‖u - c‖ by linarith)] at hf1
       linarith
   set n : ℕ := ∑ u ∈ s, (Dρ u).toNat with hn
   have hnK : (n : ℝ) ≤ K := by
@@ -445,8 +446,8 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     have he : (∑ u ∈ s, Dρ u : ℤ) = (n : ℤ) := by
       rw [hn, Nat.cast_sum]
       exact Finset.sum_congr rfl fun u _ => (Int.toNat_of_nonneg (hDρnn u)).symm
-    rw [he] at hJ
-    exact_mod_cast hJ
+    rw [he, Int.cast_natCast] at hJ
+    exact hJ
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   -- the factorisation as a pointwise product
   have hfac' : ∀ w ∈ ball c ρ, L w = (∏ᶠ u, (w - u) ^ Dρ u) * g w := by
@@ -462,18 +463,19 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
       intro z hz
       rw [frontier_ball c (by linarith : ρ' ≠ 0), mem_sphere, dist_eq_norm] at hz
       have hzb : z ∈ ball c ρ := by rw [mem_ball, dist_eq_norm]; linarith
-      have hP := norm_finprod_zpow_bounds (w := z) (δ := δ1 / 2) (K := 8) hsupp hDρnn
-        (by positivity)
-        (fun u hu => by
-          have h1 := (hs_props u hu).2.1
-          have h2 := norm_sub_norm_le (z - c) (u - c)
-          rw [show z - c - (u - c) = z - u by ring] at h2
-          linarith)
-        (fun u hu => by
-          have h1 := (hs_props u hu).2.1
-          have h2 := norm_sub_le (z - c) (u - c)
-          rw [show z - c - (u - c) = z - u by ring] at h2
-          linarith)
+      have hfar_z : ∀ u ∈ s, δ1 / 2 ≤ ‖z - u‖ := by
+        intro u hu
+        have h1 := (hs_props u hu).2.1
+        have h2 := norm_sub_norm_le (z - c) (u - c)
+        rw [show z - c - (u - c) = z - u by ring] at h2
+        linarith
+      have hnear_z : ∀ u ∈ s, ‖z - u‖ ≤ 8 := by
+        intro u hu
+        have h1 := (hs_props u hu).2.1
+        have h2 := norm_sub_le (z - c) (u - c)
+        rw [show z - c - (u - c) = z - u by ring] at h2
+        linarith
+      have hP := norm_finprod_zpow_bounds hsupp hDρnn (half_pos hδ1pos) hfar_z hnear_z
       have hPpos : 0 < ‖∏ᶠ u, (z - u) ^ Dρ u‖ :=
         lt_of_lt_of_le (by positivity) hP.1
       have hLz : ‖L z‖ ≤ B := hLnear z (by linarith)
@@ -512,12 +514,13 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
     nlinarith [norm_nonneg (w - c)]
   have hwb : w ∈ ball c ρ := by rw [mem_ball, dist_eq_norm]; linarith
   -- bound for `g` at `c`
-  have hPc := norm_finprod_zpow_bounds (w := c) (δ := 1) (K := 4) hsupp hDρnn one_pos
-    (fun u hu => by linarith [hfar_c u (hs_props u hu).1])
-    (fun u hu => by
-      have h1 := (hs_props u hu).2.1
-      rw [norm_sub_rev] at h1
-      linarith)
+  have hfar_cs : ∀ u ∈ s, (1 : ℝ) ≤ ‖c - u‖ := fun u hu => by
+    linarith [hfar_c u (hs_props u hu).1]
+  have hnear_cs : ∀ u ∈ s, ‖c - u‖ ≤ 4 := fun u hu => by
+    have h1 := (hs_props u hu).2.1
+    rw [norm_sub_rev] at h1
+    linarith
+  have hPc := norm_finprod_zpow_bounds hsupp hDρnn one_pos hfar_cs hnear_cs
   rw [one_pow] at hPc
   have hcb : c ∈ ball c ρ := mem_ball_self hρpos
   have hgc : ‖g c‖ = ‖L c‖ / ‖∏ᶠ u, (c - u) ^ Dρ u‖ := by
@@ -566,17 +569,17 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
       nlinarith [Real.exp_pos 1])
     hwc
   -- the zero factor at `w`
-  have hPw := norm_finprod_zpow_bounds (w := w) (δ := δ2) (K := 8) hsupp hDρnn hδ2pos
-    (fun u hu => by
-      have h1 := (hs_props u hu).2.2
-      have h2 := abs_im_le_norm (w - u)
-      rw [sub_im, hwim] at h2
-      linarith)
-    (fun u hu => by
-      have h1 := (hs_props u hu).2.1
-      have h2 := norm_sub_le (w - c) (u - c)
-      rw [show w - c - (u - c) = w - u by ring] at h2
-      linarith)
+  have hfar_w : ∀ u ∈ s, δ2 ≤ ‖w - u‖ := fun u hu => by
+    have h1 := (hs_props u hu).2.2
+    have h2 := abs_im_le_norm (w - u)
+    rw [sub_im, hwim] at h2
+    linarith
+  have hnear_w : ∀ u ∈ s, ‖w - u‖ ≤ 8 := fun u hu => by
+    have h1 := (hs_props u hu).2.1
+    have h2 := norm_sub_le (w - c) (u - c)
+    rw [show w - c - (u - c) = w - u by ring] at h2
+    linarith
+  have hPw := norm_finprod_zpow_bounds hsupp hDρnn hδ2pos hfar_w hnear_w
   have hPwpos : 0 < ‖∏ᶠ u, (w - u) ^ Dρ u‖ := lt_of_lt_of_le (by positivity) hPw.1
   have hgw0 : g w ≠ 0 := hg0 w (ball_subset_closedBall hwb)
   have hLw := hfac' w hwb
