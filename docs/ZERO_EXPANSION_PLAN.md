@@ -1,6 +1,9 @@
 # Closing `blowup_limit`: proving the zero expansion
 
-`blowup_limit` (in `Open.lean`) is the only statement still stated with `sorry`. `Blowup.lean`
+**Status: done.** `zeroExpansion_of_GRH` (`ContourShift.lean`) and `blowup_limit` (`BlowupLimit.lean`) are proved on
+standard axioms only; no statement in the library uses `sorry`.
+
+`blowup_limit` (in `Open.lean`) was the only statement still stated with `sorry`. `Blowup.lean`
 proves it from the named hypothesis `ZeroExpansion χ`. This plan proves `ZeroExpansion χ` under
 the hypotheses that `blowup_limit` already carries: `χ` primitive and nontrivial, GRH, simple
 zeros, and `Σ_ρ |Γ((1-ρ)/2)/L'(ρ, χ)| < ∞`.

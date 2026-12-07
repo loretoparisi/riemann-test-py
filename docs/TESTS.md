@@ -52,7 +52,13 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `tendsto_M_partial` | Σ_{n≤X} μ(n)χ(n)/n · e^{−x/n²} → M_χ(x) (the Lean M), x > 0, χ ≠ 1 |
 | proved | `tendsto_meanValue'` | (α − 3/4)∫₁^∞\|Σ c_i x^{s_i}\|² x^{1−2α} dx → ½Σ\|c_i\|², Re s_i = −1/4, distinct s_i, Σ\|c_i\| < ∞ |
 | proved, given `ZeroExpansion` | `blowup_limit_of_expansion` | (α − 3/4)\|\|M_χ\|\|² → B_χ, given GRH, the named hypothesis `ZeroExpansion` and Σ_ρ\|Γ/L′\| < ∞ |
-| open (`sorry`) | `blowup_limit` | (α − 3/4)\|\|M_χ\|\|² → B_χ, given GRH, simple zeros, absolute convergence |
+| proved | `exists_good_height` | in every [τ₀ − 1/2, τ₀ + 1/2] a height τ with \|1/L(σ + iτ, χ)\| ≤ exp(O(log²\|τ₀\|)) for 1/4 ≤ σ ≤ 3 (Jensen zero count + Borel–Carathéodory) |
+| proved | `integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto` | rectangle residue theorem, finitely many simple poles (vendored from mathlib4#47038) |
+| proved | `norm_Gamma_le_poly`, `norm_Gamma_ge` | 3Γ(σ)(1 + \|T\|)e^{−π\|T\|/2} ≥ \|Γ(σ + iT)\| for 0 < σ ≤ 3/2; Γ(σ)e^{−π\|T\|/2} ≤ \|Γ(σ + iT)\| for σ ≥ 1/2 |
+| proved | `GRH_inv`, `norm_inv_LFunction_quarter` | GRH(χ) ⇒ GRH(χ⁻¹) and \|1/L(1/4 − it, χ)\| ≤ C(\|t\| + 8)^K, χ primitive (functional equation) |
+| proved | `tendsto_residue`, `fM_eq_zeroSum` | residue −c_ρ x^{−(1−ρ)/2} at (1 − ρ)/2; M̃_χ − g/L(1) = (1/2π)∫ x^{−(3/8+iy)}H(3/8+iy)dy + Σ_ρ c_ρ x^{−(1−ρ)/2} for x > 1 |
+| proved | `zeroExpansion_of_GRH` | GRH(χ), simple zeros, Σ\|c_ρ\| < ∞ ⇒ `ZeroExpansion χ`, χ primitive, χ ≠ 1 |
+| proved | `blowup_limit` | (α − 3/4)\|\|M_χ\|\|² → B_χ, given GRH, simple zeros, absolute convergence, χ primitive, χ ≠ 1 |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -576,3 +582,29 @@ PASS, 59 proved, 1 open). No Python change: the numerical tower already matches 
    structure, so `.1` becomes `.aestronglyMeasurable`; one trailing `rfl` after a closing `rw`.
 3. CI build 2: PASS (59 proved, 1 open).
 
+## The zero expansion (seventeenth run, Lean)
+
+Done criteria: [ZERO_EXPANSION_PLAN.md](ZERO_EXPANSION_PLAN.md). `blowup_limit` is proved, with no named hypothesis,
+from GRH, simple zeros and Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\| < ∞ (χ primitive, χ ≠ 1), on standard axioms only. No theorem in
+the library uses `sorry` (`python -m riemann_lab lean`: PASS, 75 proved, 0 open).
+
+New files: `ZeroCount.lean` (Jensen zero count, factorization of the zeros on a disc, Borel–Carathéodory for the
+zero-free part, good heights), `RectResidue.lean` (rectangle residue theorem, vendored from mathlib4#47038),
+`GammaBounds.lean` (σ ↦ \|Γ(σ + iT)\|/Γ(σ) is nondecreasing, termwise in Euler's product; \|Γ(1/2 + iT)\|² = π/cosh πT),
+`FunctionalBound.lean` (GRH for χ⁻¹, \|1/L\| on Re w = 1/4, H integrable on Re s = 3/8), `ContourShift.lean` (residues,
+rectangles, limits, `zeroExpansion_of_GRH`), `BlowupLimit.lean`.
+
+Sign correction: the old statement of `ZeroExpansion` had c_ρ = −Γ((1−ρ)/2)/(2L′(ρ)). The residue of
+x^{−s}Γ(s)/L(1 − 2s) at (1 − ρ)/2 is −Γ((1−ρ)/2)/(2L′(ρ)) x^{−(1−ρ)/2}, and moving the line to the right subtracts
+residues, so c_ρ = +Γ((1−ρ)/2)/(2L′(ρ)). The numerics (`hlr.py`, `combined.py`) always used the + sign. B_χ only
+depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
+
+### Convergence log (zero expansion run)
+
+1. Good heights need \|1/L\| ≤ exp(O(log\|T\| log log\|T\|)), more than any polynomial, so the polynomial Γ bounds of
+   `GRHToNorm.lean` were not enough: `GammaBounds.lean` adds the exponential decay e^{−π\|T\|/2}.
+2. The remainder line Re s = 3/8 lies left of the critical line for w = 1 − 2s, so it goes through the functional
+   equation (`completedLFunction_one_sub`); the root number is shown nonzero from GRH itself, no Gauss sums.
+3. CI rounds: GammaBounds 3 builds (factorial notation, a `0 * I` cast, rewrite order), FunctionalBound 4 builds,
+   ContourShift 5 builds (heartbeats in `tendsto_residue`, `k : ℕ` binders, `ring` normalizing under an integral
+   binder fixed by `generalize`).
