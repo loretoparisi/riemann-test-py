@@ -11,6 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 -/
 
 open Complex Filter Topology Finset
+open scoped Nat
 
 noncomputable section
 
@@ -100,7 +101,7 @@ theorem norm_Gamma_half_sq (T : ℝ) :
   have hconj : 1 - s = (starRingEnd ℂ) s := by
     apply Complex.ext <;> simp [hs] <;> norm_num
   have hrefl := Gamma_mul_Gamma_one_sub s
-  rw [hconj, Gamma_conj, mul_conj, ← Complex.ofReal_pow, Complex.normSq_eq_norm_sq] at hrefl
+  rw [hconj, Gamma_conj, mul_conj, Complex.normSq_eq_norm_sq] at hrefl
   have hsin : Complex.sin (Real.pi * s) = Real.cosh (Real.pi * T) := by
     rw [hs, mul_add, show (Real.pi : ℂ) * (1 / 2) = Real.pi / 2 by ring, add_comm,
       Complex.sin_add_pi_div_two, show (Real.pi : ℂ) * (T * I) = ((Real.pi * T : ℝ) : ℂ) * I by
@@ -119,8 +120,8 @@ theorem norm_Gamma_le_exp {σ : ℝ} (T : ℝ) (h0 : 0 < σ) (h1 : σ ≤ 1 / 2)
   rw [hhalf, show ((1 / 2 : ℝ) : ℂ) = 1 / 2 by push_cast; ring] at hmono
   have hsq := norm_Gamma_half_sq T
   have hcosh : Real.exp (Real.pi * |T|) / 2 ≤ Real.cosh (Real.pi * T) := by
-    rw [Real.cosh_eq, ← Real.cosh_abs, Real.cosh_eq] at *
-    rw [show |Real.pi * T| = Real.pi * |T| by rw [abs_mul, abs_of_pos Real.pi_pos]]
+    rw [← Real.cosh_abs, show |Real.pi * T| = Real.pi * |T| by rw [abs_mul, abs_of_pos Real.pi_pos],
+      Real.cosh_eq]
     have := Real.exp_pos (-(Real.pi * |T|))
     linarith
   have hpi := Real.pi_pos
@@ -130,10 +131,9 @@ theorem norm_Gamma_le_exp {σ : ℝ} (T : ℝ) (h0 : 0 < σ) (h1 : σ ≤ 1 / 2)
       Real.sqrt 2 * Real.sqrt Real.pi * Real.exp (-(Real.pi * |T|) / 2) := by
     have hrhs : (Real.sqrt 2 * Real.sqrt Real.pi * Real.exp (-(Real.pi * |T|) / 2)) ^ 2 =
         2 * Real.pi / Real.exp (Real.pi * |T|) := by
-      rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num), Real.sq_sqrt hpi.le, ← Real.exp_nat_mul,
-        Real.exp_neg]
-      field_simp
-      ring_nf
+      rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num), Real.sq_sqrt hpi.le, sq, ← Real.exp_add,
+        show -(Real.pi * |T|) / 2 + -(Real.pi * |T|) / 2 = -(Real.pi * |T|) by ring, Real.exp_neg,
+        div_eq_mul_inv]
     refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp ?_
     rw [hsq, hrhs, div_le_div_iff₀ (Real.cosh_pos _) (Real.exp_pos _)]
     nlinarith
@@ -145,7 +145,6 @@ theorem norm_Gamma_le_exp {σ : ℝ} (T : ℝ) (h0 : 0 < σ) (h1 : σ ≤ 1 / 2)
     _ ≤ Real.sqrt 2 * Real.sqrt Real.pi * Real.exp (-(Real.pi * |T|) / 2) * Real.Gamma σ /
           Real.sqrt Real.pi := by
         gcongr
-        exact (Real.Gamma_pos_of_pos h0).le
     _ = Real.Gamma σ * Real.sqrt 2 * Real.exp (-(Real.pi * |T|) / 2) := by
         field_simp
 

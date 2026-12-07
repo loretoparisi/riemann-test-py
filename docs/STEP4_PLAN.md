@@ -11,7 +11,7 @@ It does not prove that expansion.
 
 There is a function r such that both of these hold:
 
-1. For every x > 1, M_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/2} + r(x), where c_ρ = −Γ((1−ρ)/2) / (2 L′(ρ, χ)) and ρ runs over the
+1. For every x > 1, M_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/2} + r(x), where c_ρ = Γ((1−ρ)/2) / (2 L′(ρ, χ)) and ρ runs over the
    nontrivial zeros.
 2. ∫₁^∞ |r(x)|² x^{−1/2} dx < ∞.
 

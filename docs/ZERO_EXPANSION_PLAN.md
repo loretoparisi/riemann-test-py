@@ -25,7 +25,14 @@ Write `w = 1 - 2s`. On `-1 < Re s < 0`, `mellin_Mt` gives `M̃_χ` as the invers
 
 - `s = 0` (pole of `Γ`): residue `1/L(1, χ)`, which turns `M̃_χ` into `M_χ`;
 - `s = (1-ρ)/2` for each nontrivial zero `ρ` (under GRH all on `Re s = 1/4`): residue
-  `resCoef χ ρ · x^{-(1-ρ)/2}`, with `resCoef = -Γ((1-ρ)/2)/(2L'(ρ))` (simple zeros).
+  `-resCoef χ ρ · x^{-(1-ρ)/2}` of `x^{-s}Γ(s)/L(1-2s)`, with `resCoef = Γ((1-ρ)/2)/(2L'(ρ))`
+  (simple zeros). Shifting the line to the right subtracts residues, so the zero term of `M_χ`
+  is `+resCoef χ ρ · x^{-(1-ρ)/2}`.
+
+**Sign of `c_ρ`.** Earlier versions of `ZeroExpansion` used `c_ρ = -Γ((1-ρ)/2)/(2L'(ρ))`. That sign
+is wrong (the expansion with it is false); the numerics in `hlr.py` and `combined.py` always used
+`+Γ((1-ρ)/2)/(2L'(ρ))`. The blow-up constant `B_χ = (1/2)Σ|c_ρ|²` does not depend on the sign, so
+`blowup_limit_of_expansion` and its proof are unchanged.
 
 No trivial zero is crossed: the trivial zeros of `L(w, χ)` are at `w ∈ {0, -1, -2, …}`, i.e.
 `Re s ≥ 1/2 > 3/8`. So the functional equation is needed only for the remainder line, not for

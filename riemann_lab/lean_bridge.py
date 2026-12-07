@@ -115,7 +115,7 @@ OPEN = {
                                "given GRH, simple zeros, absolute convergence",
 }
 NAMED_HYPOTHESES = {
-    "RiemannLab.ZeroExpansion": "M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = -Gamma((1-rho)/2)/(2 L'(rho)), "
+    "RiemannLab.ZeroExpansion": "M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = Gamma((1-rho)/2)/(2 L'(rho)), "
                                 "int_1^oo |r|^2 x^(-1/2) < oo; assumed in blowup_limit_of_expansion, not proved",
     "RiemannLab.MellinPlancherel": "Mellin-Plancherel on Re s = c; now proved (mellin_plancherel) and "
                                    "discharged for M~_chi in combined_norm_identity_unconditional",

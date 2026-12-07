@@ -121,7 +121,7 @@ Done criteria are in [STEP5_PLAN.md](STEP5_PLAN.md). Everything is in `MuSum.lea
 Done criteria are in [STEP4_PLAN.md](STEP4_PLAN.md). Everything is in `Blowup.lean`.
 
 1. The named hypothesis `ZeroExpansion χ`: M_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/2} + r(x) for x > 1, with
-   c_ρ = −Γ((1−ρ)/2)/(2L′(ρ, χ)) and ∫₁^∞\|r\|² x^{−1/2} dx < ∞. It is assumed, not proved.
+   c_ρ = Γ((1−ρ)/2)/(2L′(ρ, χ)) and ∫₁^∞\|r\|² x^{−1/2} dx < ∞. It is assumed, not proved.
 2. Mean-value lemma: \|P\|² x^{1−2α} becomes a double series by `tsum_mul_tsum_of_summable_norm`, it is integrated term by
    term with `integral_tsum_of_summable_integral_norm` and ∫₁^∞ x^a = −1/(a + 1), and dominated convergence for the
    double series keeps the diagonal. The index set of zeros need not be countable in Lean, so the lemma goes through
