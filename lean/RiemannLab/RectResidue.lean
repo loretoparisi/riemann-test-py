@@ -65,6 +65,8 @@ residue theorem, rectangle, contour integral, Cauchy–Goursat
 
 noncomputable section
 
+set_option maxHeartbeats 1000000
+
 open Set Filter Topology MeasureTheory intervalIntegral Asymptotics
 open scoped Interval Real
 
@@ -211,11 +213,11 @@ private lemma bdry_eq_zero_of_hasDerivAt {f F : ℂ → E} {z w : ℂ}
   abel
 
 private lemma log_sub_log_neg_of_im_pos {u : ℂ} (hu : 0 < u.im) : log u - log (-u) = π * I := by
-  apply ext <;> simp [log_re, log_im, arg_neg_eq_arg_sub_pi_of_im_pos hu]
+  apply Complex.ext <;> simp [log_re, log_im, arg_neg_eq_arg_sub_pi_of_im_pos hu]
 
 private lemma log_sub_log_neg_of_im_neg {u : ℂ} (hu : u.im < 0) :
     log u - log (-u) = -(π * I) := by
-  apply ext <;> simp [log_re, log_im, arg_neg_eq_arg_add_pi_of_im_neg hu]
+  apply Complex.ext <;> simp [log_re, log_im, arg_neg_eq_arg_add_pi_of_im_neg hu]
 
 private lemma ne_of_mem_rbd {z w p s : ℂ} (hp : p ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im)
     (hs : s ∈ rbd z w) : s ≠ p := by
