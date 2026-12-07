@@ -261,10 +261,12 @@ theorem norm_inv_LFunction_quarter (χ : DirichletCharacter ℂ N) (hprim : χ.I
     _ = A * C₀ / (E * a) * ((1 + |t|) ^ 2 * (|t| + 8) ^ K₀) := by
         field_simp
     _ ≤ A * C₀ / (E * a) * (|t| + 8) ^ (K₀ + 2) := by
-        gcongr
-        rw [Real.rpow_add hQ, Real.rpow_two, mul_comm]
-        gcongr
-        linarith
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        rw [Real.rpow_add hQ, Real.rpow_two]
+        have h2 : (1 + |t|) ^ 2 ≤ (|t| + 8) ^ 2 := by
+          apply pow_le_pow_left₀ (by positivity); linarith
+        calc (1 + |t|) ^ 2 * (|t| + 8) ^ K₀ ≤ (|t| + 8) ^ 2 * (|t| + 8) ^ K₀ := by gcongr
+          _ = (|t| + 8) ^ K₀ * (|t| + 8) ^ 2 := by ring
 
 /-! ### `H` on `Re s = 3/8` -/
 
@@ -291,7 +293,7 @@ lemma poly_exp_le (m : ℕ) {r : ℝ} (hr : 0 ≤ r) :
   rw [div_le_iff₀ hf] at h
   have h2 : Real.exp (1 + r) * Real.exp (-(Real.pi * r) / 2) ≤ Real.exp 1 := by
     rw [← Real.exp_add]
-    exact Real.exp_le_exp.mpr (by nlinarith [Real.pi_gt_three])
+    exact Real.exp_le_exp.mpr (by nlinarith [Real.two_le_pi])
   calc (1 + r) ^ m * Real.exp (-(Real.pi * r) / 2)
       ≤ Real.exp (1 + r) * m ! * Real.exp (-(Real.pi * r) / 2) := by gcongr
     _ = m ! * (Real.exp (1 + r) * Real.exp (-(Real.pi * r) / 2)) := by ring
@@ -306,13 +308,13 @@ theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
   set m : ℕ := ⌈K⌉₊ + 3 with hm
   set B : ℝ := 8 / 3 * A * (C * 24 ^ K + P0) * (m ! * Real.exp 1) with hB
   have hs0 : ∀ y : ℝ, ((3 / 8 : ℝ) : ℂ) + y * I ≠ 0 := fun y h => by
-    have := congrArg re h; simp at this; norm_num at this
+    have := congrArg re h; simp at this <;> norm_num at this
   have hLne : ∀ y : ℝ, LFunction χ (1 - 2 * (((3 / 8 : ℝ) : ℂ) + y * I)) ≠ 0 := fun y h => by
-    have := hGRH _ (by simp; norm_num) (by simp; norm_num) h
-    simp at this; norm_num at this
+    have := hGRH _ (by simp <;> norm_num) (by simp <;> norm_num) h
+    simp at this <;> norm_num at this
   have hcont : Continuous fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
     refine continuous_iff_continuousAt.mpr fun y => ?_
-    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp; norm_num)).continuousAt).comp
+    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp <;> norm_num)).continuousAt).comp
       (f := fun y : ℝ => ((3 / 8 : ℝ) : ℂ) + y * I) ?_
     fun_prop
   refine (integrable_inv_one_add_sq.const_mul B).mono' hcont.aestronglyMeasurable
@@ -327,8 +329,10 @@ theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
     rw [e, abs_mul, abs_two] at h
     simpa [phi] using h
   have hsn : 3 / 8 ≤ ‖s‖ := by
-    have := Complex.abs_re_le_norm s
-    rw [hs] at this; simp at this; rw [hs]; norm_num at this ⊢; linarith
+    have h := Complex.abs_re_le_norm s
+    have hre : s.re = 3 / 8 := by rw [hs]; simp
+    rw [hre, abs_of_pos (by norm_num)] at h
+    exact h
   have hG : ‖Gamma (s + 1)‖ ≤ A * (1 + |y|) * Real.exp (-(Real.pi * |y|) / 2) := by
     have e : s + 1 = ((11 / 8 : ℝ) : ℂ) + y * I := by rw [hs]; push_cast; ring
     rw [e]; exact hΓ y
