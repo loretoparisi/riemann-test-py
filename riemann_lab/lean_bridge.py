@@ -109,14 +109,36 @@ PROVED = {
     "RiemannLab.grh_of_tower_bounded": "bounded tower sums for every alpha in (3/4, 1) => GRH(chi)",
     "RiemannLab.grh_iff_tower": "GRH(chi) <=> sum_{m<n} |c_m(alpha)|^2 <= C(alpha) for all alpha in (3/4, 1), all n",
     "RiemannLab.tower_hasSum_counterterm": "GRH(chi) => sum_m |c_m(alpha)|^2 = C(alpha) (Parseval)",
-}
-OPEN = {
+    "RiemannLab.sum_divisor_LFunction_le": "zeros of L(., chi) in a disc of radius <= 77/20 around 4 + i tau, with "
+                                           "multiplicity: at most log(10 N (|tau| + 8) Z)/log(78/77) (Jensen)",
+    "RiemannLab.norm_inv_le_of_zeroFree": "|1/g| on a smaller disc from Re log g <= M (Borel-Caratheodory)",
+    "RiemannLab.exists_good_height": "in every [tau0 - 1/2, tau0 + 1/2] a height tau with L(sigma + i tau) != 0 and "
+                                     "|1/L| <= exp(O(log^2 |tau0|)) for 1/4 <= sigma <= 3",
+    "RiemannLab.RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto":
+        "rectangle residue theorem, finitely many simple poles inside (vendored from mathlib4#47038)",
+    "RiemannLab.norm_Gamma_mul_le": "|Gamma(s1 + iT)| Gamma(s2) <= |Gamma(s2 + iT)| Gamma(s1), 0 < s1 <= s2 "
+                                    "(Euler product, termwise)",
+    "RiemannLab.norm_Gamma_half_sq": "|Gamma(1/2 + iT)|^2 = pi / cosh(pi T)",
+    "RiemannLab.norm_Gamma_le_exp": "|Gamma(sigma + iT)| <= sqrt 2 Gamma(sigma) e^(-pi |T|/2), 0 < sigma <= 1/2",
+    "RiemannLab.norm_Gamma_ge": "Gamma(sigma) e^(-pi |T|/2) <= |Gamma(sigma + iT)|, sigma >= 1/2",
+    "RiemannLab.norm_Gamma_le_poly": "|Gamma(sigma + iT)| <= 3 Gamma(sigma) (1 + |T|) e^(-pi |T|/2), 0 < sigma <= 3/2",
+    "RiemannLab.GRH_inv": "GRH(chi) => GRH(chi^-1), chi primitive (functional equation)",
+    "RiemannLab.norm_inv_LFunction_quarter": "GRH(chi) => |1/L(1/4 - it, chi)| <= C (|t| + 8)^K, chi primitive "
+                                             "(functional equation + Gamma bounds)",
+    "RiemannLab.integrable_H_line": "GRH(chi) => y -> H(3/8 + iy) is integrable, chi primitive",
+    "RiemannLab.tendsto_residue": "(s - p) x^(-s) H(s) -> -c_rho x^(-p) at p = (1-rho)/2, rho a simple zero",
+    "RiemannLab.fM_eq_zeroSum": "M~_chi(x) - g(x)/L(1) = (1/2pi) int x^(-(3/8+iy)) H(3/8+iy) dy + sum_rho c_rho "
+                                "x^(-(1-rho)/2), x > 1 (contour shift past all zeros along good heights)",
+    "RiemannLab.zeroExpansion_of_GRH": "GRH(chi), simple zeros, sum |c_rho| < oo => ZeroExpansion chi, chi primitive",
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
-                               "given GRH, simple zeros, absolute convergence",
+                               "given GRH, simple zeros, absolute convergence, chi primitive",
 }
+# no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
+OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
     "RiemannLab.ZeroExpansion": "M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = Gamma((1-rho)/2)/(2 L'(rho)), "
-                                "int_1^oo |r|^2 x^(-1/2) < oo; assumed in blowup_limit_of_expansion, not proved",
+                                "int_1^oo |r|^2 x^(-1/2) < oo; now proved (zeroExpansion_of_GRH) under GRH, simple zeros, "
+                                "sum |c_rho| < oo, chi primitive",
     "RiemannLab.MellinPlancherel": "Mellin-Plancherel on Re s = c; now proved (mellin_plancherel) and "
                                    "discharged for M~_chi in combined_norm_identity_unconditional",
 }

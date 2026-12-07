@@ -83,7 +83,7 @@ theorem tendsto_residue (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : �
   have hev : ∀ᶠ s in 𝓝[≠] p, s ≠ 0 :=
     nhdsWithin_le_nhds (isOpen_ne.mem_nhds hp0)
   filter_upwards [hev] with s hs0
-  rw [Pi.inv_apply, hsl s, Fx, H_eq_of_ne χ hs0]
+  rw [hsl s, Fx, H_eq_of_ne χ hs0]
   ring
 
 /-! ### Finitely many zeros in a band -/
