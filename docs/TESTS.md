@@ -586,7 +586,7 @@ PASS, 59 proved, 1 open). No Python change: the numerical tower already matches 
 
 Done criteria: [ZERO_EXPANSION_PLAN.md](ZERO_EXPANSION_PLAN.md). `blowup_limit` is proved, with no named hypothesis,
 from GRH, simple zeros and Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\| < ∞ (χ primitive, χ ≠ 1), on standard axioms only. No theorem in
-the library uses `sorry` (`python -m riemann_lab lean`: PASS, 75 proved, 0 open).
+the library uses `sorry` (`python -m riemann_lab lean`: PASS, 77 proved, 0 open).
 
 New files: `ZeroCount.lean` (Jensen zero count, factorization of the zeros on a disc, Borel–Carathéodory for the
 zero-free part, good heights), `RectResidue.lean` (rectangle residue theorem, vendored from mathlib4#47038),
