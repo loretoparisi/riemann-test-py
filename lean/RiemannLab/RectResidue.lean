@@ -533,8 +533,6 @@ theorem integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart {f : ℂ �
       rw [hm, Finset.sum_range_succ', add_comm]
       simp only [hQ, hm, Nat.add_sub_cancel]
       congr 1
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [show (-(((j + 1 : ℕ) : ℤ) + 1)) = -((j : ℤ) + 2) by push_cast; ring]
     have hPs : P s = Q p s + R s := by
       simp only [hP, hR]
       rw [← Finset.add_sum_erase S _ hp]
