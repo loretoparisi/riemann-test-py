@@ -367,7 +367,7 @@ theorem zeroExpansionMult_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsP
         zeroCoef χ ρ j * (Real.log x : ℂ) ^ j) * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2))) (Ioi 1) x
       refine ContinuousAt.continuousWithinAt ?_
       refine ContinuousAt.mul ?_ ?_
-      · refine tendsto_finset_sum _ fun j _ => continuousAt_const.mul ?_
+      · refine tendsto_finsetSum _ fun j _ => continuousAt_const.mul ?_
         exact ((continuous_ofReal.continuousAt.comp
           (Real.continuousAt_log hx0.ne')).pow j)
       · exact (continuousAt_cpow_const (ofReal_mem_slitPlane.mpr hx0)).comp
