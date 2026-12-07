@@ -789,7 +789,9 @@ theorem integral_x2_fM_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
       calc x ^ (3 - 2 * α) * (S * x ^ (-1 / 4 : ℝ)) ^ 2 = S ^ 2 * x ^ (5 / 2 - 2 * α) := by
             rw [← this]; ring
         _ ≤ S ^ 2 * L ^ (5 / 2 - 2 * α) := by
-            gcongr; linarith
+            gcongr
+            · linarith
+            · exact hx.2
     have t2 : x ^ (3 - 2 * α) * ‖r x‖ ^ 2 ≤ L ^ (7 / 2 - 2 * α) * (‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) := by
       have : x ^ (3 - 2 * α) = x ^ (7 / 2 - 2 * α) * x ^ (-(1 / 2) : ℝ) := by
         rw [← Real.rpow_add hx0]; ring_nf
@@ -860,5 +862,283 @@ theorem integral_x2_fM_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
       ≤ 3 * (S ^ 2 * L ^ (7 / 2 - 2 * α) + L ^ (7 / 2 - 2 * α) * R +
         E * C ^ 2 * L ^ (7 / 2 - 2 * α)) := by linarith
     _ = _ := by ring
+
+/-! ### The Laguerre operator on the truncated `f_χ` -/
+
+lemma norm_opT_hcut_le (χ : DirichletCharacter ℂ N) {c : ℝ} (hc0 : 0 ≤ c)
+    (hc : ∀ t, |st1 t| ≤ c ∧ |st2 t| ≤ c) {α ν x : ℝ} (hα : 3 / 4 ≤ α) (hα1 : α ≤ 1)
+    (hν : 1 ≤ ν) (hx0 : 0 < x) (hxL : x ≤ 5 * ν) :
+    ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ≤
+      x * ‖fM2 χ x‖ + (5 * c + 1) * ‖fM1 χ x‖ + (5 * c + 1) * ‖fM χ x‖ + x * ‖fM χ x‖ := by
+  have hν0 : 0 < ν := by linarith
+  set a0 := ‖fM χ x‖
+  set a1 := ‖fM1 χ x‖
+  set a2 := ‖fM2 χ x‖
+  set u0 := |cut ν x|
+  set u1 := |cut1 ν x|
+  set u2 := |cut2 ν x|
+  have ha0 : 0 ≤ a0 := norm_nonneg _
+  have ha1 : 0 ≤ a1 := norm_nonneg _
+  have ha2 : 0 ≤ a2 := norm_nonneg _
+  have hu0 : u0 ≤ 1 := by
+    show |cut ν x| ≤ 1
+    rw [cut, abs_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
+  have hu00 : 0 ≤ u0 := abs_nonneg _
+  have hu10 : 0 ≤ u1 := abs_nonneg _
+  have hu20 : 0 ≤ u2 := abs_nonneg _
+  have hu1 : u1 = |st1 (2 - x / (2 * ν))| / (2 * ν) := by
+    simp only [u1, cut1, abs_neg, abs_div, abs_of_pos (by positivity : (0:ℝ) < 2 * ν)]
+  have hu2 : u2 = |st2 (2 - x / (2 * ν))| / (2 * ν) ^ 2 := by
+    simp only [u2, cut2, abs_div, abs_of_pos (by positivity : (0:ℝ) < (2 * ν) ^ 2)]
+  have hxu1 : x * u1 ≤ 5 * c / 2 := by
+    rw [hu1, mul_div_assoc']
+    rw [div_le_iff₀ (by positivity)]
+    have := (hc (2 - x / (2 * ν))).1
+    nlinarith [abs_nonneg (st1 (2 - x / (2 * ν)))]
+  have hu1c : u1 ≤ c / 2 := by
+    rw [hu1, div_le_iff₀ (by positivity)]
+    have := (hc (2 - x / (2 * ν))).1
+    nlinarith [abs_nonneg (st1 (2 - x / (2 * ν)))]
+  have hxu2 : x * u2 ≤ 5 * c / 4 := by
+    rw [hu2, mul_div_assoc', div_le_iff₀ (by positivity)]
+    have := (hc (2 - x / (2 * ν))).2
+    have h5 : x * |st2 (2 - x / (2 * ν))| ≤ 5 * ν * c :=
+      mul_le_mul hxL this (abs_nonneg _) (by positivity)
+    nlinarith [mul_le_mul_of_nonneg_left hν (by positivity : (0:ℝ) ≤ 5 * c * ν)]
+  have hnx : ‖(x : ℂ)‖ = x := by rw [Complex.norm_real, Real.norm_of_nonneg hx0.le]
+  have hcn : ∀ y : ℝ, ‖(y : ℂ)‖ = |y| := fun y => by rw [Complex.norm_real, Real.norm_eq_abs]
+  have hh : ‖hcut χ ν x‖ ≤ a0 * u0 := by rw [hcut, norm_mul, hcn]
+  have hh1 : ‖hcut1 χ ν x‖ ≤ a1 * u0 + a0 * u1 := by
+    rw [hcut1]; refine (norm_add_le _ _).trans ?_; rw [norm_mul, norm_mul, hcn, hcn]
+  have hh2 : ‖hcut2 χ ν x‖ ≤ a2 * u0 + 2 * (a1 * u1) + a0 * u2 := by
+    rw [hcut2]
+    refine (norm_add_le _ _).trans ?_
+    refine add_le_add ((norm_add_le _ _).trans ?_) ?_
+    · rw [norm_mul, norm_mul, norm_mul, hcn, hcn]; norm_num; exact le_rfl
+    · rw [norm_mul, hcn]
+  have hα2 : ‖(2 - 2 * (α : ℂ))‖ = 2 - 2 * α := by
+    rw [show (2 - 2 * (α : ℂ)) = ((2 - 2 * α : ℝ) : ℂ) by push_cast; ring, hcn,
+      abs_of_nonneg (by linarith)]
+  have hstep : ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ≤
+      x * ‖hcut2 χ ν x‖ + (2 - 2 * α) * ‖hcut1 χ ν x‖ + x * ‖hcut χ ν x‖ := by
+    rw [opT]
+    refine (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add ?_ ?_)) ?_)
+    · rw [norm_neg, norm_mul, hnx]
+    · rw [norm_mul, hα2]
+    · rw [norm_mul, hnx]
+  refine hstep.trans ?_
+  have e1 : x * ‖hcut2 χ ν x‖ ≤ x * a2 + 5 * c * a1 + 5 * c / 4 * a0 := by
+    have := mul_le_mul_of_nonneg_left hh2 hx0.le
+    nlinarith [mul_le_mul_of_nonneg_left hu0 (mul_nonneg hx0.le ha2),
+      mul_le_mul_of_nonneg_left hxu1 ha1, mul_le_mul_of_nonneg_left hxu2 ha0]
+  have e2 : (2 - 2 * α) * ‖hcut1 χ ν x‖ ≤ a1 / 2 + c / 4 * a0 := by
+    have h22 : 0 ≤ 2 - 2 * α := by linarith
+    have := mul_le_mul_of_nonneg_left hh1 h22
+    have q1 : a1 * u0 + a0 * u1 ≤ a1 + a0 * (c / 2) := by
+      nlinarith [mul_le_mul_of_nonneg_left hu0 ha1, mul_le_mul_of_nonneg_left hu1c ha0]
+    have q2 : (2 - 2 * α) * (a1 + a0 * (c / 2)) ≤ (1 / 2) * (a1 + a0 * (c / 2)) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    nlinarith [mul_le_mul_of_nonneg_left q1 h22]
+  have e3 : x * ‖hcut χ ν x‖ ≤ x * a0 := by
+    have := mul_le_mul_of_nonneg_left hh hx0.le
+    nlinarith [mul_le_mul_of_nonneg_left hu0 (mul_nonneg hx0.le ha0)]
+  nlinarith
+
+lemma integral_Ioc_rpow_neg_three_quarters :
+    ∫ x in Ioc (0:ℝ) 1, x ^ (-(3 / 4) : ℝ) = 4 := by
+  rw [← intervalIntegral.integral_of_le zero_le_one, integral_rpow (Or.inl (by norm_num))]
+  rw [Real.one_rpow, Real.zero_rpow (by norm_num)]
+  norm_num
+
+/-- **The Chebyshev numerator.** `‖x^{(1-2α)/2} T(f_χ ψ_ν)‖² ≤ K₀ + K₁ (5ν)^{7/2-2α}`, uniformly
+for `α ∈ (3/4, 7/8]` and `ν ≥ 1`. -/
+theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    ∃ K0 K1 : ℝ, 0 ≤ K0 ∧ 0 ≤ K1 ∧ ∀ α : ℝ, 3 / 4 < α → α ≤ 7 / 8 → ∀ ν : ℝ, 1 ≤ ν →
+      ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2
+        ≤ K0 + K1 * (5 * ν) ^ (7 / 2 - 2 * α) := by
+  obtain ⟨c, hc0, hc⟩ := st_deriv_bound
+  obtain ⟨A, hA0, hA⟩ := fM_deriv_decay χ
+  obtain ⟨K, hK0, hK⟩ := integral_x2_fM_le χ hprim hχ hGRH hsimple habs
+  obtain ⟨M0, hM0⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
+    (continuous_fM χ).norm.continuousOn
+  obtain ⟨M1, hM1⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
+    (continuous_fM1 χ).norm.continuousOn
+  obtain ⟨M2, hM2⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
+    (continuous_fM2 χ).norm.continuousOn
+  set k := 5 * c + 1 with hk
+  have hk0 : 0 ≤ k := by positivity
+  set B := M2 + k * M1 + k * M0 + M0 with hB
+  refine ⟨4 * B ^ 2, 4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * K, by positivity, by positivity,
+    fun α hα hα78 ν hν => ?_⟩
+  have hν0 : 0 < ν := by linarith
+  have hα1 : α < 1 := by linarith
+  set L := 5 * ν with hL
+  have hL1 : 1 ≤ L := by linarith
+  have ht := testFun_hcut χ hν0
+  set F : ℝ → ℝ := fun x => x ^ (1 - 2 * α) * ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2
+    with hF
+  -- integrability of `F` on `(0, ∞)`
+  have hFi : IntegrableOn F (Ioi 0) := by
+    have hmem := memLp_weight_mul hα1 (continuous_opT α ht) (opT_out α ht)
+    have := (memLp_two_iff_integrable_sq_norm hmem.aestronglyMeasurable).mp hmem
+    refine IntegrableOn.congr_fun this (fun x hx => ?_) measurableSet_Ioi
+    have hx0 : (0:ℝ) < x := hx
+    simp only [hF]
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hx0.le _), mul_pow,
+      sq (x ^ ((1 - 2 * α) / 2)), rpow_half_sq hx0]
+  have hF0 : ∀ x, 0 < x → 0 ≤ F x := fun x hx =>
+    mul_nonneg (Real.rpow_nonneg hx.le _) (by positivity)
+  have hpt := fun x (hx0 : 0 < x) (hxL : x ≤ L) =>
+    norm_opT_hcut_le χ hc0 hc (α := α) (ν := ν) (x := x) (by linarith) hα1.le hν hx0 hxL
+  -- split `(0, ∞) = (0, 1] ∪ (1, L] ∪ (L, ∞)`
+  have hsplit1 : Set.Ioi (0:ℝ) = Set.Ioc 0 1 ∪ Set.Ioi 1 := (Set.Ioc_union_Ioi_eq_Ioi zero_le_one).symm
+  have hsplit2 : Set.Ioi (1:ℝ) = Set.Ioc 1 L ∪ Set.Ioi L := (Set.Ioc_union_Ioi_eq_Ioi hL1).symm
+  have hFi1 : IntegrableOn F (Ioi 1) := hFi.mono_set (Ioi_subset_Ioi zero_le_one)
+  rw [hsplit1, setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
+    (hFi.mono_set Set.Ioc_subset_Ioi_self) hFi1, hsplit2,
+    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi
+    (hFi1.mono_set Set.Ioc_subset_Ioi_self) (hFi1.mono_set (Ioi_subset_Ioi hL1))]
+  -- beyond `L` the integrand vanishes
+  have hI3 : ∫ x in Ioi L, F x = 0 := by
+    refine setIntegral_eq_zero_of_forall_eq_zero fun x hx => ?_
+    simp only [hF, opT_out α ht x (le_of_lt hx), norm_zero]; ring
+  -- on `(0, 1]`
+  have hI1 : ∫ x in Ioc 0 1, F x ≤ 4 * B ^ 2 := by
+    have hint : IntegrableOn (fun x : ℝ => B ^ 2 * x ^ (-(3 / 4) : ℝ)) (Ioc 0 1) :=
+      (intervalIntegral.intervalIntegrable_rpow' (r := -(3 / 4)) (a := 0) (b := 1)
+        (by norm_num)).1.const_mul _
+    calc ∫ x in Ioc 0 1, F x ≤ ∫ x in Ioc 0 1, B ^ 2 * x ^ (-(3 / 4) : ℝ) := by
+          refine integral_mono_of_nonneg ((ae_restrict_iff' measurableSet_Ioc).mpr
+            (Eventually.of_forall fun x hx => hF0 x hx.1)) hint
+            ((ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun x hx => ?_))
+          have hx0 : 0 < x := hx.1
+          have hx1 : x ≤ 1 := hx.2
+          have hxI : x ∈ Icc (0:ℝ) 1 := ⟨hx0.le, hx1⟩
+          have b0 := hM0 x hxI; have b1 := hM1 x hxI; have b2 := hM2 x hxI
+          rw [Real.norm_of_nonneg (norm_nonneg _)] at b0 b1 b2
+          have hn := hpt x hx0 (by linarith)
+          have hnB : ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ≤ B := by
+            refine hn.trans ?_
+            have := mul_le_mul hx1 b2 (norm_nonneg _) zero_le_one
+            have := mul_le_mul hx1 b0 (norm_nonneg _) zero_le_one
+            nlinarith [mul_le_mul_of_nonneg_left b1 hk0, mul_le_mul_of_nonneg_left b0 hk0]
+          have hw : x ^ (1 - 2 * α) ≤ x ^ (-(3 / 4) : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_ge hx0 hx1 (by linarith)
+          have hsq : ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2 ≤ B ^ 2 :=
+            pow_le_pow_left₀ (norm_nonneg _) hnB 2
+          calc F x ≤ x ^ (-(3 / 4) : ℝ) * B ^ 2 :=
+                mul_le_mul hw hsq (by positivity) (Real.rpow_nonneg hx0.le _)
+            _ = _ := mul_comm _ _
+      _ = 4 * B ^ 2 := by rw [integral_const_mul, integral_Ioc_rpow_neg_three_quarters]; ring
+  -- on `(1, L]`
+  have hI2 : ∫ x in Ioc 1 L, F x ≤ (4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * K) *
+      L ^ (7 / 2 - 2 * α) := by
+    set G : ℝ → ℝ := fun x => 4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) *
+      (x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2) with hG
+    have hfin : volume (Ioc (1:ℝ) L) < ⊤ := measure_Ioc_lt_top
+    have hmi : IntegrableOn (fun x : ℝ => x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2) (Ioc 1 L) := by
+      refine (ContinuousOn.integrableOn_Icc ?_).mono_set Ioc_subset_Icc_self
+      refine ContinuousOn.mul ?_ ((continuous_fM χ).norm.pow 2).continuousOn
+      exact continuousOn_id.rpow_const fun x hx => Or.inl (ne_of_gt (lt_of_lt_of_le one_pos hx.1))
+    have hGi : IntegrableOn G (Ioc 1 L) := (integrableOn_const hfin.ne).add (hmi.const_mul _)
+    calc ∫ x in Ioc 1 L, F x ≤ ∫ x in Ioc 1 L, G x := by
+          refine integral_mono_of_nonneg ((ae_restrict_iff' measurableSet_Ioc).mpr
+            (Eventually.of_forall fun x hx => hF0 x (lt_trans one_pos hx.1))) hGi
+            ((ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun x hx => ?_))
+          have hx1 : 1 < x := hx.1
+          have hx0 : 0 < x := by linarith
+          have hn := hpt x hx0 hx.2
+          obtain ⟨d1, d2⟩ := hA x hx0
+          set a0 := ‖fM χ x‖
+          set a1 := ‖fM1 χ x‖
+          set a2 := ‖fM2 χ x‖
+          have ha0 : 0 ≤ a0 := norm_nonneg _
+          have ha1 : 0 ≤ a1 := norm_nonneg _
+          have ha2 : 0 ≤ a2 := norm_nonneg _
+          have hsq : ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2 ≤
+              4 * ((x * a2) ^ 2 + (k * a1) ^ 2 + (k * a0) ^ 2 + (x * a0) ^ 2) := by
+            have := pow_le_pow_left₀ (norm_nonneg _) hn 2
+            nlinarith [sq_nonneg (x * a2 - k * a1), sq_nonneg (x * a2 - k * a0),
+              sq_nonneg (x * a2 - x * a0), sq_nonneg (k * a1 - k * a0), sq_nonneg (k * a1 - x * a0),
+              sq_nonneg (k * a0 - x * a0)]
+          -- decay pieces
+          have hxa2 : (x * a2) ^ 2 ≤ A ^ 2 * x ^ (-1 : ℝ) := by
+            have h1 : x * a2 ≤ A * x ^ (-(1 / 2) : ℝ) := by
+              have := mul_le_mul_of_nonneg_left d2 hx0.le
+              calc x * a2 ≤ x * (A * x ^ (-(3 / 2) : ℝ)) := this
+                _ = A * (x ^ (1:ℝ) * x ^ (-(3 / 2) : ℝ)) := by rw [Real.rpow_one]; ring
+                _ = A * x ^ (-(1 / 2) : ℝ) := by rw [← Real.rpow_add hx0]; norm_num
+            have h0 : 0 ≤ x * a2 := by positivity
+            calc (x * a2) ^ 2 ≤ (A * x ^ (-(1 / 2) : ℝ)) ^ 2 := pow_le_pow_left₀ h0 h1 2
+              _ = A ^ 2 * (x ^ (-(1 / 2) : ℝ)) ^ 2 := by ring
+              _ = A ^ 2 * x ^ (-1 : ℝ) := by
+                  congr 1; rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; norm_num
+          have ha1s : a1 ^ 2 ≤ A ^ 2 * x ^ (-(7 / 4) : ℝ) := by
+            calc a1 ^ 2 ≤ (A * x ^ (-(7 / 8) : ℝ)) ^ 2 := pow_le_pow_left₀ ha1 d1 2
+              _ = A ^ 2 * (x ^ (-(7 / 8) : ℝ)) ^ 2 := by ring
+              _ = A ^ 2 * x ^ (-(7 / 4) : ℝ) := by
+                  congr 1; rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; norm_num
+          have hw : x ^ (1 - 2 * α) ≤ x ^ (-(1 / 2) : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le hx1.le (by linarith)
+          have hw0 : 0 ≤ x ^ (1 - 2 * α) := Real.rpow_nonneg hx0.le _
+          have e1 : x ^ (1 - 2 * α) * (x * a2) ^ 2 ≤ A ^ 2 := by
+            have : x ^ (-(1 / 2) : ℝ) * x ^ (-1 : ℝ) ≤ 1 := by
+              rw [← Real.rpow_add hx0]
+              exact Real.rpow_le_one_of_one_le_of_nonpos hx1.le (by norm_num)
+            calc x ^ (1 - 2 * α) * (x * a2) ^ 2 ≤ x ^ (-(1 / 2) : ℝ) * (A ^ 2 * x ^ (-1 : ℝ)) :=
+                  mul_le_mul hw hxa2 (by positivity) (Real.rpow_nonneg hx0.le _)
+              _ = A ^ 2 * (x ^ (-(1 / 2) : ℝ) * x ^ (-1 : ℝ)) := by ring
+              _ ≤ A ^ 2 * 1 := mul_le_mul_of_nonneg_left this (by positivity)
+              _ = A ^ 2 := mul_one _
+          have e2 : x ^ (1 - 2 * α) * (k * a1) ^ 2 ≤ k ^ 2 * A ^ 2 := by
+            have : x ^ (-(1 / 2) : ℝ) * x ^ (-(7 / 4) : ℝ) ≤ 1 := by
+              rw [← Real.rpow_add hx0]
+              exact Real.rpow_le_one_of_one_le_of_nonpos hx1.le (by norm_num)
+            calc x ^ (1 - 2 * α) * (k * a1) ^ 2 = k ^ 2 * (x ^ (1 - 2 * α) * a1 ^ 2) := by ring
+              _ ≤ k ^ 2 * (x ^ (-(1 / 2) : ℝ) * (A ^ 2 * x ^ (-(7 / 4) : ℝ))) :=
+                  mul_le_mul_of_nonneg_left (mul_le_mul hw ha1s (by positivity)
+                    (Real.rpow_nonneg hx0.le _)) (by positivity)
+              _ = k ^ 2 * A ^ 2 * (x ^ (-(1 / 2) : ℝ) * x ^ (-(7 / 4) : ℝ)) := by ring
+              _ ≤ k ^ 2 * A ^ 2 * 1 := mul_le_mul_of_nonneg_left this (by positivity)
+              _ = _ := mul_one _
+          have e3 : x ^ (1 - 2 * α) * ((k * a0) ^ 2 + (x * a0) ^ 2) ≤
+              (k ^ 2 + 1) * (x ^ (3 - 2 * α) * a0 ^ 2) := by
+            have hx2 : x ^ (3 - 2 * α) = x ^ (1 - 2 * α) * x ^ 2 := by
+              rw [← Real.rpow_natCast, ← Real.rpow_add hx0]; norm_num; ring_nf
+            rw [hx2]
+            have : 1 ≤ x ^ 2 := one_le_pow₀ hx1.le
+            have hp : 0 ≤ x ^ (1 - 2 * α) * k ^ 2 * a0 ^ 2 := by positivity
+            calc x ^ (1 - 2 * α) * ((k * a0) ^ 2 + (x * a0) ^ 2)
+                = x ^ (1 - 2 * α) * k ^ 2 * a0 ^ 2 * 1 + x ^ (1 - 2 * α) * x ^ 2 * a0 ^ 2 := by ring
+              _ ≤ x ^ (1 - 2 * α) * k ^ 2 * a0 ^ 2 * x ^ 2 + x ^ (1 - 2 * α) * x ^ 2 * a0 ^ 2 := by
+                  have h := mul_le_mul_of_nonneg_left this hp
+                  linarith
+              _ = _ := by ring
+          have : F x ≤ 4 * (x ^ (1 - 2 * α) * (x * a2) ^ 2 + x ^ (1 - 2 * α) * (k * a1) ^ 2 +
+              x ^ (1 - 2 * α) * ((k * a0) ^ 2 + (x * a0) ^ 2)) := by
+            calc F x ≤ x ^ (1 - 2 * α) *
+                  (4 * ((x * a2) ^ 2 + (k * a1) ^ 2 + (k * a0) ^ 2 + (x * a0) ^ 2)) :=
+                  mul_le_mul_of_nonneg_left hsq hw0
+              _ = _ := by ring
+          simp only [hG]
+          linarith
+      _ = 4 * A ^ 2 * (1 + k ^ 2) * (L - 1) + 4 * (k ^ 2 + 1) *
+            ∫ x in Ioc 1 L, x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2 := by
+          rw [integral_add (integrableOn_const hfin.ne) (hmi.const_mul _), setIntegral_const,
+            integral_const_mul, Real.volume_real_Ioc_of_le hL1, smul_eq_mul]
+          ring
+      _ ≤ 4 * A ^ 2 * (1 + k ^ 2) * L ^ (7 / 2 - 2 * α) +
+            4 * (k ^ 2 + 1) * (K * L ^ (7 / 2 - 2 * α)) := by
+          have hLL : L - 1 ≤ L ^ (7 / 2 - 2 * α) := by
+            calc L - 1 ≤ L ^ (1:ℝ) := by rw [Real.rpow_one]; linarith
+              _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
+          gcongr
+          exact hK α (by linarith) hα1.le L hL1
+      _ = _ := by ring
+  linarith
 
 end RiemannLab
