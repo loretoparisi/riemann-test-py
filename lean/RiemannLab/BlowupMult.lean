@@ -351,9 +351,14 @@ lemma tendsto_DtermL {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (h
         ContinuousAt.div (f := fun _ : ℝ => ((k ! : ℕ) : ℂ)) (g := fun α : ℝ => den α ^ (k + 1))
           continuousAt_const hpw hpw0
       have hcont := h1.mul h2
-      have := hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (3 / 4)))
-      simp only [sub_self, ofReal_zero, zero_pow hK1, zero_mul] at this
-      refine this.congr fun α => ?_
+      have h3 := hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (3 / 4)))
+      have hv : ((((3 / 4 : ℝ) - 3 / 4 : ℝ) : ℂ) ^ (2 * K - 1) *
+          (((k ! : ℕ) : ℂ) / den (3 / 4) ^ (k + 1))) = 0 := by
+        rw [sub_self, ofReal_zero, zero_pow hK1, zero_mul]
+      have h4 : Tendsto (fun α : ℝ => ((α - 3 / 4 : ℝ) : ℂ) ^ (2 * K - 1) *
+          (((k ! : ℕ) : ℂ) / den α ^ (k + 1))) (𝓝[>] (3 / 4)) (𝓝 0) :=
+        h3.mono_right (le_of_eq (congrArg nhds hv))
+      refine h4.congr fun α => ?_
       rw [DtermL, hden, ← hk]
 
 
@@ -755,7 +760,8 @@ theorem blowup_limit_mult {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (
   have hs : ∀ a, (s a).re = -1 / 4 := by
     intro a
     have h := hGRH (a.1 : ℂ) a.1.2.1 a.1.2.2.1 a.1.2.2.2
-    simp [hsdef, h] <;> norm_num
+    simp [hsdef, h]
+    norm_num
   have hinj : Function.Injective fun a => (s a, n a) := by
     intro a b h
     simp only [hsdef, hndef, Prod.mk.injEq] at h
@@ -805,9 +811,8 @@ theorem blowup_limit_mult {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (
       have hiff : K - 1 < mult χ ρ ↔ mult χ ρ = K := by
         have := hK _ ρ.2; omega
       by_cases hm : mult χ ρ = K
-      · rw [ite_cond_eq_true _ _ (eq_true (hiff.mpr hm)), ite_cond_eq_true _ _ (eq_true hm)]
-      · rw [ite_cond_eq_false _ _ (eq_false fun h => hm (hiff.mp h)),
-          ite_cond_eq_false _ _ (eq_false hm), norm_zero]
+      · simp only [eq_true (hiff.mpr hm), eq_true hm, ite_true]
+      · simp only [eq_false fun h => hm (hiff.mp h), eq_false hm, ite_false, norm_zero]
         norm_num
     · intro y hy
       have : (y : ℕ) ≠ K - 1 := fun h => hy (Fin.ext h)
