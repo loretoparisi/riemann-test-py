@@ -2,19 +2,19 @@ import RiemannLab.CombinedNorm
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
 /-!
-# The combined equation: the parts Lean does NOT check
+# The combined equation: definitions
 
-Everything in this file is a **statement only**. Each theorem below ends in `sorry`, so Lean
-checks that the statement is well-typed and nothing else. `#print axioms` reports `sorryAx` for
-each of them (see `Audit.lean`), and the Python bridge `python -m riemann_lab lean` fails if
-any of the theorems in `CombinedNorm.lean` ever starts to depend on `sorryAx`.
+This file holds the definitions shared by the whole library (`M`, `GRH`, `zeros`, `normSq`). It used
+to hold the statements Lean did not check, each ending in `sorry`; none is left.
 
-* `grh_iff_finite_norm`, the GRH-equivalent half of the combined equation (Hardy–Littlewood
-  1918 for `ζ`, Garg–Maji 2022 for `χ`), used to be stated here with `sorry`. It is now proved
-  in `GRHIff.lean`; only the equivalence is proved, GRH itself stays open.
-* `blowup_limit` is the conditional corollary `(α - 3/4) ‖F_χ‖² → B_χ`, stated with all of
-  its hypotheses (GRH, simple zeros, absolute convergence of the zero expansion) as explicit
-  arguments. It is checked numerically in `riemann_lab.combined_checks.critical_blowup`.
+* `grh_iff_finite_norm`, the GRH-equivalent half of the combined equation (Hardy–Littlewood 1918 for
+  `ζ`, Garg–Maji 2022 for `χ`), is proved in `GRHIff.lean`. Only the equivalence is proved, GRH
+  itself stays open.
+* `blowup_limit`, the conditional corollary `(α - 3/4) ‖F_χ‖² → B_χ` under GRH, simple zeros and
+  absolute convergence of the zero expansion, is proved in `BlowupLimit.lean`.
+
+`Audit.lean` prints `#print axioms` for every theorem; `python -m riemann_lab lean` fails if any of
+them depends on `sorryAx`.
 -/
 
 open Complex MeasureTheory Set Filter Topology
@@ -48,20 +48,5 @@ def zeros (χ : DirichletCharacter ℂ N) : Set ℂ :=
 /-- The weighted norm on the GRH-sensitive range: `∫₀^∞ |M_χ(x)|² x^{1-2α} dx`. -/
 def normSq (χ : DirichletCharacter ℂ N) (α : ℝ) : ℝ :=
   ∫ x in Ioi (0:ℝ), ‖M χ x‖ ^ 2 * x ^ (1 - 2 * α)
-
-/-- **OPEN (sorry), conditional.** The blow-up at the critical exponent, with all hypotheses
-explicit: GRH, simple zeros, and absolute convergence of the zero expansion. Then
-`(α - 3/4) · ‖F_χ‖²_{D⁺_α} → B_χ = (1/8) Σ_ρ |Γ((1-ρ)/2) / L'(ρ, χ)|²` as `α ↓ 3/4`.
-The same limit is proved in `Blowup.lean` (`blowup_limit_of_expansion`) from the named hypothesis
-`ZeroExpansion χ`; what remains open here is that expansion. -/
-theorem blowup_limit (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
-    (hGRH : GRH χ)
-    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
-    (habs : Summable fun ρ : zeros χ =>
-      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
-    Tendsto (fun α : ℝ => (α - 3 / 4) * normSq χ α) (𝓝[>] (3 / 4))
-      (𝓝 ((1 / 8) * ∑' ρ : zeros χ,
-        ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2)) := by
-  sorry
 
 end RiemannLab

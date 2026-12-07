@@ -35,12 +35,18 @@ def test_classify_rejects_sorry_in_proved():
     assert not r["ok"] and any("mellin_Mt" in p for p in r["problems"])
 
 
-def test_classify_rejects_stale_open_list_and_extra_axioms():
+def test_classify_rejects_stale_open_list_and_extra_axioms(monkeypatch):
+    monkeypatch.setattr(B, "OPEN", {"RiemannLab.some_open": "stated with sorry"})
     ax = _full()
-    ax["RiemannLab.blowup_limit"] = set(B.STANDARD_AXIOMS)
+    ax["RiemannLab.some_open"] = set(B.STANDARD_AXIOMS)
     ax["RiemannLab.mellin_g"] = ax["RiemannLab.mellin_g"] | {"RiemannLab.myAxiom"}
     r = B.classify(ax)
     assert not r["ok"] and len(r["problems"]) == 2
+
+
+def test_no_open_theorem_left():
+    assert B.OPEN == {}
+    assert "RiemannLab.blowup_limit" in B.PROVED and "RiemannLab.zeroExpansion_of_GRH" in B.PROVED
 
 
 def test_numerics_shifted_euler_integral():
