@@ -172,4 +172,60 @@ theorem norm_inv_le_of_zeroFree {g : ℂ → ℂ} {c w : ℂ} {ρ r M : ℝ} (hr
   have := abs_re_le_norm (F w)
   linarith [neg_abs_le (F w).re]
 
+/-! ### Avoiding finitely many points, and bounds for the zero factor -/
+
+/-- **A point far from a finite set.** Every interval `[a, a + ℓ]` contains a point at distance
+at least `ℓ / (2 (|S| + 1))` from every point of a finite set `S ⊆ ℝ`. -/
+theorem exists_far_point (S : Finset ℝ) {a ℓ : ℝ} (hℓ : 0 < ℓ) :
+    ∃ x ∈ Icc a (a + ℓ), ∀ s ∈ S, ℓ / (2 * (S.card + 1)) ≤ |x - s| := by
+  set δ : ℝ := ℓ / (2 * (S.card + 1)) with hδ
+  have hδ0 : 0 < δ := by positivity
+  by_contra h
+  push_neg at h
+  have hsub : Icc a (a + ℓ) ⊆ ⋃ s ∈ S, ball s δ := by
+    intro x hx
+    obtain ⟨s, hs, hlt⟩ := h x hx
+    exact mem_iUnion₂.mpr ⟨s, hs, by rw [mem_ball, Real.dist_eq]; exact hlt⟩
+  have h1 := (MeasureTheory.measure_mono (μ := MeasureTheory.volume) hsub).trans
+    (MeasureTheory.measure_biUnion_finset_le S (fun s => ball s δ))
+  simp only [Real.volume_Icc, Real.volume_ball, Finset.sum_const, nsmul_eq_mul] at h1
+  rw [show a + ℓ - a = ℓ by ring, ← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_mul (by positivity),
+    ENNReal.ofReal_le_ofReal_iff (by positivity)] at h1
+  have hc : (S.card : ℝ) * (2 * δ) = ℓ * (S.card / (S.card + 1)) := by
+    rw [hδ]
+    field_simp
+  have hlt : (S.card : ℝ) / (S.card + 1) < 1 := by
+    rw [div_lt_one (by positivity)]
+    linarith
+  rw [hc] at h1
+  nlinarith
+
+/-- **Bounds for the zero factor.** If `D ≥ 0` has support in the finite set `s` and
+`δ ≤ ‖w - u‖ ≤ K` for `u ∈ s`, with `0 < δ`, then `‖∏ᶠ u, (w - u)^{D u}‖` lies between `δ^n` and
+`K^n`, where `n = Σ_{u ∈ s} D u`. -/
+theorem norm_finprod_zpow_bounds {D : ℂ → ℤ} {s : Finset ℂ} {w : ℂ} {δ K : ℝ}
+    (hsupp : ∀ u, D u ≠ 0 → u ∈ s) (hD : ∀ u, 0 ≤ D u) (hδ : 0 < δ)
+    (hfar : ∀ u ∈ s, δ ≤ ‖w - u‖) (hnear : ∀ u ∈ s, ‖w - u‖ ≤ K) :
+    δ ^ (∑ u ∈ s, (D u).toNat) ≤ ‖∏ᶠ u, (w - u) ^ D u‖ ∧
+      ‖∏ᶠ u, (w - u) ^ D u‖ ≤ K ^ (∑ u ∈ s, (D u).toNat) := by
+  have hprod : ∏ᶠ u, (w - u) ^ D u = ∏ u ∈ s, (w - u) ^ (D u).toNat := by
+    rw [finprod_eq_prod_of_mulSupport_subset (s := s)]
+    · refine Finset.prod_congr rfl fun u _ => ?_
+      rw [← zpow_natCast, Int.toNat_of_nonneg (hD u)]
+    · intro u hu
+      by_contra hus
+      have h0 : D u = 0 := by
+        by_contra h
+        exact hus (hsupp u h)
+      exact hu (by simp [h0])
+  rw [hprod, norm_prod]
+  simp only [norm_pow]
+  rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_pow_eq_pow_sum]
+  constructor
+  · exact Finset.prod_le_prod (fun u _ => by positivity)
+      (fun u hu => pow_le_pow_left₀ hδ.le (hfar u hu) _)
+  · exact Finset.prod_le_prod (fun u _ => by positivity)
+      (fun u hu => pow_le_pow_left₀ (norm_nonneg _) (hnear u hu) _)
+
 end RiemannLab
