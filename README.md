@@ -78,7 +78,7 @@ theorem listed as open stops needing it.
 | Majorana tower as Hilbert–Pólya frame | `python -m riemann_lab majorana-hp` | 5/5 consistent |
 | Majorana regularisation of the norm | `python -m riemann_lab majorana-reg` | 5/5 consistent |
 | Majorana counterterm at a fixed cutoff | `python -m riemann_lab majorana-ct` | 5/5 consistent |
-| Majorana tower cutoff law | `python -m riemann_lab majorana-cl` | 6/6 consistent |
+| Majorana tower cutoff law | `python -m riemann_lab majorana-cl` | 8/8 consistent |
 
 Raw output is in [`results/`](results/); what each check measures, and the convergence log of every run, is in
 [docs/TESTS.md](docs/TESTS.md).
@@ -207,13 +207,16 @@ lives on t ≲ 2m, the turning point of e^{−t} L_m(2t). Together these predict
 
     C(α) − S_n(α) ≈ (B_χ / h) · (2n)^{−2h}.
 
-It is the counterterm of the cutoff with an explicit constant. As n → 0 it matches the blow-up (α − 3/4) C(α) → B_χ of
-the full tower, which `TowerBlowup.lean` proves in Lean (`tower_blowup`, on its own PR).
+It is the counterterm of the cutoff with an explicit constant. At fixed n, as α ↓ 3/4, the tail is ~ B_χ/h, which is
+the blow-up (α − 3/4) C(α) → B_χ of the full tower (`tower_blowup` in `TowerBlowup.lean`, on its own PR). At fixed α it
+holds up to a bounded oscillation from pairs of zeros, not as a limit in n.
 
 Numerically (`python -m riemann_lab majorana-cl`, χ4 and χ3_1, α ∈ {0.76, 0.8, 0.85, 0.9, 0.95}, n up to 16384):
 
 - **The law holds.** For χ4 it is within 8% from n = 512 on, and the fitted scale is 2.00–2.02 at every α. χ3_1, whose
   B is 20 times smaller, reaches the regime at n ≈ 8192, where it is within 3.5% and the scale is 1.95.
+- **The scale 2n is the Laguerre turning point.** On the x side the same law holds with X in place of 2n (scale
+  1.00–1.01), and the tower tail equals the x-tail at X = 2n to 10⁻⁵ relative from n = 512.
 - **(α − 3/4) C(α) → B_χ:** Richardson matches B_χ to 8·10⁻¹⁰ (χ4) and 10⁻¹³ (χ3_1).
 - **Earlier detection when B_χ is known.** Adding the law's tail to S_n flags χ4 with an off-line pair at
   n = 64 (β = 0.8, α = 0.8), 1024 (β = 0.8, α = 0.85), 64 (β = 0.7, α = 0.8) and 32 (β = 0.6, α = 0.76). The raw

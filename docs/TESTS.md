@@ -627,7 +627,7 @@ depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
 
 `python -m riemann_lab majorana-cl`, criteria in
 [majorana_cutoff_law_done_criteria.md](majorana_cutoff_law_done_criteria.md), raw output in
-[`results/majorana_cl_report.txt`](../results/majorana_cl_report.txt). Final pass: 6/6 consistent, about 11 minutes
+[`results/majorana_cl_report.txt`](../results/majorana_cl_report.txt). Final pass: 8/8 consistent, about 11 minutes
 on 4 cores. The law: with h = α − 3/4, under GRH C(α) − S_n(α) ≈ (B_χ/h)(2n)^{−2h}, where S_n is the tower sum of f_χ
 below level n.
 
@@ -649,8 +649,16 @@ below level n.
 5. `counterterm-blowup`: h·C(3/4 + h) at h = 10, 1, 0.1 and 0.01 h₀ gives 12.08, 2.118, 1.112 and 1.011 B (χ4),
    with error ratios 9.9–10.0 per decade. The quadratic Richardson limit is within 7.9·10⁻¹⁰ (χ4) and 1.4·10⁻¹³
    (χ3_1) of B_χ. This is the numerical form of `counterterm_blowup` / `tower_blowup` (Lean, `TowerBlowup.lean`).
-6. `verdict`: what is proved in Lean (`grh_iff_tower`, `tower_hasSum_counterterm`, `tower_blowup`,
-   `tower_partial_blowup`) and what is numerical (the law, its scale 2n, the detection levels).
+6. `xside-law` (criteria #7, amendment 4): with N_X = ∫_0^X |f_χ|² x^{1−2α} dx from the Möbius sum, the residual of
+   C − N_X ≈ (B_χ/h)X^{−2h} at X = 2n, n ≥ 512, is within ±0.079 for χ4 at all five α, and the x-side scale is
+   1.002–1.012. The law holds on the x side with scale 1.
+7. `tail-comparison` (criteria #8): (C − S_n)/(C − N_{2n}) = 1 to 10⁻⁵ for n ≥ 512 at every α. The leak N_{2n} − S_n
+   is 10⁻⁹–10⁻¹⁰ absolute from n = 4096. The first n Laguerre levels carry the x-norm up to X = 2n: the factor 2 of
+   check 2 is the turning point. This is the comparison that reduces the tower law to the x-side law, which is
+   proved in Lean uniformly in X as α ↓ 3/4 (`xcutoff_law`, separate PR, from a named hypothesis for the comparison).
+8. `verdict`: what is proved in Lean (`grh_iff_tower`, `tower_hasSum_counterterm`, `tower_blowup`,
+   `tower_partial_blowup`, `xcutoff_law`) and what is numerical (the law at fixed α, its scale 2n, the comparison, the
+   detection levels; the Richardson levels are post hoc).
 
 ### Convergence log (cutoff law run)
 
@@ -660,4 +668,8 @@ below level n.
 2. Pass 1: 6/6, but check 4 took one absolute false-alarm level over χ4 and χ3_1 together (amendment 2). Pass 2:
    6/6, with the level now dominated by α = 0.76, where the Richardson factor is 71 (amendment 3). Pass 3: 6/6, with
    a level per α.
+3. After pass 3, checks 7 and 8 were added (amendment 4) to locate the factor 2. An outside review found the
+   "n → 0" wording of the law wrong (it is fixed n, h ↓ 0), the κ criterion weak at small h, and the Richardson
+   levels post hoc (amendment 5). At fixed α the off-diagonal zero pairs keep r_n oscillating, with an amplitude
+   that grows with h: 0.003 at α = 0.76, 0.079 at 0.95. Pass 4: 8/8.
 

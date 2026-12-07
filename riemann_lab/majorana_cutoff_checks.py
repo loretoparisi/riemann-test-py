@@ -61,12 +61,18 @@ def _model_job(args):
     return (beta, a), (R.partial_norms(c + cm, NS), K.counterterm(chi, a, terms))
 
 
+def _x_job(a):
+    chi, _, _ = _tab()["chi4"]
+    return a, K.truncated_norms(K.FSide(chi), a, [2.0 * n for n in NS])
+
+
 def _data():
     if "true" not in _cache:
         jobs = [(lab, a, 17) for lab in LABS for a in ALPHAS] + [(lab, 0.8, 16) for lab in LABS]
         _cache["true"] = dict(_pool(_true_job, jobs))
         _cache["model"] = dict(_pool(_model_job, list(MODELS)))
         _cache["B"] = {lab: _B(lab) for lab in LABS}
+        _cache["x"] = dict(_pool(_x_job, list(ALPHAS)))
     return _cache
 
 
@@ -98,10 +104,15 @@ def check_cutoff_law(quick: bool) -> Check:
             kap = Q.scale_fit([S[i] for i in w], C0, B, a, [NS[i] for i in w])
             rw = r[w]
             lines.append(f"  alpha = {a}: r = {', '.join(f'{x:+.3f}' for x in r)}; window n >= {ASYM[lab]}: "
-                         f"max |r| {np.max(np.abs(rw)):.3f}, mean {np.mean(rw):+.3f}; fitted scale kappa = {kap:.3f}")
+                         f"max |r| {np.max(np.abs(rw)):.3f}, mean {np.mean(rw):+.3f}; fitted scale kappa = {kap:.3f} "
+                         f"(tail factor (kappa/2)^(-2h) - 1 = {(kap / 2) ** (-2 * (a - 0.75)) - 1:+.4f})")
             ok &= np.max(np.abs(rw)) <= 0.1 and abs(kap - 2) <= 0.2
             if lab == "chi4":
                 ok &= abs(np.mean(rw)) <= 0.05
+    lines.append("The tail depends on kappa only through kappa^(-2h): at alpha = 0.76 a 10% error in kappa moves it by 0.2%,")
+    lines.append("so the |r_n| bound is the real test and kappa is informative only at the larger alpha (amendment 5).")
+    lines.append("At fixed alpha the off-diagonal zero pairs add X^(-2h+i delta)/(2h - i delta), of the same order as B/h:")
+    lines.append("r_n oscillates in sign and its size grows with h, so the law is not a limit in n at fixed alpha.")
     lines.append("kappa = 2 is the turning point t = 2m of psi_m(t) ~ e^(-t) L_m(2t); r_n < 0 before the window is the")
     lines.append("pre-asymptotic part (Laguerre levels below the zero-driven regime), larger for chi3_1 whose B is 20x smaller.")
     return Check("cutoff-law", ok, lines)
@@ -190,6 +201,47 @@ def check_counterterm_blowup(quick: bool) -> Check:
     return Check("counterterm-blowup", ok, lines)
 
 
+# ------------------------------------------------------------------ 7. the x-side law
+def check_xside_law(quick: bool) -> Check:
+    D = _data()
+    B = D["B"]["chi4"]
+    lines, ok = [], True
+    w = [i for i, n in enumerate(NS) if n >= ASYM["chi4"]]
+    lines.append("chi4: r^x = (N_X + (B/h) X^(-2h) - C)/((B/h) X^(-2h)) at X = 2n, n = 512 ... 16384")
+    for a in ALPHAS:
+        _, C0 = D["true"][("chi4", a, 17)]
+        N = np.array(D["x"][a])
+        Xs = [2 * NS[i] for i in w]
+        Nw = N[w]
+        t = Q.tail_law(B, a, [X / 2 for X in Xs])           # tail_law takes n and uses 2n
+        rx = (Nw + t - C0) / t
+        h = a - 0.75
+        kx = float(np.mean(h * (C0 - Nw) * np.array(Xs, dtype=float) ** (2 * h) / B) ** (-1 / (2 * h)))
+        lines.append(f"  alpha = {a}: r^x = {', '.join(f'{x:+.3f}' for x in rx)}; x-side scale kappa_x = {kx:.3f}")
+        ok &= float(np.max(np.abs(rx))) <= 0.1 and abs(kx - 1) <= 0.1
+    lines.append("The law holds on the x side with scale 1: the factor 2 of check 2 is the Laguerre turning point.")
+    return Check("xside-law", ok, lines)
+
+
+# ------------------------------------------------------------------ 8. tower tail vs x-tail at the turning point
+def check_tail_comparison(quick: bool) -> Check:
+    D = _data()
+    lines, ok = [], True
+    w = [i for i, n in enumerate(NS) if n >= ASYM["chi4"]]
+    lines.append("chi4: rho_n = (C - S_n)/(C - N_(2n)) and leak (N_(2n) - S_n)/(C - N_(2n)), n = 512 ... 16384")
+    for a in ALPHAS:
+        S, C0 = D["true"][("chi4", a, 17)]
+        S = np.array(S)[w]
+        N = np.array(D["x"][a])[w]
+        rho = (C0 - S) / (C0 - N)
+        lines.append(f"  alpha = {a}: max |rho_n - 1| = {float(np.max(np.abs(rho - 1))):.1e}; leak (N_2n - S_n)/tail = "
+                     f"{', '.join(f'{x:+.1e}' for x in (N - S) / (C0 - N))}")
+        ok &= float(np.max(np.abs(rho - 1))) <= 0.1
+    lines.append("The first n Laguerre levels carry the x-norm up to X = 2n: the leak is ~1e-5 of the tail or less. This is")
+    lines.append("the comparison (TowerTailComparison) that reduces the tower law to the x-side law of check 7.")
+    return Check("tail-comparison", ok, lines)
+
+
 # ------------------------------------------------------------------ 6. verdict
 def check_verdict(quick: bool) -> Check:
     lines = [
@@ -197,9 +249,12 @@ def check_verdict(quick: bool) -> Check:
         "raw S_n <= C(alpha)         | GRH <=> for all alpha, n                         | Lean: grh_iff_tower",
         "S_n -> C(alpha)             | Parseval under GRH                               | Lean: tower_hasSum_counterterm",
         "(alpha - 3/4) C -> B_chi    | blow-up of the full tower, = sup_n of the cutoff | Lean: tower_blowup, tower_partial_blowup",
+        "C - N_X uniform law, h -> 0 | x-side cutoff law, uniform in X >= 1             | Lean (separate PR): xcutoff_law",
         "C - S_n ~ (B/h)(2n)^(-2h)   | the cutoff counterterm with its constant         | numerical (check 2)",
+        "C - N_X ~ (B/h) X^(-2h)     | x-side law, scale 1                              | numerical (check 7)",
+        "C - S_n = C - N_(2n)        | tower tail = x-tail at the turning point         | numerical (check 8)",
         "corrected excess            | earlier sign change for off-line models, needs B | numerical (check 3)",
-        "Richardson, rate only       | B-free, but oscillation-limited                  | numerical (check 4)",
+        "Richardson, rate only       | B-free, but oscillation-limited                  | numerical (check 4), level post hoc",
         "Honest limit: the law is derived from the zero expansion, i.e. under GRH; a sign change of the raw or corrected",
         "excess refutes GRH for chi at a finite level, no finite level proves it.",
     ]
@@ -207,7 +262,7 @@ def check_verdict(quick: bool) -> Check:
 
 
 ALL = [check_tower_coeffs, check_cutoff_law, check_corrected_detect, check_richardson_free, check_counterterm_blowup,
-       check_verdict]
+       check_xside_law, check_tail_comparison, check_verdict]
 
 
 def run(quick: bool = False, only=None):

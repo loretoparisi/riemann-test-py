@@ -16,8 +16,10 @@ Put h = α − 3/4. Under GRH, for large x, f_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/
 
     C(α) − S_n(α) ≈ ∫_{2n}^∞ 2B_χ t^{−1/2} t^{1−2α} dt = (B_χ/h) (2n)^{−2h}.            (*)
 
-This is the cutoff counterterm with an explicit constant. As n → 0 it gives back the B_χ/h of `tower_blowup`, and it
-predicts the zero-driven rate n^{−2h}. The rate n^{−2(1−α)} of `majorana-reg` came from M_χ(0) ≠ 0, which f_χ
+This is the cutoff counterterm with an explicit constant. At fixed n, as h ↓ 0, the tail is ~ B_χ/h, which is
+`tower_blowup` (S_n stays bounded); at fixed α it predicts the zero-driven rate n^{−2h}. At fixed α it is not a limit
+in n: the off-diagonal zero pairs add X^{−2h+iδ}/(2h − iδ), of the same order as B/h, so r_n oscillates around 0
+with an amplitude that grows with h. The rate n^{−2(1−α)} of `majorana-reg` came from M_χ(0) ≠ 0, which f_χ
 removes. The residual r_n = (S_n + (B/h)(2n)^{−2h} − C)/((B/h)(2n)^{−2h}) measures how far (*) holds.
 
 An off-line zero β > 2α − 1 makes S_n − C grow like n^{β+1−2α}, so the corrected excess
@@ -57,3 +59,18 @@ Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → r
 3. After full pass 2: even over χ4 alone, one absolute level for all α is set by α = 0.76. There the factor
    2^{−2h}/(1 − 2^{−2h}) is 71 and amplifies the pre-asymptotic part. Each model is now compared with the true χ4 at
    its own α. Report-only, as in amendment 2.
+4. Two checks added after pass 3, before they were built. They separate where the law lives. A Lean proof can split
+   the law into an x-side law, uniform in the cutoff X as α ↓ 3/4 (`xcutoff_law`), and a comparison of the Laguerre
+   tail with the x-tail at the turning point. At a fixed α no limit in n exists, because the off-diagonal zero pairs
+   oscillate; that is why the residuals of check 2 are bounded but do not converge to 0.
+
+| # | Check | Done when |
+|---|-------|-----------|
+| 7 | `xside-law` | χ4 at the five α, N_X = ∫_0^X \|f_χ\|² x^{1−2α} dx from the Möbius sum (no zeros), X = 2n for n = 512 … 16384: the residual r^x = (N_X + (B/h)X^{−2h} − C)/((B/h)X^{−2h}) has \|r^x\| ≤ 0.1, and the x-side scale κ_x fitted as in check 2 (from the mean of h X^{2h}(C − N_X)/B = κ_x^{−2h}) is within 0.1 of 1 at every α |
+| 8 | `tail-comparison` | the same data: ρ_n = (C − S_n)/(C − N_{2n}) is within 0.1 of 1 for 512 ≤ n ≤ 16384 at every α, and the leak N_{2n} − S_n is reported relative to the tail |
+5. After an outside review of pass 3: (a) the scale κ enters the tail only through κ^{−2h}, so at α = 0.76 a 10% error
+   in κ moves the tail by 0.2%. The \|r_n\| bound of check 2 is the real test, and the report now also prints
+   (κ/2)^{−2h} − 1. (b) The Richardson levels of check 4 were set after full runs (amendments 2, 3) and are marked
+   post hoc in the verdict. (c) The B used by check 3 comes from the zeros on the line. For an L with an off-line
+   zero, h·C(3/4 + h) has no limit, because C(α) diverges already at α = (1+β)/2 > 3/4. So B cannot be read off C
+   without assuming the low zeros; check 3 stays a conditional test.
