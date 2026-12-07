@@ -166,7 +166,7 @@ lemma exists_taylor {u : ℂ → ℂ} {p : ℂ} (hu : AnalyticAt ℂ u p) (n : �
   have h0 : AnalyticAt ℂ (fun t => u (t + p)) 0 := by
     have hu' : AnalyticAt ℂ u (0 + p) := by rwa [zero_add]
     have hl : AnalyticAt ℂ (fun t : ℂ => t + p) 0 := by fun_prop
-    exact hu'.comp hl
+    exact AnalyticAt.comp (g := u) (f := fun t : ℂ => t + p) hu' hl
   obtain ⟨F, hF, hFeq⟩ := h0.exists_eq_sum_add_pow_mul n
   refine ⟨fun s => F (s - p), ?_, fun s => ?_⟩
   · have hc : ContinuousAt F (p - p) := by rw [sub_self]; exact hF.continuousAt
@@ -286,6 +286,5 @@ theorem ppCoef_zero (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : ℝ} (
   have hc0 : (n.choose i : ℂ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hin).ne'
   rw [← hfac, neg_pow (Real.log x : ℂ)]
   field_simp
-  ring
 
 end RiemannLab
