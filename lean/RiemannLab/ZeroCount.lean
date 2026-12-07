@@ -223,9 +223,9 @@ theorem norm_finprod_zpow_bounds {D : ℂ → ℤ} {s : Finset ℂ} {w : ℂ} {�
   simp only [norm_pow]
   rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_pow_eq_pow_sum]
   constructor
-  · exact Finset.prod_le_prod (fun u _ => by positivity)
-      (fun u hu => pow_le_pow_left₀ hδ.le (hfar u hu) _)
-  · exact Finset.prod_le_prod (fun u _ => by positivity)
-      (fun u hu => pow_le_pow_left₀ (norm_nonneg _) (hnear u hu) _)
+  · gcongr with u hu
+    exact hfar u hu
+  · gcongr with u hu
+    exact hnear u hu
 
 end RiemannLab
