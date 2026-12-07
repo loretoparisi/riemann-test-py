@@ -3,7 +3,27 @@ import RiemannLab.CutoffLaw
 /-!
 # The Laguerre tail against the x-tail: `TowerTailComparison`
 
-Work in progress. The route: a one-sided Chebyshev bound for Majorana's Laguerre operator.
+`CutoffLaw.lean` proved the x-side cutoff law and reduced the tower cutoff law to the named
+hypothesis `TowerTailComparison χ`. Here we prove it (`towerTailComparison_of_GRH`), so the tower
+cutoff law holds outright (`tower_cutoff_law`). No Plancherel–Rotach asymptotics are used.
+
+The route is a one-sided Chebyshev bound for Majorana's Laguerre operator:
+
+* the level functions `q_m(x) = N_m e^{-x} L_m^{(2α-1)}(2x)` satisfy
+  `-x q'' - 2α q' + x q = (2m + 2α) q` (`levelQ_ode`, from the Laguerre equation `lag_ode`);
+* Green's identity on `[0, L]` for `h` with `h(0) = 0` and `h = h' = 0` at `L` gives
+  `∫ (T h) q_m = (2m + 2α) ∫ h q_m`, `T h = -x h'' - (2 - 2α) h' + x h` (`integral_opT_mul_levelQ`);
+  the boundary term at `0` is `x h' q` and `h q`, which vanish since `h(0) = 0`;
+* Bessel for `x^{(1-2α)/2} T h` then gives `Σ_{m ≥ n} |c_m(h)|² ≤ ‖T h‖² / (2n + 2α)²`
+  (`tail_levelCoeff_le`).
+
+We apply it to `h = f_χ ψ_n`, with a smooth cutoff `ψ_n = 1` on `[0, 2n]` and `0` past `4n`.
+`f_χ` is `C²` on `ℝ` with `f_χ(0) = 0` and `|f'| ≲ x^{-7/8}`, `|f''| ≲ x^{-3/2}`, with no hypothesis
+on the zeros (`fM_deriv_decay`, termwise from the series of `M̃_χ`). The zero expansion gives
+`∫₁^L x^{3-2α} |f|² ≲ L^{7/2-2α}` with no `1/(α - 3/4)` (`integral_x2_fM_le`), so
+`‖T h‖² ≲ 1 + n^{2-2h}` (`integral_opT_hcut_le`), and the leak below the cutoff is
+`O(n^{-2h})`: invisible after multiplying by `h (2n)^{2h}`, `h = α - 3/4 → 0`. The rest
+`f (1 - ψ_n)` lives on `x > 2n` and contributes at most the x-tail by Bessel (`towerGap_sub_le`).
 -/
 
 open Complex Filter Topology MeasureTheory Set Finset
@@ -1277,5 +1297,121 @@ theorem towerGap_sub_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH :
           gcongr
           exact hBt.trans hUX
   linarith
+
+lemma chebyshev_ratio_le {α K0 K1 W : ℝ} (hα : 3 / 4 < α) (hα78 : α ≤ 7 / 8) (hK0 : 0 ≤ K0)
+    (hK1 : 0 ≤ K1) {n : ℕ} (hn : 1 ≤ n)
+    (hW : W ≤ K0 + K1 * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α)) :
+    (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (W / (2 * n + 2 * α) ^ 2) ≤ K0 + 7 * K1 := by
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have h2n : (1:ℝ) ≤ 2 * n := by linarith
+  have h5n : (1:ℝ) ≤ 5 * n := by linarith
+  have hp : (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) ≤ 2 * n := by
+    calc (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) ≤ (2 * (n : ℝ)) ^ (1:ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le h2n (by linarith)
+      _ = 2 * n := Real.rpow_one _
+  have hp0 : 0 ≤ (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) := Real.rpow_nonneg (by linarith) _
+  have hq : (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α) ≤ 25 * n ^ 2 := by
+    calc (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α)
+        ≤ (5 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α) := by
+          gcongr
+          linarith
+      _ = (5 * (n : ℝ)) ^ (2:ℝ) := by rw [← Real.rpow_add (by linarith)]; ring_nf
+      _ = 25 * n ^ 2 := by rw [Real.rpow_two]; ring
+  have hden : 4 * (n : ℝ) ^ 2 ≤ (2 * n + 2 * α) ^ 2 := by nlinarith
+  have hden0 : 0 < (2 * (n : ℝ) + 2 * α) ^ 2 := by positivity
+  have hnum : (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * W ≤ 4 * (n : ℝ) ^ 2 * (K0 + 7 * K1) := by
+    have hr0 : 0 ≤ (5 * (n : ℝ)) ^ (7 / 2 - 2 * α) := Real.rpow_nonneg (by linarith) _
+    calc (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * W
+        ≤ (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (K0 + K1 * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α)) :=
+          mul_le_mul_of_nonneg_left hW hp0
+      _ = (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * K0 +
+          K1 * ((2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * (5 * (n : ℝ)) ^ (7 / 2 - 2 * α)) := by ring
+      _ ≤ 2 * n * K0 + K1 * (25 * n ^ 2) := by
+          gcongr
+      _ ≤ 4 * (n : ℝ) ^ 2 * (K0 + 7 * K1) := by
+          have h24 : 2 * (n : ℝ) ≤ 4 * n ^ 2 := by nlinarith
+          nlinarith [mul_le_mul_of_nonneg_right h24 hK0, mul_nonneg (sq_nonneg (n : ℝ)) hK1]
+  rw [mul_div_assoc', div_le_iff₀ hden0]
+  calc (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) * W ≤ 4 * (n : ℝ) ^ 2 * (K0 + 7 * K1) := hnum
+    _ ≤ (K0 + 7 * K1) * (2 * n + 2 * α) ^ 2 := by
+        rw [mul_comm]; exact mul_le_mul_of_nonneg_left hden (by positivity)
+
+/-- **`TowerTailComparison` holds.** Under GRH, simple zeros and `Σ_ρ |Γ((1-ρ)/2)/L'(ρ)| < ∞`, the
+Laguerre tail `C - Σ_{m<n} |c_m|²` exceeds the x-tail `∫_{2n}^∞ |f|² x^{1-2α}` by `o((α - 3/4)^{-1}
+(2n)^{-2(α-3/4)})`, uniformly in the cutoff `n ≥ 1`, as `α ↓ 3/4`. -/
+theorem towerTailComparison_of_GRH (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    TowerTailComparison χ := by
+  intro ε hε
+  set Bx := (1 / 8) * ∑' ρ : zeros χ,
+    ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2 with hBx
+  have hBx0 : 0 ≤ Bx := mul_nonneg (by norm_num) (tsum_nonneg fun _ => by positivity)
+  obtain ⟨K0, K1, hK0, hK1, hW⟩ := integral_opT_hcut_le χ hprim hχ hGRH hsimple habs
+  set δ := ε / (2 * (Bx + 1)) with hδ
+  have hδ0 : 0 < δ := by positivity
+  set D := (1 + 1 / δ) * (K0 + 7 * K1) with hD
+  have hD0 : 0 ≤ D := by positivity
+  have hx := Metric.tendstoUniformlyOn_iff.mp (xcutoff_law χ hprim hχ hGRH hsimple habs) 1 one_pos
+  have hsmall : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α - 3 / 4 < ε / (2 * (D + 1)) := by
+    have h : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) := by
+      have h0 : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝 (3 / 4)) (𝓝 (3 / 4 - 3 / 4)) :=
+        tendsto_id.sub_const _
+      rw [sub_self] at h0
+      exact tendsto_nhdsWithin_of_tendsto_nhds h0
+    exact h.eventually (gt_mem_nhds (by positivity))
+  filter_upwards [hx, hsmall, Ioo_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 7 / 8)]
+    with α h1 h2 hαI n hn
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have hh0 : 0 < α - 3 / 4 := by linarith [hαI.1]
+  set X := ∫ x in Ioi (2 * n : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) with hX
+  set Wn := ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) *
+    ‖opT α (hcut χ n) (hcut1 χ n) (hcut2 χ n) x‖ ^ 2 with hWn
+  have key := towerGap_sub_le χ hχ hGRH (α := α) ⟨hαI.1, by linarith [hαI.2]⟩ hn hδ0
+  have hXb : (α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X) ≤ Bx + 1 := by
+    have := h1 (2 * n) (show (1:ℝ) ≤ 2 * n by linarith)
+    rw [Real.dist_eq] at this
+    linarith [(abs_lt.mp this).1]
+  have hWb := chebyshev_ratio_le hαI.1 hαI.2.le hK0 hK1 hn
+    (hW α hαI.1 hαI.2.le n hn1)
+  have hp0 : 0 ≤ (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) := Real.rpow_nonneg (by linarith) _
+  have hstep : (α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * (towerGap χ α n - X)) ≤
+      δ * ((α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X)) +
+      (α - 3 / 4) * ((1 + 1 / δ) * ((2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) *
+        (Wn / (2 * n + 2 * α) ^ 2))) := by
+    have := mul_le_mul_of_nonneg_left key (mul_nonneg hh0.le hp0)
+    nlinarith
+  have hA : δ * ((α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X)) ≤ ε / 2 := by
+    calc δ * ((α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X)) ≤ δ * (Bx + 1) :=
+          mul_le_mul_of_nonneg_left hXb hδ0.le
+      _ = ε / 2 := by rw [hδ]; field_simp
+  have hB : (α - 3 / 4) * ((1 + 1 / δ) * ((2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) *
+      (Wn / (2 * n + 2 * α) ^ 2))) ≤ ε / 2 := by
+    have h1δ : 0 ≤ 1 + 1 / δ := by positivity
+    calc (α - 3 / 4) * ((1 + 1 / δ) * ((2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) *
+          (Wn / (2 * n + 2 * α) ^ 2)))
+        ≤ (α - 3 / 4) * D := by
+          rw [hD]; exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hWb h1δ) hh0.le
+      _ ≤ (α - 3 / 4) * (D + 1) := by nlinarith
+      _ ≤ ε / (2 * (D + 1)) * (D + 1) := mul_le_mul_of_nonneg_right h2.le (by positivity)
+      _ = ε / 2 := by field_simp
+  linarith
+
+/-- **The tower cutoff law, unconditional in the comparison.** Under GRH, simple zeros and
+`Σ_ρ |Γ((1-ρ)/2)/L'(ρ)| < ∞`: for every `ε > 0`, for `α` close enough to `3/4` and every cutoff
+`n ≥ 1`, `(α - 3/4) (2n)^{2(α-3/4)} (C(α) - Σ_{m<n} |c_m(α)|²) ≤ (1/8) Σ_ρ |Γ((1-ρ)/2)/L'(ρ)|² + ε`. -/
+theorem tower_cutoff_law (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    ∀ ε > 0, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ n : ℕ, 1 ≤ n →
+      (α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * towerGap χ α n)
+        ≤ (1 / 8) * ∑' ρ : zeros χ,
+          ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2 + ε :=
+  tower_cutoff_law_of_comparison χ hprim hχ hGRH hsimple habs
+    (towerTailComparison_of_GRH χ hprim hχ hGRH hsimple habs)
 
 end RiemannLab

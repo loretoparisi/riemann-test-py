@@ -91,3 +91,13 @@ import RiemannLab
 #print axioms RiemannLab.xcutoff_law
 #print axioms RiemannLab.xcutoff_law_counterterm
 #print axioms RiemannLab.tower_cutoff_law_of_comparison
+#print axioms RiemannLab.lag_ode
+#print axioms RiemannLab.levelQ_ode
+#print axioms RiemannLab.integral_opT_mul_levelQ
+#print axioms RiemannLab.tail_levelCoeff_le
+#print axioms RiemannLab.fM_deriv_decay
+#print axioms RiemannLab.integral_x2_fM_le
+#print axioms RiemannLab.integral_opT_hcut_le
+#print axioms RiemannLab.towerGap_sub_le
+#print axioms RiemannLab.towerTailComparison_of_GRH
+#print axioms RiemannLab.tower_cutoff_law
