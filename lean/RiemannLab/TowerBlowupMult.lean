@@ -28,6 +28,7 @@ theorem counterterm_blowup_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPr
   set e := 2 * K - 1 with he
   have he1 : 1 ≤ e := by omega
   have hN := blowup_limit_mult χ hprim hχ hGRH hK1 hK habsM
+  rw [← he] at hN
   set Kf : ℝ → ℝ := fun α => ‖Cχ χ‖ ^ 2 * Real.Gamma (2 - 2 * α) with hKf
   have hε : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) := by
     have h : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝 (3 / 4)) (𝓝 (3 / 4 - 3 / 4)) :=
