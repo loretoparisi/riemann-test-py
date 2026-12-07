@@ -723,4 +723,142 @@ lemma testFun_hcut (χ : DirichletCharacter ℂ N) {ν : ℝ} (hν : 0 < ν) :
     obtain ⟨e0, e1, e2⟩ := cut_out hν hx
     simp [hcut, hcut1, hcut2, e0, e1, e2]
 
+/-! ### The second moment of `f_χ` up to `L` -/
+
+/-- **Second moment.** Under GRH and the zero expansion, `∫₁^L x^{3-2α} |f_χ|² ≤ K L^{7/2-2α}`,
+uniformly for `α ∈ [3/4, 1]`, `L ≥ 1`. No `1/(α - 3/4)` appears: the weight `x^{5/2-2α}` of the
+main term is not critical. -/
+theorem integral_x2_fM_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ α : ℝ, 3 / 4 ≤ α → α ≤ 1 → ∀ L : ℝ, 1 ≤ L →
+      ∫ x in Ioc 1 L, x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2 ≤ K * L ^ (7 / 2 - 2 * α) := by
+  obtain ⟨r, hr, hM⟩ := zeroExpansion_of_GRH χ hprim hχ hGRH hsimple habs
+  set c : zeros χ → ℂ := fun ρ => resCoef χ ρ with hcdef
+  set s : zeros χ → ℂ := fun ρ => -((1 - (ρ : ℂ)) / 2) with hsdef
+  have hc : Summable fun ρ => ‖c ρ‖ := summable_resCoef χ habs
+  have hhalf : ∀ ρ : zeros χ, (ρ : ℂ).re = 1 / 2 := fun ρ => hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2
+  have hs : ∀ ρ, (s ρ).re = -1 / 4 := by
+    intro ρ
+    simp only [hsdef, neg_div, neg_re, div_ofNat_re, sub_re, one_re, hhalf ρ]
+    norm_num
+  set S := ∑' i, ‖c i‖ with hS
+  have hS0 : 0 ≤ S := tsum_nonneg fun _ => norm_nonneg _
+  set R := ∫ x in Ioi (1:ℝ), ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ) with hR
+  have hR0 : 0 ≤ R := setIntegral_nonneg measurableSet_Ioi fun x hx =>
+    mul_nonneg (by positivity) (Real.rpow_nonneg (lt_trans one_pos hx).le _)
+  set E := (2 * (3 / 2 : ℝ)) ^ (3 / 2 : ℝ) with hE
+  have hE0 : 0 ≤ E := by positivity
+  set C := ‖Cχ χ‖ with hC
+  refine ⟨3 * (S ^ 2 + R + E * C ^ 2), by positivity, fun α hα hα1 L hL => ?_⟩
+  have hL0 : 0 < L := by linarith
+  set g : ℝ → ℝ := fun x => 3 * (S ^ 2 * L ^ (5 / 2 - 2 * α) +
+    L ^ (7 / 2 - 2 * α) * (‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) + E * C ^ 2) with hg
+  have hrL : IntegrableOn (fun x : ℝ => ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) (Ioc 1 L) :=
+    hr.mono_set Ioc_subset_Ioi_self
+  have hfin : volume (Ioc (1:ℝ) L) < ⊤ := measure_Ioc_lt_top
+  have hgi : IntegrableOn g (Ioc 1 L) := by
+    refine ((((integrableOn_const hfin.ne).add (hrL.const_mul _)).add
+      (integrableOn_const hfin.ne)).const_mul 3)
+  have hpt : ∀ x ∈ Ioc (1:ℝ) L, x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2 ≤ g x := by
+    intro x hx
+    have hx1 : 1 < x := hx.1
+    have hx0 : 0 < x := by linarith
+    have hfx : fM χ x = Psum c s x + r x - Cχ χ * (Real.exp (-x) : ℂ) := by
+      rw [fM_eq_M_sub, hM x hx1]; rfl
+    have hP := norm_Psum_le hc hs hx0
+    have hn : ‖fM χ x‖ ≤ S * x ^ (-1 / 4 : ℝ) + ‖r x‖ + C * Real.exp (-x) := by
+      rw [hfx]
+      refine (norm_sub_le _ _).trans ?_
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+      have := norm_add_le (Psum c s x) (r x)
+      linarith
+    have h0 : 0 ≤ S * x ^ (-1 / 4 : ℝ) := mul_nonneg hS0 (Real.rpow_nonneg hx0.le _)
+    have h1 : 0 ≤ C * Real.exp (-x) := mul_nonneg (norm_nonneg _) (Real.exp_pos _).le
+    have hsq : ‖fM χ x‖ ^ 2 ≤ 3 * ((S * x ^ (-1 / 4 : ℝ)) ^ 2 + ‖r x‖ ^ 2 + (C * Real.exp (-x)) ^ 2) := by
+      have := pow_le_pow_left₀ (norm_nonneg _) hn 2
+      nlinarith [sq_nonneg (S * x ^ (-1 / 4 : ℝ) - ‖r x‖), sq_nonneg (‖r x‖ - C * Real.exp (-x)),
+        sq_nonneg (S * x ^ (-1 / 4 : ℝ) - C * Real.exp (-x)), norm_nonneg (r x)]
+    have hw : 0 ≤ x ^ (3 - 2 * α) := Real.rpow_nonneg hx0.le _
+    -- the three terms
+    have t1 : x ^ (3 - 2 * α) * (S * x ^ (-1 / 4 : ℝ)) ^ 2 ≤ S ^ 2 * L ^ (5 / 2 - 2 * α) := by
+      have : x ^ (3 - 2 * α) * (x ^ (-1 / 4 : ℝ)) ^ 2 = x ^ (5 / 2 - 2 * α) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le, ← Real.rpow_add hx0]; norm_num; ring_nf
+      calc x ^ (3 - 2 * α) * (S * x ^ (-1 / 4 : ℝ)) ^ 2 = S ^ 2 * x ^ (5 / 2 - 2 * α) := by
+            rw [← this]; ring
+        _ ≤ S ^ 2 * L ^ (5 / 2 - 2 * α) := by
+            gcongr; linarith
+    have t2 : x ^ (3 - 2 * α) * ‖r x‖ ^ 2 ≤ L ^ (7 / 2 - 2 * α) * (‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) := by
+      have : x ^ (3 - 2 * α) = x ^ (7 / 2 - 2 * α) * x ^ (-(1 / 2) : ℝ) := by
+        rw [← Real.rpow_add hx0]; ring_nf
+      rw [this]
+      have : x ^ (7 / 2 - 2 * α) ≤ L ^ (7 / 2 - 2 * α) :=
+        Real.rpow_le_rpow hx0.le hx.2 (by linarith)
+      have h2 : 0 ≤ ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ) := mul_nonneg (by positivity) (Real.rpow_nonneg hx0.le _)
+      nlinarith
+    have t3 : x ^ (3 - 2 * α) * (C * Real.exp (-x)) ^ 2 ≤ E * C ^ 2 := by
+      have hxe : x ^ (3 - 2 * α) ≤ x ^ (3 / 2 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hx1.le (by linarith)
+      have he := rpow_mul_exp_neg_le (p := 3 / 2) (by norm_num) hx0.le
+      have he2 : Real.exp (-(x / 2)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+      have hee : Real.exp (-x) ^ 2 ≤ Real.exp (-x) := by
+        have : Real.exp (-x) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+        nlinarith [Real.exp_pos (-x)]
+      have h32 : 0 ≤ x ^ (3 / 2 : ℝ) := Real.rpow_nonneg hx0.le _
+      have : x ^ (3 / 2 : ℝ) * Real.exp (-x) ≤ E := by
+        calc _ ≤ (2 * (3 / 2 : ℝ)) ^ (3 / 2 : ℝ) * Real.exp (-(x / 2)) := he
+          _ ≤ (2 * (3 / 2 : ℝ)) ^ (3 / 2 : ℝ) * 1 := mul_le_mul_of_nonneg_left he2 (by positivity)
+          _ = E := mul_one _
+      calc x ^ (3 - 2 * α) * (C * Real.exp (-x)) ^ 2 = C ^ 2 * (x ^ (3 - 2 * α) * Real.exp (-x) ^ 2) := by ring
+        _ ≤ C ^ 2 * (x ^ (3 / 2 : ℝ) * Real.exp (-x)) := by
+            gcongr
+        _ ≤ C ^ 2 * E := by gcongr
+        _ = E * C ^ 2 := by ring
+    calc x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2
+        ≤ x ^ (3 - 2 * α) * (3 * ((S * x ^ (-1 / 4 : ℝ)) ^ 2 + ‖r x‖ ^ 2 + (C * Real.exp (-x)) ^ 2)) :=
+          mul_le_mul_of_nonneg_left hsq hw
+      _ = 3 * (x ^ (3 - 2 * α) * (S * x ^ (-1 / 4 : ℝ)) ^ 2 + x ^ (3 - 2 * α) * ‖r x‖ ^ 2 +
+            x ^ (3 - 2 * α) * (C * Real.exp (-x)) ^ 2) := by ring
+      _ ≤ g x := by rw [hg]; linarith
+  have hmono : ∫ x in Ioc 1 L, x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2 ≤ ∫ x in Ioc 1 L, g x := by
+    refine integral_mono_of_nonneg ?_ hgi ?_
+    · exact (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun x hx =>
+        mul_nonneg (Real.rpow_nonneg (by linarith [hx.1]) _) (by positivity))
+    · exact (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall hpt)
+  have hrint : ∫ x in Ioc 1 L, ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ) ≤ R :=
+    setIntegral_mono_set hr ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall
+      fun x hx => mul_nonneg (by positivity) (Real.rpow_nonneg (lt_trans one_pos hx).le _)))
+      (Eventually.of_forall Ioc_subset_Ioi_self)
+  have hgval : ∫ x in Ioc 1 L, g x = 3 * (S ^ 2 * L ^ (5 / 2 - 2 * α) * (L - 1) +
+      L ^ (7 / 2 - 2 * α) * (∫ x in Ioc 1 L, ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) + E * C ^ 2 * (L - 1)) := by
+    have : g = fun x => 3 * (S ^ 2 * L ^ (5 / 2 - 2 * α) + E * C ^ 2) +
+        3 * L ^ (7 / 2 - 2 * α) * (‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) := by
+      funext x; simp only [hg]; ring
+    rw [this, integral_add (integrableOn_const hfin.ne) (hrL.const_mul _), setIntegral_const,
+      integral_const_mul, Real.volume_real_Ioc_of_le hL, smul_eq_mul]
+    ring
+  have hL1 : L ≤ L ^ (7 / 2 - 2 * α) := by
+    calc L = L ^ (1:ℝ) := (Real.rpow_one L).symm
+      _ ≤ L ^ (7 / 2 - 2 * α) := Real.rpow_le_rpow_of_exponent_le hL (by linarith)
+  have hL52 : L ^ (5 / 2 - 2 * α) * L = L ^ (7 / 2 - 2 * α) := by
+    rw [← Real.rpow_add_one hL0.ne']; ring_nf
+  have hLp : 0 ≤ L ^ (7 / 2 - 2 * α) := Real.rpow_nonneg hL0.le _
+  have hLp' : 0 ≤ L ^ (5 / 2 - 2 * α) := Real.rpow_nonneg hL0.le _
+  rw [hgval] at hmono
+  refine hmono.trans ?_
+  have a1 : S ^ 2 * L ^ (5 / 2 - 2 * α) * (L - 1) ≤ S ^ 2 * L ^ (7 / 2 - 2 * α) := by
+    rw [← hL52]; nlinarith [sq_nonneg S]
+  have a2 : L ^ (7 / 2 - 2 * α) * (∫ x in Ioc 1 L, ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ))
+      ≤ L ^ (7 / 2 - 2 * α) * R := mul_le_mul_of_nonneg_left hrint hLp
+  have a3 : E * C ^ 2 * (L - 1) ≤ E * C ^ 2 * L ^ (7 / 2 - 2 * α) := by
+    have : 0 ≤ E * C ^ 2 := by positivity
+    nlinarith
+  calc 3 * (S ^ 2 * L ^ (5 / 2 - 2 * α) * (L - 1) +
+      L ^ (7 / 2 - 2 * α) * (∫ x in Ioc 1 L, ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) + E * C ^ 2 * (L - 1))
+      ≤ 3 * (S ^ 2 * L ^ (7 / 2 - 2 * α) + L ^ (7 / 2 - 2 * α) * R +
+        E * C ^ 2 * L ^ (7 / 2 - 2 * α)) := by linarith
+    _ = _ := by ring
+
 end RiemannLab
