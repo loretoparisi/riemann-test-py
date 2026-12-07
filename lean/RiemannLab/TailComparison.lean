@@ -8,6 +8,8 @@ Work in progress. The route: a one-sided Chebyshev bound for Majorana's Laguerre
 
 open Complex Filter Topology MeasureTheory Set Finset
 
+open scoped InnerProductSpace ENNReal
+
 noncomputable section
 
 namespace RiemannLab
@@ -210,5 +212,168 @@ theorem integral_opT_mul_levelQ {α : ℝ} (hα : 0 < α) (m : ℕ) {h h1 h2 : �
     congr 1; ext x; ring
   rw [this] at hftc
   exact sub_eq_zero.mp hftc
+
+/-! ### The Chebyshev bound for the high levels -/
+
+/-- A function `h` on `[0, L]`, `C²`, with `h(0) = 0` and vanishing (with its derivatives) beyond `L`. -/
+structure TestFun (h h1 h2 : ℝ → ℂ) (L : ℝ) : Prop where
+  d : ∀ x, HasDerivAt h (h1 x) x
+  d1 : ∀ x, HasDerivAt h1 (h2 x) x
+  c2 : Continuous h2
+  zero : h 0 = 0
+  out : ∀ x, L ≤ x → h x = 0 ∧ h1 x = 0 ∧ h2 x = 0
+
+lemma TestFun.cont {h h1 h2 : ℝ → ℂ} {L : ℝ} (ht : TestFun h h1 h2 L) : Continuous h :=
+  continuous_iff_continuousAt.mpr fun x => (ht.d x).continuousAt
+
+lemma TestFun.cont1 {h h1 h2 : ℝ → ℂ} {L : ℝ} (ht : TestFun h h1 h2 L) : Continuous h1 :=
+  continuous_iff_continuousAt.mpr fun x => (ht.d1 x).continuousAt
+
+/-- `x^{(1-2α)/2} u(x)` is in `L²(0, ∞)` when `u` is continuous and vanishes beyond `L`, for `α < 1`. -/
+lemma memLp_weight_mul {α : ℝ} (hα1 : α < 1) {u : ℝ → ℂ} (hu : Continuous u) {L : ℝ}
+    (hout : ∀ x, L ≤ x → u x = 0) :
+    MemLp (fun x => ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x) 2 νpos := by
+  have hm : AEStronglyMeasurable (fun x => ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x) νpos := by
+    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
+    refine ContinuousOn.mul ?_ hu.continuousOn
+    exact Complex.continuous_ofReal.comp_continuousOn
+      (continuousOn_id.rpow_const fun x hx => Or.inl (ne_of_gt hx))
+  rw [memLp_two_iff_integrable_sq_norm hm]
+  obtain ⟨K, hK⟩ := (isCompact_Icc (a := (0:ℝ)) (b := max L 0)).exists_bound_of_continuousOn
+    (hu.norm.pow 2).continuousOn
+  have hint : IntegrableOn (fun x : ℝ => K * x ^ (1 - 2 * α)) (Ioc 0 (max L 0)) := by
+    exact (intervalIntegral.intervalIntegrable_rpow' (r := 1 - 2 * α) (a := 0) (b := max L 0)
+      (by linarith)).1.const_mul K
+  have hsupp : ∀ x ∈ Ioi (0:ℝ), x ∉ Ioc 0 (max L 0) →
+      ‖((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x‖ ^ 2 = 0 := by
+    intro x hx hn
+    have : max L 0 < x := by
+      by_contra h; exact hn ⟨hx, not_lt.mp h⟩
+    rw [hout x (le_trans (le_max_left L 0) this.le), mul_zero, norm_zero]; norm_num
+  have hI : IntegrableOn (fun x => ‖((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x‖ ^ 2) (Ioc 0 (max L 0)) := by
+    refine hint.mono' ((hm.norm.pow 2).mono_measure (Measure.restrict_mono Set.Ioc_subset_Ioi_self le_rfl))
+      ((ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun x hx => ?_))
+    have hx0 : (0:ℝ) < x := hx.1
+    rw [norm_pow, norm_norm, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hx0.le _),
+      mul_pow, ← Real.rpow_natCast (x ^ _), ← Real.rpow_mul hx0.le]
+    have hk : ‖u x‖ ^ 2 ≤ K := by
+      have := hK x ⟨hx0.le, hx.2⟩
+      simp only [Pi.pow_apply] at this
+      rwa [Real.norm_of_nonneg (by positivity)] at this
+    rw [show (1 - 2 * α) / 2 * ((2 : ℕ) : ℝ) = 1 - 2 * α by push_cast; ring, mul_comm]
+    exact mul_le_mul_of_nonneg_right hk (Real.rpow_nonneg hx0.le _)
+  have : IntegrableOn (fun x => ‖((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x‖ ^ 2) (Ioi 0) := by
+    have hsplit : Ioi (0:ℝ) = Ioc 0 (max L 0) ∪ Ioi (max L 0) :=
+      (Ioc_union_Ioi_eq_Ioi (le_max_right L 0)).symm
+    rw [hsplit]
+    refine hI.union ?_
+    refine (integrableOn_zero).congr_fun (fun x hx => ?_) measurableSet_Ioi
+    have hx' : max L 0 < x := hx
+    rw [hout x (le_trans (le_max_left L 0) hx'.le), mul_zero, norm_zero]; norm_num
+  exact this
+
+/-- The pairing of a level vector with `x^{(1-2α)/2} u` is `∫ q_m u`. -/
+lemma levelVecFun_mul_weight (α : ℝ) (m : ℕ) (u : ℝ → ℂ) {x : ℝ} (hx : 0 < x) :
+    levelVecFun α m x * (((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x) = (levelQ α m x : ℂ) * u x := by
+  rw [levelVecFun, levelFun, levelQ]
+  have h : x ^ (2 * α - 1) * x ^ ((1 - 2 * α) / 2) * x ^ ((1 - 2 * α) / 2) = 1 := by
+    rw [mul_assoc, rpow_half_sq hx, ← Real.rpow_add hx]; simp
+  have : ((levelNorm α m * x ^ (2 * α - 1) * Real.exp (-x) * lag (2 * α - 1) m (2 * x) *
+      x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * ((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ)
+      = ((levelNorm α m * Real.exp (-x) * lag (2 * α - 1) m (2 * x) *
+        (x ^ (2 * α - 1) * x ^ ((1 - 2 * α) / 2) * x ^ ((1 - 2 * α) / 2)) : ℝ) : ℂ) := by
+    push_cast; ring
+  rw [← mul_assoc, this, h, mul_one]
+
+lemma inner_levelVec_weight {α : ℝ} (hα : 0 < α) (hα1 : α < 1) (m : ℕ) {u : ℝ → ℂ}
+    (hu : Continuous u) {L : ℝ} (hL : 0 ≤ L) (hout : ∀ x, L ≤ x → u x = 0) :
+    ⟪levelVec hα m, (memLp_weight_mul hα1 hu hout).toLp _⟫_ℂ
+      = ∫ x in (0:ℝ)..L, (levelQ α m x : ℂ) * u x := by
+  rw [inner_levelVec]
+  rw [integral_congr_ae (g := fun x => levelVecFun α m x * (((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * u x))
+    (by filter_upwards [(memLp_weight_mul hα1 hu hout).coeFn_toLp] with x hx; rw [hx])]
+  rw [setIntegral_congr_fun measurableSet_Ioi (fun x hx => levelVecFun_mul_weight α m u hx)]
+  rw [intervalIntegral.integral_of_le hL, ← Ioc_union_Ioi_eq_Ioi hL,
+    setIntegral_union Ioc_disjoint_Ioi_same measurableSet_Ioi]
+  · rw [setIntegral_congr_fun measurableSet_Ioi (g := fun _ => (0:ℂ)) (fun x hx => by
+      simp [hout x (le_of_lt hx)]), integral_zero, add_zero]
+  · exact ((Complex.continuous_ofReal.comp (continuous_levelQ α m)).mul hu).integrableOn_Icc.mono_set
+      Ioc_subset_Icc_self
+  · exact (integrableOn_zero).congr_fun (fun x hx => by simp [hout x (le_of_lt hx)]) measurableSet_Ioi
+
+lemma continuous_opT (α : ℝ) {h h1 h2 : ℝ → ℂ} {L : ℝ} (ht : TestFun h h1 h2 L) :
+    Continuous (opT α h h1 h2) := by
+  have := ht.cont; have := ht.cont1; have := ht.c2
+  unfold opT; fun_prop
+
+lemma opT_out (α : ℝ) {h h1 h2 : ℝ → ℂ} {L : ℝ} (ht : TestFun h h1 h2 L) :
+    ∀ x, L ≤ x → opT α h h1 h2 x = 0 := by
+  intro x hx
+  obtain ⟨e0, e1, e2⟩ := ht.out x hx
+  simp [opT, e0, e1, e2]
+
+/-- **Chebyshev bound for the high levels.** For a test function `h` vanishing at `0` and beyond
+`L`, the level coefficients `c_m(h) = ∫₀^L q_m h` satisfy
+`Σ_{m ≥ n} |c_m(h)|² ≤ ‖x^{(1-2α)/2} T h‖² / (2n + 2α)²`, where `T` is the conjugated Laguerre
+operator: Green's identity gives `⟨v_m, T h⟩ = (2m + 2α) c_m(h)`, then Bessel. -/
+theorem tail_levelCoeff_le {α : ℝ} (hα : 0 < α) (hα1 : α < 1) {h h1 h2 : ℝ → ℂ} {L : ℝ}
+    (hL : 0 ≤ L) (ht : TestFun h h1 h2 L) (n : ℕ) :
+    Summable (fun k => ‖∫ x in (0:ℝ)..L, (levelQ α (k + n) x : ℂ) * h x‖ ^ 2) ∧
+    ∑' k, ‖∫ x in (0:ℝ)..L, (levelQ α (k + n) x : ℂ) * h x‖ ^ 2 ≤
+      (∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α h h1 h2 x‖ ^ 2) / (2 * n + 2 * α) ^ 2 := by
+  set c : ℕ → ℂ := fun m => ∫ x in (0:ℝ)..L, (levelQ α m x : ℂ) * h x with hc
+  have hmem := memLp_weight_mul hα1 (continuous_opT α ht) (opT_out α ht)
+  set W := hmem.toLp _ with hW
+  have hWc : ∀ m, (levelBasis hα).repr W m = (2 * m + 2 * α) * c m := by
+    intro m
+    obtain ⟨e0, e1, -⟩ := ht.out L le_rfl
+    rw [HilbertBasis.repr_apply_apply, levelBasis_coe, hW,
+      inner_levelVec_weight hα hα1 m (continuous_opT α ht) hL (opT_out α ht),
+      intervalIntegral.integral_congr (g := fun x => opT α h h1 h2 x * (levelQ α m x : ℂ))
+        (fun x _ => mul_comm _ _),
+      integral_opT_mul_levelQ hα m ht.d ht.d1 ht.c2 ht.zero e0 e1, hc]
+    exact congrArg _ (intervalIntegral.integral_congr fun x _ => mul_comm _ _)
+  have hP := lp.hasSum_norm (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal) ((levelBasis hα).repr W)
+  rw [LinearIsometryEquiv.norm_map] at hP
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two, hWc] at hP
+  have hWn : ‖W‖ ^ 2 = ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α h h1 h2 x‖ ^ 2 := by
+    rw [L2_norm_sq_eq']
+    have e1 : ∫ x, ‖W x‖ ^ 2 ∂νpos
+        = ∫ x, ‖((x ^ ((1 - 2 * α) / 2) : ℝ) : ℂ) * opT α h h1 h2 x‖ ^ 2 ∂νpos :=
+      integral_congr_ae (by filter_upwards [hmem.coeFn_toLp] with x hx; rw [hx])
+    rw [e1]
+    refine setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
+    have hx0 : (0:ℝ) < x := hx
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hx0.le _), mul_pow,
+      sq (x ^ ((1 - 2 * α) / 2)), rpow_half_sq hx0]
+  rw [hWn] at hP
+  set g : ℕ → ℝ := fun m => ‖(2 * (m : ℂ) + 2 * α) * c m‖ ^ 2 with hg
+  have hgs : Summable g := hP.summable
+  have hμ : (0:ℝ) < 2 * n + 2 * α := by positivity
+  have hpt : ∀ k, ‖c (k + n)‖ ^ 2 ≤ g (k + n) / (2 * n + 2 * α) ^ 2 := by
+    intro k
+    rw [le_div_iff₀ (by positivity), hg]
+    simp only
+    rw [norm_mul, mul_pow, mul_comm]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    have : ‖2 * ((k + n : ℕ) : ℂ) + 2 * (α : ℂ)‖ = 2 * ((k + n : ℕ) : ℝ) + 2 * α := by
+      rw [show 2 * ((k + n : ℕ) : ℂ) + 2 * (α : ℂ) = ((2 * ((k + n : ℕ) : ℝ) + 2 * α : ℝ) : ℂ) by
+        push_cast; ring, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    rw [this]
+    have : (2 * n + 2 * α) ≤ 2 * ((k + n : ℕ) : ℝ) + 2 * α := by push_cast; linarith [k.cast_nonneg (α := ℝ)]
+    exact pow_le_pow_left₀ hμ.le this 2
+  have hgs' : Summable fun k => g (k + n) / (2 * n + 2 * α) ^ 2 :=
+    ((summable_nat_add_iff n).mpr hgs).div_const _
+  have hcs : Summable fun k => ‖c (k + n)‖ ^ 2 :=
+    Summable.of_nonneg_of_le (fun _ => by positivity) hpt hgs'
+  refine ⟨hcs, ?_⟩
+  calc ∑' k, ‖c (k + n)‖ ^ 2 ≤ ∑' k, g (k + n) / (2 * n + 2 * α) ^ 2 :=
+        Summable.tsum_le_tsum hpt hcs hgs'
+    _ = (∑' k, g (k + n)) / (2 * n + 2 * α) ^ 2 := tsum_div_const
+    _ ≤ (∑' m, g m) / (2 * n + 2 * α) ^ 2 := by
+        refine div_le_div_of_nonneg_right ?_ (by positivity)
+        rw [← hgs.sum_add_tsum_nat_add n]
+        exact le_add_of_nonneg_left (Finset.sum_nonneg fun i _ => sq_nonneg ‖(2 * (i : ℂ) + 2 * α) * c i‖)
+    _ = _ := by rw [hP.tsum_eq]
 
 end RiemannLab
