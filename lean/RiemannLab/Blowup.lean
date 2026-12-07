@@ -199,7 +199,7 @@ theorem tendsto_meanValue [Countable ι] (hc : Summable fun i => ‖c i‖) (hs 
         (if (i, j).1 = (i, j).2 then (1 / 2 : ℂ) else 0) = (1 / 2 : ℂ) * ((‖c i‖ ^ 2 : ℝ) : ℂ) := by
       intro i
       rw [tsum_eq_single i (fun j hj => by simp [Ne.symm hj])]
-      simp only [if_true]
+      simp only [ite_true]
       rw [Complex.mul_conj']
       push_cast
       ring
@@ -340,6 +340,18 @@ variable {N : ℕ} [NeZero N]
 noncomputable def resCoef (χ : DirichletCharacter ℂ N) (ρ : ℂ) : ℂ :=
   Gamma ((1 - ρ) / 2) / (2 * deriv (DirichletCharacter.LFunction χ) ρ)
 
+lemma norm_resCoef (χ : DirichletCharacter ℂ N) (ρ : ℂ) :
+    ‖resCoef χ ρ‖ = ‖Gamma ((1 - ρ) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ / 2 := by
+  simp only [resCoef, norm_div, norm_mul, Complex.norm_ofNat]
+  ring
+
+lemma summable_resCoef (χ : DirichletCharacter ℂ N)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    Summable fun ρ : zeros χ => ‖resCoef χ ρ‖ := by
+  simp_rw [norm_resCoef]
+  exact habs.div_const 2
+
 /-- **Named hypothesis: the explicit formula over the zeros.** For `x > 1`,
 `M_χ(x) = Σ_ρ c_ρ x^{-(1-ρ)/2} + r(x)` with `c_ρ = Γ((1-ρ)/2) / (2 L'(ρ, χ))` and a remainder `r` with
 `∫₁^∞ |r(x)|² x^{-1/2} dx < ∞`. This is what a contour shift past all the zeros gives when the zeros are simple
@@ -347,7 +359,7 @@ and the sum converges (the trivial zeros contribute `O(x^{-1/2})`); it is assume
 def ZeroExpansion (χ : DirichletCharacter ℂ N) : Prop :=
   ∃ r : ℝ → ℂ, IntegrableOn (fun x : ℝ => ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) (Ioi 1) ∧
     ∀ x : ℝ, 1 < x → M χ x =
-      (∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-(1 - (ρ : ℂ)) / 2)) + r x
+      (∑' ρ : zeros χ, resCoef χ ρ * (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2))) + r x
 
 /-- **The blow-up at the critical exponent, given the zero expansion.** Under GRH, the named hypothesis
 `ZeroExpansion χ` and `Σ_ρ |Γ((1-ρ)/2)/L'(ρ, χ)| < ∞`,
@@ -361,13 +373,11 @@ theorem blowup_limit_of_expansion (χ : DirichletCharacter ℂ N) (hGRH : GRH χ
         ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2)) := by
   obtain ⟨r, hr, hM⟩ := hexp
   set c : zeros χ → ℂ := fun ρ => resCoef χ ρ with hcdef
-  set s : zeros χ → ℂ := fun ρ => -(1 - (ρ : ℂ)) / 2 with hsdef
+  set s : zeros χ → ℂ := fun ρ => -((1 - (ρ : ℂ)) / 2) with hsdef
   have hnc : ∀ ρ : zeros χ, ‖c ρ‖
-      = ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ / 2 := by
-    intro ρ
-    simp only [hcdef, resCoef, norm_div, norm_neg, norm_mul, Complex.norm_ofNat]
-    ring
-  have hc : Summable fun ρ => ‖c ρ‖ := by simp_rw [hnc]; exact habs.div_const 2
+      = ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ / 2 :=
+    fun ρ => norm_resCoef χ ρ
+  have hc : Summable fun ρ => ‖c ρ‖ := summable_resCoef χ habs
   have hs : ∀ ρ, (s ρ).re = -1 / 4 := by
     intro ρ
     have h := hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2

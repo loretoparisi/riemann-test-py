@@ -130,6 +130,8 @@ PROVED = {
     "RiemannLab.fM_eq_zeroSum": "M~_chi(x) - g(x)/L(1) = (1/2pi) int x^(-(3/8+iy)) H(3/8+iy) dy + sum_rho c_rho "
                                 "x^(-(1-rho)/2), x > 1 (contour shift past all zeros along good heights)",
     "RiemannLab.zeroExpansion_of_GRH": "GRH(chi), simple zeros, sum |c_rho| < oo => ZeroExpansion chi, chi primitive",
+    "RiemannLab.tendsto_sub_mul_div_nhdsNE_of_hasDerivAt": "g(p) = 0, g'(p) != 0, f continuous at p => (s - p) f(s)/g(s) -> f(p)/g'(p) as s -> p, s != p",
+    "RiemannLab.tendsto_sub_mul_nhdsNE_of_hasDerivAt": "same, with the residue written as (s - p) (f/g)(s)",
     "RiemannLab.blowup_limit": "(alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, "
                                "given GRH, simple zeros, absolute convergence, chi primitive",
 }

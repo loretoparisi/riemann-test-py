@@ -21,6 +21,7 @@ namespace RiemannLab
 
 variable {N : ℕ} [NeZero N]
 
+omit [NeZero N] in
 lemma gammaFactor_ne_zero (ψ : DirichletCharacter ℂ N) {s : ℂ} (hs : 0 < s.re) :
     gammaFactor ψ s ≠ 0 := by
   unfold gammaFactor
@@ -106,7 +107,7 @@ lemma Gammaℝ_eq (σ t : ℝ) : Gammaℝ ((σ : ℂ) + t * I) =
 lemma norm_pi_cpow (σ t : ℝ) : ‖(Real.pi : ℂ) ^ (-((σ : ℂ) + t * I) / 2)‖ = Real.pi ^ (-σ / 2) := by
   rw [norm_cpow_eq_rpow_re_of_pos Real.pi_pos]
   congr 1
-  simp <;> ring
+  simp
 
 lemma abs_half (t : ℝ) : |t / 2| = |t| / 2 := by rw [abs_div, abs_two]
 
@@ -145,6 +146,7 @@ lemma exists_Gammaℝ_lower {σ : ℝ} (h0 : 0 < σ) :
     _ = (1 + |t|) * (Real.pi ^ (-σ / 2) *
           ‖Gamma (((σ / 2 : ℝ) : ℂ) + ((t / 2 : ℝ) : ℂ) * I)‖) := by ring
 
+omit [NeZero N] in
 lemma gammaFactor_cases (ψ : DirichletCharacter ℂ N) (s : ℂ) :
     gammaFactor ψ s = Gammaℝ s ∨ gammaFactor ψ s = Gammaℝ (s + 1) := by
   unfold gammaFactor; split_ifs <;> simp
@@ -152,6 +154,7 @@ lemma gammaFactor_cases (ψ : DirichletCharacter ℂ N) (s : ℂ) :
 lemma shift_one (σ t : ℝ) : (σ : ℂ) + t * I + 1 = ((σ + 1 : ℝ) : ℂ) + t * I := by
   push_cast; ring
 
+omit [NeZero N] in
 lemma exists_gammaFactor_upper (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 0 < σ) (h1 : σ ≤ 2) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ t : ℝ,
       ‖gammaFactor ψ ((σ : ℂ) + t * I)‖ ≤ A * (1 + |t|) * Real.exp (-(Real.pi * |t|) / 4) := by
@@ -166,6 +169,7 @@ lemma exists_gammaFactor_upper (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 
   · rw [h, shift_one]
     exact (h₂ t).trans (by gcongr; exact le_max_right _ _)
 
+omit [NeZero N] in
 lemma exists_gammaFactor_lower (ψ : DirichletCharacter ℂ N) {σ : ℝ} (h0 : 0 < σ) :
     ∃ a : ℝ, 0 < a ∧ ∀ t : ℝ,
       a * Real.exp (-(Real.pi * |t|) / 4) ≤ (1 + |t|) * ‖gammaFactor ψ ((σ : ℂ) + t * I)‖ := by
@@ -308,13 +312,13 @@ theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
   set m : ℕ := ⌈K⌉₊ + 3 with hm
   set B : ℝ := 8 / 3 * A * (C * 24 ^ K + P0) * (m ! * Real.exp 1) with hB
   have hs0 : ∀ y : ℝ, ((3 / 8 : ℝ) : ℂ) + y * I ≠ 0 := fun y h => by
-    have := congrArg re h; simp at this <;> norm_num at this
+    have := congrArg re h; simp at this
   have hLne : ∀ y : ℝ, LFunction χ (1 - 2 * (((3 / 8 : ℝ) : ℂ) + y * I)) ≠ 0 := fun y h => by
-    have := hGRH _ (by simp <;> norm_num) (by simp <;> norm_num) h
-    simp at this <;> norm_num at this
+    have := hGRH _ (by simp; norm_num) (by simp) h
+    simp at this; norm_num at this
   have hcont : Continuous fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
     refine continuous_iff_continuousAt.mpr fun y => ?_
-    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp <;> norm_num)).continuousAt).comp
+    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp; norm_num)).continuousAt).comp
       (f := fun y : ℝ => ((3 / 8 : ℝ) : ℂ) + y * I) ?_
     fun_prop
   refine (integrable_inv_one_add_sq.const_mul B).mono' hcont.aestronglyMeasurable

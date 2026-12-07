@@ -215,6 +215,7 @@ def I1 (χ : DirichletCharacter ℂ N) : ℂ → ℂ := mellinOn (Ioi 1) (M χ)
 /-- `K(s) = s (I₀(s) + I₁(s)) + C_χ`. -/
 def Kc (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ := s * (I0 χ s + I1 χ s) + Cχ χ
 
+omit [NeZero N] in
 lemma differentiableAt_I0 (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : -1 < s.re) :
     DifferentiableAt ℂ (I0 χ) s := by
   unfold I0
@@ -351,6 +352,7 @@ theorem LFunction_ne_zero_of_finiteNorms (χ : DirichletCharacter ℂ N) (hχ : 
 
 /-! ### GRH from finite norms for `χ` and `χ⁻¹` -/
 
+omit [NeZero N] in
 lemma gammaFactor_ne_zero_of_re_pos (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 0 < s.re) :
     gammaFactor χ s ≠ 0 := by
   rcases χ.even_or_odd with he | ho

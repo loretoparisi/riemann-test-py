@@ -259,9 +259,9 @@ lemma A_eq_sum_χ0 (χ : DirichletCharacter ℂ N) (t : ℝ) :
   rw [A]
   have : Icc 0 ⌊t⌋₊ = insert 0 (Icc 1 ⌊t⌋₊) := by
     ext n; simp only [mem_Icc, mem_insert]; omega
-  rw [this, sum_insert (by simp), χ0, if_pos rfl, zero_add]
+  rw [this, sum_insert (by simp), χ0, ite_eq_left rfl, zero_add]
   refine sum_congr rfl fun k hk => ?_
-  rw [χ0, if_neg (by have := (mem_Icc.mp hk).1; omega)]
+  rw [χ0, ite_eq_right (by have := (mem_Icc.mp hk).1; omega)]
 
 lemma cpow_neg_two {t : ℝ} (_ht : 0 < t) :
     (t : ℂ) ^ ((-1 : ℂ) - 1) = (((t ^ 2)⁻¹ : ℝ) : ℂ) := by
@@ -330,9 +330,9 @@ lemma Sχ_eq (χ : DirichletCharacter ℂ N) (k : ℕ) :
     rw [Sχ]
     have : Icc 0 k = insert 0 (Ioc 0 k) := by
       ext n; simp only [mem_Icc, mem_insert, mem_Ioc]; omega
-    rw [this, sum_insert (by simp), χ0, if_pos rfl, mul_zero, zero_add]
+    rw [this, sum_insert (by simp), χ0, ite_eq_left rfl, mul_zero, zero_add]
     refine sum_congr rfl fun m hm => ?_
-    rw [χ0, if_neg (by have := (mem_Ioc.mp hm).1; omega), hf]
+    rw [χ0, ite_eq_right (by have := (mem_Ioc.mp hm).1; omega), hf]
     push_cast
     ring
   rw [hL] at h
@@ -394,7 +394,7 @@ lemma sum_mu_div_mul_Sχ (χ : DirichletCharacter ℂ N) {X : ℕ} (hX : 1 ≤ X
       intro x hx
       have hk := Nat.mem_divisorsAntidiagonal.mp hx
       have h2 : x.2 ≠ 0 := fun h => hk.2 (by rw [← hk.1, h, mul_zero])
-      rw [ArithmeticFunction.natCoe_apply, ArithmeticFunction.zeta_apply, if_neg h2]
+      rw [ArithmeticFunction.natCoe_apply, ArithmeticFunction.zeta_apply, ite_eq_right h2]
       show χ x.1 * (μ x.1 : ℂ) / x.1 * (χ x.2 / x.2) = _
       rw [← hk.1, Nat.cast_mul, map_mul]
       push_cast
@@ -405,7 +405,7 @@ lemma sum_mu_div_mul_Sχ (χ : DirichletCharacter ℂ N) {X : ℕ} (hX : 1 ≤ X
     · simp
   have h := ArithmeticFunction.sum_Ioc_mul_eq_sum_sum f g X
   simp only [hfg] at h
-  rw [sum_ite_eq' (Ioc 0 X) 1, if_pos (mem_Ioc.mpr ⟨one_pos, hX⟩)] at h
+  rw [sum_ite_eq' (Ioc 0 X) 1, ite_eq_left (mem_Ioc.mpr ⟨one_pos, hX⟩)] at h
   exact h.symm
 
 omit [NeZero N] in

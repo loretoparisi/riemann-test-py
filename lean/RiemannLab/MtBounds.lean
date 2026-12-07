@@ -109,7 +109,7 @@ lemma integrableOn_Ioi_of_bounds {F : ℝ → ℝ} (hF : ContinuousOn F (Ioi 0))
     exact Integrable.mono' hint ((hF.mono (Ioi_subset_Ioi zero_le_one)).aestronglyMeasurable
       measurableSet_Ioi) ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall h1))
 
-lemma rpow_mul_bound {t c θ Zc : ℝ} (ht : 0 < t) (hZ : 0 ≤ Zc) {m : ℝ} (hm : m ≤ Zc * t ^ θ) :
+lemma rpow_mul_bound {t c θ Zc : ℝ} (ht : 0 < t) (_hZ : 0 ≤ Zc) {m : ℝ} (hm : m ≤ Zc * t ^ θ) :
     t ^ (c - 1) * m ≤ Zc * t ^ (c - 1 + θ) := by
   calc t ^ (c - 1) * m ≤ t ^ (c - 1) * (Zc * t ^ θ) :=
         mul_le_mul_of_nonneg_left hm (Real.rpow_nonneg ht.le _)
