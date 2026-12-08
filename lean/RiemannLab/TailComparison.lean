@@ -1055,7 +1055,7 @@ theorem integral_opT_hcut_le_of_moment (χ : DirichletCharacter ℂ N) (Φ : ℝ
             _ = _ := mul_comm _ _
       _ = 4 * B ^ 2 := by rw [integral_const_mul, integral_Ioc_rpow_neg_three_quarters]; ring
   -- on `(1, L]`
-  have hI2 : ∫ x in Ioc 1 L, F x ≤ (4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * K) *
+  have hI2 : ∫ x in Ioc 1 L, F x ≤ (4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * Φ L) *
       L ^ (7 / 2 - 2 * α) := by
     set G : ℝ → ℝ := fun x => 4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) *
       (x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2) with hG
