@@ -113,3 +113,13 @@ import RiemannLab
 #print axioms RiemannLab.counterterm_blowup_mult
 #print axioms RiemannLab.tower_blowup_mult
 #print axioms RiemannLab.tower_partial_blowup_mult
+#print axioms RiemannLab.integral_opT_hcut_le_of_moment
+#print axioms RiemannLab.integral_Ioi_log_pow_cpow
+#print axioms RiemannLab.sum_choose_div_eq_expTrunc
+#print axioms RiemannLab.one_add_pow_le_expTrunc
+#print axioms RiemannLab.abs_tailL_sub_le
+#print axioms RiemannLab.tendsto_meanErrL
+#print axioms RiemannLab.xcutoff_law_mult
+#print axioms RiemannLab.integral_x2_fM_le_mult
+#print axioms RiemannLab.towerTailComparisonMult_of_GRH
+#print axioms RiemannLab.tower_cutoff_law_mult

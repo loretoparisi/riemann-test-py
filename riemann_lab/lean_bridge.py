@@ -190,10 +190,33 @@ PROVED = {
         "(alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult",
     "RiemannLab.tower_partial_blowup_mult":
         "(alpha-3/4)^(2K-1) sup_n sum_{m<n} |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult",
+    "RiemannLab.integral_opT_hcut_le_of_moment":
+        "int_1^L x^(3-2alpha)|f_chi|^2 <= Phi(L) L^(7/2-2alpha) => ||x^((1-2alpha)/2) T(f psi_nu)||^2 <= K0 + (K1 + K2 Phi(5 nu)) (5 nu)^(7/2-2alpha)",
+    "RiemannLab.integral_Ioi_log_pow_cpow":
+        "int_X^oo (log x)^m x^w dx = X^(w+1) sum_{j<=m} C(m,j) j! (log X)^(m-j) / (-(w+1))^(j+1), Re w < -1, X >= 1",
+    "RiemannLab.sum_choose_div_eq_expTrunc":
+        "sum_{j<=m} C(m,j) j! L^(m-j)/(2h)^(j+1) = (m!/(2h)^(m+1)) e_m(2hL)",
+    "RiemannLab.one_add_pow_le_expTrunc":
+        "(1+u)^m <= m! e_m(u), u >= 0",
+    "RiemannLab.abs_tailL_sub_le":
+        "|h^(2K-1) X^(2h) int_X^oo |sum c_a (log x)^(n_a) x^(s_a)|^2 x^(1-2alpha) / e_(2K-2)(2h log X) - topConst K sum_{n_a=K-1}|c_a|^2| <= meanErrL(alpha), X >= 1",
+    "RiemannLab.tendsto_meanErrL":
+        "meanErrL(alpha) -> 0 as alpha -> 3/4+ (phase-uniform error of the relative cutoff law)",
+    "RiemannLab.xcutoff_law_mult":
+        "h^(2K-1) X^(2h) int_X^oo |f_chi|^2 x^(1-2alpha) / e_(2K-2)(2h log X) -> blowupConst chi K uniformly in X >= 1, hypotheses of blowup_limit_mult",
+    "RiemannLab.integral_x2_fM_le_mult":
+        "int_1^L x^(3-2alpha)|f_chi|^2 <= Kc (1 + log L)^(2K-2) L^(7/2-2alpha), hypotheses of blowup_limit_mult",
+    "RiemannLab.towerTailComparisonMult_of_GRH":
+        "TowerTailComparisonMult chi K, hypotheses of blowup_limit_mult (Laguerre operator + Bessel)",
+    "RiemannLab.tower_cutoff_law_mult":
+        "h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha)) <= (blowupConst chi K + eps) e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4, hypotheses of blowup_limit_mult",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.TowerTailComparisonMult": "h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) "
+                                          "<= eps e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4; proved "
+                                          "(towerTailComparisonMult_of_GRH) under the hypotheses of blowup_limit_mult",
     "RiemannLab.ZeroExpansionMult": "M_chi(x) = sum_rho zeroTerm chi rho x + r(x) for x > 1, zeroTerm = (sum_{j<mult} zeroCoef_j (log x)^j) "
                                     "x^(-(1-rho)/2), int_1^oo |r|^2 x^(-1/2) < oo; proved (zeroExpansionMult_of_GRH) under GRH, "
                                     "multiplicities <= K, sum_rho sum_j |zeroCoef| < oo, chi primitive",

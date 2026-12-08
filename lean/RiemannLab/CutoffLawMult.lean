@@ -387,7 +387,9 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     have e2 : (α - 3 / 4) ^ (2 * K - 1) = (α - 3 / 4) ^ (2 * K - 2 - m) * (α - 3 / 4) ^ (m + 1) := by
       rw [← pow_add]; congr 1; omega
     rw [hd, e1, e2]
-    field_simp
+    generalize α - 3 / 4 = h at h0 ⊢
+    have hne : h ≠ 0 := h0.ne'
+    field_simp <;> ring
   · -- distinct ordinates: the denominator stays away from `0`
     obtain ⟨D, hD⟩ : ∃ D : ℝ → ℝ, D = fun α => ‖denL s α p‖ := ⟨_, rfl⟩
     have hDc : Continuous D := by
@@ -430,9 +432,11 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
       rw [← pow_add]; congr 1; have := hn p.1; have := hn p.2; omega
     have hdp : 0 < ‖denL s α p‖ := lt_of_lt_of_le (by linarith) (two_mul_le_norm_denL hs α p)
     rw [hsplit, mul_pow]
-    have hp : (0:ℝ) < (α - 3 / 4) ^ (m - j) := by positivity
-    field_simp
-    ring
+    generalize ‖denL s α p‖ = d at hdp ⊢
+    generalize α - 3 / 4 = h at h0 ⊢
+    have hne : h ≠ 0 := h0.ne'
+    have hdne : d ≠ 0 := hdp.ne'
+    field_simp <;> ring
 
 /-- The phase-uniform error of the relative cutoff law. -/
 def meanErrL (K : ℕ) (c s : κ → ℂ) (n : κ → ℕ) (α : ℝ) : ℝ :=
@@ -577,7 +581,7 @@ variable {N : ℕ} [NeZero N]
 lemma countable_zeros (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) : (zeros χ).Countable := by
   have h : zeros χ = ⋃ k : ℕ, {ρ : ℂ | ρ ∈ zeros χ ∧ -(k : ℝ) ≤ ρ.im ∧ ρ.im ≤ k} := by
     ext ρ
-    simp only [mem_iUnion, mem_setOf_eq]
+    simp only [mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · intro hρ
       obtain ⟨k, hk⟩ := exists_nat_ge |ρ.im|
@@ -990,10 +994,9 @@ theorem integral_x2_fM_le_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPri
         E * C ^ 2 * L ^ (7 / 2 - 2 * α)) := by linarith
     _ = 3 * (S0 ^ 2 * Λ ^ 2 + R + E * C ^ 2) * L ^ (7 / 2 - 2 * α) := by rw [hS2]; ring
     _ ≤ 3 * (S0 ^ 2 * Λ ^ 2 + R * Λ ^ 2 + E * C ^ 2 * Λ ^ 2) * L ^ (7 / 2 - 2 * α) := by
-        gcongr
-        · nlinarith
-        · have : 0 ≤ E * C ^ 2 := by positivity
-          nlinarith
+        have h1 : R ≤ R * Λ ^ 2 := le_mul_of_one_le_right hR0 hΛ21
+        have h2 : E * C ^ 2 ≤ E * C ^ 2 * Λ ^ 2 := le_mul_of_one_le_right (by positivity) hΛ21
+        exact mul_le_mul_of_nonneg_right (by linarith) hLp
     _ = _ := by ring
 
 /-- `1 + log(5n) ≤ 3 (1 + log(2n))` for `n ≥ 1`. -/
