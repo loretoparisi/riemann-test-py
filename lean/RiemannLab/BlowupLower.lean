@@ -56,12 +56,15 @@ lemma Ipow_succ_succ (k : ℕ) :
     intro v
     have h1 : HasDerivAt (fun v : ℝ => 1 + v ^ 2) (2 * v) v := by
       simpa using (hasDerivAt_pow 2 v).const_add 1
-    have hd := h1.pow (k + 1)
+    have hd : HasDerivAt (fun v : ℝ => (1 + v ^ 2) ^ (k + 1))
+        (((k + 1 : ℕ) : ℝ) * (1 + v ^ 2) ^ k * (2 * v)) v := by
+      convert h1.pow (k + 1) using 1
+      simp
     have hp : (1 + v ^ 2) ^ (k + 1) ≠ 0 := (pow_pos (one_add_sq_pos' v) _).ne'
     have h2 := (hasDerivAt_id' v).mul (hd.inv hp)
     convert h2 using 1
     have h0 : (1 + v ^ 2) ≠ 0 := (one_add_sq_pos' v).ne'
-    simp only [hF', Nat.add_sub_cancel]
+    simp only [hF', Pi.pow_apply, Pi.inv_apply, Pi.mul_apply, Nat.add_sub_cancel]
     push_cast
     first | (field_simp; ring) | field_simp
   have hF'i : Integrable F' :=
@@ -167,6 +170,7 @@ theorem tendsto_pow_mul_H (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ :
     filter_upwards [nhdsWithin_le_nhds (eventually_L_eq χ hχ ρ),
       nhdsWithin_le_nhds (eventually_ne_nhds hp0), nhdsWithin_le_nhds hLf,
       self_mem_nhdsWithin] with s hL hs0 hLs hsp
+    rw [← hp] at hL
     have hsp' : s - p ≠ 0 := sub_ne_zero.mpr hsp
     rw [H, dslope_of_ne _ hs0, slope_def_field, Complex.Gamma_add_one s hs0,
       show phi χ s = (LFunction χ (1 - 2 * s))⁻¹ from rfl, hL, psiZ]
@@ -261,9 +265,10 @@ theorem counterterm_lower_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
   set w := r / 2 with hw
   have hw0 : 0 < w := by positivity
   set W : zeros χ → Set ℝ := fun ρ => Ioo (c ρ - w) (c ρ + w) with hW
-  have hdisj : Set.Pairwise (↑S : Set (zeros χ)) (Disjoint on W) := by
+  have hdisj : Set.Pairwise (↑S : Set (zeros χ)) (Function.onFun Disjoint W) := by
     intro ρ hρ ρ' hρ' hne
-    rw [Function.onFun, Set.disjoint_left]
+    show Disjoint (W ρ) (W ρ')
+    rw [Set.disjoint_left]
     intro y hy hy'
     simp only [hW, mem_Ioo] at hy hy'
     have hlt : |c ρ - c ρ'| < r := by
@@ -280,12 +285,12 @@ theorem counterterm_lower_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
       rw [sub_self] at this
       exact this.mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with α hα
-      exact sub_pos.mpr hα
+      exact sub_pos.mpr (Set.mem_Ioi.mp hα)
   set G : ℝ → ℝ := fun α => (1 / (2 * Real.pi)) * ∑ ρ ∈ S, (‖ψ ρ‖ ^ 2 - η) * J (α - 3 / 4)
     with hG
   have hGt : Tendsto G (𝓝[>] (3 / 4))
       (𝓝 ((1 / (2 * Real.pi)) * ∑ ρ ∈ S, (‖ψ ρ‖ ^ 2 - η) * Ipow K)) :=
-    (tendsto_finset_sum S fun ρ _ => (hJt.comp hsh).const_mul _).const_mul _
+    (tendsto_finsetSum S fun ρ _ => (hJt.comp hsh).const_mul _).const_mul _
   -- the limit of `G` is within `ε/2` of the target
   have hL : topConst K * ∑ ρ ∈ S, ‖zeroCoef χ ρ (K - 1)‖ ^ 2 - ε / 2 ≤
       (1 / (2 * Real.pi)) * ∑ ρ ∈ S, (‖ψ ρ‖ ^ 2 - η) * Ipow K := by
@@ -314,7 +319,7 @@ theorem counterterm_lower_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
   have hGle : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), G α ≤ (α - 3 / 4) ^ (2 * K - 1) * counterterm χ α := by
     filter_upwards [self_mem_nhdsWithin, Ioo_mem_nhdsGT (by linarith : (3 / 4 : ℝ) < 3 / 4 + w),
       Ioo_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 1)] with α hα hαw hα1
-    have hh : 0 < α - 3 / 4 := sub_pos.mpr hα
+    have hh : 0 < α - 3 / 4 := sub_pos.mpr (Set.mem_Ioi.mp hα)
     have hhw : α - 3 / 4 < w := by linarith [hαw.2]
     obtain ⟨-, hH2⟩ := H_line_mem χ hχ hGRH (c' := 1 - α) (by linarith [hα1.2])
       (by linarith [hα1.1])
