@@ -54,34 +54,6 @@ lemma normTail_congr {K : ℕ} {f g : ℝ → ℂ} {α X : ℝ} (hX : 1 ≤ X)
   show ‖f x‖ ^ 2 * x ^ (1 - 2 * α) = ‖g x‖ ^ 2 * x ^ (1 - 2 * α)
   rw [h x (lt_of_le_of_lt hX hx)]
 
-lemma sq_norm_add_sub_le (a b : ℂ) {t : ℝ} (ht : 0 < t) :
-    |‖a + b‖ ^ 2 - ‖a‖ ^ 2| ≤ t * ‖a‖ ^ 2 + (1 + 1 / t) * ‖b‖ ^ 2 := by
-  set u := ‖a‖
-  set v := ‖b‖
-  set s := ‖a + b‖
-  have hu : 0 ≤ u := norm_nonneg _
-  have hv : 0 ≤ v := norm_nonneg _
-  have hs : 0 ≤ s := norm_nonneg _
-  have h1 : s ≤ u + v := norm_add_le a b
-  have h2 : u ≤ s + v := by
-    have := norm_sub_le (a + b) b
-    rwa [add_sub_cancel_right] at this
-  have ht0 : t ≠ 0 := ht.ne'
-  have hkey : 2 * u * v ≤ t * u ^ 2 + v ^ 2 / t := by
-    have h0 : 0 ≤ (t * u - v) ^ 2 / t := by positivity
-    have he : (t * u - v) ^ 2 / t = t * u ^ 2 + v ^ 2 / t - 2 * u * v := by
-      field_simp
-      ring
-    linarith
-  have hup : s ^ 2 - u ^ 2 ≤ 2 * u * v + v ^ 2 := by
-    nlinarith [mul_nonneg (by linarith : 0 ≤ u + v - s) (by linarith : 0 ≤ u + v + s)]
-  have hlow : u ^ 2 - s ^ 2 ≤ 2 * u * v + v ^ 2 := by
-    nlinarith [mul_nonneg (by linarith : 0 ≤ v - (u - s)) (by linarith : 0 ≤ u + s),
-      mul_nonneg hv (by linarith : 0 ≤ 2 * u + v - (u + s))]
-  have hvt : v ^ 2 / t = (1 / t) * v ^ 2 := by ring
-  rw [abs_le]
-  constructor <;> nlinarith
-
 /-- `|‖f + g‖² - ‖f‖²| ≤ t ‖f‖² + (1 + 1/t) ‖g‖²`, integrated against `x^{1-2α}` on `x > X`. -/
 lemma abs_integral_sq_add_sub_le {f g : ℝ → ℂ} {X α t : ℝ} (hX : 0 < X) (ht : 0 < t)
     (hfc : ContinuousOn f (Ioi X)) (hgc : ContinuousOn g (Ioi X))
@@ -235,13 +207,14 @@ lemma zeroSumT_eq_PsumL (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH :
   refine tsum_congr fun ρ => ?_
   rw [tsum_fintype]
   by_cases hT : |(ρ : ℂ).im| ≤ T
-  · rw [if_pos hT, zeroTerm, Finset.sum_mul,
+  · simp only [hT, ite_true]
+    rw [zeroTerm, Finset.sum_mul,
       ← sum_fin_ite (hK _ ρ.2) (fun j => zeroCoef χ ρ j * (Real.log x : ℂ) ^ j *
         (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)))]
     refine Finset.sum_congr rfl fun y _ => ?_
     simp only [zcT, zcAll, zs, zn, hT, ite_true]
     split_ifs <;> ring
-  · rw [if_neg hT]
+  · simp only [hT, ite_false]
     symm
     refine Finset.sum_eq_zero fun y _ => ?_
     simp [zcT, hT]
@@ -287,5 +260,221 @@ lemma summable_blowup_of_zsq (χ : DirichletCharacter ℂ N) {K : ℕ} (hK1 : 1 
     (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (hsum : Summable (zsq χ K (zcAll χ K))) :
     Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0 :=
   hsum.prod.congr fun ρ => tsum_zsq_fiber χ hK1 hK ρ
+
+lemma summable_zsq_zcT (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (K : ℕ) (T : ℝ) :
+    Summable (zsq χ K (zcT χ K T)) :=
+  summable_of_ne_finset_zero (s := (finite_zerosLE χ hχ T).toFinset ×ˢ Finset.univ)
+    fun a ha => by simp [zsq, zcT_eq_zero_of_not_mem χ hχ K T a ha]
+
+lemma normTail_add_le_two {K : ℕ} {f g : ℝ → ℂ} {α X : ℝ} (hα : 3 / 4 < α) (hX : 1 ≤ X)
+    (hfc : ContinuousOn f (Ioi X)) (hgc : ContinuousOn g (Ioi X))
+    (hf : IntegrableOn (fun x => ‖f x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X))
+    (hg : IntegrableOn (fun x => ‖g x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X)) :
+    normTail K (fun x => f x + g x) α X ≤ 2 * normTail K f α X + 2 * normTail K g α X := by
+  have h := abs_normTail_add_sub_le (K := K) hα hX one_pos hfc hgc hf hg
+  linarith [(abs_le.mp h).2]
+
+/-- The data on `x > X` used by the laws: continuity and integrability of `f_χ`, `P_T` and
+`f_χ - P_T`, for `α ∈ (3/4, 1)`. -/
+lemma tail_data (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) (K : ℕ) (T : ℝ)
+    {α X : ℝ} (hα : α ∈ Ioo (3 / 4 : ℝ) 1) (hX : 1 ≤ X) :
+    ContinuousOn (fM χ) (Ioi X) ∧
+    ContinuousOn (PsumL (zcT χ K T) (zs χ K) (zn χ K)) (Ioi X) ∧
+    IntegrableOn (fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X) ∧
+    IntegrableOn (fun x => ‖PsumL (zcT χ K T) (zs χ K) (zn χ K) x‖ ^ 2 * x ^ (1 - 2 * α))
+      (Ioi X) ∧
+    IntegrableOn (fun x => ‖fM χ x - PsumL (zcT χ K T) (zs χ K) (zn χ K) x‖ ^ 2 *
+      x ^ (1 - 2 * α)) (Ioi X) := by
+  have hc := summable_zcT χ hχ K T
+  have h1 : ContinuousOn (fM χ) (Ioi X) :=
+    (continuousOn_fM χ).mono (Ioi_subset_Ioi (by linarith))
+  have h2 : ContinuousOn (PsumL (zcT χ K T) (zs χ K) (zn χ K)) (Ioi X) :=
+    (continuousOn_PsumL hc (zs_re χ hGRH K) (zn_lt χ K)).mono (Ioi_subset_Ioi hX)
+  have h3 : IntegrableOn (fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X) :=
+    (integrableOn_fM_of_GRH χ hχ hGRH hα).mono_set (Ioi_subset_Ioi (by linarith))
+  have h4 : IntegrableOn (fun x => ‖PsumL (zcT χ K T) (zs χ K) (zn χ K) x‖ ^ 2 *
+      x ^ (1 - 2 * α)) (Ioi X) :=
+    (integrableOn_PsumL_sq hc (zs_re χ hGRH K) (zn_lt χ K) hα.1).mono_set (Ioi_subset_Ioi hX)
+  have h4' : IntegrableOn (fun x => ‖-PsumL (zcT χ K T) (zs χ K) (zn χ K) x‖ ^ 2 *
+      x ^ (1 - 2 * α)) (Ioi X) := by
+    simpa only [norm_neg] using h4
+  have h5 := (abs_integral_sq_add_sub_le (lt_of_lt_of_le one_pos hX) one_pos h1 h2.neg h3 h4').1
+  refine ⟨h1, h2, h3, h4, ?_⟩
+  simpa only [← sub_eq_add_neg] using h5
+
+/-- **The x-side cutoff law under `ZeroTailSmall`.** Under GRH, multiplicities `≤ K` and
+`ZeroTailSmall χ K`: `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` converges, and
+`(α − 3/4)^{2K-1} X^{2h} ∫_{x > X} |f_χ|² x^{1-2α} dx / e_{2K-2}(2h log X) → blowupConst χ K`
+as `α ↓ 3/4`, uniformly in `X ≥ 1`. -/
+theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
+    {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (htail : ZeroTailSmall χ K) :
+    (Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) ∧
+    TendstoUniformlyOn (fun α X : ℝ => normTail K (fM χ) α X) (fun _ => blowupConst χ K)
+      (𝓝[>] (3 / 4)) (Ici 1) := by
+  classical
+  have : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
+  have hs := zs_re χ hGRH K
+  have hn := zn_lt χ K
+  have hinj := zs_zn_injective χ K
+  set P : ℝ → ℝ → ℂ := fun T => PsumL (zcT χ K T) (zs χ K) (zn χ K) with hP
+  set BT : ℝ → ℝ := fun T => topConst K * ∑' a, zsq χ K (zcT χ K T) a with hBT
+  set E : ℝ → ℝ → ℝ := fun T => meanErrL K (zcT χ K T) (zs χ K) (zn χ K) with hE
+  have htop : 0 < topConst K := by rw [topConst]; positivity
+  have hBT0 : ∀ T, 0 ≤ BT T := fun T =>
+    mul_nonneg htop.le (tsum_nonneg fun a => zsq_nonneg χ K _ a)
+  -- mean value for each truncation
+  have hA : ∀ T α, 3 / 4 < α → α ≤ 5 / 4 → ∀ X, 1 ≤ X → |normTail K (P T) α X - BT T| ≤ E T α :=
+    fun T α hα hα1 X hX => abs_tailL_sub_le hK1 (summable_zcT χ hχ K T) hs hn hα hα1 hX
+  have hEt : ∀ T, Tendsto (E T) (𝓝[>] (3 / 4)) (𝓝 0) := fun T =>
+    tendsto_meanErrL hK1 (summable_zcT χ hχ K T) hs hn hinj
+  -- the hypothesis in terms of `P T`
+  have htail' : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ X : ℝ, 1 ≤ X →
+      normTail K (fun x => fM χ x - P T x) α X ≤ ε := by
+    intro ε hε
+    obtain ⟨T₀, hT₀⟩ := htail ε hε
+    refine ⟨T₀, fun T hT => ?_⟩
+    filter_upwards [hT₀ T hT] with α hα X hX
+    rw [← normTail_congr hX fun x hx => by rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx]]
+    exact hα X hX
+  have hIoo : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α ∈ Ioo (3 / 4 : ℝ) 1 := Ioo_mem_nhdsGT (by norm_num)
+  -- the comparisons
+  have hcmp1 : ∀ T α, α ∈ Ioo (3 / 4 : ℝ) 1 → ∀ X, 1 ≤ X →
+      normTail K (P T) α X ≤ 2 * normTail K (fM χ) α X +
+        2 * normTail K (fun x => fM χ x - P T x) α X := by
+    intro T α hα X hX
+    obtain ⟨h1, h2, h3, h4, h5⟩ := tail_data χ hχ hGRH K T hα hX
+    have h5' : IntegrableOn (fun x => ‖-(fM χ x - P T x)‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X) := by
+      simpa only [norm_neg] using h5
+    have hb := normTail_add_le_two (K := K) hα.1 hX h1 (h1.sub h2).neg h3 h5'
+    rw [normTail_congr hX (g := P T) fun x _ => by congr 1; ring,
+      normTail_congr hX (f := fun x => -(fM χ x - P T x)) (g := fun x => fM χ x - P T x)
+        fun x _ => norm_neg _] at hb
+    exact hb
+  have hcmp2 : ∀ T α, α ∈ Ioo (3 / 4 : ℝ) 1 → ∀ X, 1 ≤ X → ∀ t, 0 < t →
+      |normTail K (fM χ) α X - normTail K (P T) α X| ≤
+        t * normTail K (P T) α X + (1 + 1 / t) * normTail K (fun x => fM χ x - P T x) α X := by
+    intro T α hα X hX t ht
+    obtain ⟨h1, h2, h3, h4, h5⟩ := tail_data χ hχ hGRH K T hα hX
+    have hb := abs_normTail_add_sub_le (K := K) hα.1 hX ht h2 (h1.sub h2) h4 h5
+    rwa [normTail_congr hX (g := fM χ) fun x _ => by congr 1; ring] at hb
+  -- limits of the truncations at `X = 1`
+  have hlimT : ∀ T, Tendsto (fun α => normTail K (P T) α 1) (𝓝[>] (3 / 4)) (𝓝 (BT T)) := by
+    intro T
+    have h0 : Tendsto (fun α => normTail K (P T) α 1 - BT T) (𝓝[>] (3 / 4)) (𝓝 0) := by
+      refine squeeze_zero_norm' ?_ (hEt T)
+      filter_upwards [self_mem_nhdsWithin, Ioc_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 5 / 4)]
+        with α hα hα1
+      rw [Real.norm_eq_abs]
+      exact hA T α hα hα1.2 1 le_rfl
+    simpa using h0.add_const (BT T)
+  -- Step 1: the truncated constants are bounded
+  obtain ⟨T₀, hT₀⟩ := htail' 1 one_pos
+  set Mb := 4 * BT T₀ + 6 with hMb
+  have hbound : ∀ T ≥ T₀, BT T ≤ Mb := by
+    intro T hT
+    refine le_of_tendsto_of_tendsto (hlimT T) (((hlimT T₀).const_mul 4).add_const 6) ?_
+    filter_upwards [hIoo, hT₀ T hT, hT₀ T₀ le_rfl] with α hα hd hd0
+    have e1 := hcmp1 T α hα 1 le_rfl
+    have e2 := hcmp2 T₀ α hα 1 le_rfl 1 one_pos
+    have d1 := hd 1 le_rfl
+    have d0 := hd0 1 le_rfl
+    have p0 := normTail_nonneg K (P T₀) hα.1 le_rfl
+    have := (abs_le.mp e2).2
+    norm_num at this
+    linarith
+  -- Step 2: summability
+  have hfin : ∀ (u : Finset (zeros χ × Fin K)) (T : ℝ), (∀ a ∈ u, |((a.1 : ℂ)).im| ≤ T) →
+      ∑ a ∈ u, zsq χ K (zcAll χ K) a ≤ ∑' a, zsq χ K (zcT χ K T) a := by
+    intro u T hu
+    calc ∑ a ∈ u, zsq χ K (zcAll χ K) a = ∑ a ∈ u, zsq χ K (zcT χ K T) a :=
+          Finset.sum_congr rfl fun a ha => by rw [zsq_zcT, if_pos (hu a ha)]
+      _ ≤ ∑' a, zsq χ K (zcT χ K T) a :=
+          Summable.sum_le_tsum u (fun a _ => zsq_nonneg χ K _ a) (summable_zsq_zcT χ hχ K T)
+  have hcover : ∀ u : Finset (zeros χ × Fin K), ∀ a ∈ u,
+      |((a.1 : ℂ)).im| ≤ ∑ b ∈ u, |((b.1 : ℂ)).im| := fun u a ha =>
+    Finset.single_le_sum (f := fun b : zeros χ × Fin K => |((b.1 : ℂ)).im|)
+      (fun b _ => abs_nonneg _) ha
+  have hsum : Summable (zsq χ K (zcAll χ K)) := by
+    refine summable_of_sum_le (c := Mb / topConst K) (fun a => zsq_nonneg χ K _ a) fun u => ?_
+    set T := max T₀ (∑ b ∈ u, |((b.1 : ℂ)).im|)
+    have h1 := hfin u T fun a ha => (hcover u a ha).trans (le_max_right _ _)
+    have h2 := hbound T (le_max_left _ _)
+    rw [le_div_iff₀ htop]
+    have : (∑' a, zsq χ K (zcT χ K T) a) * topConst K ≤ Mb := by
+      have := h2; simp only [hBT] at this; linarith
+    nlinarith
+  refine ⟨summable_blowup_of_zsq χ hK1 hK hsum, ?_⟩
+  -- Step 3: the truncated constants approach `blowupConst`
+  set B := blowupConst χ K with hB
+  have hBeq : B = topConst K * ∑' a, zsq χ K (zcAll χ K) a := blowupConst_eq_zsq χ hK1 hK hsum
+  have hBTle : ∀ T, BT T ≤ B := by
+    intro T
+    rw [hBeq]
+    refine mul_le_mul_of_nonneg_left (Summable.tsum_le_tsum (fun a => ?_)
+      (summable_zsq_zcT χ hχ K T) hsum) htop.le
+    rw [zsq_zcT]
+    split_ifs
+    · exact le_rfl
+    · exact zsq_nonneg χ K _ a
+  have hBTclose : ∀ η > 0, ∃ T₁ : ℝ, ∀ T ≥ T₁, B - BT T ≤ η := by
+    intro η hη
+    have hlim := hsum.hasSum
+    have hev := hlim.eventually (Metric.ball_mem_nhds _ (div_pos hη htop))
+    obtain ⟨u, hu⟩ := hev.exists
+    refine ⟨∑ b ∈ u, |((b.1 : ℂ)).im|, fun T hT => ?_⟩
+    have h1 := hfin u T fun a ha => (hcover u a ha).trans hT
+    rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hu
+    rw [hBeq]
+    simp only [hBT]
+    have : (∑' a, zsq χ K (zcAll χ K) a) - ∑' a, zsq χ K (zcT χ K T) a ≤ η / topConst K := by
+      linarith [hu.1]
+    have h3 := mul_le_mul_of_nonneg_left this htop.le
+    rw [mul_div_cancel₀ η htop.ne'] at h3
+    linarith
+  -- Step 4: the uniform estimate
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  set t := ε / (4 * (Mb + 2)) with ht
+  have hMb : 0 < Mb + 2 := by have := hBT0 T₀; linarith
+  have ht0 : 0 < t := by positivity
+  set η := min 1 (min (ε / 8) (ε / (4 * (1 + 1 / t)))) with hη
+  have hη0 : 0 < η := by positivity
+  have hη1 : η ≤ 1 := min_le_left _ _
+  have hη2 : η ≤ ε / 8 := (min_le_right _ _).trans (min_le_left _ _)
+  have hη3 : η ≤ ε / (4 * (1 + 1 / t)) := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨T₂, hT₂⟩ := htail' η hη0
+  obtain ⟨T₁, hT₁⟩ := hBTclose η hη0
+  set T := max (max T₀ T₁) T₂
+  have hTM : BT T ≤ Mb := hbound T ((le_max_left _ _).trans (le_max_left _ _))
+  have hTB : B - BT T ≤ η := hT₁ T ((le_max_right _ _).trans (le_max_left _ _))
+  have hTB' : BT T ≤ B := hBTle T
+  filter_upwards [hIoo, hT₂ T (le_max_right _ _),
+    (hEt T).eventually (gt_mem_nhds hη0)] with α hα hd hEα X hX
+  have hX1 : (1 : ℝ) ≤ X := hX
+  have hm := hA T α hα.1 (by linarith [hα.2]) X hX1
+  have hc := hcmp2 T α hα X hX1 t ht0
+  have hdX := hd X hX1
+  have hp : normTail K (P T) α X ≤ Mb + 1 := by linarith [(abs_le.mp hm).2]
+  have hp0 := normTail_nonneg K (P T) hα.1 hX1
+  have hc1 : t * normTail K (P T) α X ≤ ε / 4 := by
+    calc t * normTail K (P T) α X ≤ t * (Mb + 2) := by
+          exact mul_le_mul_of_nonneg_left (by linarith) ht0.le
+      _ = ε / 4 := by rw [ht]; field_simp
+  have hc2 : (1 + 1 / t) * normTail K (fun x => fM χ x - P T x) α X ≤ ε / 4 := by
+    have h1t : 0 < 1 + 1 / t := by positivity
+    calc (1 + 1 / t) * normTail K (fun x => fM χ x - P T x) α X ≤ (1 + 1 / t) * η :=
+          mul_le_mul_of_nonneg_left hdX h1t.le
+      _ ≤ (1 + 1 / t) * (ε / (4 * (1 + 1 / t))) := mul_le_mul_of_nonneg_left hη3 h1t.le
+      _ = ε / 4 := by field_simp
+  rw [Real.dist_eq, abs_sub_comm]
+  calc |normTail K (fM χ) α X - B|
+      ≤ |normTail K (fM χ) α X - normTail K (P T) α X| + |normTail K (P T) α X - BT T| +
+          |BT T - B| := by
+        have := abs_sub_le (normTail K (fM χ) α X) (normTail K (P T) α X) B
+        have := abs_sub_le (normTail K (P T) α X) (BT T) B
+        linarith
+    _ < ε := by
+        rw [abs_of_nonpos (by linarith : BT T - B ≤ 0)]
+        linarith
 
 end RiemannLab
