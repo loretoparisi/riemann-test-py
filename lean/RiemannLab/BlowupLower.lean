@@ -445,4 +445,38 @@ theorem tower_lower_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH 
     Ioo_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 1)] with α hα hα1
   rwa [(tower_hasSum_counterterm χ hχ hGRH hα1).tsum_eq]
 
+/-- **Infinite constant, GRH only.** If `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` diverges, then
+`(α - 3/4)^{2K-1} 𝓒(α) → ∞` as `α ↓ 3/4`. -/
+theorem counterterm_atTop_of_not_summable (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
+    (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K)
+    (hns : ¬ Summable fun ρ : zeros χ =>
+      if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) :
+    Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * counterterm χ α) (𝓝[>] (3 / 4)) atTop := by
+  classical
+  rw [tendsto_atTop]
+  intro b
+  have htop : 0 < topConst K := by rw [topConst]; positivity
+  have hnn : 0 ≤ fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0 :=
+    fun ρ => by simp only [Pi.zero_apply]; split_ifs <;> positivity
+  obtain ⟨u, hu⟩ : ∃ u : Finset (zeros χ), (b + 1) / topConst K <
+      ∑ ρ ∈ u, (if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) := by
+    by_contra h
+    push_neg at h
+    exact hns (summable_of_sum_le hnn h)
+  rw [← Finset.sum_filter, div_lt_iff₀ htop] at hu
+  filter_upwards [counterterm_lower_mult χ hχ hGRH hK1 (u.filter fun ρ => mult χ ρ = K)
+    (fun ρ hρ => (Finset.mem_filter.mp hρ).2) 1 one_pos] with α hα
+  linarith
+
+/-- The same for the Majorana tower sums `Σ_m |c_m(α)|²`. -/
+theorem tower_atTop_of_not_summable (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
+    (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K)
+    (hns : ¬ Summable fun ρ : zeros χ =>
+      if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) :
+    Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * ∑' m, ‖towerCoeff χ α m‖ ^ 2)
+      (𝓝[>] (3 / 4)) atTop := by
+  refine (counterterm_atTop_of_not_summable χ hχ hGRH hK1 hns).congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 1)] with α hα
+  rw [(tower_hasSum_counterterm χ hχ hGRH hα).tsum_eq]
+
 end RiemannLab

@@ -226,6 +226,10 @@ PROVED = {
         "GRH only: (alpha-3/4)^(2K-1) C(alpha) <= B near 3/4 => sum_(mult = K) |zeroCoef(K-1)|^2 < oo and blowupConst chi K <= B",
     "RiemannLab.tower_lower_mult":
         "GRH only: the lower bound of counterterm_lower_mult for the tower sums sum_m |c_m(alpha)|^2",
+    "RiemannLab.counterterm_atTop_of_not_summable":
+        "GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) C(alpha) -> oo",
+    "RiemannLab.tower_atTop_of_not_summable":
+        "GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> oo",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

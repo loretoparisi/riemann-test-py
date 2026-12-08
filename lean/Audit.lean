@@ -131,3 +131,5 @@ import RiemannLab
 #print axioms RiemannLab.counterterm_lower_mult
 #print axioms RiemannLab.summable_zeroCoef_of_bounded
 #print axioms RiemannLab.tower_lower_mult
+#print axioms RiemannLab.counterterm_atTop_of_not_summable
+#print axioms RiemannLab.tower_atTop_of_not_summable
