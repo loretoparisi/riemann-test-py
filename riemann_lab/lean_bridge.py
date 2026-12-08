@@ -216,6 +216,16 @@ PROVED = {
         "simple zeros => blowupConst chi 1 = (1/8) sum_rho |Gamma((1-rho)/2)/L'(rho)|^2",
     "RiemannLab.blowup_limit_of_mult":
         "blowup_limit recovered from blowup_limit_mult at K = 1 (GRH, simple zeros, sum |Gamma/L'| < oo)",
+    "RiemannLab.Ipow_succ":
+        "int_R (1 + v^2)^-(k+1) dv = pi (2k)! / (4^k (k!)^2)",
+    "RiemannLab.tendsto_pow_mul_H":
+        "(s - p)^mult(rho) H(s) -> psi(p) as s -> p = (1-rho)/2 (peak of the Mellin integrand at a zero)",
+    "RiemannLab.counterterm_lower_mult":
+        "GRH only: for every finite set S of zeros of multiplicity K, eventually (alpha-3/4)^(2K-1) C(alpha) >= topConst K sum_S |zeroCoef(K-1)|^2 - eps",
+    "RiemannLab.summable_zeroCoef_of_bounded":
+        "GRH only: (alpha-3/4)^(2K-1) C(alpha) <= B near 3/4 => sum_(mult = K) |zeroCoef(K-1)|^2 < oo and blowupConst chi K <= B",
+    "RiemannLab.tower_lower_mult":
+        "GRH only: the lower bound of counterterm_lower_mult for the tower sums sum_m |c_m(alpha)|^2",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

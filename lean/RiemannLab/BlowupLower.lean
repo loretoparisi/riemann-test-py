@@ -64,9 +64,10 @@ lemma Ipow_succ_succ (k : ℕ) :
     have h2 := (hasDerivAt_id' v).mul (hd.inv hp)
     convert h2 using 1
     have h0 : (1 + v ^ 2) ≠ 0 := (one_add_sq_pos' v).ne'
-    simp only [hF', Pi.pow_apply, Pi.inv_apply, Pi.mul_apply, Nat.add_sub_cancel]
+    simp only [hF', Pi.inv_apply]
     push_cast
-    first | (field_simp; ring) | field_simp
+    field_simp
+    ring
   have hF'i : Integrable F' :=
     ((integrable_inv_one_add_sq_pow (K := k + 1) (by omega)).const_mul _).add
       ((integrable_inv_one_add_sq_pow (K := k + 2) (by omega)).const_mul _)
@@ -109,7 +110,8 @@ lemma Ipow_succ (k : ℕ) : Ipow (k + 1) = Real.pi * (2 * k)! / (4 ^ k * (k ! : 
       show 2 * (k + 1) = 2 * k + 1 + 1 by ring]
     simp only [Nat.factorial_succ]
     push_cast
-    first | (field_simp; ring) | field_simp
+    field_simp
+    ring
 
 lemma Ipow_pos {K : ℕ} (hK : 1 ≤ K) : 0 < Ipow K := by
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 1 := ⟨K - 1, by omega⟩
@@ -176,7 +178,8 @@ theorem tendsto_pow_mul_H (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ :
       show phi χ s = (LFunction χ (1 - 2 * s))⁻¹ from rfl, hL, psiZ]
     have h2 : ((-2 : ℂ) ^ mult χ ρ) ≠ 0 := pow_ne_zero _ (by norm_num)
     have h3 : (s - p) ^ mult χ ρ ≠ 0 := pow_ne_zero _ hsp'
-    first | (field_simp; ring) | field_simp
+    field_simp
+    ring
   have hc : ContinuousAt (fun s => psiZ χ ρ s - (s - p) ^ mult χ ρ * Gamma s * phi χ 0) p :=
     (analyticAt_psiZ χ hχ hρ.2.1).continuousAt.sub
       ((((continuousAt_id.sub continuousAt_const).pow _).mul
@@ -204,7 +207,8 @@ lemma topConst_mul_sq_eq (χ : DirichletCharacter ℂ N) {ρ : ℂ} {K : ℕ} (h
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   have hf : (k ! : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
   rw [show (4 : ℝ) ^ k = 2 ^ (2 * k) by rw [pow_mul]; norm_num]
-  first | (field_simp; ring) | field_simp
+  field_simp
+  ring
 
 /-! ### The lower bound -/
 
@@ -306,7 +310,7 @@ theorem counterterm_lower_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
       rw [hη]
       have := Real.pi_pos
       have hI0 := hIpos.ne'
-      first | (field_simp; ring) | field_simp
+      field_simp
     have hfrac : (S.card : ℝ) / (S.card + 1) ≤ 1 := div_le_one_of_le₀ (by linarith) (by positivity)
     have hsplit : (1 / (2 * Real.pi)) * ∑ ρ ∈ S, (‖ψ ρ‖ ^ 2 - η) * Ipow K =
         (1 / (2 * Real.pi)) * ∑ ρ ∈ S, ‖ψ ρ‖ ^ 2 * Ipow K -
