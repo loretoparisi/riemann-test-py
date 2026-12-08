@@ -442,4 +442,108 @@ theorem integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto {f : ℂ → E} {
   have hsS : s ∉ S := fun h => (ne_of_mem_rbd (hS s h) hs) rfl
   simp [hG, hg, hsS]
 
+/-- **Residue theorem** for rectangles, poles of finite order. Let `S` be a finite set of points in
+the interior of the rectangle with lower left corner `z` and upper right corner `w`, and suppose
+that `f` is complex differentiable on the closed rectangle minus `S`. If for each `p ∈ S` the
+principal part of `f` at `p` is `∑_{j < ord p} (s - p)^{-(j+1)} • b p j`, in the sense that
+`(s - p) • (f s - principal part) → 0`, then the integral of `f` over the boundary of the rectangle
+is `2πi • ∑ p ∈ S, b p 0`. The terms with `j ≥ 1` integrate to zero
+(`integral_boundary_rect_zpow_sub_eq_zero`); the rest is
+`integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto`. -/
+theorem integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart {f : ℂ → E} {z w : ℂ}
+    {S : Finset ℂ} (ord : ℂ → ℕ) (b : ℂ → ℕ → E) (hord : ∀ p ∈ S, 1 ≤ ord p)
+    (hS : ∀ p ∈ S, p ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im)
+    (hf : DifferentiableOn ℂ f ([[z.re, w.re]] ×ℂ [[z.im, w.im]] \ S))
+    (hc : ∀ p ∈ S, Tendsto (fun s => (s - p) • (f s -
+        ∑ j ∈ Finset.range (ord p), (s - p) ^ (-((j : ℤ) + 1)) • b p j)) (𝓝[≠] p) (𝓝 0)) :
+    (∫ x : ℝ in z.re..w.re, f (x + z.im * I)) - (∫ x : ℝ in z.re..w.re, f (x + w.im * I)) +
+      I • (∫ y : ℝ in z.im..w.im, f (re w + y * I)) -
+      I • (∫ y : ℝ in z.im..w.im, f (re z + y * I)) = (2 * π * I) • ∑ p ∈ S, b p 0 := by
+  classical
+  -- the higher principal parts
+  set Q : ℂ → ℂ → E := fun p s =>
+    ∑ j ∈ Finset.range (ord p - 1), (s - p) ^ (-((j : ℤ) + 2)) • b p (j + 1) with hQ
+  set P : ℂ → E := fun s => ∑ p ∈ S, Q p s with hP
+  set f' : ℂ → E := fun s => f s - P s with hf'
+  have hQd : ∀ p s, s ≠ p → DifferentiableAt ℂ (Q p) s := fun p s hs => by
+    refine DifferentiableAt.fun_sum fun j _ => ?_
+    exact ((differentiableAt_id.sub_const p).zpow (.inl (sub_ne_zero.2 hs))).smul_const _
+  have hPd : ∀ s ∉ (S : Set ℂ), DifferentiableAt ℂ P s := fun s hs =>
+    DifferentiableAt.fun_sum fun p hp => hQd p s fun h => hs (by rw [h]; exact hp)
+  have hrbdS : ∀ s ∈ rbd z w, s ∉ (S : Set ℂ) := fun s hs h => ne_of_mem_rbd (hS s h) hs rfl
+  have hrbdR : rbd z w ⊆ [[z.re, w.re]] ×ℂ [[z.im, w.im]] \ S := fun s hs => ⟨hs.1, hrbdS s hs⟩
+  have hQe : ∀ p ∈ S, EdgeIntegrable (Q p) z w := fun p hp =>
+    edgeIntegrable_of_continuousOn fun s hs =>
+      (hQd p s (ne_of_mem_rbd (hS p hp) hs)).continuousAt.continuousWithinAt
+  have hPe : EdgeIntegrable P z w :=
+    edgeIntegrable_of_continuousOn fun s hs => (hPd s (hrbdS s hs)).continuousAt.continuousWithinAt
+  have hPc : ContinuousOn P (rbd z w) := fun s hs =>
+    (hPd s (hrbdS s hs)).continuousAt.continuousWithinAt
+  have hf'e : EdgeIntegrable f' z w :=
+    edgeIntegrable_of_continuousOn ((hf.continuousOn.mono hrbdR).sub hPc)
+  -- the higher parts integrate to zero
+  have hQ0 : ∀ p ∈ S, bdry (Q p) z w = 0 := by
+    intro p hp
+    have hpn : p ∉ rbd z w := fun h => ne_of_mem_rbd (hS p hp) h rfl
+    have hterm : ∀ j ∈ Finset.range (ord p - 1),
+        EdgeIntegrable (fun s => (s - p) ^ (-((j : ℤ) + 2)) • b p (j + 1)) z w :=
+      fun j _ => edgeIntegrable_of_continuousOn fun s hs =>
+        (((continuousAt_id.sub continuousAt_const).zpow₀ _
+          (.inl (sub_ne_zero.2 (ne_of_mem_rbd (hS p hp) hs)))).smul
+            continuousAt_const).continuousWithinAt
+    change bdry (fun s => ∑ j ∈ Finset.range (ord p - 1),
+      (s - p) ^ (-((j : ℤ) + 2)) • b p (j + 1)) z w = 0
+    rw [bdry_finset_sum _ hterm]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rw [bdry_smul]
+    have hm : (-((j : ℤ) + 2)) ≠ -1 := by omega
+    have h0 : bdry (fun s => (s - p) ^ (-((j : ℤ) + 2))) z w = 0 := by
+      simp only [bdry]
+      exact integral_boundary_rect_zpow_sub_eq_zero hm hpn
+    rw [h0, zero_smul]
+  have hP0 : bdry P z w = 0 := by
+    change bdry (fun s => ∑ p ∈ S, Q p s) z w = 0
+    rw [bdry_finset_sum S hQe]
+    exact Finset.sum_eq_zero hQ0
+  -- `f'` has simple poles with residues `b p 0`
+  have hf'd : DifferentiableOn ℂ f' ([[z.re, w.re]] ×ℂ [[z.im, w.im]] \ S) :=
+    hf.sub fun s hs => (hPd s hs.2).differentiableWithinAt
+  have hc' : ∀ p ∈ S, Tendsto (fun s => (s - p) • f' s) (𝓝[≠] p) (𝓝 (b p 0)) := by
+    intro p hp
+    -- the other poles are continuous at `p`
+    set R : ℂ → E := fun s => ∑ q ∈ S.erase p, Q q s with hR
+    have hRc : ContinuousAt R p := by
+      refine (DifferentiableAt.fun_sum fun q hq => hQd q p ?_).continuousAt
+      exact (Finset.ne_of_mem_erase hq).symm
+    have hC : Tendsto (fun s => (s - p) • R s) (𝓝[≠] p) (𝓝 0) := by
+      have : Tendsto (fun s => (s - p) • R s) (𝓝 p) (𝓝 ((p - p) • R p)) :=
+        ((continuous_id.sub continuous_const).tendsto p).smul hRc
+      simpa using this.mono_left nhdsWithin_le_nhds
+    have hB : Tendsto (fun s => (s - p) • ((s - p) ^ (-(((0 : ℕ) : ℤ) + 1)) • b p 0)) (𝓝[≠] p)
+        (𝓝 (b p 0)) :=
+      tendsto_const_nhds.congr' <| eventually_nhdsWithin_of_forall fun s hs => by
+        simp only [Nat.cast_zero, zero_add, zpow_neg_one]
+        exact (smul_inv_smul₀ (sub_ne_zero.2 hs) (b p 0)).symm
+    have hlim := ((hc p hp).add hB).sub hC
+    rw [zero_add, sub_zero] at hlim
+    refine hlim.congr' (Eventually.of_forall fun s => ?_)
+    have hsplit : ∑ j ∈ Finset.range (ord p), (s - p) ^ (-((j : ℤ) + 1)) • b p j =
+        (s - p) ^ (-(((0 : ℕ) : ℤ) + 1)) • b p 0 + Q p s := by
+      obtain ⟨m, hm⟩ : ∃ m, ord p = m + 1 := ⟨ord p - 1, by have := hord p hp; omega⟩
+      rw [hm, Finset.sum_range_succ', add_comm]
+      simp only [hQ, hm, Nat.add_sub_cancel]
+      congr 1
+    have hPs : P s = Q p s + R s := by
+      simp only [hP, hR]
+      rw [← Finset.add_sum_erase S _ hp]
+    simp only [hf', hPs, hsplit, smul_sub, smul_add]
+    abel
+  have key := integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto (c := fun p => b p 0) hS hf'd hc'
+  change bdry f' z w = _ at key
+  change bdry f z w = _
+  have hsum : bdry (fun s => f' s + P s) z w = bdry f' z w + bdry P z w := bdry_add hf'e hPe
+  have hff : (fun s => f' s + P s) = f := funext fun s => by simp [hf']
+  rw [hff, hP0, add_zero, key] at hsum
+  exact hsum
+
 end RiemannLab.RectResidue

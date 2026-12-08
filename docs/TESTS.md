@@ -59,6 +59,12 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `tendsto_residue`, `fM_eq_zeroSum` | residue −c_ρ x^{−(1−ρ)/2} at (1 − ρ)/2; M̃_χ − g/L(1) = (1/2π)∫ x^{−(3/8+iy)}H(3/8+iy)dy + Σ_ρ c_ρ x^{−(1−ρ)/2} for x > 1 |
 | proved | `zeroExpansion_of_GRH` | GRH(χ), simple zeros, Σ\|c_ρ\| < ∞ ⇒ `ZeroExpansion χ`, χ primitive, χ ≠ 1 |
 | proved | `blowup_limit` | (α − 3/4)\|\|M_χ\|\|² → B_χ, given GRH, simple zeros, absolute convergence, χ primitive, χ ≠ 1 |
+| proved | `integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart` | rectangle residue theorem for poles of finite order: only the 1/(s − p) coefficient of each principal part contributes |
+| proved | `principalPart_Fx`, `ppCoef_zero` | principal part of Γ(s)x^{−s}/L(1 − 2s) at (1 − ρ)/2 for a zero of multiplicity k; the residue is −Σ_{j<k} a_{ρ,j}(log x)^j x^{−(1−ρ)/2} |
+| proved | `zeroExpansionMult_of_GRH` | GRH(χ), multiplicities ≤ K, Σ_ρΣ_j\|a_{ρ,j}\| < ∞ ⇒ M_χ = Σ_ρ (Σ_{j<k_ρ} a_{ρ,j}(log x)^j) x^{−(1−ρ)/2} + r, ∫₁^∞\|r\|² x^{−1/2} < ∞ |
+| proved | `tendsto_meanValueL'` | (α − 3/4)^{2K−1}∫₁^∞\|Σ c_a (log x)^{n_a} x^{s_a}\|² x^{1−2α} dx → ((2K−2)!/2^{2K−1}) Σ_{n_a=K−1}\|c_a\|², Re s_a = −1/4, n_a < K, distinct (s_a, n_a) |
+| proved | `blowup_limit_mult` | (α − 3/4)^{2K−1}\|\|M_χ\|\|² → ((2K−2)!/2^{2K−1}) Σ_{k_ρ=K}\|a_{ρ,K−1}\|², given GRH, multiplicities ≤ K, absolute convergence, χ primitive, χ ≠ 1 |
+| proved | `counterterm_blowup_mult`, `tower_blowup_mult`, `tower_partial_blowup_mult` | the same rate and constant for C(α), Σ_m\|c_m(α)\|² and sup_n Σ_{m<n}\|c_m(α)\|² |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -673,3 +679,25 @@ below level n.
    levels post hoc (amendment 5). At fixed α the off-diagonal zero pairs keep r_n oscillating, with an amplitude
    that grows with h: 0.003 at α = 0.76, 0.079 at 0.95. Pass 4: 8/8.
 
+## Zeros of any multiplicity (Lean)
+
+`blowup_limit` assumes simple zeros. `blowup_limit_mult` removes that assumption: if every zero of L(s, χ) has
+multiplicity at most K and some zero has multiplicity exactly K, the norm blows up like (α − 3/4)^{−(2K−1)}.
+
+1. Residues. Near p = (1 − ρ)/2, L(1 − 2s, χ) = (s − p)^k(−2)^k L_k(1 − 2s) with L_k(1 − ρ) ≠ 0, k = mult ρ
+   (`analyticOrderAt`). With ψ = Γ/((−2)^k L_k(1 − 2s)), the principal part of x^{−s}ψ(s)/(s − p)^k is
+   Σ_{j<k}(s − p)^{−(j+1)} φ^{(k−1−j)}(p)/(k−1−j)!, φ = x^{−s}ψ. Its residue is −Σ_{j<k} a_{ρ,j}(log x)^j x^{−p},
+   a_{ρ,j} = −((−1)^j/j!) ψ^{(k−1−j)}(p)/(k−1−j)!. For k = 1, a_{ρ,0} = c_ρ.
+2. Contour shift. The rectangle residue theorem is extended to poles of finite order (the higher terms
+   (s − p)^{−(j+1)}, j ≥ 1, integrate to 0 around the rectangle). The rest of the shift is that of
+   `zeroExpansion_of_GRH`, with the bound \|(log x)^j x^{−1/4}\| ≤ (4(K + 1))^K for the zero terms.
+3. Mean value. ∫₁^∞ (log x)^m x^w dx = m!/(−(w + 1))^{m+1}. For two terms with the same ordinate the cross integral is
+   (n_a + n_b)!/(2(α − 3/4))^{n_a+n_b+1}, so only n_a = n_b = K − 1 survives the factor (α − 3/4)^{2K−1}, with
+   constant (2K − 2)!/2^{2K−1}. Different ordinates stay bounded. Dominated convergence over the index set
+   zeros × {0, …, K − 1} (bound (2K)!).
+4. Numerics (mpmath) before the Lean work. Double pole of a synthetic L at ρ = 1/2 + 5i, x = 7.3: the contour
+   integral matches x^{−p}(ψ′(p) − ψ(p) log x) to 4·10⁻³⁴. Closed-form mean value with two order-2 and four order-1
+   terms sharing ordinates: h³·norm = 0.7957, 0.7883, 0.78758 at h = 10⁻², 10⁻³, 10⁻⁴ against 0.7875, error O(h).
+   Real data, 1/L(s, χ)² for the quadratic character mod 5 (every zero double), 12 zero pairs up to height 33: the
+   ratio of h³·norm to Σ\|Γ((1−ρ)/2)\|²/(64\|L′(ρ)\|⁴) is 1.645, 1.083, 1.0114, 1.0019, 1.0005 at
+   h = 1.25·10⁻³ … 7.8·10⁻⁵.

@@ -101,3 +101,15 @@ import RiemannLab
 #print axioms RiemannLab.towerGap_sub_le
 #print axioms RiemannLab.towerTailComparison_of_GRH
 #print axioms RiemannLab.tower_cutoff_law
+#print axioms RiemannLab.RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart
+#print axioms RiemannLab.principalPart_Fx
+#print axioms RiemannLab.ppCoef_zero
+#print axioms RiemannLab.fM_eq_zeroSumMult
+#print axioms RiemannLab.zeroExpansionMult_of_GRH
+#print axioms RiemannLab.integral_log_pow_cpow
+#print axioms RiemannLab.tendsto_meanValueL'
+#print axioms RiemannLab.blowup_of_meanValue
+#print axioms RiemannLab.blowup_limit_mult
+#print axioms RiemannLab.counterterm_blowup_mult
+#print axioms RiemannLab.tower_blowup_mult
+#print axioms RiemannLab.tower_partial_blowup_mult

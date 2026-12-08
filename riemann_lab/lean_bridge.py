@@ -166,10 +166,37 @@ PROVED = {
                                              "(Laguerre operator + Bessel, no Plancherel-Rotach)",
     "RiemannLab.tower_cutoff_law": "h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps for all n >= 1, alpha near 3/4, "
                                    "hypotheses of blowup_limit",
+    "RiemannLab.RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart":
+        "rectangle residue theorem for poles of any order: boundary integral = 2 pi i sum of 1/(s-p) coefficients",
+    "RiemannLab.principalPart_Fx":
+        "principal part of Gamma(s) x^(-s) / L(1-2s) at s = (1-rho)/2, rho of multiplicity mult chi rho",
+    "RiemannLab.ppCoef_zero":
+        "residue of Gamma(s) x^(-s) / L(1-2s) at (1-rho)/2 is -zeroTerm chi rho x",
+    "RiemannLab.fM_eq_zeroSumMult":
+        "contour shift past all zeros of multiplicity <= K: Mellin remainder = sum_rho zeroTerm",
+    "RiemannLab.zeroExpansionMult_of_GRH":
+        "GRH(chi), multiplicities <= K, sum_rho sum_j |zeroCoef| < oo => ZeroExpansionMult chi, chi primitive",
+    "RiemannLab.integral_log_pow_cpow":
+        "int_1^oo (log x)^m x^w dx = m! / (-(w+1))^(m+1), Re w < -1",
+    "RiemannLab.tendsto_meanValueL'":
+        "(alpha-3/4)^(2K-1) int_1^oo |sum_a c_a (log x)^(n_a) x^(s_a)|^2 x^(1-2alpha) -> topConst K sum_{n_a = K-1} |c_a|^2",
+    "RiemannLab.blowup_of_meanValue":
+        "M = P + r with r square integrable and (alpha-3/4)^e int |P|^2 x^(1-2alpha) -> B => (alpha-3/4)^e ||M||^2 -> B",
+    "RiemannLab.blowup_limit_mult":
+        "(alpha-3/4)^(2K-1) ||M_chi||^2_alpha -> blowupConst chi K, GRH, multiplicities <= K, sum |zeroCoef| < oo",
+    "RiemannLab.counterterm_blowup_mult":
+        "(alpha-3/4)^(2K-1) C(alpha) -> blowupConst chi K, hypotheses of blowup_limit_mult",
+    "RiemannLab.tower_blowup_mult":
+        "(alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult",
+    "RiemannLab.tower_partial_blowup_mult":
+        "(alpha-3/4)^(2K-1) sup_n sum_{m<n} |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.ZeroExpansionMult": "M_chi(x) = sum_rho zeroTerm chi rho x + r(x) for x > 1, zeroTerm = (sum_{j<mult} zeroCoef_j (log x)^j) "
+                                    "x^(-(1-rho)/2), int_1^oo |r|^2 x^(-1/2) < oo; proved (zeroExpansionMult_of_GRH) under GRH, "
+                                    "multiplicities <= K, sum_rho sum_j |zeroCoef| < oo, chi primitive",
     "RiemannLab.TowerTailComparison": "h (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) <= eps "
                                       "for all n >= 1, alpha near 3/4 (Laguerre tail vs x-tail at the turning point); "
                                       "now proved (towerTailComparison_of_GRH) under the hypotheses of blowup_limit, "
