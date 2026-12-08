@@ -427,7 +427,7 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     filter_upwards [self_mem_nhdsWithin] with α hα
     have hα' : (3:ℝ) / 4 < α := hα
     have h0 : 0 < α - 3 / 4 := by linarith
-    rw [hD]
+    simp only [hD]
     have hsplit : (α - 3 / 4) ^ (2 * K - 1) = (α - 3 / 4) ^ (2 * K - 1 - (m - j)) * (α - 3 / 4) ^ (m - j) := by
       rw [← pow_add]; congr 1; have := hn p.1; have := hn p.2; omega
     have hdp : 0 < ‖denL s α p‖ := lt_of_lt_of_le (by linarith) (two_mul_le_norm_denL hs α p)
