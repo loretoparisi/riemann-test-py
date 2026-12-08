@@ -126,3 +126,10 @@ import RiemannLab
 #print axioms RiemannLab.zeroCoef_zero_of_mult_one
 #print axioms RiemannLab.blowupConst_one
 #print axioms RiemannLab.blowup_limit_of_mult
+#print axioms RiemannLab.Ipow_succ
+#print axioms RiemannLab.tendsto_pow_mul_H
+#print axioms RiemannLab.counterterm_lower_mult
+#print axioms RiemannLab.summable_zeroCoef_of_bounded
+#print axioms RiemannLab.tower_lower_mult
+#print axioms RiemannLab.counterterm_atTop_of_not_summable
+#print axioms RiemannLab.tower_atTop_of_not_summable
