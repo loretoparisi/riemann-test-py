@@ -485,4 +485,258 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
         rw [abs_of_nonpos (by linarith : BT T - B ≤ 0)]
         linarith
 
+/-! ### `ZeroTailSmall` from absolute summability of the coefficients -/
+
+lemma meanErrL_le_sq {κ : Type*} [Countable κ] {c s : κ → ℂ} {n : κ → ℕ} {K : ℕ}
+    (hc : Summable fun a => ‖c a‖) (hs : ∀ a, (s a).re = -1 / 4) (hn : ∀ a, n a < K)
+    {α : ℝ} (hα : 3 / 4 < α) (hα1 : α ≤ 5 / 4) :
+    meanErrL K c s n α ≤ ((2 * K) ! : ℝ) * (∑' a, ‖c a‖) ^ 2 := by
+  have hc' : Summable fun a => ‖‖c a‖‖ := by simpa only [norm_norm] using hc
+  have hcc : Summable fun p : κ × κ => ‖c p.1‖ * ‖c p.2‖ :=
+    summable_mul_of_summable_norm (f := fun a => ‖c a‖) (g := fun a => ‖c a‖) hc' hc'
+  have hE0 : ∀ p, 0 ≤ EbdT K s n α p := fun p => EbdT_nonneg hs hα p
+  have hle : ∀ p : κ × κ, ‖c p.1‖ * ‖c p.2‖ * EbdT K s n α p ≤
+      ((2 * K) ! : ℝ) * (‖c p.1‖ * ‖c p.2‖) := fun p => by
+    rw [mul_comm ((2 * K) ! : ℝ)]
+    exact mul_le_mul_of_nonneg_left (EbdT_le hs hn hα hα1 p)
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  have hsumE : Summable fun p : κ × κ => ‖c p.1‖ * ‖c p.2‖ * EbdT K s n α p :=
+    Summable.of_nonneg_of_le
+      (fun p => mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (hE0 p)) hle
+      (hcc.mul_left _)
+  have hprod : (∑' a, ‖c a‖) * (∑' a, ‖c a‖) = ∑' p : κ × κ, ‖c p.1‖ * ‖c p.2‖ :=
+    tsum_mul_tsum_of_summable_norm hc' hc'
+  rw [meanErrL, sq, hprod, ← tsum_mul_left]
+  exact hsumE.tsum_le_tsum hle (hcc.mul_left _)
+
+lemma tsum_sqTop_le {κ : Type*} {c : κ → ℂ} {n : κ → ℕ} {K : ℕ}
+    (hc : Summable fun a => ‖c a‖) :
+    (∑' a, if n a = K - 1 then ‖c a‖ ^ 2 else 0) ≤ (∑' a, ‖c a‖) ^ 2 := by
+  have hle : ∀ a, (if n a = K - 1 then ‖c a‖ ^ 2 else 0) ≤ (∑' b, ‖c b‖) * ‖c a‖ := by
+    intro a
+    split_ifs
+    · rw [sq]
+      exact mul_le_mul_of_nonneg_right (hc.le_tsum a (fun _ _ => norm_nonneg _)) (norm_nonneg _)
+    · exact mul_nonneg (tsum_nonneg fun _ => norm_nonneg _) (norm_nonneg _)
+  have hsq : Summable fun a => if n a = K - 1 then ‖c a‖ ^ 2 else 0 :=
+    Summable.of_nonneg_of_le (fun a => by split_ifs <;> positivity) hle (hc.mul_left _)
+  calc _ ≤ ∑' a, (∑' b, ‖c b‖) * ‖c a‖ := hsq.tsum_le_tsum hle (hc.mul_left _)
+    _ = _ := by rw [tsum_mul_left, sq]
+
+/-- A crude uniform bound on the normalised tail of a log-weighted almost periodic sum:
+`normTail ≤ (topConst K + (2K)!) (Σ |c_a|)²` for `α ∈ (3/4, 5/4]`, `X ≥ 1`. -/
+lemma normTail_PsumL_le {κ : Type*} [Countable κ] {c s : κ → ℂ} {n : κ → ℕ} {K : ℕ}
+    (hK : 1 ≤ K) (hc : Summable fun a => ‖c a‖) (hs : ∀ a, (s a).re = -1 / 4)
+    (hn : ∀ a, n a < K) {α : ℝ} (hα : 3 / 4 < α) (hα1 : α ≤ 5 / 4) {X : ℝ} (hX : 1 ≤ X) :
+    normTail K (PsumL c s n) α X ≤ (topConst K + ((2 * K) ! : ℝ)) * (∑' a, ‖c a‖) ^ 2 := by
+  have h := (abs_le.mp (abs_tailL_sub_le hK hc hs hn hα hα1 hX)).2
+  have h1 := tsum_sqTop_le (n := n) (K := K) hc
+  have h2 := meanErrL_le_sq hc hs hn hα hα1
+  have htop : 0 ≤ topConst K := by rw [topConst]; positivity
+  have h3 := mul_le_mul_of_nonneg_left h1 htop
+  rw [add_mul]
+  unfold normTail
+  linarith
+
+lemma summable_zcAll (χ : DirichletCharacter ℂ N) {K : ℕ} (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (habsM : Summable fun ρ : zeros χ => ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖) :
+    Summable fun a => ‖zcAll χ K a‖ := by
+  classical
+  have hnorm : ∀ ρ : zeros χ, ∑' y : Fin K, ‖zcAll χ K (ρ, y)‖ =
+      ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ := by
+    intro ρ
+    rw [tsum_fintype, ← sum_fin_ite (hK _ ρ.2) (fun j => ‖zeroCoef χ ρ j‖)]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    simp only [zcAll]
+    split_ifs <;> simp
+  refine (summable_prod_of_nonneg (fun _ => norm_nonneg _)).mpr
+    ⟨fun ρ => Summable.of_finite, ?_⟩
+  simp_rw [hnorm]
+  exact habsM
+
+lemma tendsto_tsum_norm_zcR (χ : DirichletCharacter ℂ N) (K : ℕ)
+    (hc : Summable fun a => ‖zcAll χ K a‖) :
+    Tendsto (fun T : ℝ => ∑' a, ‖zcR χ K T a‖) atTop (𝓝 0) := by
+  have h := tendsto_tsum_of_dominated_convergence (bound := fun a => ‖zcAll χ K a‖) hc
+    (f := fun T a => ‖zcR χ K T a‖) (g := fun _ => (0:ℝ)) (fun a => ?_)
+    (Eventually.of_forall fun T a => by rw [norm_norm]; exact norm_zcR_le χ K T a)
+  · simpa only [tsum_zero] using h
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop |((a.1 : ℂ)).im|] with T hT
+    simp [zcR, hT]
+
+lemma PsumL_zcAll_eq (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ}
+    (hc : Summable fun a => ‖zcAll χ K a‖) (T : ℝ) {x : ℝ} (hx : 1 < x) :
+    PsumL (zcAll χ K) (zs χ K) (zn χ K) x =
+      PsumL (zcT χ K T) (zs χ K) (zn χ K) x + PsumL (zcR χ K T) (zs χ K) (zn χ K) x := by
+  have hR : Summable fun a => ‖zcR χ K T a‖ :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_zcR_le χ K T) hc
+  have h1 := (summable_PsumL_norm (summable_zcT χ hχ K T) (zs_re χ hGRH K) (zn_lt χ K) hx).of_norm
+  have h2 := (summable_PsumL_norm hR (zs_re χ hGRH K) (zn_lt χ K) hx).of_norm
+  rw [PsumL, PsumL, PsumL, ← h1.tsum_add h2]
+  refine tsum_congr fun a => ?_
+  rw [zcAll_eq_add χ K T a, add_mul]
+
+lemma zeroSum_eq_PsumL_zcAll (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (hc : Summable fun a => ‖zcAll χ K a‖) {x : ℝ}
+    (hx : 1 < x) :
+    (∑' ρ : zeros χ, zeroTerm χ ρ x) = PsumL (zcAll χ K) (zs χ K) (zn χ K) x := by
+  have hsum := (summable_PsumL_norm hc (zs_re χ hGRH K) (zn_lt χ K) hx).of_norm
+  rw [PsumL, hsum.tsum_prod]
+  refine tsum_congr fun ρ => ?_
+  rw [tsum_fintype, zeroTerm, Finset.sum_mul,
+    ← sum_fin_ite (hK _ ρ.2) (fun j => zeroCoef χ ρ j * (Real.log x : ℂ) ^ j *
+      (x : ℂ) ^ (-((1 - (ρ : ℂ)) / 2)))]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  simp only [zcAll, zs, zn]
+  split_ifs <;> ring
+
+/-- **`ZeroTailSmall` follows from absolute summability.** For a primitive `χ ≠ 1` with GRH,
+multiplicities `≤ K` and `Σ_ρ Σ_{j<mult ρ} |zeroCoef χ ρ j| < ∞`, the hypothesis
+`ZeroTailSmall χ K` holds. So `xcutoff_law_of_tailSmall` contains `xcutoff_law_mult`. -/
+theorem zeroTailSmall_of_summable (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (habsM : Summable fun ρ : zeros χ => ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖) :
+    ZeroTailSmall χ K := by
+  have : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
+  have hs := zs_re χ hGRH K
+  have hn := zn_lt χ K
+  have hc := summable_zcAll χ hK habsM
+  obtain ⟨r, hr, hM⟩ := zeroExpansionMult_of_GRH χ hprim hχ hGRH hK habsM
+  set Q : ℝ → ℝ → ℂ := fun T => PsumL (zcR χ K T) (zs χ K) (zn χ K) with hQ
+  set r' : ℝ → ℝ → ℂ := fun T x =>
+    fM χ x - zeroSumT χ T x - Q T x with hr'
+  -- the remainder is `r - Cχ e^{-x}`, independent of `T`
+  have hrr : ∀ T x, 1 < x → r' T x = r x - Cχ χ * (Real.exp (-x) : ℂ) := by
+    intro T x hx
+    simp only [hr', hQ]
+    rw [fM_eq_M_sub, hM x hx, zeroSum_eq_PsumL_zcAll χ hGRH hK hc hx,
+      zeroSumT_eq_PsumL χ hχ hGRH hK T hx, PsumL_zcAll_eq χ hχ hGRH hc T hx]
+    ring
+  have hR : ∀ T, Summable fun a => ‖zcR χ K T a‖ := fun T =>
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_zcR_le χ K T) hc
+  have hQc : ∀ T, ContinuousOn (Q T) (Ioi 1) := fun T => continuousOn_PsumL (hR T) hs hn
+  have hr'c : ∀ T, ContinuousOn (r' T) (Ioi 1) := by
+    intro T
+    have hPc : ContinuousOn (PsumL (zcT χ K T) (zs χ K) (zn χ K)) (Ioi 1) :=
+      continuousOn_PsumL (summable_zcT χ hχ K T) hs hn
+    have hfc : ContinuousOn (fM χ) (Ioi 1) := (continuousOn_fM χ).mono (Ioi_subset_Ioi zero_le_one)
+    refine ((hfc.sub hPc).sub (hQc T)).congr fun x hx => ?_
+    simp only [hr', Pi.sub_apply, zeroSumT_eq_PsumL χ hχ hGRH hK T hx]
+  -- the remainder is square integrable against `x^{-1/2}`
+  have hr'i : ∀ T, IntegrableOn (fun x : ℝ => ‖r' T x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) (Ioi 1) := by
+    intro T
+    have he : IntegrableOn (fun x : ℝ => Real.exp (-1 * x)) (Ioi 1) :=
+      exp_neg_integrableOn_Ioi 1 one_pos
+    refine ((hr.const_mul 2).add (he.const_mul (2 * ‖Cχ χ‖ ^ 2))).mono' ?_
+      ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun x hx => ?_))
+    · refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
+      exact ((hr'c T).norm.pow 2).mul fun x hx =>
+        (Real.continuousAt_rpow_const _ _ (Or.inl (lt_trans one_pos hx).ne')).continuousWithinAt
+    · have hx1 : (1:ℝ) < x := hx
+      have hx0 : (0:ℝ) < x := lt_trans one_pos hx1
+      have hw0 : 0 ≤ x ^ (-(1 / 2) : ℝ) := Real.rpow_nonneg hx0.le _
+      have hw1 : x ^ (-(1 / 2) : ℝ) ≤ 1 :=
+        Real.rpow_le_one_of_one_le_of_nonpos hx1.le (by norm_num)
+      rw [Real.norm_of_nonneg (by positivity), hrr T x hx1]
+      have hE0 : 0 < Real.exp (-x) := Real.exp_pos _
+      have hsq : ‖r x - Cχ χ * (Real.exp (-x) : ℂ)‖ ^ 2
+          ≤ 2 * ‖r x‖ ^ 2 + 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-x) ^ 2 := by
+        have hn' : ‖r x - Cχ χ * (Real.exp (-x) : ℂ)‖ ≤ ‖r x‖ + ‖Cχ χ‖ * Real.exp (-x) := by
+          refine (norm_sub_le _ _).trans ?_
+          rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hE0.le]
+        have h0 := norm_nonneg (r x - Cχ χ * (Real.exp (-x) : ℂ))
+        nlinarith [sq_nonneg (‖r x‖ - ‖Cχ χ‖ * Real.exp (-x)), norm_nonneg (r x),
+          norm_nonneg (Cχ χ)]
+      have hee : Real.exp (-x) ^ 2 ≤ Real.exp (-1 * x) := by
+        rw [neg_one_mul]
+        have : Real.exp (-x) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+        nlinarith
+      have hC0 : 0 ≤ ‖Cχ χ‖ ^ 2 := by positivity
+      calc ‖r x - Cχ χ * (Real.exp (-x) : ℂ)‖ ^ 2 * x ^ (-(1 / 2) : ℝ)
+          ≤ (2 * ‖r x‖ ^ 2 + 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-x) ^ 2) * x ^ (-(1 / 2) : ℝ) :=
+            mul_le_mul_of_nonneg_right hsq hw0
+        _ ≤ 2 * (‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) + 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-1 * x) := by
+            have : 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-x) ^ 2 * x ^ (-(1 / 2) : ℝ)
+                ≤ 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-1 * x) := by
+              calc 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-x) ^ 2 * x ^ (-(1 / 2) : ℝ)
+                  ≤ 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-x) ^ 2 * 1 := by gcongr
+                _ ≤ 2 * ‖Cχ χ‖ ^ 2 * Real.exp (-1 * x) := by rw [mul_one]; gcongr
+            nlinarith
+  -- the remainder integral does not depend on `T`
+  set R := ∫ x in Ioi (1:ℝ), ‖r x - Cχ χ * (Real.exp (-x) : ℂ)‖ ^ 2 * x ^ (-(1 / 2) : ℝ)
+    with hRdef
+  have hRT : ∀ T, ∫ x in Ioi (1:ℝ), ‖r' T x‖ ^ 2 * x ^ (-(1 / 2) : ℝ) = R := fun T =>
+    setIntegral_congr_fun measurableSet_Ioi fun x hx => by
+      simp only [hrr T x hx]
+  have hR0 : 0 ≤ R := by
+    rw [← hRT 0]
+    exact setIntegral_nonneg measurableSet_Ioi fun x hx =>
+      mul_nonneg (sq_nonneg _) (Real.rpow_nonneg (le_of_lt (lt_trans one_pos hx)) _)
+  -- the bound on each tail
+  set Cst : ℝ := topConst K + ((2 * K) ! : ℝ) with hCst
+  have hCst0 : 0 ≤ Cst := by rw [hCst, topConst]; positivity
+  have hbound : ∀ T α, 3 / 4 < α → α ≤ 5 / 4 → ∀ X, 1 ≤ X →
+      normTail K (fun x => fM χ x - zeroSumT χ T x) α X ≤
+        2 * (Cst * (∑' a, ‖zcR χ K T a‖) ^ 2) + 2 * ((α - 3 / 4) ^ (2 * K - 1) * R) := by
+    intro T α hα hα1 X hX
+    have hX0 : (0:ℝ) < X := lt_of_lt_of_le one_pos hX
+    have hh : 0 < α - 3 / 4 := by linarith
+    have hl : 0 ≤ 2 * (α - 3 / 4) * Real.log X := by
+      have := Real.log_nonneg hX; positivity
+    have he1 := one_le_expTrunc (2 * K - 2) hl
+    have hQi := integrableOn_PsumL_sq (hR T) hs hn hα
+    have hab := (abs_le.mp (abs_tail_add_sub_le (P := Q T) (r := r' T) hX hα one_pos (hQc T)
+      (hr'c T) hQi (hr'i T))).2
+    rw [hRT T] at hab
+    have hQb := normTail_PsumL_le hK1 (hR T) hs hn hα hα1 hX
+    have heq : normTail K (fun x => fM χ x - zeroSumT χ T x) α X =
+        normTail K (fun x => Q T x + r' T x) α X :=
+      normTail_congr hX fun x _ => by simp only [hr']; congr 1; ring
+    rw [heq]
+    set I1 := ∫ x in Ioi X, ‖Q T x + r' T x‖ ^ 2 * x ^ (1 - 2 * α) with hI1
+    set I0 := ∫ x in Ioi X, ‖Q T x‖ ^ 2 * x ^ (1 - 2 * α) with hI0
+    set E := expTrunc (2 * K - 2) (2 * (α - 3 / 4) * Real.log X) with hE
+    set Y := X ^ (2 * (α - 3 / 4)) with hY
+    set H := (α - 3 / 4) ^ (2 * K - 1) with hH
+    have hY0 : 0 ≤ Y := Real.rpow_nonneg hX0.le _
+    have hH0 : 0 ≤ H := pow_nonneg hh.le _
+    have hE0 : 0 < E := lt_of_lt_of_le one_pos he1
+    have hI0n : 0 ≤ I0 := setIntegral_nonneg measurableSet_Ioi fun x hx =>
+      mul_nonneg (sq_nonneg _) (Real.rpow_nonneg (le_of_lt (lt_trans hX0 hx)) _)
+    have hQb' : H * Y / E * I0 ≤ Cst * (∑' a, ‖zcR χ K T a‖) ^ 2 := hQb
+    show H * Y / E * I1 ≤ _
+    have hYI : Y * I1 ≤ 2 * (Y * I0) + 2 * R := by
+      have := hab; linarith
+    have hHE : H / E ≤ H := div_le_self hH0 he1
+    have hYI0 : 0 ≤ Y * I0 := mul_nonneg hY0 hI0n
+    calc H * Y / E * I1 = H / E * (Y * I1) := by ring
+      _ ≤ H / E * (2 * (Y * I0) + 2 * R) :=
+          mul_le_mul_of_nonneg_left hYI (div_nonneg hH0 hE0.le)
+      _ = 2 * (H * Y / E * I0) + 2 * (H / E * R) := by ring
+      _ ≤ 2 * (Cst * (∑' a, ‖zcR χ K T a‖) ^ 2) + 2 * (H * R) := by
+          have := mul_le_mul_of_nonneg_right hHE hR0
+          linarith
+  -- choose `T₀` and then `α`
+  intro ε hε
+  have hS := tendsto_tsum_norm_zcR χ K hc
+  have hS2 : Tendsto (fun T : ℝ => Cst * (∑' a, ‖zcR χ K T a‖) ^ 2) atTop (𝓝 0) := by
+    simpa using (hS.pow 2).const_mul Cst
+  obtain ⟨T₀, hT₀⟩ := (hS2.eventually (gt_mem_nhds (by linarith : (0:ℝ) < ε / 4))).exists_forall_of_atTop
+  refine ⟨T₀, fun T hT => ?_⟩
+  have hH : Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * R) (𝓝[>] (3 / 4)) (𝓝 0) := by
+    have h0 : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) := by
+      have h : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝 (3 / 4)) (𝓝 (3 / 4 - 3 / 4)) :=
+        tendsto_id.sub_const _
+      rw [sub_self] at h
+      exact tendsto_nhdsWithin_of_tendsto_nhds h
+    have hp : 2 * K - 1 ≠ 0 := by omega
+    have h1 := (h0.pow (2 * K - 1)).mul_const R
+    rwa [zero_pow hp, zero_mul] at h1
+  filter_upwards [self_mem_nhdsWithin, Ioc_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 5 / 4),
+    hH.eventually (gt_mem_nhds (by linarith : (0:ℝ) < ε / 4))] with α hα hα1 hαR X hX
+  have := hbound T α hα hα1.2 X hX
+  have := hT₀ T hT
+  linarith
+
 end RiemannLab
