@@ -229,7 +229,11 @@ lemma norm_TermX_le {K : ℕ} (hs : ∀ a, (s a).re = -1 / 4) (hn : ∀ a, n a <
         ‖∑ j ∈ Finset.range (m + 1), ((m.choose j : ℂ) * (j ! : ℂ)) * (L : ℂ) ^ (m - j) / d ^ (j + 1)‖)
       = h ^ (2 * K - 1) / e *
         ‖∑ j ∈ Finset.range (m + 1), ((m.choose j : ℂ) * (j ! : ℂ)) * (L : ℂ) ^ (m - j) / d ^ (j + 1)‖ := by
-        rw [← hXX]; field_simp
+        rw [show h ^ (2 * K - 1) * X ^ (2 * h) / e * (X ^ (-(2 * h)) *
+          ‖∑ j ∈ Finset.range (m + 1), ((m.choose j : ℂ) * (j ! : ℂ)) * (L : ℂ) ^ (m - j) / d ^ (j + 1)‖)
+          = h ^ (2 * K - 1) / e *
+          ‖∑ j ∈ Finset.range (m + 1), ((m.choose j : ℂ) * (j ! : ℂ)) * (L : ℂ) ^ (m - j) / d ^ (j + 1)‖ *
+          (X ^ (2 * h) * X ^ (-(2 * h))) by ring, hXX, mul_one]
     _ ≤ h ^ (2 * K - 1) / e *
         ∑ j ∈ Finset.range (m + 1), ‖((m.choose j : ℂ) * (j ! : ℂ)) * (L : ℂ) ^ (m - j) / d ^ (j + 1)‖ :=
         mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by positivity)
@@ -261,7 +265,7 @@ lemma TermX_top {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) {α : �
       = ((((2 * K - 2) ! : ℝ) / (2 * h) ^ (2 * K - 2 + 1) * expTrunc (2 * K - 2) (2 * h * L) : ℝ) : ℂ) := by
     rw [← hsum]; push_cast; rfl
   set e := expTrunc (2 * K - 2) (2 * h * L) with he
-  have he0 : 0 < e := expTrunc_pos _ (by positivity)
+  have he0 : 0 < e := expTrunc_pos _ (mul_nonneg (by positivity) (Real.log_nonneg hX))
   have hXX : X ^ (2 * h) * X ^ (-(2 * h)) = 1 := by
     rw [← Real.rpow_add hX0, add_neg_cancel, Real.rpow_zero]
   have hK2 : 2 * K - 2 + 1 = 2 * K - 1 := by omega
@@ -340,9 +344,10 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     (hinj : Function.Injective fun a => (s a, n a)) (p : κ × κ) :
     Tendsto (fun α => EbdT K s n α p) (𝓝[>] (3 / 4)) (𝓝 0) := by
   by_cases hA : p.1 = p.2 ∧ n p.1 = K - 1
-  · simp only [EbdT, hA, and_self, ite_true]
+  · have h0 : ∀ α, EbdT K s n α p = 0 := fun α => by simp only [EbdT, eq_true hA, ite_true]
+    simp only [h0]
     exact tendsto_const_nhds
-  simp only [EbdT, hA, ite_false]
+  simp only [EbdT, eq_false hA, ite_false, Ebd]
   set m := n p.1 + n p.2 with hm
   have hε : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) := by
     have h : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝 (3 / 4)) (𝓝 (3 / 4 - 3 / 4)) :=
@@ -376,7 +381,12 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
       rw [denL, hcs]
       rw [show -(((-1 / 2 : ℝ) : ℂ) + ((1 - 2 * α : ℝ) : ℂ) + 1) = ((2 * (α - 3 / 4) : ℝ) : ℂ) by
         push_cast; ring, Complex.norm_real, Real.norm_of_nonneg (by linarith)]
-    rw [hd, ← pow_add, show m - j + (j + 1) = m + 1 by omega, mul_pow, ← hmK.1, pow_add]
+    have e1 : (2 * (α - 3 / 4)) ^ (m - j) * (2 * (α - 3 / 4)) ^ (j + 1) =
+        2 ^ (m + 1) * (α - 3 / 4) ^ (m + 1) := by
+      rw [← pow_add, show m - j + (j + 1) = m + 1 by omega, mul_pow]
+    have e2 : (α - 3 / 4) ^ (2 * K - 1) = (α - 3 / 4) ^ (2 * K - 2 - m) * (α - 3 / 4) ^ (m + 1) := by
+      rw [← pow_add]; congr 1; omega
+    rw [hd, e1, e2]
     field_simp
   · -- distinct ordinates: the denominator stays away from `0`
     obtain ⟨D, hD⟩ : ∃ D : ℝ → ℝ, D = fun α => ‖denL s α p‖ := ⟨_, rfl⟩
@@ -397,10 +407,15 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     have hk : 1 ≤ 2 * K - 1 - (m - j) := by have := hn p.1; have := hn p.2; omega
     have hlim : Tendsto (fun α : ℝ => (m ! : ℝ) / 2 ^ (m - j) * (α - 3 / 4) ^ (2 * K - 1 - (m - j)) /
         D α ^ (j + 1)) (𝓝[>] (3 / 4)) (𝓝 0) := by
+      have hnum : ContinuousAt (fun α : ℝ => (m ! : ℝ) / 2 ^ (m - j) *
+          (α - 3 / 4) ^ (2 * K - 1 - (m - j))) (3 / 4) :=
+        continuousAt_const.mul ((continuousAt_id.sub continuousAt_const).pow _)
+      have hden : ContinuousAt (fun α : ℝ => D α ^ (j + 1)) (3 / 4) := hDc.continuousAt.pow _
+      have hden0 : D (3 / 4) ^ (j + 1) ≠ 0 := pow_ne_zero _ hD0
       have hc : ContinuousAt (fun α : ℝ => (m ! : ℝ) / 2 ^ (m - j) *
           (α - 3 / 4) ^ (2 * K - 1 - (m - j)) / D α ^ (j + 1)) (3 / 4) :=
-        ((continuousAt_const.mul ((continuousAt_id.sub continuousAt_const).pow _)).div
-          (hDc.continuousAt.pow _) (pow_ne_zero _ hD0))
+        ContinuousAt.div (f := fun α : ℝ => (m ! : ℝ) / 2 ^ (m - j) *
+          (α - 3 / 4) ^ (2 * K - 1 - (m - j))) (g := fun α : ℝ => D α ^ (j + 1)) hnum hden hden0
       have h3 := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (3 / 4)))
       have hv : (m ! : ℝ) / 2 ^ (m - j) * ((3 / 4 : ℝ) - 3 / 4) ^ (2 * K - 1 - (m - j)) /
           D (3 / 4) ^ (j + 1) = 0 := by
@@ -413,9 +428,11 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     rw [hD]
     have hsplit : (α - 3 / 4) ^ (2 * K - 1) = (α - 3 / 4) ^ (2 * K - 1 - (m - j)) * (α - 3 / 4) ^ (m - j) := by
       rw [← pow_add]; congr 1; have := hn p.1; have := hn p.2; omega
+    have hdp : 0 < ‖denL s α p‖ := lt_of_lt_of_le (by linarith) (two_mul_le_norm_denL hs α p)
     rw [hsplit, mul_pow]
     have hp : (0:ℝ) < (α - 3 / 4) ^ (m - j) := by positivity
     field_simp
+    ring
 
 /-- The phase-uniform error of the relative cutoff law. -/
 def meanErrL (K : ℕ) (c s : κ → ℂ) (n : κ → ℕ) (α : ℝ) : ℝ :=
@@ -775,7 +792,6 @@ theorem xcutoff_law_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive
         rw [hss, ← pow_succ]; congr 1; omega
       rw [hpow]
       field_simp
-      ring
     have h1 : |a * (Kx * TF) - a * (Kx * TP)| ≤
         t * (a * (Kx * TP)) + ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 2) * t) * R := by
       rw [← mul_sub, abs_mul, abs_of_nonneg ha0]
@@ -785,7 +801,9 @@ theorem xcutoff_law_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive
         _ = t * (a * (Kx * TP)) + (1 + 1 / t) * (a * R) := by ring
         _ ≤ t * (a * (Kx * TP)) + (1 + 1 / t) * ((α - 3 / 4) ^ (2 * K - 1) * R) := by
             gcongr
-        _ = _ := by rw [← mul_assoc, hcoef]
+        _ = _ := by
+            rw [show (1 + 1 / t) * ((α - 3 / 4) ^ (2 * K - 1) * R) =
+              ((1 + 1 / t) * (α - 3 / 4) ^ (2 * K - 1)) * R by ring, hcoef]
     calc |a * (Kx * TF) - Bc|
         ≤ |a * (Kx * TF) - a * (Kx * TP)| + |a * (Kx * TP) - Bc| := abs_sub_le _ _ _
       _ ≤ (t * (a * (Kx * TP)) + ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 2) * t) * R)
@@ -825,6 +843,7 @@ lemma norm_PsumL_le_log {κ : Type*} {c s : κ → ℂ} {n : κ → ℕ} {K : �
   exact (norm_tsum_le_tsum_norm (summable_PsumL_norm hc hs hn hx)).trans
     (Summable.tsum_le_tsum hterm (summable_PsumL_norm hc hs hn hx) (hc.mul_right _))
 
+set_option maxHeartbeats 800000 in
 /-- **Second moment with multiplicities.** `∫₁^L x^{3-2α} |f_χ|² ≤ K_c (1 + log L)^{2K-2} L^{7/2-2α}`,
 uniformly for `α ∈ [3/4, 1]`, `L ≥ 1`. -/
 theorem integral_x2_fM_le_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
@@ -953,7 +972,8 @@ theorem integral_x2_fM_le_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPri
   rw [hgval] at hmono
   refine hmono.trans ?_
   have a1 : S ^ 2 * L ^ (5 / 2 - 2 * α) * (L - 1) ≤ S ^ 2 * L ^ (7 / 2 - 2 * α) := by
-    rw [← hL52]; nlinarith [sq_nonneg S, Real.rpow_nonneg hL0.le (5 / 2 - 2 * α)]
+    rw [← hL52, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   have a2 : L ^ (7 / 2 - 2 * α) * (∫ x in Ioc 1 L, ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ))
       ≤ L ^ (7 / 2 - 2 * α) * R := mul_le_mul_of_nonneg_left hrint hLp
   have a3 : E * C ^ 2 * (L - 1) ≤ E * C ^ 2 * L ^ (7 / 2 - 2 * α) := by
@@ -1000,7 +1020,8 @@ lemma pow_mul_one_add_log_le {K : ℕ} (hK : 1 ≤ K) {h : ℝ} (h0 : 0 < h) (h1
     pow_le_pow_left₀ (by positivity) hb m
   have hK2 : 2 * K - 1 = m + 1 := by omega
   rw [hK2, pow_succ]
-  calc h ^ m * h * (1 + Real.log (2 * n)) ^ m = h * (h * (1 + Real.log (2 * n))) ^ m := by ring
+  calc h ^ m * h * (1 + Real.log (2 * n)) ^ m = h * (h * (1 + Real.log (2 * n))) ^ m := by
+        rw [mul_pow]; ring
     _ ≤ h * ((m ! : ℝ) * expTrunc m (2 * h * Real.log (2 * n))) :=
         mul_le_mul_of_nonneg_left (hb'.trans hu) h0.le
     _ = _ := by ring
@@ -1061,18 +1082,19 @@ theorem towerTailComparisonMult_of_GRH (χ : DirichletCharacter ℂ N) (hprim : 
     rw [Real.dist_eq] at this
     have h3 := (abs_lt.mp this).1
     have h4 : h ^ (2 * K - 1) * (2 * (n : ℝ)) ^ (2 * h) / e * X < Bx + 1 := by
-      simp only at h3; linarith
+      linarith
     have h5 : h ^ (2 * K - 1) * ((2 * n : ℝ) ^ (2 * h) * X) =
         (h ^ (2 * K - 1) * (2 * (n : ℝ)) ^ (2 * h) / e * X) * e := by
       field_simp
     rw [h5]
     exact mul_le_mul_of_nonneg_right h4.le he0.le
   -- the Chebyshev term
-  have hWb0 := chebyshev_ratio_le hαI.1 hαI.2.le hK0 (by positivity : 0 ≤ K1 + K2 *
-    (Kc * (1 + Real.log (5 * (n : ℝ))) ^ (2 * K - 2))) hn (hW α hαI.1 hαI.2.le n hn1)
   have hlog5 := one_add_log_five_le hn1
   have hl2 : 0 ≤ Real.log (2 * n) := Real.log_nonneg h2n
   have hl5 : 0 ≤ Real.log (5 * n) := Real.log_nonneg (by linarith)
+  have hWb0 := chebyshev_ratio_le hαI.1 hαI.2.le hK0 (add_nonneg hK1' (mul_nonneg hK2
+    (mul_nonneg hKc0 (pow_nonneg (by linarith) _))) : 0 ≤ K1 + K2 *
+    (Kc * (1 + Real.log (5 * (n : ℝ))) ^ (2 * K - 2))) hn (hW α hαI.1 hαI.2.le n hn1)
   have hP1 : 1 ≤ (1 + Real.log (2 * n)) ^ (2 * K - 2) := one_le_pow₀ (by linarith)
   have hP5 : (1 + Real.log (5 * n)) ^ (2 * K - 2) ≤ 3 ^ (2 * K - 2) * (1 + Real.log (2 * n)) ^ (2 * K - 2) := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) hlog5 _
@@ -1138,7 +1160,7 @@ theorem tower_cutoff_law_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrim
   have h3 := (abs_lt.mp h1').1
   have h4 : (α - 3 / 4) ^ (2 * K - 1) * (2 * (n : ℝ)) ^ (2 * (α - 3 / 4)) / e * X <
       blowupConst χ K + ε / 2 := by
-    simp only at h3; linarith
+    linarith
   have h5 : (α - 3 / 4) ^ (2 * K - 1) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X) ≤
       (blowupConst χ K + ε / 2) * e := by
     have : (α - 3 / 4) ^ (2 * K - 1) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) * X) =
