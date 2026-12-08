@@ -158,7 +158,7 @@ lemma two_mul_le_norm_denL (hs : ∀ a, (s a).re = -1 / 4) (α : ℝ) (p : κ ×
   rw [denL, re_den hs] at h1
   exact h1
 
-lemma Ebd_nonneg {K : ℕ} (hs : ∀ a, (s a).re = -1 / 4) {α : ℝ} (hα : 3 / 4 < α) (p : κ × κ) :
+lemma Ebd_nonneg {K : ℕ} (_hs : ∀ a, (s a).re = -1 / 4) {α : ℝ} (hα : 3 / 4 < α) (p : κ × κ) :
     0 ≤ Ebd K s n α p := by
   have h0 : 0 < α - 3 / 4 := by linarith
   exact Finset.sum_nonneg fun j _ => by positivity
@@ -389,7 +389,7 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     rw [hd, e1, e2]
     generalize α - 3 / 4 = h at h0 ⊢
     have hne : h ≠ 0 := h0.ne'
-    field_simp <;> ring
+    field_simp
   · -- distinct ordinates: the denominator stays away from `0`
     obtain ⟨D, hD⟩ : ∃ D : ℝ → ℝ, D = fun α => ‖denL s α p‖ := ⟨_, rfl⟩
     have hDc : Continuous D := by
@@ -436,7 +436,7 @@ lemma tendsto_EbdT {K : ℕ} (hK : 1 ≤ K) (hs : ∀ a, (s a).re = -1 / 4) (hn 
     generalize α - 3 / 4 = h at h0 ⊢
     have hne : h ≠ 0 := h0.ne'
     have hdne : d ≠ 0 := hdp.ne'
-    field_simp <;> ring
+    field_simp
 
 /-- The phase-uniform error of the relative cutoff law. -/
 def meanErrL (K : ℕ) (c s : κ → ℂ) (n : κ → ℕ) (α : ℝ) : ℝ :=
@@ -682,7 +682,7 @@ theorem xcutoff_law_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive
       (fun _ => blowupConst χ K) (𝓝[>] (3 / 4)) (Ici 1) := by
   obtain ⟨c, s, n, r, hc, hs, hn, hinj, hr, hM, hconst⟩ :=
     exists_PsumL_expansion χ hprim hχ hGRH hK1 hK habsM
-  haveI : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
+  have : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
   set Bc := blowupConst χ K with hBc
   have hBc0 : 0 ≤ Bc := blowupConst_nonneg χ K
   set P := PsumL c s n with hPdef
