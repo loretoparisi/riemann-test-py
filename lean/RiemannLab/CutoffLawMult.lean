@@ -1180,4 +1180,87 @@ theorem tower_cutoff_law_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrim
 
 end TowerMult
 
+/-! ### The case `K = 1`
+
+For simple zeros, `mult χ ρ = 1`, `zeroCoef χ ρ 0` is the residue coefficient `resCoef χ ρ` and
+`blowupConst χ 1 = (1/8) Σ_ρ |Γ((1-ρ)/2)/L'(ρ)|²`; `blowup_limit_mult` at `K = 1` recovers
+`blowup_limit`. -/
+
+section KOne
+
+variable {N : ℕ} [NeZero N]
+
+lemma hasDerivAt_LFunction_of_one_le_mult (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (ρ : ℂ)
+    (hk : 1 ≤ mult χ ρ) :
+    HasDerivAt (DirichletCharacter.LFunction χ)
+      ((mult χ ρ : ℂ) * 0 ^ (mult χ ρ - 1) * Lfac χ ρ ρ) ρ := by
+  obtain ⟨hg, -, hev⟩ := Lfac_spec χ hχ ρ
+  have h1 : HasDerivAt (fun w : ℂ => (w - ρ) ^ mult χ ρ)
+      ((mult χ ρ : ℂ) * (ρ - ρ) ^ (mult χ ρ - 1) * 1) ρ :=
+    ((hasDerivAt_id' ρ).sub_const ρ).pow (mult χ ρ)
+  have h3 := (h1.mul hg.differentiableAt.hasDerivAt).congr_of_eventuallyEq hev
+  rw [sub_self, zero_pow (by omega : mult χ ρ ≠ 0), zero_mul, add_zero, mul_one] at h3
+  exact h3
+
+lemma mult_eq_one_of_deriv_ne_zero (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ}
+    (hρ : ρ ∈ zeros χ) (hd : deriv (DirichletCharacter.LFunction χ) ρ ≠ 0) : mult χ ρ = 1 := by
+  have hk := one_le_mult χ hχ hρ.2.2
+  have h := (hasDerivAt_LFunction_of_one_le_mult χ hχ ρ hk).deriv
+  by_contra hne
+  rw [zero_pow (by omega : mult χ ρ - 1 ≠ 0), mul_zero, zero_mul] at h
+  exact hd h
+
+lemma deriv_LFunction_eq_Lfac (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ}
+    (hmult : mult χ ρ = 1) : deriv (DirichletCharacter.LFunction χ) ρ = Lfac χ ρ ρ := by
+  rw [(hasDerivAt_LFunction_of_one_le_mult χ hχ ρ hmult.ge).deriv, hmult]
+  simp
+
+/-- At a simple zero the top coefficient is the residue coefficient `Γ((1-ρ)/2)/(2L'(ρ))`. -/
+lemma zeroCoef_zero_of_mult_one (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ}
+    (hmult : mult χ ρ = 1) : zeroCoef χ ρ 0 = resCoef χ ρ := by
+  have hd := deriv_LFunction_eq_Lfac χ hχ hmult
+  simp only [zeroCoef, resCoef, psiZ, hmult, Nat.sub_self, iteratedDeriv_zero,
+    Nat.factorial_zero, Nat.cast_one, pow_zero, pow_one, div_one]
+  rw [show (1 : ℂ) - 2 * ((1 - ρ) / 2) = ρ by ring, hd]
+  ring
+
+/-- **The constant at `K = 1`.** With simple zeros, `blowupConst χ 1 = (1/8) Σ |Γ/L'|²`, the
+constant of `blowup_limit`, `xcutoff_law` and `tower_cutoff_law`. -/
+theorem blowupConst_one (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0) :
+    blowupConst χ 1 = (1 / 8) * ∑' ρ : zeros χ,
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2 := by
+  have h : ∀ ρ : zeros χ, (if mult χ ρ = 1 then ‖zeroCoef χ ρ (1 - 1)‖ ^ 2 else 0) =
+      (1 / 4) * ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2 := by
+    intro ρ
+    have hm := mult_eq_one_of_deriv_ne_zero χ hχ ρ.2 (hsimple ρ ρ.2)
+    simp only [eq_true hm, ite_true, Nat.sub_self]
+    rw [zeroCoef_zero_of_mult_one χ hχ hm, norm_resCoef]
+    ring
+  rw [blowupConst, tsum_congr h, tsum_mul_left]
+  norm_num [topConst] <;> ring
+
+/-- **`blowup_limit` from `blowup_limit_mult`.** The multiplicity-`K` blow-up at `K = 1` gives the
+simple-zero blow-up back, an independent route to `blowup_limit`. -/
+theorem blowup_limit_of_mult (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    Tendsto (fun α : ℝ => (α - 3 / 4) * normSq χ α) (𝓝[>] (3 / 4))
+      (𝓝 ((1 / 8) * ∑' ρ : zeros χ,
+        ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖ ^ 2)) := by
+  have hm : ∀ ρ ∈ zeros χ, mult χ ρ = 1 := fun ρ hρ =>
+    mult_eq_one_of_deriv_ne_zero χ hχ hρ (hsimple ρ hρ)
+  have habsM : Summable fun ρ : zeros χ =>
+      ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ := by
+    refine (habs.mul_left (1 / 2)).congr fun ρ => ?_
+    rw [hm ρ ρ.2, Finset.sum_range_one, zeroCoef_zero_of_mult_one χ hχ (hm ρ ρ.2), norm_resCoef]
+    ring
+  have h := blowup_limit_mult χ hprim hχ hGRH le_rfl (fun ρ hρ => (hm ρ hρ).le) habsM
+  rw [blowupConst_one χ hχ hsimple] at h
+  simpa using h
+
+end KOne
+
 end RiemannLab

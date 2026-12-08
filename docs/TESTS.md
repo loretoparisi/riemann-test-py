@@ -70,6 +70,7 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `xcutoff_law_mult` | h^{2K−1}X^{2h}∫_X^∞\|f_χ\|² x^{1−2α} dx / e_{2K−2}(2h log X) → blowupConst χ K uniformly in X ≥ 1, multiplicities ≤ K |
 | proved | `integral_x2_fM_le_mult`, `integral_opT_hcut_le_of_moment` | ∫₁^L x^{3−2α}\|f_χ\|² ≤ K_c(1 + log L)^{2K−2}L^{7/2−2α}; the Chebyshev numerator from any such moment bound |
 | proved | `towerTailComparisonMult_of_GRH`, `tower_cutoff_law_mult` | h^{2K−1}(2n)^{2h}(C(α) − Σ_{m<n}\|c_m(α)\|²) ≤ (blowupConst χ K + ε) e_{2K−2}(2h log 2n) for all n ≥ 1, α near 3/4 |
+| proved | `zeroCoef_zero_of_mult_one`, `blowupConst_one`, `blowup_limit_of_mult` | K = 1: blowupConst χ 1 = (1/8)Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\|² for simple zeros, and `blowup_limit_mult` at K = 1 gives `blowup_limit` back |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);

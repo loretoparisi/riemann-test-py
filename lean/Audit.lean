@@ -123,3 +123,6 @@ import RiemannLab
 #print axioms RiemannLab.integral_x2_fM_le_mult
 #print axioms RiemannLab.towerTailComparisonMult_of_GRH
 #print axioms RiemannLab.tower_cutoff_law_mult
+#print axioms RiemannLab.zeroCoef_zero_of_mult_one
+#print axioms RiemannLab.blowupConst_one
+#print axioms RiemannLab.blowup_limit_of_mult

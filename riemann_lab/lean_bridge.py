@@ -210,6 +210,12 @@ PROVED = {
         "TowerTailComparisonMult chi K, hypotheses of blowup_limit_mult (Laguerre operator + Bessel)",
     "RiemannLab.tower_cutoff_law_mult":
         "h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha)) <= (blowupConst chi K + eps) e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4, hypotheses of blowup_limit_mult",
+    "RiemannLab.zeroCoef_zero_of_mult_one":
+        "mult rho = 1 => zeroCoef chi rho 0 = Gamma((1-rho)/2) / (2 L'(rho, chi))",
+    "RiemannLab.blowupConst_one":
+        "simple zeros => blowupConst chi 1 = (1/8) sum_rho |Gamma((1-rho)/2)/L'(rho)|^2",
+    "RiemannLab.blowup_limit_of_mult":
+        "blowup_limit recovered from blowup_limit_mult at K = 1 (GRH, simple zeros, sum |Gamma/L'| < oo)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
