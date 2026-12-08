@@ -230,10 +230,23 @@ PROVED = {
         "GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) C(alpha) -> oo",
     "RiemannLab.tower_atTop_of_not_summable":
         "GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> oo",
+    "RiemannLab.abs_normTail_add_sub_le":
+        "|normTail(f+g) - normTail(f)| <= t normTail(f) + (1+1/t) normTail(g), normTail = h^(2K-1) X^(2h) int_X^oo |f|^2 x^(1-2alpha) / e_(2K-2)(2h log X)",
+    "RiemannLab.zeroSumT_eq_PsumL":
+        "GRH: the truncated zero sum sum_(|Im rho| <= T) zeroTerm chi rho x is a finite log-weighted sum PsumL over zeros x Fin K",
+    "RiemannLab.normTail_PsumL_le":
+        "normTail of a log-weighted sum <= (topConst K + (2K)!) (sum_a |c_a|)^2 for alpha in (3/4, 5/4], X >= 1",
+    "RiemannLab.xcutoff_law_of_tailSmall":
+        "GRH + mult <= K + ZeroTailSmall: sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi) -> blowupConst chi K uniformly in X >= 1",
+    "RiemannLab.zeroTailSmall_of_summable":
+        "GRH + mult <= K + sum_rho sum_j |zeroCoef| < oo (chi primitive) => ZeroTailSmall chi K",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "
+                                "alpha near 3/4, X >= 1; proved (zeroTailSmall_of_summable) under GRH, multiplicities <= K, "
+                                "sum_rho sum_j |zeroCoef| < oo, chi primitive",
     "RiemannLab.TowerTailComparisonMult": "h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) "
                                           "<= eps e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4; proved "
                                           "(towerTailComparisonMult_of_GRH) under the hypotheses of blowup_limit_mult",

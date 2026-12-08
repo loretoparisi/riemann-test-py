@@ -557,13 +557,15 @@ lemma summable_zcAll (χ : DirichletCharacter ℂ N) {K : ℕ} (hK : ∀ ρ ∈ 
 lemma tendsto_tsum_norm_zcR (χ : DirichletCharacter ℂ N) (K : ℕ)
     (hc : Summable fun a => ‖zcAll χ K a‖) :
     Tendsto (fun T : ℝ => ∑' a, ‖zcR χ K T a‖) atTop (𝓝 0) := by
-  have h := tendsto_tsum_of_dominated_convergence (bound := fun a => ‖zcAll χ K a‖) hc
-    (f := fun T a => ‖zcR χ K T a‖) (g := fun _ => (0:ℝ)) (fun a => ?_)
-    (Eventually.of_forall fun T a => by rw [norm_norm]; exact norm_zcR_le χ K T a)
-  · simpa only [tsum_zero] using h
-  · refine tendsto_const_nhds.congr' ?_
+  have hpt : ∀ a, Tendsto (fun T : ℝ => ‖zcR χ K T a‖) atTop (𝓝 0) := by
+    intro a
+    refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_ge_atTop |((a.1 : ℂ)).im|] with T hT
     simp [zcR, hT]
+  have h := tendsto_tsum_of_dominated_convergence (𝓕 := (atTop : Filter ℝ))
+    (bound := fun a => ‖zcAll χ K a‖) (f := fun T a => ‖zcR χ K T a‖) (g := fun _ => (0:ℝ))
+    hc hpt (Eventually.of_forall fun T a => by rw [norm_norm]; exact norm_zcR_le χ K T a)
+  simpa only [tsum_zero] using h
 
 lemma PsumL_zcAll_eq (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ}
     (hc : Summable fun a => ‖zcAll χ K a‖) (T : ℝ) {x : ℝ} (hx : 1 < x) :

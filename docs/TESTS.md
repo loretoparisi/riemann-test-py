@@ -74,6 +74,9 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved (GRH only) | `counterterm_lower_mult`, `tower_lower_mult` | for every finite set S of zeros of multiplicity K: liminf (α − 3/4)^{2K−1} 𝓒(α) ≥ topConst K Σ_{ρ∈S}\|zeroCoef χ ρ (K−1)\|², with no summability hypothesis |
 | proved (GRH only) | `summable_zeroCoef_of_bounded` | if (α − 3/4)^{2K−1} 𝓒(α) ≤ B near 3/4, then Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² < ∞ and blowupConst χ K ≤ B |
 | proved (GRH only) | `counterterm_atTop_of_not_summable`, `tower_atTop_of_not_summable` | if Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² = ∞, then (α − 3/4)^{2K−1}𝓒(α) → ∞ and the same for the tower |
+| proved (named hyp.) | `xcutoff_law_of_tailSmall` | under GRH, multiplicities ≤ K and `ZeroTailSmall χ K` (the normalised tail of f_χ minus the zeros with \|Im ρ\| ≤ T is ≤ ε for T ≥ T₀, uniformly in α near 3/4 and X ≥ 1): Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² < ∞ and the x-side cutoff law holds uniformly in X ≥ 1 |
+| proved | `zeroTailSmall_of_summable` | Σ_ρΣ_j\|zeroCoef\| < ∞ (with GRH, multiplicities ≤ K, χ primitive) implies `ZeroTailSmall χ K`, so `xcutoff_law_of_tailSmall` contains `xcutoff_law_mult` |
+| proved | `zeroSumT_eq_PsumL`, `abs_normTail_add_sub_le`, `normTail_PsumL_le` | the truncated zero sum as a finite log-weighted sum; the perturbation bound for normalised tails; normTail(P) ≤ (topConst K + (2K)!)(Σ\|c\|)² |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);

@@ -133,3 +133,8 @@ import RiemannLab
 #print axioms RiemannLab.tower_lower_mult
 #print axioms RiemannLab.counterterm_atTop_of_not_summable
 #print axioms RiemannLab.tower_atTop_of_not_summable
+#print axioms RiemannLab.abs_normTail_add_sub_le
+#print axioms RiemannLab.zeroSumT_eq_PsumL
+#print axioms RiemannLab.normTail_PsumL_le
+#print axioms RiemannLab.xcutoff_law_of_tailSmall
+#print axioms RiemannLab.zeroTailSmall_of_summable
