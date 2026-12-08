@@ -65,6 +65,12 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `tendsto_meanValueL'` | (α − 3/4)^{2K−1}∫₁^∞\|Σ c_a (log x)^{n_a} x^{s_a}\|² x^{1−2α} dx → ((2K−2)!/2^{2K−1}) Σ_{n_a=K−1}\|c_a\|², Re s_a = −1/4, n_a < K, distinct (s_a, n_a) |
 | proved | `blowup_limit_mult` | (α − 3/4)^{2K−1}\|\|M_χ\|\|² → ((2K−2)!/2^{2K−1}) Σ_{k_ρ=K}\|a_{ρ,K−1}\|², given GRH, multiplicities ≤ K, absolute convergence, χ primitive, χ ≠ 1 |
 | proved | `counterterm_blowup_mult`, `tower_blowup_mult`, `tower_partial_blowup_mult` | the same rate and constant for C(α), Σ_m\|c_m(α)\|² and sup_n Σ_{m<n}\|c_m(α)\|² |
+| proved | `integral_Ioi_log_pow_cpow`, `sum_choose_div_eq_expTrunc` | ∫_X^∞ (log x)^m x^w dx = X^{w+1}Σ_{j≤m} C(m,j) j! (log X)^{m−j}/(−(w+1))^{j+1}; on the top diagonal this is X^{−2h}(m!/(2h)^{m+1}) e_m(2h log X) |
+| proved | `abs_tailL_sub_le`, `tendsto_meanErrL` | phase-uniform relative tail law: \|h^{2K−1}X^{2h}∫_X^∞\|P\|² x^{1−2α}/e_{2K−2}(2h log X) − ((2K−2)!/2^{2K−1})Σ_{n_a=K−1}\|c_a\|²\| ≤ meanErrL(α) → 0, for all X ≥ 1 |
+| proved | `xcutoff_law_mult` | h^{2K−1}X^{2h}∫_X^∞\|f_χ\|² x^{1−2α} dx / e_{2K−2}(2h log X) → blowupConst χ K uniformly in X ≥ 1, multiplicities ≤ K |
+| proved | `integral_x2_fM_le_mult`, `integral_opT_hcut_le_of_moment` | ∫₁^L x^{3−2α}\|f_χ\|² ≤ K_c(1 + log L)^{2K−2}L^{7/2−2α}; the Chebyshev numerator from any such moment bound |
+| proved | `towerTailComparisonMult_of_GRH`, `tower_cutoff_law_mult` | h^{2K−1}(2n)^{2h}(C(α) − Σ_{m<n}\|c_m(α)\|²) ≤ (blowupConst χ K + ε) e_{2K−2}(2h log 2n) for all n ≥ 1, α near 3/4 |
+| proved | `zeroCoef_zero_of_mult_one`, `blowupConst_one`, `blowup_limit_of_mult` | K = 1: blowupConst χ 1 = (1/8)Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\|² for simple zeros, and `blowup_limit_mult` at K = 1 gives `blowup_limit` back |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -701,3 +707,23 @@ multiplicity at most K and some zero has multiplicity exactly K, the norm blows 
    Real data, 1/L(s, χ)² for the quadratic character mod 5 (every zero double), 12 zero pairs up to height 33: the
    ratio of h³·norm to Σ\|Γ((1−ρ)/2)\|²/(64\|L′(ρ)\|⁴) is 1.645, 1.083, 1.0114, 1.0019, 1.0005 at
    h = 1.25·10⁻³ … 7.8·10⁻⁵.
+
+## Cutoff laws for zeros of any multiplicity (Lean)
+
+With zeros of multiplicity ≤ K the zero terms carry (log x)^j, j < K. The tail of the top term is
+∫_X^∞ (log x)^{2K−2} x^{−1−2h} dx = X^{−2h}((2K−2)!/(2h)^{2K−1}) e_{2K−2}(2h log X), with e_m(u) = Σ_{j≤m} u^j/j! the
+truncated exponential (`expTrunc`). So the cutoff laws are relative to e_{2K−2}(2h log X): the factor is 1 for
+2h log X ≪ 1 and grows like (2h log X)^{2K−2}/(2K−2)! beyond. For K = 1 it is 1 and the laws are the simple-zero ones.
+
+1. Uniformity in X. Each pair (a, b) of zero terms contributes X^{2h}h^{2K−1}∫_X^∞(...) / e_{2K−2}, a finite sum
+   over j ≤ n_a + n_b of terms bounded by (n_a + n_b)! h^{2K−1}/((2h)^{n_a+n_b−j}|2h − iδ|^{j+1}), with no X left:
+   (log X)^k/k! ≤ e_{2K−2}(2h log X)/(2h)^k absorbs the logarithms. On the top diagonal the term is exactly
+   (2K−2)!/2^{2K−1}; off it the bound tends to 0 as h ↓ 0. Dominated convergence (bound (2K)!) gives
+   `abs_tailL_sub_le` and `tendsto_meanErrL`.
+2. The remainder r (square integrable against x^{−1/2}) moves the normalised tail by at most
+   (h^{2K−1} + h^{2K−2}√h)∫|r|² x^{−1/2} + √h(B + error), as for K = 1.
+3. Tower. The Chebyshev bound of `TailComparison.lean` is refactored to take any second-moment bound
+   (`integral_opT_hcut_le_of_moment`). With logarithms the second moment gains (1 + log L)^{2K−2}, and
+   h^{2K−1}(1 + log 2n)^{2K−2} ≤ (2K−2)! h e_{2K−2}(2h log 2n) for h ≤ 1/2, so the Chebyshev leak is O(h) relative
+   to e_{2K−2}, uniformly in n.
+

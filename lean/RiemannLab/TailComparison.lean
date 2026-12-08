@@ -970,19 +970,19 @@ lemma integral_Ioc_rpow_neg_three_quarters :
   rw [Real.one_rpow, Real.zero_rpow (by norm_num)]
   norm_num
 
-/-- **The Chebyshev numerator.** `‖x^{(1-2α)/2} T(f_χ ψ_ν)‖² ≤ K₀ + K₁ (5ν)^{7/2-2α}`, uniformly
-for `α ∈ (3/4, 7/8]` and `ν ≥ 1`. -/
-theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
-    (hGRH : GRH χ)
-    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
-    (habs : Summable fun ρ : zeros χ =>
-      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
-    ∃ K0 K1 : ℝ, 0 ≤ K0 ∧ 0 ≤ K1 ∧ ∀ α : ℝ, 3 / 4 < α → α ≤ 7 / 8 → ∀ ν : ℝ, 1 ≤ ν →
+/-- **The Chebyshev numerator from a second-moment bound.** If
+`∫₁^L x^{3-2α} |f_χ|² ≤ Φ(L) L^{7/2-2α}` for `α ∈ [3/4, 1]`, `L ≥ 1`, then
+`‖x^{(1-2α)/2} T(f_χ ψ_ν)‖² ≤ K₀ + (K₁ + K₂ Φ(5ν)) (5ν)^{7/2-2α}`, uniformly for `α ∈ (3/4, 7/8]`
+and `ν ≥ 1`. -/
+theorem integral_opT_hcut_le_of_moment (χ : DirichletCharacter ℂ N) (Φ : ℝ → ℝ)
+    (hK : ∀ α : ℝ, 3 / 4 ≤ α → α ≤ 1 → ∀ L : ℝ, 1 ≤ L →
+      ∫ x in Ioc 1 L, x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2 ≤ Φ L * L ^ (7 / 2 - 2 * α)) :
+    ∃ K0 K1 K2 : ℝ, 0 ≤ K0 ∧ 0 ≤ K1 ∧ 0 ≤ K2 ∧
+      ∀ α : ℝ, 3 / 4 < α → α ≤ 7 / 8 → ∀ ν : ℝ, 1 ≤ ν →
       ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2
-        ≤ K0 + K1 * (5 * ν) ^ (7 / 2 - 2 * α) := by
+        ≤ K0 + (K1 + K2 * Φ (5 * ν)) * (5 * ν) ^ (7 / 2 - 2 * α) := by
   obtain ⟨c, hc0, hc⟩ := st_deriv_bound
   obtain ⟨A, hA0, hA⟩ := fM_deriv_decay χ
-  obtain ⟨K, hK0, hK⟩ := integral_x2_fM_le χ hprim hχ hGRH hsimple habs
   obtain ⟨M0, hM0⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
     (continuous_fM χ).norm.continuousOn
   obtain ⟨M1, hM1⟩ := (isCompact_Icc (a := (0:ℝ)) (b := 1)).exists_bound_of_continuousOn
@@ -992,8 +992,8 @@ theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
   set k := 5 * c + 1 with hk
   have hk0 : 0 ≤ k := by positivity
   set B := M2 + k * M1 + k * M0 + M0 with hB
-  refine ⟨4 * B ^ 2, 4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * K, by positivity, by positivity,
-    fun α hα hα78 ν hν => ?_⟩
+  refine ⟨4 * B ^ 2, 4 * A ^ 2 * (1 + k ^ 2), 4 * (k ^ 2 + 1), by positivity, by positivity,
+    by positivity, fun α hα hα78 ν hν => ?_⟩
   have hν0 : 0 < ν := by linarith
   have hα1 : α < 1 := by linarith
   set L := 5 * ν with hL
@@ -1055,7 +1055,7 @@ theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
             _ = _ := mul_comm _ _
       _ = 4 * B ^ 2 := by rw [integral_const_mul, integral_Ioc_rpow_neg_three_quarters]; ring
   -- on `(1, L]`
-  have hI2 : ∫ x in Ioc 1 L, F x ≤ (4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * K) *
+  have hI2 : ∫ x in Ioc 1 L, F x ≤ (4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) * Φ L) *
       L ^ (7 / 2 - 2 * α) := by
     set G : ℝ → ℝ := fun x => 4 * A ^ 2 * (1 + k ^ 2) + 4 * (k ^ 2 + 1) *
       (x ^ (3 - 2 * α) * ‖fM χ x‖ ^ 2) with hG
@@ -1152,7 +1152,7 @@ theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
             integral_const_mul, Real.volume_real_Ioc_of_le hL1, smul_eq_mul]
           ring
       _ ≤ 4 * A ^ 2 * (1 + k ^ 2) * L ^ (7 / 2 - 2 * α) +
-            4 * (k ^ 2 + 1) * (K * L ^ (7 / 2 - 2 * α)) := by
+            4 * (k ^ 2 + 1) * (Φ L * L ^ (7 / 2 - 2 * α)) := by
           have hLL : L - 1 ≤ L ^ (7 / 2 - 2 * α) := by
             calc L - 1 ≤ L ^ (1:ℝ) := by rw [Real.rpow_one]; linarith
               _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
@@ -1160,6 +1160,20 @@ theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
           exact hK α (by linarith) hα1.le L hL1
       _ = _ := by ring
   linarith
+
+/-- **The Chebyshev numerator.** `‖x^{(1-2α)/2} T(f_χ ψ_ν)‖² ≤ K₀ + K₁ (5ν)^{7/2-2α}`, uniformly
+for `α ∈ (3/4, 7/8]` and `ν ≥ 1`. -/
+theorem integral_opT_hcut_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ)
+    (hsimple : ∀ ρ ∈ zeros χ, deriv (DirichletCharacter.LFunction χ) ρ ≠ 0)
+    (habs : Summable fun ρ : zeros χ =>
+      ‖Gamma ((1 - (ρ : ℂ)) / 2) / deriv (DirichletCharacter.LFunction χ) ρ‖) :
+    ∃ K0 K1 : ℝ, 0 ≤ K0 ∧ 0 ≤ K1 ∧ ∀ α : ℝ, 3 / 4 < α → α ≤ 7 / 8 → ∀ ν : ℝ, 1 ≤ ν →
+      ∫ x in Ioi (0:ℝ), x ^ (1 - 2 * α) * ‖opT α (hcut χ ν) (hcut1 χ ν) (hcut2 χ ν) x‖ ^ 2
+        ≤ K0 + K1 * (5 * ν) ^ (7 / 2 - 2 * α) := by
+  obtain ⟨K, hK0, hK⟩ := integral_x2_fM_le χ hprim hχ hGRH hsimple habs
+  obtain ⟨K0, K1, K2, h0, h1, h2, hW⟩ := integral_opT_hcut_le_of_moment χ (fun _ => K) hK
+  exact ⟨K0, K1 + K2 * K, h0, by positivity, hW⟩
 
 /-! ### The tower tail against the x-tail -/
 
