@@ -1238,7 +1238,8 @@ theorem blowupConst_one (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
     rw [zeroCoef_zero_of_mult_one χ hχ hm, norm_resCoef]
     ring
   rw [blowupConst, tsum_congr h, tsum_mul_left]
-  norm_num [topConst] <;> ring
+  norm_num [topConst]
+  ring
 
 /-- **`blowup_limit` from `blowup_limit_mult`.** The multiplicity-`K` blow-up at `K = 1` gives the
 simple-zero blow-up back, an independent route to `blowup_limit`. -/
