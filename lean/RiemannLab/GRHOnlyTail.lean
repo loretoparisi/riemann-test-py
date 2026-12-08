@@ -300,7 +300,7 @@ lemma tail_data (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
     simpa only [norm_neg] using h4
   have h5 := (abs_integral_sq_add_sub_le (lt_of_lt_of_le one_pos hX) one_pos h1 h2.neg h3 h4').1
   refine ⟨h1, h2, h3, h4, ?_⟩
-  simpa only [← sub_eq_add_neg] using h5
+  simpa only [Pi.neg_apply, ← sub_eq_add_neg] using h5
 
 /-- **The x-side cutoff law under `ZeroTailSmall`.** Under GRH, multiplicities `≤ K` and
 `ZeroTailSmall χ K`: `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` converges, and
@@ -334,7 +334,8 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
     obtain ⟨T₀, hT₀⟩ := htail ε hε
     refine ⟨T₀, fun T hT => ?_⟩
     filter_upwards [hT₀ T hT] with α hα X hX
-    rw [← normTail_congr hX fun x hx => by rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx]]
+    rw [normTail_congr hX (f := fun x => fM χ x - P T x) (g := fun x => fM χ x - zeroSumT χ T x)
+      fun x hx => by rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx]]
     exact hα X hX
   have hIoo : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α ∈ Ioo (3 / 4 : ℝ) 1 := Ioo_mem_nhdsGT (by norm_num)
   -- the comparisons
@@ -345,18 +346,25 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
     obtain ⟨h1, h2, h3, h4, h5⟩ := tail_data χ hχ hGRH K T hα hX
     have h5' : IntegrableOn (fun x => ‖-(fM χ x - P T x)‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi X) := by
       simpa only [norm_neg] using h5
-    have hb := normTail_add_le_two (K := K) hα.1 hX h1 (h1.sub h2).neg h3 h5'
-    rw [normTail_congr hX (g := P T) fun x _ => by congr 1; ring,
-      normTail_congr hX (f := fun x => -(fM χ x - P T x)) (g := fun x => fM χ x - P T x)
-        fun x _ => norm_neg _] at hb
+    have hb := normTail_add_le_two (K := K) (f := fM χ) (g := fun x => -(fM χ x - P T x))
+      hα.1 hX h1 (h1.sub h2).neg h3 h5'
+    have he1 : normTail K (fun x => fM χ x + -(fM χ x - P T x)) α X = normTail K (P T) α X :=
+      normTail_congr hX fun x _ => by congr 1; ring
+    have he2 : normTail K (fun x => -(fM χ x - P T x)) α X =
+        normTail K (fun x => fM χ x - P T x) α X :=
+      normTail_congr hX fun x _ => norm_neg _
+    rw [he1, he2] at hb
     exact hb
   have hcmp2 : ∀ T α, α ∈ Ioo (3 / 4 : ℝ) 1 → ∀ X, 1 ≤ X → ∀ t, 0 < t →
       |normTail K (fM χ) α X - normTail K (P T) α X| ≤
         t * normTail K (P T) α X + (1 + 1 / t) * normTail K (fun x => fM χ x - P T x) α X := by
     intro T α hα X hX t ht
     obtain ⟨h1, h2, h3, h4, h5⟩ := tail_data χ hχ hGRH K T hα hX
-    have hb := abs_normTail_add_sub_le (K := K) hα.1 hX ht h2 (h1.sub h2) h4 h5
-    rwa [normTail_congr hX (g := fM χ) fun x _ => by congr 1; ring] at hb
+    have hb := abs_normTail_add_sub_le (K := K) (f := P T) (g := fun x => fM χ x - P T x)
+      hα.1 hX ht h2 (h1.sub h2) h4 h5
+    have he : normTail K (fun x => P T x + (fM χ x - P T x)) α X = normTail K (fM χ) α X :=
+      normTail_congr hX fun x _ => by congr 1; ring
+    rwa [he] at hb
   -- limits of the truncations at `X = 1`
   have hlimT : ∀ T, Tendsto (fun α => normTail K (P T) α 1) (𝓝[>] (3 / 4)) (𝓝 (BT T)) := by
     intro T
@@ -387,7 +395,7 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
       ∑ a ∈ u, zsq χ K (zcAll χ K) a ≤ ∑' a, zsq χ K (zcT χ K T) a := by
     intro u T hu
     calc ∑ a ∈ u, zsq χ K (zcAll χ K) a = ∑ a ∈ u, zsq χ K (zcT χ K T) a :=
-          Finset.sum_congr rfl fun a ha => by rw [zsq_zcT, if_pos (hu a ha)]
+          Finset.sum_congr rfl fun a ha => by rw [zsq_zcT]; simp only [eq_true (hu a ha), ite_true]
       _ ≤ ∑' a, zsq χ K (zcT χ K T) a :=
           Summable.sum_le_tsum u (fun a _ => zsq_nonneg χ K _ a) (summable_zsq_zcT χ hχ K T)
   have hcover : ∀ u : Finset (zeros χ × Fin K), ∀ a ∈ u,
@@ -423,7 +431,7 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
     obtain ⟨u, hu⟩ := hev.exists
     refine ⟨∑ b ∈ u, |((b.1 : ℂ)).im|, fun T hT => ?_⟩
     have h1 := hfin u T fun a ha => (hcover u a ha).trans hT
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hu
+    rw [Real.dist_eq, abs_lt] at hu
     rw [hBeq]
     simp only [hBT]
     have : (∑' a, zsq χ K (zcAll χ K) a) - ∑' a, zsq χ K (zcT χ K T) a ≤ η / topConst K := by
