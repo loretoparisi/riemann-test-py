@@ -72,6 +72,7 @@ theorem pairX_eq (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ
     have e : (x : ℂ) ^ (w0 - sL α y) = (x : ℂ) ^ (-(sL α y)) * (x : ℂ) ^ w0 := by
       rw [sub_eq_neg_add, cpow_add _ _ hx0]
     show _ = H χ (sL α y) * ((Real.log x : ℂ) ^ j * (x : ℂ) ^ (w0 - sL α y))
+    beta_reduce
     rw [e, smul_eq_mul]
     unfold sL
     ring
@@ -139,7 +140,7 @@ lemma tendsto_sub_threeQuarters :
   · filter_upwards [self_mem_nhdsWithin] with α hα
     exact sub_pos.mpr (Set.mem_Ioi.mp hα)
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 4000000 in
 /-- **The rescaled pairing at a zero.** Under GRH, for a zero `ρ` of multiplicity `≤ K`, `j < K`,
 and a bound `(α - 3/4)^{2K-1} ∫ |H(1 - α + iy)|² dy ≤ M` near `3/4`:
 `(α - 3/4)^{2K-1} ∫ H(s) j! / conj(p - s)^{j+1} dy → I_K (K-1)! (-1)^K ψ(p)` when
@@ -190,7 +191,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     obtain ⟨δ, hδ, hδ'⟩ := hev
     refine ⟨δ, hδ, fun s hs hsd => ?_⟩
     have := hδ' (by rwa [dist_eq_norm]) hs
-    rwa [Metric.mem_ball, dist_eq_norm] at this
+    rwa [dist_eq_norm] at this
   set w : ℝ := min (δ / 2) (1 / 2) with hw
   have hw0 : 0 < w := by positivity
   have hwδ : w ≤ δ / 2 := min_le_left _ _
@@ -262,7 +263,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
   have hDn0 : ∀ y, Dn y ≠ 0 := fun y => mul_ne_zero (pow_ne_zero _ (hsp0 y)) (pow_ne_zero _ (hcj0 y))
   have hnDn : ∀ y, ‖Dn y‖ = ‖sL α y - p‖ ^ r := fun y => by
     simp only [hDn, norm_mul, norm_pow, hnorm_conj]
-    rw [← pow_add]
+    rw [← pow_add, hr, add_assoc]
   set main : ℝ → ℂ := fun y => ψ * ((j ! : ℂ) / Dn y) with hmain_def
   set Ik : ℝ → ℂ := fun y => H χ (sL α y) * kerL p j α y with hIk
   have hnker : ∀ y, ‖kerL p j α y‖ = (j ! : ℝ) / ‖sL α y - p‖ ^ (j + 1) := fun y => by
@@ -273,7 +274,6 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     have h2 := pow_ne_zero (j + 1) (hcj0 y)
     simp only [hIk, hmain_def, hDn, kerL]
     field_simp
-    ring
   -- integrability
   have hker_cont : Continuous (kerL p j α) := by
     have h1 : Continuous fun y : ℝ => (starRingEnd ℂ (p - sL α y)) ^ (j + 1) :=
