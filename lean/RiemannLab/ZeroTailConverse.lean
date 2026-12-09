@@ -364,20 +364,20 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
       have hGle : ∫ y in Wᶜ, G y ≤ ∫ y : ℝ, G y :=
         setIntegral_le_integral hGi (Eventually.of_forall hG0)
       have hGval : ∫ y : ℝ, G y = (lam * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2 + Cw / lam * Ipow 1) / 2 := by
+        have hIc : ∫ y : ℝ, ((1 + (y - c) ^ 2) ^ 1)⁻¹ = Ipow 1 :=
+          integral_sub_right_eq_self (μ := volume) (fun u : ℝ => ((1 + u ^ 2) ^ 1)⁻¹) c
         simp only [hG]
         rw [integral_div, integral_add (hH2i.const_mul lam) (hci.const_mul (Cw / lam)),
-          integral_const_mul, integral_const_mul,
-          integral_sub_right_eq_self (fun u : ℝ => ((1 + u ^ 2) ^ 1)⁻¹) c]
-        rfl
+          integral_const_mul, integral_const_mul, hIc]
       have hM' : h ^ (2 * K - 1) * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2 ≤ |M| + 1 := by
         have := le_abs_self M; linarith
       have hlamM : lam * (|M| + 1) = ε / 8 := by
-        rw [hlam]; field_simp; ring
+        rw [hlam]; field_simp
       calc h ^ (2 * K - 1) * ‖∫ y in Wᶜ, Ik y‖ ≤ h ^ (2 * K - 1) * ∫ y : ℝ, G y :=
             mul_le_mul_of_nonneg_left (hb.trans hGle) hpe
         _ = (lam * (h ^ (2 * K - 1) * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2) +
               h ^ (2 * K - 1) * Cw * Ipow 1 / lam) / 2 := by
-            rw [hGval]; field_simp; ring
+            rw [hGval]; ring
         _ ≤ (lam * (|M| + 1) + h ^ (2 * K - 1) * Cw * Ipow 1 / lam) / 2 := by
             gcongr
         _ < ε / 4 := by rw [hlamM]; linarith [hoff]
@@ -400,7 +400,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
         have hXj : (w ^ 2) ^ j ≤ X ^ j := pow_le_pow_left₀ (by positivity) hXw j
         have hXj1 : (w ^ 2) ^ j * (w ^ 2 * (1 + (y - c) ^ 2) / 2) ≤ X ^ (j + 1) := by
           rw [pow_succ]
-          exact mul_le_mul hXj hXlow (by positivity) (by positivity)
+          exact mul_le_mul hXj hXlow (by positivity) (pow_nonneg (le_trans (sq_nonneg w) hXw) j)
         have hpos : 0 < (w ^ 2) ^ j * (w ^ 2 * (1 + (y - c) ^ 2) / 2) := by positivity
         calc ((j ! : ℝ)) ^ 2 / X ^ (j + 1)
             ≤ (j ! : ℝ) ^ 2 / ((w ^ 2) ^ j * (w ^ 2 * (1 + (y - c) ^ 2) / 2)) :=
@@ -650,7 +650,8 @@ theorem tendsto_cross_term (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGR
     rw [PsumL, tsum_eq_sum (s := u) fun a ha => by rw [hzero a ha, zero_mul], map_sum,
       Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
-    simp only [hg, zs, zn, map_mul, map_pow, Complex.conj_ofReal, conj_ofReal_cpow hx0]
+    simp only [hg, hpa, zs, zn, map_mul, map_pow, map_neg, Complex.conj_ofReal,
+      conj_ofReal_cpow hx0]
     rw [Complex.ofReal_cpow hx0.le, cpow_add _ _ hxc]
     ring
   -- each pairing is integrable and has the Mellin form
@@ -802,8 +803,12 @@ theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ �
       rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
         Complex.normSq_sub, Complex.re_mul_ofReal]
       ring
-    rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_sub (h3.add h4) (hci.re.const_mul 2),
-      integral_add h3 h4, integral_const_mul]
+    rw [setIntegral_congr_fun measurableSet_Ioi hpt,
+      integral_sub (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) + ‖P T x‖ ^ 2 * x ^ (1 - 2 * α))
+        (g := fun x => 2 * (fM χ x * starRingEnd ℂ (P T x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re)
+        (h3.add h4) (hci.re.const_mul 2),
+      integral_add (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
+        (g := fun x => ‖P T x‖ ^ 2 * x ^ (1 - 2 * α)) h3 h4, integral_const_mul]
     ring
   -- conclusion
   intro ε hε
