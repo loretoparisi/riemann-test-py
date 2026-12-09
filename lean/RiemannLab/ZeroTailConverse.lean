@@ -465,7 +465,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
       have hgi : IntegrableOn (fun y : ℝ => A * ((h ^ 2 + (y - c) ^ 2) ^ 1)⁻¹) W :=
         ((hkc.integrableOn_Icc).mono_set Ioc_subset_Icc_self).const_mul _
       have hb := norm_integral_le_of_norm_le (f := main) hgi (Eventually.of_forall fun y => ?_)
-      · rw [integral_const_mul, integral_window (fun u => ((h ^ 2 + u ^ 2) ^ 1)⁻¹) c w hw0.le] at hb
+      · rw [integral_const_mul A, integral_window (fun u => ((h ^ 2 + u ^ 2) ^ 1)⁻¹) c w hw0.le] at hb
         have hk := pow_mul_integral_kernel_le hh (le_refl 1) hw0.le
         have hsplitpow : h ^ (2 * K - 1) = h ^ (r - 2) * h ^ (2 * K - 1 - r + 1) * h ^ (2 * 1 - 1) := by
           rw [← pow_add, ← pow_add]; congr 1; omega
