@@ -363,7 +363,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     · have hG0 : ∀ y, 0 ≤ G y := fun y => by simp only [hG]; positivity
       have hGle : ∫ y in Wᶜ, G y ≤ ∫ y : ℝ, G y :=
         setIntegral_le_integral hGi (Eventually.of_forall hG0)
-      have hGval : ∫ y : ℝ, G y = (lam * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2 + Cw / lam * Ipow 1) / 2 := by
+      have hGval : ∫ y : ℝ, G y = (lam * (∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2) + Cw / lam * Ipow 1) / 2 := by
         have hIc : ∫ y : ℝ, ((1 + (y - c) ^ 2) ^ 1)⁻¹ = Ipow 1 :=
           integral_sub_right_eq_self (μ := volume) (fun u : ℝ => ((1 + u ^ 2) ^ 1)⁻¹) c
         simp only [hG]
@@ -806,9 +806,10 @@ theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ �
     rw [setIntegral_congr_fun measurableSet_Ioi hpt,
       integral_sub (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) + ‖P T x‖ ^ 2 * x ^ (1 - 2 * α))
         (g := fun x => 2 * (fM χ x * starRingEnd ℂ (P T x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re)
-        (h3.add h4) (hci.re.const_mul 2),
+        (μ := volume.restrict (Ioi 1)) (by exact h3.add h4) (by exact hci.re.const_mul 2),
       integral_add (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
-        (g := fun x => ‖P T x‖ ^ 2 * x ^ (1 - 2 * α)) h3 h4, integral_const_mul]
+        (g := fun x => ‖P T x‖ ^ 2 * x ^ (1 - 2 * α)) (μ := volume.restrict (Ioi 1))
+        (by exact h3) (by exact h4), integral_const_mul]
     ring
   -- conclusion
   intro ε hε
