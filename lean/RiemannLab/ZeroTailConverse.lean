@@ -67,7 +67,7 @@ theorem pairX_eq (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ
     have hx0 : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr (by linarith)
     rw [fM_eq_mellinInv χ hχ hGRH hc0 hc1 (by linarith : (0:ℝ) < x), smul_mul_assoc,
       ← integral_mul_const]
-    congr 1
+    refine congrArg (fun z : ℂ => (1 / (2 * Real.pi) : ℝ) • z) ?_
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     simp only [hF, smul_eq_mul, sL]
     rw [sub_eq_add_neg w0, cpow_add _ _ hx0]
