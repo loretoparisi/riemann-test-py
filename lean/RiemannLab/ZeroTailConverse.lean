@@ -356,7 +356,9 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     have hci : Integrable fun y : ℝ => ((1 + (y - c) ^ 2) ^ 1)⁻¹ :=
       (integrable_inv_one_add_sq_pow (le_refl 1)).comp_sub_right c
     have hGi : Integrable G := ((hH2i.const_mul lam).add (hci.const_mul (Cw / lam))).div_const 2
-    have hb := norm_integral_le_of_norm_le (f := Ik) hGi.integrableOn ((ae_restrict_iff' measurableSet_Ioc.compl).mpr
+    have hWm : MeasurableSet W := measurableSet_Ioc
+    have hb := norm_integral_le_of_norm_le (f := Ik) (hGi.integrableOn (s := Wᶜ))
+      ((ae_restrict_iff' hWm.compl).mpr
       (Eventually.of_forall fun y hy => ?_))
     · have hG0 : ∀ y, 0 ≤ G y := fun y => by simp only [hG]; positivity
       have hGle : ∫ y in Wᶜ, G y ≤ ∫ y : ℝ, G y :=
@@ -579,7 +581,8 @@ lemma conj_zcAll_mul_pairLim (χ : DirichletCharacter ℂ N) {K : ℕ} (hK1 : 1 
   · obtain ⟨hm, hj⟩ := htop
     have hlt : (a.2 : ℕ) < mult χ a.1 := by omega
     have hz : zcAll χ K a = zeroCoef χ a.1 (K - 1) := by
-      simp only [zcAll, hlt, ite_true, hj]
+      have hlt' : K - 1 < mult χ a.1 := by omega
+      simp only [zcAll, hj, eq_true hlt', ite_true]
     have hsq : zsq χ K (zcAll χ K) a = ‖zeroCoef χ a.1 (K - 1)‖ ^ 2 := by
       simp only [zsq, zn, hj, ite_true, hz]
     rw [hsq, topConst_mul_sq_eq χ hK1 hm, hz]
@@ -591,7 +594,7 @@ lemma conj_zcAll_mul_pairLim (χ : DirichletCharacter ℂ N) {K : ℕ} (hK1 : 1 
       Nat.cast_one, div_one]
     rw [← hψ]
     simp only [map_neg, map_mul, map_div₀, map_pow, map_one, map_natCast, Complex.real_smul]
-    have hσ : ((-1 : ℂ) ^ k) ^ 2 = 1 := by rw [← pow_mul]; simp [pow_mul]
+    have hσ : ((-1 : ℂ) ^ k) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
     have hk : (k ! : ℂ) * (k ! : ℂ)⁻¹ = 1 :=
       mul_inv_cancel₀ (by exact_mod_cast Nat.factorial_ne_zero k)
     have hc : starRingEnd ℂ ψ * ψ = (‖ψ‖ : ℂ) ^ 2 := by rw [Complex.conj_mul']
@@ -648,9 +651,7 @@ theorem tendsto_cross_term (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGR
       Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
     simp only [hg, zs, zn, map_mul, map_pow, Complex.conj_ofReal, conj_ofReal_cpow hx0]
-    rw [Complex.ofReal_cpow hx0.le, cpow_add _ _ hxc, map_neg, map_div₀, map_sub, map_one,
-      map_div₀]
-    simp only [hpa, map_sub, map_one, map_ofNat]
+    rw [Complex.ofReal_cpow hx0.le, cpow_add _ _ hxc]
     ring
   -- each pairing is integrable and has the Mellin form
   have hpair : ∀ α ∈ Ioo (3 / 4 : ℝ) 1, ∀ a, IntegrableOn (fun x => fM χ x * g α a x) (Ioi 1) ∧
@@ -662,7 +663,7 @@ theorem tendsto_cross_term (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGR
       ∑ a ∈ u, starRingEnd ℂ (zcT χ K T a) * ((1 / (2 * Real.pi)) • (((α - 3 / 4) ^ (2 * K - 1)) •
         ∫ y : ℝ, H χ (sL α y) * kerL (pa a) a.2 α y)) := by
     intro α hα
-    rw [setIntegral_congr_fun measurableSet_Ioi fun x hx => hpt α x hx,
+    rw [setIntegral_congr_fun measurableSet_Ioi fun x (hx : x ∈ Ioi (1:ℝ)) => hpt α x hx,
       integral_finsetSum _ fun a _ => ((hpair α hα a).1.const_mul _), Finset.smul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [integral_const_mul]
@@ -787,9 +788,13 @@ theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ �
           (Complex.continuous_ofReal.comp_continuousOn hwc)).aestronglyMeasurable measurableSet_Ioi
       · have hw0 : 0 ≤ x ^ (1 - 2 * α) := Real.rpow_nonneg (le_of_lt (lt_trans one_pos hx)) _
         rw [norm_mul, norm_mul, Complex.norm_conj, Complex.norm_real, Real.norm_of_nonneg hw0]
-        nlinarith [sq_nonneg (‖fM χ x‖ - ‖P T x‖), norm_nonneg (fM χ x), norm_nonneg (P T x)]
+        simp only [Pi.add_apply]
+        nlinarith [mul_nonneg (sq_nonneg (‖fM χ x‖ - ‖P T x‖)) hw0]
+    have hre' : (∫ x in Ioi (1:ℝ), fM χ x * starRingEnd ℂ (P T x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re
+        = ∫ x in Ioi (1:ℝ), (fM χ x * starRingEnd ℂ (P T x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re :=
+      (integral_re hci).symm
     simp only [normTail_one]
-    rw [smul_re, smul_eq_mul, ← integral_re hci]
+    rw [smul_re, smul_eq_mul, hre']
     have hpt : ∀ x ∈ Ioi (1:ℝ), ‖fM χ x - P T x‖ ^ 2 * x ^ (1 - 2 * α) =
         ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) + ‖P T x‖ ^ 2 * x ^ (1 - 2 * α) -
           2 * (fM χ x * starRingEnd ℂ (P T x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re := by
