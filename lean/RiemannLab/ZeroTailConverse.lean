@@ -476,9 +476,11 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
               mul_le_mul_of_nonneg_left hb hpe
           _ = ‖ψ‖ * (j ! : ℝ) * h ^ (2 * K - 1 - r + 1) *
                 (h ^ (2 * 1 - 1) * ∫ u in -w..w, ((h ^ 2 + u ^ 2) ^ 1)⁻¹) := by
-              rw [hsplitpow, hA]; field_simp; ring
+              rw [hsplitpow, hA]; field_simp
           _ ≤ ‖ψ‖ * (j ! : ℝ) * h * Ipow 1 := by
               gcongr
+              exact mul_nonneg (pow_nonneg hh.le _)
+                (intervalIntegral.integral_nonneg (by linarith) fun u _ => by positivity)
           _ = ‖ψ‖ * (j ! : ℝ) * Ipow 1 * h := by ring
           _ < ε / 4 := hmain.2
       · show ‖main y‖ ≤ A * ((h ^ 2 + (y - c) ^ 2) ^ 1)⁻¹
