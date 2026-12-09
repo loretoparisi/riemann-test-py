@@ -125,6 +125,16 @@ def ZeroTailSmall (χ : DirichletCharacter ℂ N) (K : ℕ) : Prop :=
   ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ X : ℝ, 1 ≤ X →
     normTail K (fun x => fM χ x - zeroSumT χ T x) α X ≤ ε
 
+/-- `ZeroTailSmall` with `X` restricted to a set `S` (`S = Ici 1` is `ZeroTailSmall`,
+`S = {1}` is the Mellin-side version). -/
+def ZeroTailSmallOn (χ : DirichletCharacter ℂ N) (K : ℕ) (S : Set ℝ) : Prop :=
+  ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ X ∈ S,
+    normTail K (fun x => fM χ x - zeroSumT χ T x) α X ≤ ε
+
+lemma ZeroTailSmall.on (χ : DirichletCharacter ℂ N) {K : ℕ} (h : ZeroTailSmall χ K) :
+    ZeroTailSmallOn χ K (Ici 1) := fun ε hε =>
+  (h ε hε).imp fun _ hT T hT' => (hT T hT').mono fun _ hα X hX => hα X hX
+
 /-- All zero coefficients, indexed by `(ρ, j)`, `j < K`. -/
 def zcAll (χ : DirichletCharacter ℂ N) (K : ℕ) (a : zeros χ × Fin K) : ℂ :=
   if (a.2 : ℕ) < mult χ a.1 then zeroCoef χ a.1 a.2 else 0
@@ -302,15 +312,16 @@ lemma tail_data (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
   refine ⟨h1, h2, h3, h4, ?_⟩
   simpa only [Pi.neg_apply, ← sub_eq_add_neg] using h5
 
-/-- **The x-side cutoff law under `ZeroTailSmall`.** Under GRH, multiplicities `≤ K` and
-`ZeroTailSmall χ K`: `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` converges, and
-`(α − 3/4)^{2K-1} X^{2h} ∫_{x > X} |f_χ|² x^{1-2α} dx / e_{2K-2}(2h log X) → blowupConst χ K`
-as `α ↓ 3/4`, uniformly in `X ≥ 1`. -/
-theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
-    {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (htail : ZeroTailSmall χ K) :
+/-- **The x-side cutoff law under `ZeroTailSmallOn S`.** Under GRH, multiplicities `≤ K` and
+`ZeroTailSmallOn χ K S` for a set `S ⊆ [1, ∞)` containing `1`:
+`Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` converges, and `normTail K f_χ α X → blowupConst χ K` as
+`α ↓ 3/4`, uniformly in `X ∈ S`. -/
+theorem xcutoff_law_of_tailSmallOn (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
+    {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) {S : Set ℝ} (hS1 : (1 : ℝ) ∈ S)
+    (hS : S ⊆ Ici 1) (htail : ZeroTailSmallOn χ K S) :
     (Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) ∧
     TendstoUniformlyOn (fun α X : ℝ => normTail K (fM χ) α X) (fun _ => blowupConst χ K)
-      (𝓝[>] (3 / 4)) (Ici 1) := by
+      (𝓝[>] (3 / 4)) S := by
   classical
   have : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
   have hs := zs_re χ hGRH K
@@ -328,13 +339,13 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
   have hEt : ∀ T, Tendsto (E T) (𝓝[>] (3 / 4)) (𝓝 0) := fun T =>
     tendsto_meanErrL hK1 (summable_zcT χ hχ K T) hs hn hinj
   -- the hypothesis in terms of `P T`
-  have htail' : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ X : ℝ, 1 ≤ X →
+  have htail' : ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ X ∈ S,
       normTail K (fun x => fM χ x - P T x) α X ≤ ε := by
     intro ε hε
     obtain ⟨T₀, hT₀⟩ := htail ε hε
     refine ⟨T₀, fun T hT => ?_⟩
     filter_upwards [hT₀ T hT] with α hα X hX
-    rw [normTail_congr hX (f := fun x => fM χ x - P T x) (g := fun x => fM χ x - zeroSumT χ T x)
+    rw [normTail_congr (hS hX) (f := fun x => fM χ x - P T x) (g := fun x => fM χ x - zeroSumT χ T x)
       fun x hx => by rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx]]
     exact hα X hX
   have hIoo : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α ∈ Ioo (3 / 4 : ℝ) 1 := Ioo_mem_nhdsGT (by norm_num)
@@ -384,8 +395,8 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
     filter_upwards [hIoo, hT₀ T hT, hT₀ T₀ le_rfl] with α hα hd hd0
     have e1 := hcmp1 T α hα 1 le_rfl
     have e2 := hcmp2 T₀ α hα 1 le_rfl 1 one_pos
-    have d1 := hd 1 le_rfl
-    have d0 := hd0 1 le_rfl
+    have d1 := hd 1 hS1
+    have d0 := hd0 1 hS1
     have p0 := normTail_nonneg K (P T₀) hα.1 le_rfl
     have := (abs_le.mp e2).2
     norm_num at this
@@ -458,10 +469,10 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
   have hTB' : BT T ≤ B := hBTle T
   filter_upwards [hIoo, hT₂ T (le_max_right _ _),
     (hEt T).eventually (gt_mem_nhds hη0)] with α hα hd hEα X hX
-  have hX1 : (1 : ℝ) ≤ X := hX
+  have hX1 : (1 : ℝ) ≤ X := hS hX
   have hm := hA T α hα.1 (by linarith [hα.2]) X hX1
   have hc := hcmp2 T α hα X hX1 t ht0
-  have hdX := hd X hX1
+  have hdX := hd X hX
   have hp : normTail K (P T) α X ≤ Mb + 1 := by linarith [(abs_le.mp hm).2]
   have hp0 := normTail_nonneg K (P T) hα.1 hX1
   have hc1 : t * normTail K (P T) α X ≤ ε / 4 := by
@@ -484,6 +495,17 @@ theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
     _ < ε := by
         rw [abs_of_nonpos (by linarith : BT T - B ≤ 0)]
         linarith
+
+/-- **The x-side cutoff law under `ZeroTailSmall`.** Under GRH, multiplicities `≤ K` and
+`ZeroTailSmall χ K`: `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` converges, and
+`(α − 3/4)^{2K-1} X^{2h} ∫_{x > X} |f_χ|² x^{1-2α} dx / e_{2K-2}(2h log X) → blowupConst χ K`
+as `α ↓ 3/4`, uniformly in `X ≥ 1`. -/
+theorem xcutoff_law_of_tailSmall (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
+    {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (htail : ZeroTailSmall χ K) :
+    (Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) ∧
+    TendstoUniformlyOn (fun α X : ℝ => normTail K (fM χ) α X) (fun _ => blowupConst χ K)
+      (𝓝[>] (3 / 4)) (Ici 1) :=
+  xcutoff_law_of_tailSmallOn χ hχ hGRH hK1 hK (mem_Ici.mpr le_rfl) subset_rfl (htail.on χ)
 
 /-! ### `ZeroTailSmall` from absolute summability of the coefficients -/
 
