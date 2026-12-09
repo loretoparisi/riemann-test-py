@@ -305,8 +305,8 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
         fun y => (pow_pos (add_pos_of_pos_of_nonneg (pow_pos hh 2) (sq_nonneg _)) K).ne'
     have hgi : IntegrableOn (fun y : ℝ => η * (j ! : ℝ) * ((h ^ 2 + (y - c) ^ 2) ^ K)⁻¹) W :=
       ((hkc.integrableOn_Icc).mono_set Ioc_subset_Icc_self).const_mul _
-    have hb := norm_integral_le_of_norm_le hgi ((ae_restrict_iff' measurableSet_Ioc).mpr
-      (Eventually.of_forall fun y hy => ?_))
+    have hb := norm_integral_le_of_norm_le (f := fun y => Ik y - main y) hgi
+      ((ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun y hy => ?_))
     · rw [integral_const_mul, integral_window (fun u => ((h ^ 2 + u ^ 2) ^ K)⁻¹) c w hw0.le] at hb
       have hk := pow_mul_integral_kernel_le hh hK1 hw0.le
       calc h ^ (2 * K - 1) * ‖∫ y in W, (Ik y - main y)‖
@@ -412,9 +412,9 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
   have hB1 : ‖h ^ (2 * K - 1) • (∫ y in W, main y) -
       (if m = K ∧ j = K - 1 then (Ipow K * ((K - 1) ! : ℝ)) • ((-1) ^ K * ψ) else 0)‖ < ε / 4 := by
     by_cases htop : m = K ∧ j = K - 1
-    · rw [if_pos htop]
+    · simp only [eq_true htop, ite_true]
       obtain ⟨hmK', hjK⟩ := htop
-      have hinv : ((-1 : ℂ) ^ K)⁻¹ = (-1) ^ K := by rw [inv_pow, inv_neg, inv_one]
+      have hinv : ((-1 : ℂ) ^ K)⁻¹ = (-1) ^ K := by rw [← inv_pow, inv_neg, inv_one]
       have hpt : ∀ y, main y = ((((K - 1) ! : ℝ) * ((h ^ 2 + (y - c) ^ 2) ^ K)⁻¹ : ℝ) : ℂ) *
           ((-1) ^ K * ψ) := by
         intro y
@@ -425,7 +425,6 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
           rw [hconj, hmK', show j + 1 = K by omega, ← mul_pow, mul_neg, Complex.mul_conj,
             Complex.normSq_eq_norm_sq, hnorm, neg_eq_neg_one_mul, mul_pow]
           push_cast
-          ring
         simp only [hmain_def]
         rw [hDy, div_eq_mul_inv, mul_inv, hinv, hjK]
         push_cast
@@ -433,7 +432,7 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
       have hint : ∫ y in W, main y = ((((K - 1) ! : ℝ) * ∫ u in -w..w, ((h ^ 2 + u ^ 2) ^ K)⁻¹ : ℝ) : ℂ) *
           ((-1) ^ K * ψ) := by
         rw [setIntegral_congr_fun measurableSet_Ioc fun y _ => hpt y, integral_mul_const,
-          integral_ofReal, integral_const_mul,
+          integral_complex_ofReal, integral_const_mul,
           integral_window (fun u => ((h ^ 2 + u ^ 2) ^ K)⁻¹) c w hw0.le]
       rw [hint, real_smul, real_smul, ← mul_assoc, ← ofReal_mul, ← sub_mul, ← ofReal_sub, norm_mul,
         Complex.norm_real, Real.norm_eq_abs]
@@ -443,7 +442,8 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
         simp only [hJ]; ring
       rw [he]
       exact this
-    · rw [if_neg htop, sub_zero, norm_smul, Real.norm_of_nonneg hpe]
+    · simp only [eq_false htop, ite_false]
+      rw [sub_zero, norm_smul, Real.norm_of_nonneg hpe]
       have hr' : r ≤ 2 * K - 1 := by
         have := mt htop_iff.mpr htop; omega
       have hkc : Continuous fun y : ℝ => ((h ^ 2 + (y - c) ^ 2) ^ 1)⁻¹ :=
@@ -492,17 +492,13 @@ theorem tendsto_pair_kernel (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     exact congrArg _ hdec
   rw [hF]
   set L0 : ℂ := if m = K ∧ j = K - 1 then (Ipow K * ((K - 1) ! : ℝ)) • ((-1) ^ K * ψ) else 0
-  calc ‖h ^ (2 * K - 1) • (∫ y in W, main y) + h ^ (2 * K - 1) • (∫ y in W, (Ik y - main y)) +
-        h ^ (2 * K - 1) • (∫ y in Wᶜ, Ik y) - L0‖
-      ≤ ‖h ^ (2 * K - 1) • (∫ y in W, main y) - L0‖ +
-          ‖h ^ (2 * K - 1) • (∫ y in W, (Ik y - main y))‖ +
-          ‖h ^ (2 * K - 1) • (∫ y in Wᶜ, Ik y)‖ := by
-        have := norm_add₃_le (h ^ (2 * K - 1) • (∫ y in W, main y) - L0)
-          (h ^ (2 * K - 1) • (∫ y in W, (Ik y - main y))) (h ^ (2 * K - 1) • (∫ y in Wᶜ, Ik y))
-        convert this using 2
-        abel
-    _ < ε := by
-        rw [norm_smul, norm_smul, Real.norm_of_nonneg hpe]
-        linarith [hB1, hB2, hB3]
+  set A := h ^ (2 * K - 1) • (∫ y in W, main y) with hAdef
+  set Bt := h ^ (2 * K - 1) • (∫ y in W, (Ik y - main y)) with hBtdef
+  set Ct := h ^ (2 * K - 1) • (∫ y in Wᶜ, Ik y) with hCtdef
+  have hB' : ‖Bt‖ ≤ ε / 4 := by rw [hBtdef, norm_smul, Real.norm_of_nonneg hpe]; exact hB2
+  have hC' : ‖Ct‖ < ε / 4 := by rw [hCtdef, norm_smul, Real.norm_of_nonneg hpe]; exact hB3
+  calc ‖A + Bt + Ct - L0‖ = ‖(A - L0) + Bt + Ct‖ := by congr 1; abel
+    _ ≤ ‖A - L0‖ + ‖Bt‖ + ‖Ct‖ := norm_add₃_le
+    _ < ε := by linarith [hB1]
 
 end RiemannLab
