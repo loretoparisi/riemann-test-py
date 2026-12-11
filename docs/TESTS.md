@@ -626,7 +626,7 @@ zero-free part, good heights), `RectResidue.lean` (rectangle residue theorem, ve
 `FunctionalBound.lean` (GRH for χ⁻¹, \|1/L\| on Re w = 1/4, H integrable on Re s = 3/8), `ContourShift.lean` (residues,
 rectangles, limits, `zeroExpansion_of_GRH`), `BlowupLimit.lean`.
 
-Sign correction: the old statement of `ZeroExpansion` had c_ρ = +Γ((1−ρ)/2)/(2L′(ρ)). The residue of
+Sign correction: the old statement of `ZeroExpansion` had c_ρ = −Γ((1−ρ)/2)/(2L′(ρ)). The residue of
 x^{−s}Γ(s)/L(1 − 2s) at (1 − ρ)/2 is −Γ((1−ρ)/2)/(2L′(ρ)) x^{−(1−ρ)/2}, and moving the line to the right subtracts
 residues, so c_ρ = +Γ((1−ρ)/2)/(2L′(ρ)). The numerics (`hlr.py`, `combined.py`) always used the + sign. B_χ only
 depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
