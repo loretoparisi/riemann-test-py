@@ -1404,7 +1404,6 @@ theorem mellin_tail_small (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
   have hηe : η * (2 * Real.pi * 3 * CK * CF + 1) = ε / 2 := by
     rw [hη]
     field_simp
-    ring
   obtain ⟨T₁, hT₁⟩ := tail_small χ hW0 hWs η hη0
   refine ⟨T₁ + 3, fun T hT => ?_⟩
   set BT := (finite_zerosLE χ hχ T).toFinset with hBT
@@ -1539,6 +1538,7 @@ theorem mellin_tail_small (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
             abs_lt.mpr ⟨by linarith [h1.1, h1.2, h2.1, h2.2], by linarith [h1.1, h1.2, h2.1, h2.2]⟩
           linarith
         simp only [hW', hfar', ite_true]
+        rfl
     calc ∑' n, L n ≤ ∑' n, CF * ∑ ρ ∈ blk χ hχ t n, W' ρ :=
           hLs.tsum_le_tsum hLle (hs1.mul_left CF)
       _ = CF * ∑' n, ∑ ρ ∈ blk χ hχ t n, W' ρ := tsum_mul_left
@@ -1577,7 +1577,7 @@ theorem mellin_tail_small (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
   have hH2 : Integrable fun y : ℝ => ‖H χ (sL α y)‖ ^ 2 :=
     (memLp_two_iff_integrable_sq_norm hH2m'.aestronglyMeasurable).mp hH2m'
   have hScont : ∀ B : Finset (zeros χ), Continuous fun y : ℝ => ∑ ρ ∈ B, ppH χ ρ (sL α y) :=
-    fun B => continuous_finset_sum _ fun ρ _ => continuous_ppH_line χ hGRH ρ hα.1.ne'
+    fun B => continuous_finsetSum _ fun ρ _ => continuous_ppH_line χ hGRH ρ hα.1.ne'
   have hQ2 : Integrable fun y => ‖Q y‖ ^ 2 := by
     have hS2 := (block_plancherel χ hGRH hK BT hα1).2
     have hbd : Integrable fun y : ℝ =>
@@ -1768,7 +1768,7 @@ theorem zeroTailSmallOne_of_L2Log (χ : DirichletCharacter ℂ N) (hprim : χ.Is
   set BT := (finite_zerosLE χ hχ T).toFinset with hBT
   have hcoef : zcT χ K T = zcB χ K BT := by
     funext a
-    simp only [zcT, zcB, hBT, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [zcT, zcB, hBT, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   rw [normTail_congr le_rfl (f := fun x => fM χ x - zeroSumT χ T x)
     (g := fun x => fM χ x - PsumL (zcB χ K BT) (zs χ K) (zn χ K) x) fun x hx => by
       rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx, hcoef], normTail_one]
@@ -1877,12 +1877,16 @@ theorem normSq_blowup_of_normTail (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
   have hlow : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) * counterterm χ α -
       ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) *
         Kf α) / (1 + Real.sqrt (α - 3 / 4))) (𝓝[>] (3 / 4)) (𝓝 B) := by
-    have := (hct.sub hr0).div (tendsto_const_nhds.add hs) (by norm_num)
+    have := (hct.sub hr0).div
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (1:ℝ)) (𝓝[>] (3 / 4)) (𝓝 1)).add hs)
+      (by norm_num)
     simpa using this
   have hup : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) * counterterm χ α +
       ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) *
         Kf α) / (1 - Real.sqrt (α - 3 / 4))) (𝓝[>] (3 / 4)) (𝓝 B) := by
-    have := (hct.add hr0).div (tendsto_const_nhds.sub hs) (by norm_num)
+    have := (hct.add hr0).div
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (1:ℝ)) (𝓝[>] (3 / 4)) (𝓝 1)).sub hs)
+      (by norm_num)
     simpa using this
   have hkey : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), Real.sqrt (α - 3 / 4) < 1 ∧
       |(α - 3 / 4) ^ (2 * K - 1) * counterterm χ α - (α - 3 / 4) ^ (2 * K - 1) * normSq χ α| ≤
