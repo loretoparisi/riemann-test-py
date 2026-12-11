@@ -138,3 +138,9 @@ import RiemannLab
 #print axioms RiemannLab.normTail_PsumL_le
 #print axioms RiemannLab.xcutoff_law_of_tailSmall
 #print axioms RiemannLab.zeroTailSmall_of_summable
+#print axioms RiemannLab.xcutoff_law_of_tailSmallOn
+#print axioms RiemannLab.pair_data
+#print axioms RiemannLab.tendsto_pair_kernel
+#print axioms RiemannLab.tendsto_cross_term
+#print axioms RiemannLab.zeroTailSmallOne_of_tendsto
+#print axioms RiemannLab.tendsto_iff_zeroTailSmallOne

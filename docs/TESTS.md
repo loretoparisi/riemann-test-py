@@ -76,6 +76,12 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved (GRH only) | `counterterm_atTop_of_not_summable`, `tower_atTop_of_not_summable` | if Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² = ∞, then (α − 3/4)^{2K−1}𝓒(α) → ∞ and the same for the tower |
 | proved (named hyp.) | `xcutoff_law_of_tailSmall` | under GRH, multiplicities ≤ K and `ZeroTailSmall χ K` (the normalised tail of f_χ minus the zeros with \|Im ρ\| ≤ T is ≤ ε for T ≥ T₀, uniformly in α near 3/4 and X ≥ 1): Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² < ∞ and the x-side cutoff law holds uniformly in X ≥ 1 |
 | proved | `zeroTailSmall_of_summable` | Σ_ρΣ_j\|zeroCoef\| < ∞ (with GRH, multiplicities ≤ K, χ primitive) implies `ZeroTailSmall χ K`, so `xcutoff_law_of_tailSmall` contains `xcutoff_law_mult` |
+| proved (named hyp.) | `xcutoff_law_of_tailSmallOn` | the law of `xcutoff_law_of_tailSmall` from `ZeroTailSmallOn χ K S` for any S ⊆ [1, ∞) with 1 ∈ S, uniformly on S |
+| proved | `pair_data` | under GRH, for Re p = 1/4: ∫₁^∞ f_χ(x)(log x)^j x^{−p̄+1−2α} dx = (1/2π)∫ H(1−α+iy)·j!/conj(p−s)^{j+1} dy (Fubini with Mellin inversion), and the integrand is integrable |
+| proved | `tendsto_pair_kernel` | under GRH, multiplicities ≤ K and a bound on h^{2K−1}∫\|H\|²: h^{2K−1}∫H(s)·j!/conj(p−s)^{j+1}dy → Ipow K·(K−1)!·(−1)^K ψ_ρ for the top term (mult ρ = K, j = K−1) and → 0 otherwise |
+| proved | `tendsto_cross_term` | the cross term h^{2K−1}∫₁^∞ f_χ conj(P_T) x^{1−2α} tends to topConst K·Σ\|top coefficients of P_T\|², P_T = zeros with \|Im ρ\| ≤ T |
+| proved | `zeroTailSmallOne_of_tendsto` | Σ_{mult ρ = K}\|zeroCoef(K−1)\|² < ∞ and normTail(f_χ, X = 1) → blowupConst χ K imply `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K) |
+| proved | `tendsto_iff_zeroTailSmallOne` | under GRH and multiplicities ≤ K: (Σ_{mult ρ = K}\|zeroCoef(K−1)\|² < ∞ and normTail(f_χ, 1) → blowupConst χ K) ⇔ `ZeroTailSmallOn χ K {1}` |
 | proved | `zeroSumT_eq_PsumL`, `abs_normTail_add_sub_le`, `normTail_PsumL_le` | the truncated zero sum as a finite log-weighted sum; the perturbation bound for normalised tails; normTail(P) ≤ (topConst K + (2K)!)(Σ\|c\|)² |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;

@@ -240,13 +240,29 @@ PROVED = {
         "GRH + mult <= K + ZeroTailSmall: sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi) -> blowupConst chi K uniformly in X >= 1",
     "RiemannLab.zeroTailSmall_of_summable":
         "GRH + mult <= K + sum_rho sum_j |zeroCoef| < oo (chi primitive) => ZeroTailSmall chi K",
+    "RiemannLab.xcutoff_law_of_tailSmallOn":
+        "GRH + mult <= K + ZeroTailSmallOn chi K S (1 in S, S in [1, oo)): sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi) -> blowupConst chi K uniformly on S",
+    "RiemannLab.pair_data":
+        "GRH, Re p = 1/4: int_1^oo f_chi(x) (log x)^j x^(-conj p + 1 - 2alpha) dx = (1/2pi) int H(1-alpha+iy) j!/conj(p-s)^(j+1) dy (Fubini + Mellin inversion), integrand integrable",
+    "RiemannLab.tendsto_pair_kernel":
+        "GRH + mult <= K + h^(2K-1) int|H|^2 bounded: h^(2K-1) int H(s) j!/conj(p-s)^(j+1) dy -> Ipow K (K-1)! (-1)^K psi if mult rho = K, j = K-1, else 0 (p = (1-rho)/2)",
+    "RiemannLab.tendsto_cross_term":
+        "GRH + mult <= K + h^(2K-1) int|H|^2 bounded: h^(2K-1) int_1^oo f_chi conj(P_T) x^(1-2alpha) -> topConst K sum |top coefs of P_T|^2 (P_T = zeros with |Im| <= T)",
+    "RiemannLab.zeroTailSmallOne_of_tendsto":
+        "GRH + mult <= K: sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi, X = 1) -> blowupConst chi K imply ZeroTailSmallOn chi K {1}",
+    "RiemannLab.tendsto_iff_zeroTailSmallOne":
+        "GRH + mult <= K: (sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi, X = 1) -> blowupConst chi K) <=> ZeroTailSmallOn chi K {1}",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
     "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "
                                 "alpha near 3/4, X >= 1; proved (zeroTailSmall_of_summable) under GRH, multiplicities <= K, "
-                                "sum_rho sum_j |zeroCoef| < oo, chi primitive",
+                                "sum_rho sum_j |zeroCoef| < oo, chi primitive; at X = 1 (ZeroTailSmallOn chi K {1}) it is "
+                                "equivalent to the finite blow-up limit normTail(f_chi, 1) -> blowupConst chi K with "
+                                "sum_(mult = K) |zeroCoef(K-1)|^2 < oo (tendsto_iff_zeroTailSmallOne)",
+    "RiemannLab.ZeroTailSmallOn": "ZeroTailSmall restricted to X in S; ZeroTailSmall gives it on [1, oo) (ZeroTailSmall.on); on S = {1} "
+                                  "equivalent to the blow-up limit at X = 1 under GRH (tendsto_iff_zeroTailSmallOne)",
     "RiemannLab.TowerTailComparisonMult": "h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) "
                                           "<= eps e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4; proved "
                                           "(towerTailComparisonMult_of_GRH) under the hypotheses of blowup_limit_mult",
