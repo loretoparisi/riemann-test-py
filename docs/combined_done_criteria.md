@@ -6,7 +6,8 @@ For a primitive Dirichlet character chi (or chi = 1, zeta) put, as in the Hardy-
     M_chi(x) = sum_n mu(n) chi(n)/n e^{-x/n^2} = sum_k (-x)^k / (k! L(2k+1, chi))        (Ramanujan's form, RMT)
 and let F_chi(w) = int_0^oo M_chi(t) e^{iwt} dt = sum_n mu(n) chi(n) n / (1 - i n^2 w), Im w > 0.
 
-The three pieces meet at one norm. For 1/2 < alpha < 1 and c = 1 - alpha:
+The three pieces meet at one norm. For 3/4 < alpha < 1 and c = 1 - alpha (the norms diverge at alpha = 3/4 and below; for M - 1/L(1, chi)
+the same four-way identity holds unconditionally on 1 < alpha < 2, i.e. -1 < c < 0):
     ||F_chi||^2_{D+_alpha}                                         (Majorana: discrete series of SL(2,R), holomorphic side)
   = int_0^oo |M_chi(t)|^2 t^{1-2alpha} dt                             (Laplace side, Majorana-Plyushchay realisation)
   = int_0^oo |M_chi(x)|^2 x^{2c} dx/x                                (Masullo: Hardy-Sobolev seminorm on the line Re z = c)

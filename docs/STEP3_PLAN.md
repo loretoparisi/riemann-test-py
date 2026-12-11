@@ -1,5 +1,7 @@
 # Step 3: GRH ⇒ finite norms (closing `grh_iff_finite_norm`)
 
+> **Status: superseded (historical plan).** Step 3 was completed in PR #7. PR #8 (`MuSum.lean`) later proved Σ μ(n)χ(n)/n = 1/L(1, χ), so the constant in `M_χ = M̃_χ + 1/L(1, χ)` is a theorem, not a definition. See `TESTS.md` for the current Lean inventory.
+
 ## Done criteria (written before the work)
 
 1. `grh_iff_finite_norm` in Lean has no `sorry`. `#print axioms` lists only `propext`,

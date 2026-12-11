@@ -1,5 +1,7 @@
 # Step 4: the blow-up limit, given the zero expansion
 
+> **Status: superseded (historical plan).** `blowup_limit` was proved in PR #17 (`zeroExpansion_of_GRH`, `BlowupLimit.lean`); nothing in `Open.lean` remains open. See `TESTS.md` for the current Lean inventory.
+
 ## Goal
 
 Prove in Lean, with only the standard axioms, the blow-up at the critical exponent

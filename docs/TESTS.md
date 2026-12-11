@@ -417,7 +417,7 @@ what kind, is listed in [Prior art and what is new](../README.md#prior-art-and-w
 5. `amplitude`: A_χ = Σ|Γ((1−ρ)/2)/(2L′(ρ))|; zeros with |γ| ≤ 20 carry > 99.7% of it; sup of x^{1/4}|M − trivial| over
    log x ≤ 10^5 is 0.998–0.99999 A (Kronecker-type).
 6. `sensitivity`: an injected off-line quadruple (β = ½ ± 0.2) is detected at x ≤ 10^11 only for γ ≤ 35. Seeing one at the
-   verified height 3·10^12 would need log10 x ≈ 4·10^12.
+   verified height 3·10^12 would need log10 x ≥ 4·10^12 (the extreme case β → 1; about 2·10^13 for β = 0.6).
 
 ### Convergence log (HLR run)
 
@@ -445,7 +445,7 @@ With F_χ(w) = Σ μ(n)χ(n) n/(1 − i n² w) (the Laplace transform of M_χ) a
 * An off-line zero with real part β leaves the norm finite for α > (1 + β)/2 and infinite below: coarse spaces hide it,
   only the finest exclude it, and membership there is GRH.
 
-1. `line-norm`: x side = Mellin side (no zeros used) to ≤ 5·10^−13 for ζ and all 11 primitive χ mod 3, 4, 5, 7, at
+1. `line-norm`: x side = Mellin side (no zeros used) to ≤ 5·10^−13 for ζ and all 10 primitive χ mod 3, 4, 5, 7, at
    c = −0.6, −0.3 (unconditional) and 0.05, 0.1, 0.15, 0.2 (GRH range).
 2. `majorana-holomorphic`: ∫|F_χ(u+iv)|² du from the n-sum = 2π∫|M_χ|² e^{−2vt} dt to ≤ 4·10^−16 (ζ, χ4, χ5_2; v = 0.05, 0.2, 1).
 3. `critical-blowup`: (1/4 − c)||M||²_c → B_χ linearly (error ratios 10.00 per decade), extrapolated to ≤ 1.4·10^−9 of B
@@ -623,7 +623,7 @@ zero-free part, good heights), `RectResidue.lean` (rectangle residue theorem, ve
 `FunctionalBound.lean` (GRH for χ⁻¹, \|1/L\| on Re w = 1/4, H integrable on Re s = 3/8), `ContourShift.lean` (residues,
 rectangles, limits, `zeroExpansion_of_GRH`), `BlowupLimit.lean`.
 
-Sign correction: the old statement of `ZeroExpansion` had c_ρ = −Γ((1−ρ)/2)/(2L′(ρ)). The residue of
+Sign correction: the old statement of `ZeroExpansion` had c_ρ = +Γ((1−ρ)/2)/(2L′(ρ)). The residue of
 x^{−s}Γ(s)/L(1 − 2s) at (1 − ρ)/2 is −Γ((1−ρ)/2)/(2L′(ρ)) x^{−(1−ρ)/2}, and moving the line to the right subtracts
 residues, so c_ρ = +Γ((1−ρ)/2)/(2L′(ρ)). The numerics (`hlr.py`, `combined.py`) always used the + sign. B_χ only
 depends on \|c_ρ\|, so `blowup_limit_of_expansion` was unaffected.
