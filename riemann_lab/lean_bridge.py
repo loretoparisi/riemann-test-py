@@ -269,7 +269,7 @@ PROVED = {
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
     "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "
-                                "alpha near 3/4, X >= 1; proved (zeroTailSmall_of_summable) under GRH, multiplicities <= K, "
+                                "alpha near 3/4, X >= 1; implied under GRH, multiplicities <= K by "
                                 "sum_rho sum_j |zeroCoef| < oo, chi primitive (zeroTailSmall_of_summable), and at X = 1 by "
                                 "ZeroL2Log (zeroTailSmallOne_of_L2Log); at X = 1 equivalent to the finite blow-up limit "
                                 "normTail(f_chi, 1) -> blowupConst chi K (tendsto_iff_zeroTailSmallOne); not provable from "
