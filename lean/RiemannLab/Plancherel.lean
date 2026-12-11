@@ -205,6 +205,7 @@ theorem integrable_sq_mellin {f : ℝ → ℂ} {c : ℝ} (hf1 : MellinConvergent
     rw [mellin_eq_fourier, hre, him]
   refine (hGi.comp_mul_left' (R := (2 * Real.pi)⁻¹) (by positivity)).congr
     (Eventually.of_forall fun t => ?_)
+  show G ((2 * Real.pi)⁻¹ * t) = ‖mellin f (c + t * I)‖ ^ 2
   rw [hpt t, div_eq_inv_mul]
 
 end RiemannLab
