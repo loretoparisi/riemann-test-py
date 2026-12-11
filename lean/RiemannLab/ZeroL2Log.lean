@@ -349,7 +349,7 @@ theorem block_plancherel (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : �
     rw [show ((2 * (1 - α) : ℝ) : ℂ) - 1 = ((1 - 2 * α : ℝ) : ℂ) by push_cast; ring,
       ← ofReal_cpow hx0.le, smul_eq_mul, ← ofReal_mul]
     by_cases hx1 : x ∈ Ioi (1:ℝ)
-    · simp only [hf, hP, indicator_of_mem hx1]; congr 1; ring
+    · simp only [hf, hP, indicator_of_mem hx1]; congr 1; exact mul_comm _ _
     · simp only [hf, indicator_of_notMem hx1]; simp
   have hmel : ∀ y : ℝ, mellin f (((1 - α : ℝ) : ℂ) + y * I) = ∑ ρ ∈ B, ppH χ ρ (sL α y) := by
     intro y
@@ -725,7 +725,10 @@ theorem norm_H_rect_boundary (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
     nlinarith [abs_nonneg E2]
   · have hs' : s = ((3 / 8 : ℝ) : ℂ) + (s.im : ℂ) * I := by
       apply Complex.ext <;> simp [hb]
-    refine hfin _ (by rw [hs']; exact hE2 s.im) ?_
+    have hE2s : ‖H χ s‖ ≤ E2 * (1 + s.im ^ 2)⁻¹ := by
+      have := hE2 s.im
+      rwa [← hs'] at this
+    refine hfin _ hE2s ?_
     have h1 : E2 * (1 + s.im ^ 2)⁻¹ ≤ |E2| * (6 * (1 + (n : ℝ) ^ 2)⁻¹) :=
       (mul_le_mul_of_nonneg_right (le_abs_self E2) hyq).trans
         (mul_le_mul_of_nonneg_left hy6 (abs_nonneg _))
@@ -740,9 +743,9 @@ theorem norm_H_rect_boundary (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimi
       apply Complex.ext <;> simp [hb]
     have h := hC (n + 1) (t (n + 1)) (ht1 (n + 1)) (fun σ hσ => (ht2 (n + 1) σ hσ).2) s.re hsre
     rw [← hs'] at h
+    push_cast at h
     refine hfin _ h ?_
     have h3 := inv_one_add_sq_succ_le (n : ℝ)
-    push_cast at h
     have h4 : C * (1 + ((n : ℝ) + 1) ^ 2)⁻¹ ≤ C * (3 * (1 + (n : ℝ) ^ 2)⁻¹) :=
       mul_le_mul_of_nonneg_left h3 hC0
     nlinarith [abs_nonneg E1, abs_nonneg E2]
@@ -919,5 +922,429 @@ lemma exists_blk (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ
   have : -2 * (-(ρ : ℂ).im / 2) - (ρ : ℂ).im = 0 := by ring
   rw [this, abs_zero] at hs
   linarith [goodSep_pos χ (-2 * ((n + 1 : ℤ) : ℝ))]
+
+/-! ### The block remainder -/
+
+lemma pole_re (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) (ρ : zeros χ) :
+    ((1 - (ρ : ℂ)) / 2).re = 1 / 4 := by
+  rw [show ((1 - (ρ : ℂ)) / 2).re = (1 - (ρ : ℂ).re) / 2 by simp,
+    hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2]
+  norm_num
+
+lemma pole_im (ρ : ℂ) : ((1 - ρ) / 2).im = -ρ.im / 2 := by simp
+
+lemma two_div_le_dinv0 (χ : DirichletCharacter ℂ N) (n : ℤ) :
+    2 / goodSep χ (-2 * n) ≤ dinv χ n := by
+  have := div_pos two_pos (goodSep_pos χ (-2 * ((n + 1 : ℤ) : ℝ)))
+  rw [dinv]; linarith
+
+lemma two_div_le_dinv1 (χ : DirichletCharacter ℂ N) (n : ℤ) :
+    2 / goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) ≤ dinv χ n := by
+  have := div_pos two_pos (goodSep_pos χ (-2 * n))
+  rw [dinv]; linarith
+
+lemma eight_le_dinv (χ : DirichletCharacter ℂ N) (n : ℤ) : 8 ≤ dinv χ n := by
+  have := div_pos two_pos (goodSep_pos χ (-2 * n))
+  have := div_pos two_pos (goodSep_pos χ (-2 * ((n + 1 : ℤ) : ℝ)))
+  rw [dinv]; linarith
+
+set_option maxHeartbeats 2000000 in
+/-- **The block remainder.** On the block rectangle `[1/8, 3/8] × [t_n, t_{n+1}]`,
+`H - Σ_{ρ ∈ block n} ppH χ ρ` extends holomorphically, and the maximum principle bounds it by
+`V (1 + n²)⁻¹ + K! dinv_n^K A_n`. -/
+theorem block_rem (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ) {K : ℕ} (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (t : ℤ → ℝ) (ht1 : ∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4))
+    (ht2 : ∀ n : ℤ, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, LFunction χ (σ + ((-2 * t n : ℝ) : ℂ) * I) ≠ 0 ∧
+        ‖(LFunction χ (σ + ((-2 * t n : ℝ) : ℂ) * I))⁻¹‖ ≤ Real.exp (goodExp χ (-2 * n)))
+    (ht3 : ∀ n : ℤ, ∀ u : ℂ, LFunction χ u = 0 → u.re = 1 / 2 →
+      goodSep χ (-2 * n) ≤ |-2 * t n - u.im|) :
+    ∃ V : ℝ, 0 ≤ V ∧ ∀ n : ℤ, ∃ g : ℂ → ℂ,
+      (∀ s ∈ Icc (1 / 8 : ℝ) (3 / 8) ×ℂ Icc (t n) (t (n + 1)),
+        ‖g s‖ ≤ V * (1 + (n : ℝ) ^ 2)⁻¹ + K ! * dinv χ n ^ K * Ablk χ hχ t n) ∧
+      ∀ s ∈ Icc (1 / 8 : ℝ) (3 / 8) ×ℂ Icc (t n) (t (n + 1)), s.re ≠ 1 / 4 →
+        g s = H χ s - ∑ ρ ∈ blk χ hχ t n, ppH χ ρ s := by
+  classical
+  obtain ⟨V, hV0, hV⟩ := norm_H_rect_boundary χ hprim hχ hGRH t ht1 ht2
+  refine ⟨V, hV0, fun n => ?_⟩
+  set Rn : Set ℂ := Icc (1 / 8 : ℝ) (3 / 8) ×ℂ Icc (t n) (t (n + 1)) with hRn
+  set B := blk χ hχ t n with hB
+  set S : Finset ℂ := B.image fun ρ => (1 - (ρ : ℂ)) / 2 with hS
+  set f : ℂ → ℂ := fun s => H χ s - ∑ ρ ∈ B, ppH χ ρ s with hf
+  have hzre : ∀ ρ : zeros χ, (ρ : ℂ).re = 1 / 2 := fun ρ => hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2
+  have htn : t n < t (n + 1) := strictMono_of_heights ht1 (lt_add_one n)
+  have hgs0 := goodSep_pos χ (-2 * n)
+  have hgs1 := goodSep_pos χ (-2 * ((n + 1 : ℤ) : ℝ))
+  have hSmem : ∀ p ∈ S, p.re = 1 / 4 ∧ t n < p.im ∧ p.im < t (n + 1) := by
+    intro p hp
+    obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.mp hp
+    rw [hB, mem_blk] at hρ
+    exact ⟨pole_re χ hGRH ρ, by rw [pole_im]; exact hρ.1, by rw [pole_im]; exact hρ.2⟩
+  have hnotS : ∀ s : ℂ, s.re ≠ 1 / 4 → s ∉ S := fun s hs h => hs (hSmem s h).1
+  have hnotS' : ∀ s : ℂ, (s.im = t n ∨ s.im = t (n + 1)) → s ∉ S := by
+    intro s hs h
+    have := hSmem s h
+    rcases hs with hs | hs <;> rw [hs] at this <;> linarith [this.2.1, this.2.2]
+  -- regularity off the poles
+  have hd : ∀ s ∈ Rn, s ∉ S → DifferentiableAt ℂ f s := by
+    intro s hs hsS
+    obtain ⟨hsre, hsim⟩ := mem_reProdIm.mp hs
+    have hs0 : s ≠ 0 := fun h => by rw [h, zero_re] at hsre; linarith [hsre.1]
+    have hL : LFunction χ (1 - 2 * s) ≠ 0 := by
+      intro h0
+      set u := 1 - 2 * s with hu
+      have hure : u.re = 1 - 2 * s.re := by simp [hu]
+      have huim : u.im = -2 * s.im := by simp [hu]
+      have hu1 : 0 < u.re := by rw [hure]; linarith [hsre.2]
+      have hu2 : u.re < 1 := by rw [hure]; linarith [hsre.1]
+      have hu12 : u.re = 1 / 2 := hGRH u hu1 hu2 h0
+      have hsep0 := ht3 n u h0 hu12
+      have hsep1 := ht3 (n + 1) u h0 hu12
+      rw [huim] at hsep0 hsep1
+      have hne0 : s.im ≠ t n := fun h => by
+        rw [h, show -2 * t n - -2 * t n = (0:ℝ) by ring, abs_zero] at hsep0
+        linarith
+      have hne1 : s.im ≠ t (n + 1) := fun h => by
+        rw [h, show -2 * t (n + 1) - -2 * t (n + 1) = (0:ℝ) by ring, abs_zero] at hsep1
+        linarith
+      have hmem : (⟨u, hu1, hu2, h0⟩ : zeros χ) ∈ B := by
+        rw [hB, mem_blk]
+        show t n < -u.im / 2 ∧ -u.im / 2 < t (n + 1)
+        rw [huim, show -(-2 * s.im) / 2 = s.im by ring]
+        exact ⟨lt_of_le_of_ne hsim.1 (Ne.symm hne0), lt_of_le_of_ne hsim.2 hne1⟩
+      apply hsS
+      refine Finset.mem_image.mpr ⟨_, hmem, ?_⟩
+      show (1 - u) / 2 = s
+      rw [hu]
+      ring
+    have hH : DifferentiableAt ℂ (H χ) s :=
+      differentiableAt_H_of_ne χ hχ hs0 hL (by linarith [hsre.1])
+    have hP : DifferentiableAt ℂ (fun z => ∑ ρ ∈ B, ppH χ ρ z) s :=
+      DifferentiableAt.fun_sum fun ρ hρ => differentiableAt_ppH χ ρ fun h =>
+        hsS (Finset.mem_image.mpr ⟨ρ, hρ, h.symm⟩)
+    exact hH.sub hP
+  -- the poles are removable for `f`
+  have hr : ∀ p ∈ S, ∃ R : ℂ → ℂ, DifferentiableAt ℂ R p ∧ ∀ᶠ s in 𝓝[≠] p, f s = R s := by
+    intro p hp
+    obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.mp hp
+    obtain ⟨R0, hR0, hev⟩ := H_sub_ppH χ hχ ρ.2
+    refine ⟨fun s => R0 s - ∑ ρ' ∈ B.erase ρ, ppH χ ρ' s, ?_, ?_⟩
+    · refine hR0.differentiableAt.sub (DifferentiableAt.fun_sum fun ρ' hρ' => ?_)
+      refine differentiableAt_ppH χ ρ' fun h => Finset.ne_of_mem_erase hρ' ?_
+      apply Subtype.ext
+      linear_combination 2 * h
+    · filter_upwards [hev] with s hs
+      simp only [hf]
+      rw [hs, ← Finset.add_sum_erase B (fun ρ' : zeros χ => ppH χ ρ' s) hρ]
+      ring
+  obtain ⟨g, hgd, hgf⟩ := exists_fill f Rn S hd hr
+  refine ⟨g, ?_, fun s _ hs => hgf s (hnotS s hs)⟩
+  refine norm_le_of_rect (by norm_num) htn.le (fun s hs => hgd s hs) ?_
+  intro s hs hb
+  have hsS : s ∉ S := by
+    rcases hb with hb | hb | hb | hb
+    · exact hnotS s (by rw [hb]; norm_num)
+    · exact hnotS s (by rw [hb]; norm_num)
+    · exact hnotS' s (Or.inl hb)
+    · exact hnotS' s (Or.inr hb)
+  rw [hgf s hsS]
+  have hD1 : 1 ≤ dinv χ n := by linarith [eight_le_dinv χ n]
+  have hpp : ∀ ρ ∈ B, ‖ppH χ ρ s‖ ≤
+      K ! * dinv χ n ^ K * ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ := by
+    intro ρ hρ
+    refine norm_ppH_le χ (hK _ ρ.2) hD1 ?_
+    have hre' := abs_re_le_norm ((1 - (ρ : ℂ)) / 2 - s)
+    have him' := abs_im_le_norm ((1 - (ρ : ℂ)) / 2 - s)
+    rw [sub_re, pole_re χ hGRH ρ] at hre'
+    rw [sub_im, pole_im] at him'
+    have hd8 := eight_le_dinv χ n
+    have hnn := norm_nonneg ((1 - (ρ : ℂ)) / 2 - s)
+    have hgs0' := hgs0.ne'
+    have hgs1' := hgs1.ne'
+    rcases hb with hb | hb | hb | hb
+    · rw [hb] at hre'
+      norm_num at hre'
+      nlinarith
+    · rw [hb] at hre'
+      norm_num at hre'
+      nlinarith
+    · have hs3 := ht3 n ρ ρ.2.2.2 (hzre ρ)
+      rw [hb, show -(ρ : ℂ).im / 2 - t n = (-2 * t n - (ρ : ℂ).im) / 2 by ring, abs_div,
+        abs_two] at him'
+      have h1 : goodSep χ (-2 * n) / 2 ≤ ‖(1 - (ρ : ℂ)) / 2 - s‖ := by linarith
+      calc (1 : ℝ) = 2 / goodSep χ (-2 * n) * (goodSep χ (-2 * n) / 2) := by field_simp
+        _ ≤ dinv χ n * ‖(1 - (ρ : ℂ)) / 2 - s‖ :=
+          mul_le_mul (two_div_le_dinv0 χ n) h1 (div_pos hgs0 two_pos).le (by linarith)
+    · have hs3 := ht3 (n + 1) ρ ρ.2.2.2 (hzre ρ)
+      rw [hb, show -(ρ : ℂ).im / 2 - t (n + 1) = (-2 * t (n + 1) - (ρ : ℂ).im) / 2 by ring,
+        abs_div, abs_two] at him'
+      have h1 : goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) / 2 ≤ ‖(1 - (ρ : ℂ)) / 2 - s‖ := by linarith
+      calc (1 : ℝ) = 2 / goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) *
+            (goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) / 2) := by field_simp
+        _ ≤ dinv χ n * ‖(1 - (ρ : ℂ)) / 2 - s‖ :=
+          mul_le_mul (two_div_le_dinv1 χ n) h1 (div_pos hgs1 two_pos).le (by linarith)
+  calc ‖H χ s - ∑ ρ ∈ B, ppH χ ρ s‖ ≤ ‖H χ s‖ + ∑ ρ ∈ B, ‖ppH χ ρ s‖ :=
+        (norm_sub_le _ _).trans (add_le_add_left (norm_sum_le _ _) _)
+    _ ≤ V * (1 + (n : ℝ) ^ 2)⁻¹ + ∑ ρ ∈ B,
+          K ! * dinv χ n ^ K * ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ :=
+        add_le_add (hV n s hs hb) (Finset.sum_le_sum hpp)
+    _ = _ := by rw [← Finset.mul_sum]; rfl
+
+/-! ### Zero counts and logarithmic weights -/
+
+lemma card_zeros_ball_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ : ℝ) (F : Finset ℂ)
+    (hF : ∀ u ∈ F, u ∈ Metric.closedBall ((4 : ℂ) + τ * I) (77 / 20) ∧ LFunction χ u = 0) :
+    (F.card : ℝ) ≤ Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) := by
+  have hJ := sum_divisor_LFunction_le χ hχ τ (r := 77 / 20) (by norm_num) le_rfl
+  set D0 := MeromorphicOn.divisor (LFunction χ) (Metric.closedBall ((4 : ℂ) + τ * I) (77 / 20))
+    with hD0
+  have hT : (⇑D0).support.Finite := D0.finiteSupport (isCompact_closedBall _ _)
+  rw [finsum_eq_sum_of_support_subset (s := hT.toFinset) _ (by rw [hT.coe_toFinset])] at hJ
+  have hD0nn : ∀ u, 0 ≤ D0 u :=
+    MeromorphicOn.AnalyticOnNhd.divisor_nonneg (analyticOnNhd_LFunction χ hχ _)
+  have hne : ∀ u ∈ F, D0 u ≠ 0 := fun u hu =>
+    (divisor_LFunction_ne_zero_iff χ hχ (hF u hu).1).mpr (hF u hu).2
+  have hsub : F ⊆ hT.toFinset := fun u hu => by
+    rw [Set.Finite.mem_toFinset, Function.mem_support]
+    exact hne u hu
+  have hcard : (F.card : ℤ) ≤ ∑ u ∈ hT.toFinset, D0 u := by
+    calc (F.card : ℤ) = ∑ u ∈ F, (1 : ℤ) := by simp
+      _ ≤ ∑ u ∈ F, D0 u := Finset.sum_le_sum fun u hu => by
+          have h1 := hne u hu
+          have h2 := hD0nn u
+          omega
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hsub fun u _ _ => hD0nn u
+  have := (Int.cast_le (R := ℝ)).mpr hcard
+  push_cast at this hJ
+  linarith
+
+/-- The number of zeros in block `n` is `≤ log (10 N (|2n + 1| + 8) Z) / log (78/77)`. -/
+lemma card_blk_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {t : ℤ → ℝ}
+    (ht1 : ∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) (n : ℤ) :
+    ((blk χ hχ t n).card : ℝ) ≤
+      Real.log (10 * N * (|-2 * (n : ℝ) - 1| + 8) * Z (3 / 2)) / Real.log (78 / 77) := by
+  classical
+  have hcard : ((blk χ hχ t n).image fun ρ : zeros χ => (ρ : ℂ)).card = (blk χ hχ t n).card :=
+    Finset.card_image_of_injective _ Subtype.val_injective
+  rw [← hcard]
+  refine card_zeros_ball_le χ hχ (-2 * (n : ℝ) - 1) _ fun u hu => ?_
+  obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.mp hu
+  refine ⟨?_, ρ.2.2.2⟩
+  rw [mem_blk] at hρ
+  have hre := hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2
+  have h1 := ht1 n
+  have h2 := ht1 (n + 1)
+  push_cast at h2
+  rw [Metric.mem_closedBall, dist_eq_norm]
+  refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by norm_num) two_ne_zero).mp ?_
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  set γ := (ρ : ℂ).im with hγ
+  have hr : ((ρ : ℂ) - (4 + ((-2 * (n : ℝ) - 1 : ℝ) : ℂ) * I)).re = -7 / 2 := by
+    simp [hre]; norm_num
+  have hi : ((ρ : ℂ) - (4 + ((-2 * (n : ℝ) - 1 : ℝ) : ℂ) * I)).im = γ + 2 * n + 1 := by
+    simp [hγ]; ring
+  rw [hr, hi]
+  have ha : 0 < γ + 2 * n + 1 + 3 / 2 := by linarith [hρ.2, h2.2]
+  have hb : 0 < 3 / 2 - (γ + 2 * n + 1) := by linarith [hρ.1, h1.1]
+  nlinarith [mul_pos ha hb]
+
+lemma Kc_nonneg (χ : DirichletCharacter ℂ N) (τ : ℝ) :
+    0 ≤ Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) := by
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hZ : 1 ≤ Z (3 / 2) := Z_ge_one
+  have hτ := abs_nonneg τ
+  have h0 : 1 ≤ 10 * (N : ℝ) * (|τ| + 8) := by nlinarith
+  have h1 : 1 ≤ 10 * (N : ℝ) * (|τ| + 8) * Z (3 / 2) := by nlinarith
+  exact div_nonneg (Real.log_nonneg h1) (Real.log_pos (by norm_num)).le
+
+lemma Kc_le (χ : DirichletCharacter ℂ N) : ∃ c : ℝ, 0 < c ∧ ∀ τ γ : ℝ, |τ| ≤ |γ| + 3 →
+    Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) + 1 ≤
+      c * Real.log (|γ| + 8) := by
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hZ : 1 ≤ Z (3 / 2) := Z_ge_one
+  have hNZ : 0 < (N : ℝ) * Z (3 / 2) := mul_pos (by linarith) (by linarith)
+  set A0 := Real.log (20 * N * Z (3 / 2)) with hA0
+  have h20 : 0 < 20 * (N : ℝ) * Z (3 / 2) := by nlinarith
+  have hA00 : 0 ≤ A0 := Real.log_nonneg (by nlinarith)
+  set l8 := Real.log 8 with hl8
+  have hl80 : 0 < l8 := Real.log_pos (by norm_num)
+  set lam := Real.log (78 / 77) with hlam
+  have hlam0 : 0 < lam := Real.log_pos (by norm_num)
+  refine ⟨(A0 / l8 + 1) / lam + 1 / l8, by positivity, fun τ γ hτ => ?_⟩
+  have hγ0 := abs_nonneg γ
+  have hτ0 := abs_nonneg τ
+  set ℓ := Real.log (|γ| + 8) with hℓ
+  have hℓ8 : l8 ≤ ℓ := Real.log_le_log (by norm_num) (by linarith)
+  have hγ8 : 0 < |γ| + 8 := by linarith
+  have h1 : Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) ≤ A0 + ℓ := by
+    rw [hA0, hℓ, ← Real.log_mul h20.ne' hγ8.ne']
+    have hpos : 0 < 10 * (N : ℝ) * (|τ| + 8) * Z (3 / 2) := by
+      have : 0 < 10 * (N : ℝ) * (|τ| + 8) := by nlinarith
+      exact mul_pos this (by linarith)
+    refine Real.log_le_log hpos ?_
+    have := mul_le_mul_of_nonneg_left (show |τ| + 8 ≤ 2 * (|γ| + 8) by linarith) hNZ.le
+    nlinarith
+  have h2 : A0 ≤ A0 / l8 * ℓ := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hl80]
+    exact mul_le_mul_of_nonneg_left hℓ8 hA00
+  have h3 : 1 ≤ 1 / l8 * ℓ := by
+    rw [one_div_mul_eq_div, le_div_iff₀ hl80]
+    linarith
+  have h4 : Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / lam ≤ (A0 / l8 + 1) / lam * ℓ := by
+    rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hlam0]
+    nlinarith
+  nlinarith
+
+/-- In block `n`, `dinv_n` and the zero count are `≤ c log(|Im ρ| + 8)` for every zero `ρ`
+of the block. -/
+lemma blk_log_bounds (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {t : ℤ → ℝ}
+    (ht1 : ∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) :
+    ∃ c : ℝ, 0 < c ∧ ∀ n : ℤ, ∀ ρ ∈ blk χ hχ t n,
+      dinv χ n ≤ c * Real.log (|(ρ : ℂ).im| + 8) ∧
+        ((blk χ hχ t n).card : ℝ) ≤ c * Real.log (|(ρ : ℂ).im| + 8) := by
+  obtain ⟨c0, hc0, hc⟩ := Kc_le χ
+  refine ⟨16 * c0, by positivity, fun n ρ hρ => ?_⟩
+  have hρ' := (mem_blk χ hχ t n ρ).mp hρ
+  have h1 := ht1 n
+  have h2 := ht1 (n + 1)
+  push_cast at h2
+  set γ := (ρ : ℂ).im with hγ
+  have hlo : -2 * (n : ℝ) - 5 / 2 < γ := by linarith [hρ'.2, h2.2]
+  have hhi : γ < -2 * (n : ℝ) + 1 / 2 := by linarith [hρ'.1, h1.1]
+  have hclose : ∀ τ : ℝ, |τ - γ| ≤ 3 → |τ| ≤ |γ| + 3 := fun τ h => by
+    have := abs_sub_abs_le_abs_sub τ γ
+    linarith
+  have hτ0 : |(-2 * (n : ℝ)) - γ| ≤ 3 := abs_le.mpr ⟨by linarith, by linarith⟩
+  have hτ1 : |(-2 * ((n + 1 : ℤ) : ℝ)) - γ| ≤ 3 := by
+    push_cast; exact abs_le.mpr ⟨by linarith, by linarith⟩
+  have hτm : |(-2 * (n : ℝ) - 1) - γ| ≤ 3 := abs_le.mpr ⟨by linarith, by linarith⟩
+  have hk0 := hc _ γ (hclose _ hτ0)
+  have hk1 := hc _ γ (hclose _ hτ1)
+  have hkm := hc _ γ (hclose _ hτm)
+  have hK0 := Kc_nonneg χ (-2 * (n : ℝ))
+  have h2gs : ∀ τ : ℝ, 2 / goodSep χ τ =
+      4 * (Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) + 1) := by
+    intro τ
+    rw [goodSep, div_div_eq_mul_div, div_one]
+    ring
+  have hcard := card_blk_le χ hχ hGRH ht1 n
+  have hKm := Kc_nonneg χ (-2 * (n : ℝ) - 1)
+  refine ⟨?_, ?_⟩
+  · rw [dinv, h2gs, h2gs]
+    nlinarith
+  · nlinarith
+
+lemma sq_Ablk_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (t : ℤ → ℝ) (n : ℤ) :
+    Ablk χ hχ t n ^ 2 ≤ (blk χ hχ t n).card * ∑ ρ ∈ blk χ hχ t n,
+      K * ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2 := by
+  rw [Ablk]
+  refine (sq_sum_le_card_mul _ _).trans (mul_le_mul_of_nonneg_left
+    (Finset.sum_le_sum fun ρ _ => ?_) (Nat.cast_nonneg _))
+  refine (sq_sum_le_card_mul _ _).trans ?_
+  rw [Finset.card_range]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hK _ ρ.2)
+    (Finset.sum_nonneg fun j _ => sq_nonneg _)
+
+/-- `dinv_n^{2K} A_n² ≤ C Σ_{ρ ∈ block n} (Σ_j |zeroCoef χ ρ j|²) log(|Im ρ| + 8)^{2K+1}`. -/
+lemma blk_F_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {t : ℤ → ℝ}
+    (ht1 : ∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℤ, dinv χ n ^ (2 * K) * Ablk χ hχ t n ^ 2 ≤
+      C * ∑ ρ ∈ blk χ hχ t n, (∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2) *
+        Real.log (|(ρ : ℂ).im| + 8) ^ (2 * K + 1) := by
+  obtain ⟨c, hc0, hc⟩ := blk_log_bounds χ hχ hGRH ht1
+  refine ⟨K * c ^ (2 * K + 1), by positivity, fun n => ?_⟩
+  set B := blk χ hχ t n with hB
+  have hd0 : 0 ≤ dinv χ n := by linarith [eight_le_dinv χ n]
+  have hA := sq_Ablk_le χ hχ hK t n
+  rw [← hB] at hA
+  calc dinv χ n ^ (2 * K) * Ablk χ hχ t n ^ 2
+      ≤ dinv χ n ^ (2 * K) * (B.card * ∑ ρ ∈ B,
+          K * ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2) :=
+        mul_le_mul_of_nonneg_left hA (pow_nonneg hd0 _)
+    _ = ∑ ρ ∈ B, K * (dinv χ n ^ (2 * K) * B.card) *
+          ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2 := by
+        rw [Finset.mul_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun ρ _ => by ring
+    _ ≤ ∑ ρ ∈ B, K * ((c * Real.log (|(ρ : ℂ).im| + 8)) ^ (2 * K) *
+          (c * Real.log (|(ρ : ℂ).im| + 8))) *
+          ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2 := by
+        refine Finset.sum_le_sum fun ρ hρ => ?_
+        obtain ⟨h1, h2⟩ := hc n ρ hρ
+        have e1 : dinv χ n ^ (2 * K) ≤ (c * Real.log (|(ρ : ℂ).im| + 8)) ^ (2 * K) :=
+          pow_le_pow_left₀ hd0 h1 _
+        have e2 := mul_le_mul e1 h2 (Nat.cast_nonneg _) (pow_nonneg (hd0.trans h1) _)
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left e2 (Nat.cast_nonneg _))
+          (Finset.sum_nonneg fun j _ => sq_nonneg _)
+    _ = _ := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun ρ _ => by ring
+
+/-- Sums over the blocks of a nonnegative summable function of the zeros. -/
+lemma summable_blk_sum (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {t : ℤ → ℝ}
+    (ht1 : ∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) {f : zeros χ → ℝ}
+    (hf0 : ∀ ρ, 0 ≤ f ρ) (hf : Summable f) :
+    Summable (fun n : ℤ => ∑ ρ ∈ blk χ hχ t n, f ρ) ∧
+      ∑' n : ℤ, ∑ ρ ∈ blk χ hχ t n, f ρ ≤ ∑' ρ, f ρ := by
+  classical
+  have hsum : ∀ u : Finset ℤ, ∑ n ∈ u, ∑ ρ ∈ blk χ hχ t n, f ρ ≤ ∑' ρ, f ρ := by
+    intro u
+    rw [← Finset.sum_biUnion (fun m _ n _ hmn => blk_disjoint χ hχ ht1 hmn)]
+    exact Summable.sum_le_tsum _ (fun ρ _ => hf0 ρ) hf
+  have h0 : 0 ≤ fun n : ℤ => ∑ ρ ∈ blk χ hχ t n, f ρ := fun n =>
+    Finset.sum_nonneg fun ρ _ => hf0 ρ
+  exact ⟨summable_of_sum_le h0 hsum, Real.tsum_le_of_sum_le h0 hsum⟩
+
+/-- The tail of a summable function of the zeros above height `T` is small for large `T`. -/
+lemma tail_small (χ : DirichletCharacter ℂ N) {f : zeros χ → ℝ} (hf0 : ∀ ρ, 0 ≤ f ρ)
+    (hf : Summable f) : ∀ η > 0, ∃ T₁ : ℝ, ∀ T ≥ T₁,
+      ∑' ρ : zeros χ, (if T < |(ρ : ℂ).im| then f ρ else 0) ≤ η := by
+  classical
+  intro η hη
+  obtain ⟨u, hu⟩ := (hf.hasSum.eventually (Metric.ball_mem_nhds _ hη)).exists
+  refine ⟨∑ ρ ∈ u, |(ρ : ℂ).im|, fun T hT => ?_⟩
+  have hfi : Summable fun ρ : zeros χ => if T < |(ρ : ℂ).im| then f ρ else 0 :=
+    hf.of_nonneg_of_le (fun ρ => by split_ifs <;> simp [hf0 ρ])
+      (fun ρ => by split_ifs <;> simp [hf0 ρ])
+  have hfe : Summable fun ρ : zeros χ => if T < |(ρ : ℂ).im| then 0 else f ρ :=
+    hf.of_nonneg_of_le (fun ρ => by split_ifs <;> simp [hf0 ρ])
+      (fun ρ => by split_ifs <;> simp [hf0 ρ])
+  have hsplit : ∑' ρ, f ρ = (∑' ρ : zeros χ, if T < |(ρ : ℂ).im| then f ρ else 0) +
+      ∑' ρ : zeros χ, if T < |(ρ : ℂ).im| then 0 else f ρ := by
+    rw [← hfi.tsum_add hfe]
+    exact tsum_congr fun ρ => by split_ifs <;> simp
+  have hu2 : ∑ ρ ∈ u, f ρ ≤ ∑' ρ : zeros χ, if T < |(ρ : ℂ).im| then 0 else f ρ := by
+    calc ∑ ρ ∈ u, f ρ = ∑ ρ ∈ u, (if T < |(ρ : ℂ).im| then 0 else f ρ) :=
+          Finset.sum_congr rfl fun ρ hρ => by
+            have : |(ρ : ℂ).im| ≤ T :=
+              (Finset.single_le_sum (f := fun b : zeros χ => |(b : ℂ).im|)
+                (fun b _ => abs_nonneg _) hρ).trans hT
+            simp [not_lt.mpr this]
+      _ ≤ _ := Summable.sum_le_tsum _ (fun ρ _ => by split_ifs <;> simp [hf0 ρ]) hfe
+  rw [Real.dist_eq, abs_lt] at hu
+  linarith [hu.1]
+
+lemma tsum_norm_zcB (χ : DirichletCharacter ℂ N) {K : ℕ} (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (B : Finset (zeros χ)) :
+    ∑' a, ‖zcB χ K B a‖ = ∑ ρ ∈ B, ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ := by
+  classical
+  rw [tsum_eq_sum (s := B ×ˢ (Finset.univ : Finset (Fin K)))
+    (fun a ha => by rw [zcB_eq_zero χ ha, norm_zero]), Finset.sum_product]
+  refine Finset.sum_congr rfl fun ρ hρ => ?_
+  rw [← sum_fin_ite (hK _ ρ.2)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  simp only [zcB, hρ, ite_true, zcAll]
+  split_ifs <;> simp
+
+lemma continuous_ppH_line (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) (ρ : zeros χ) {α : ℝ}
+    (hα : α ≠ 3 / 4) : Continuous fun y : ℝ => ppH χ ρ (sL α y) := by
+  refine continuous_iff_continuousAt.mpr fun y => ?_
+  have hne : sL α y ≠ (1 - (ρ : ℂ)) / 2 := fun h => by
+    have := congrArg Complex.re h
+    rw [pole_re χ hGRH ρ] at this
+    simp only [sL, add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im] at this
+    exact hα (by linarith)
+  exact (differentiableAt_ppH χ ρ hne).continuousAt.comp (continuous_sL α).continuousAt
 
 end RiemannLab
