@@ -6,9 +6,10 @@ import RiemannLab.BlowupLower
 
 `ZeroTailSmallOn χ K {1}` says that the zeros above height `T` carry at most `ε` of the rescaled
 norm `(α - 3/4)^{2K-1} ∫₁^∞ |f_χ|² x^{1-2α} dx` as `α ↓ 3/4`. By `xcutoff_law_of_tailSmallOn` it
-gives the blow-up law at `X = 1`. Here we prove the converse: if
-`Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|² < ∞` and the rescaled norm tends to `blowupConst χ K`, then
-`ZeroTailSmallOn χ K {1}` holds.
+gives the blow-up law at `X = 1`. Here we prove the converse: if the rescaled norm tends to
+`blowupConst χ K`, then `ZeroTailSmallOn χ K {1}` holds. The summability of
+`Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` is not assumed: the bounded limit gives it
+(`summable_zeroCoef_of_bounded`).
 
 The key step is the cross term. For a zero `ρ`, `p = (1-ρ)/2`, the pairing of `f_χ` with
 `x^{-conj p} (log x)^j` on `x > 1` is, by Fubini and the Mellin inversion formula for `f_χ`,
@@ -691,11 +692,11 @@ theorem tendsto_cross_term (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGR
   exact (hsum_eq α hα).symm
 
 /-- **The converse at `X = 1`.** Under GRH and multiplicities `≤ K`: if
-`Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|² < ∞` and `normTail K f_χ α 1 → blowupConst χ K` as
-`α ↓ 3/4`, then `ZeroTailSmallOn χ K {1}`. -/
+`normTail K f_χ α 1 → blowupConst χ K` as `α ↓ 3/4`, then `ZeroTailSmallOn χ K {1}`. The
+summability of `Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|²` follows from the limit
+(`summable_zeroCoef_of_bounded`). -/
 theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
     {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
-    (hsum : Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0)
     (hlim : Tendsto (fun α => normTail K (fM χ) α 1) (𝓝[>] (3 / 4))
       (𝓝 (blowupConst χ K))) :
     ZeroTailSmallOn χ K {1} := by
@@ -815,6 +816,16 @@ theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ �
     ring
   -- conclusion
   intro ε hε
+  have hsum : Summable fun ρ : zeros χ =>
+      if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0 := by
+    refine (summable_zeroCoef_of_bounded χ hχ hGRH hK1 (B := M / (2 * Real.pi)) ?_).1
+    filter_upwards [hM] with α hα
+    have hpi := Real.pi_pos
+    have e : (α - 3 / 4) ^ (2 * K - 1) * counterterm χ α =
+        (α - 3 / 4) ^ (2 * K - 1) * (∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2) / (2 * Real.pi) := by
+      rw [counterterm]; unfold sL; ring
+    rw [e]
+    exact div_le_div_of_nonneg_right hα (by positivity)
   obtain ⟨T₁, hT₁⟩ := blowupConst_sub_BT_le χ hχ hK1 hK (summable_zsq_of_top χ hK1 hK hsum)
     (ε / 2) (by linarith)
   refine ⟨T₁, fun T hT => ?_⟩
@@ -838,19 +849,16 @@ theorem zeroTailSmallOne_of_tendsto (χ : DirichletCharacter ℂ N) (hχ : χ �
   exact hα.le
 
 /-- **Equivalence at `X = 1`.** Under GRH and multiplicities `≤ K`:
-`Σ_{mult ρ = K} |zeroCoef χ ρ (K-1)|² < ∞` and `normTail K f_χ α 1 → blowupConst χ K` if and
-only if `ZeroTailSmallOn χ K {1}`. -/
+`normTail K f_χ α 1 → blowupConst χ K` if and only if `ZeroTailSmallOn χ K {1}`. -/
 theorem tendsto_iff_zeroTailSmallOne (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
     {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) :
-    ((Summable fun ρ : zeros χ => if mult χ ρ = K then ‖zeroCoef χ ρ (K - 1)‖ ^ 2 else 0) ∧
-      Tendsto (fun α => normTail K (fM χ) α 1) (𝓝[>] (3 / 4)) (𝓝 (blowupConst χ K))) ↔
+    Tendsto (fun α => normTail K (fM χ) α 1) (𝓝[>] (3 / 4)) (𝓝 (blowupConst χ K)) ↔
       ZeroTailSmallOn χ K {1} := by
   constructor
-  · rintro ⟨hsum, hlim⟩
-    exact zeroTailSmallOne_of_tendsto χ hχ hGRH hK1 hK hsum hlim
+  · exact zeroTailSmallOne_of_tendsto χ hχ hGRH hK1 hK
   · intro h
-    obtain ⟨hsum, hu⟩ := xcutoff_law_of_tailSmallOn χ hχ hGRH hK1 hK (mem_singleton 1)
+    obtain ⟨-, hu⟩ := xcutoff_law_of_tailSmallOn χ hχ hGRH hK1 hK (mem_singleton 1)
       (singleton_subset_iff.mpr (mem_Ici.mpr le_rfl)) h
-    exact ⟨hsum, tendstoUniformlyOn_singleton_iff_tendsto.mp hu⟩
+    exact tendstoUniformlyOn_singleton_iff_tendsto.mp hu
 
 end RiemannLab

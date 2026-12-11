@@ -122,6 +122,7 @@ theorem H_sub_ppH (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ} (h
   rw [hA, mul_add, hC, hB]
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- `ppH χ ρ` is differentiable away from its pole. -/
 lemma differentiableAt_ppH (χ : DirichletCharacter ℂ N) (ρ : ℂ) {s : ℂ} (hs : s ≠ (1 - ρ) / 2) :
     DifferentiableAt ℂ (ppH χ ρ) s := by
@@ -131,10 +132,9 @@ lemma differentiableAt_ppH (χ : DirichletCharacter ℂ N) (ρ : ℂ) {s : ℂ} 
   have ht : ∀ j : ℕ, DifferentiableAt ℂ
       (fun z : ℂ => zeroCoef χ ρ j * ((j ! : ℂ) / ((1 - ρ) / 2 - z) ^ (j + 1))) s := fun j =>
     (differentiableAt_const _).mul ((differentiableAt_const _).div (hb j) (pow_ne_zero _ hne))
-  have := DifferentiableAt.fun_sum (u := Finset.range (mult χ ρ))
-    (A := fun j (z : ℂ) => zeroCoef χ ρ j * ((j ! : ℂ) / ((1 - ρ) / 2 - z) ^ (j + 1)))
-    (fun j _ => ht j)
-  exact this
+  show DifferentiableAt ℂ (fun z : ℂ => ∑ j ∈ Finset.range (mult χ ρ),
+    zeroCoef χ ρ j * ((j ! : ℂ) / ((1 - ρ) / 2 - z) ^ (j + 1))) s
+  exact DifferentiableAt.fun_sum fun j _ => ht j
 
 /-! ### The maximum principle on a rectangle, and removable singularities -/
 
