@@ -18,7 +18,7 @@ sum over the blocks is finite under `ZeroL2Log`. In each block the limit is the 
 zeros of multiplicity `K`, and dominated convergence over the blocks gives the limit.
 -/
 
-open Complex Filter Topology MeasureTheory Set
+open Complex Filter Topology MeasureTheory Set DirichletCharacter
 open scoped Nat
 
 noncomputable section
@@ -66,11 +66,15 @@ lemma pp_term (a D : ℂ) (i j : ℕ) (ha : a ≠ 0) :
       a ^ i / (i ! : ℂ) * D := by
   have hj : (j ! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero j
   have hi : (i ! : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero i
-  have h1 : ((-1 : ℂ) ^ (j + 1)) ≠ 0 := pow_ne_zero _ (by norm_num)
-  rw [neg_pow, pow_add]
+  have h2 : ((-1 : ℂ) ^ j) ≠ 0 := pow_ne_zero _ (by norm_num)
+  have h3 : a ^ (j + 1) ≠ 0 := pow_ne_zero _ ha
+  have h4 : a ^ i ≠ 0 := pow_ne_zero _ ha
+  have e : (-a) ^ (j + 1) = -((-1) ^ j * a ^ (j + 1)) := by ring
+  rw [e, pow_add]
   field_simp
   ring
 
+set_option maxHeartbeats 1000000 in
 /-- `(s - p)^m ppH(s)` is the Taylor polynomial of `ψ` of degree `< m`. -/
 lemma pow_mul_ppH (χ : DirichletCharacter ℂ N) (ρ s : ℂ) (hs : s ≠ (1 - ρ) / 2) :
     (s - (1 - ρ) / 2) ^ mult χ ρ * ppH χ ρ s =
@@ -80,11 +84,13 @@ lemma pow_mul_ppH (χ : DirichletCharacter ℂ N) (ρ s : ℂ) (hs : s ≠ (1 - 
   rw [ppH, Finset.mul_sum, ← Finset.sum_range_reflect]
   refine Finset.sum_congr rfl fun j hj => ?_
   have hjm := Finset.mem_range.mp hj
-  rw [zeroCoef, show mult χ ρ - 1 - (mult χ ρ - 1 - j) = j by omega,
-    show (1 - ρ) / 2 - s = -(s - (1 - ρ) / 2) by ring]
-  conv_lhs => rw [show mult χ ρ = (mult χ ρ - 1 - j) + (j + 1) by omega]
+  generalize hk : mult χ ρ - 1 - j = k
+  have hm : mult χ ρ = j + (k + 1) := by omega
+  rw [zeroCoef, show mult χ ρ - 1 - k = j by omega,
+    show (1 - ρ) / 2 - s = -(s - (1 - ρ) / 2) by ring, hm]
   exact pp_term _ _ _ _ ha
 
+set_option maxHeartbeats 1000000 in
 /-- **Laurent expansion of `H` at a zero.** `H - ppH χ ρ` is analytic at `(1-ρ)/2`. -/
 theorem H_sub_ppH (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ} (hρ : ρ ∈ zeros χ) :
     ∃ R : ℂ → ℂ, AnalyticAt ℂ R ((1 - ρ) / 2) ∧
@@ -177,7 +183,7 @@ theorem exists_fill (f : ℂ → ℂ) (U : Set ℂ) (S : Finset ℂ)
   refine ⟨fun s => if s ∈ S then R s s else f s, fun s hs => ?_, fun s hs => by simp [hs]⟩
   have hfin : ∀ q, ∀ᶠ z in 𝓝[≠] q, z ∉ S := fun q => by
     have : ∀ᶠ z in 𝓝[≠] q, z ∉ ((S : Set ℂ) \ {q}) :=
-      nhdsWithin_le_nhds ((S.finite_toSet.diff).isClosed.compl_mem_nhds (by simp))
+      nhdsWithin_le_nhds ((S.finite_toSet.sdiff).isClosed.compl_mem_nhds (by simp))
     filter_upwards [this, self_mem_nhdsWithin] with z hz hzq
     intro hzS
     exact hz ⟨hzS, hzq⟩
@@ -211,10 +217,10 @@ theorem exists_fill (f : ℂ → ℂ) (U : Set ℂ) (S : Finset ℂ)
 `≤ exp (goodExp χ (-2n))` for `σ ∈ [1/4, 3]` and `-2 t_n` is `goodSep χ (-2n)` away from the
 ordinates of the zeros on the critical line. -/
 lemma exists_block_heights (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
-    ∃ t : ℤ → ℝ, (∀ n, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) ∧
-      (∀ n, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, LFunction χ (σ + (-2 * t n) * I) ≠ 0 ∧
+    ∃ t : ℤ → ℝ, (∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) ∧
+      (∀ n : ℤ, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, LFunction χ (σ + (-2 * t n) * I) ≠ 0 ∧
         ‖(LFunction χ (σ + (-2 * t n) * I))⁻¹‖ ≤ Real.exp (goodExp χ (-2 * n))) ∧
-      (∀ n, ∀ u : ℂ, LFunction χ u = 0 → u.re = 1 / 2 →
+      (∀ n : ℤ, ∀ u : ℂ, LFunction χ u = 0 → u.re = 1 / 2 →
         goodSep χ (-2 * n) ≤ |-2 * t n - u.im|) := by
   choose τ hτI hτb hτs using fun n : ℤ => exists_good_height_sep χ hχ (-2 * (n : ℝ))
   refine ⟨fun n => -τ n / 2, fun n => ?_, fun n => ?_, fun n => ?_⟩
