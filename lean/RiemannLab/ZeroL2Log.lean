@@ -237,4 +237,137 @@ lemma exists_block_heights (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
     rw [show (-2 * (-τ n / 2) : ℝ) = τ n by ring]
     exact hτs n
 
+
+/-! ### Block coefficients and the Mellin side -/
+
+/-- The zero coefficients of the zeros in a finite set `B`. -/
+def zcB (χ : DirichletCharacter ℂ N) (K : ℕ) (B : Finset (zeros χ)) (a : zeros χ × Fin K) : ℂ :=
+  if a.1 ∈ B then zcAll χ K a else 0
+
+lemma zcB_eq_zero (χ : DirichletCharacter ℂ N) {K : ℕ} {B : Finset (zeros χ)}
+    {a : zeros χ × Fin K} (ha : a ∉ B ×ˢ (Finset.univ : Finset (Fin K))) : zcB χ K B a = 0 := by
+  have : a.1 ∉ B := fun h => ha (Finset.mem_product.mpr ⟨h, Finset.mem_univ _⟩)
+  simp [zcB, this]
+
+lemma summable_zcB (χ : DirichletCharacter ℂ N) (K : ℕ) (B : Finset (zeros χ)) :
+    Summable fun a => ‖zcB χ K B a‖ :=
+  summable_of_ne_finset_zero (s := B ×ˢ (Finset.univ : Finset (Fin K))) fun a ha => by
+    rw [zcB_eq_zero χ ha, norm_zero]
+
+lemma PsumL_zcB (χ : DirichletCharacter ℂ N) (K : ℕ) (B : Finset (zeros χ)) (x : ℝ) :
+    PsumL (zcB χ K B) (zs χ K) (zn χ K) x =
+      ∑ a ∈ B ×ˢ (Finset.univ : Finset (Fin K)),
+        zcB χ K B a * ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ zs χ K a) := by
+  rw [PsumL]
+  exact tsum_eq_sum fun a ha => by rw [zcB_eq_zero χ ha, zero_mul]
+
+/-- On `x > 1`, `x^{s-1} P_B(x)` as a finite sum of `(log x)^j x^w`. -/
+lemma cpow_mul_PsumL_zcB (χ : DirichletCharacter ℂ N) (K : ℕ) (B : Finset (zeros χ)) (s : ℂ)
+    {x : ℝ} (hx : 0 < x) :
+    (x : ℂ) ^ (s - 1) * PsumL (zcB χ K B) (zs χ K) (zn χ K) x =
+      ∑ a ∈ B ×ˢ (Finset.univ : Finset (Fin K)),
+        zcB χ K B a * ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ (s - 1 + zs χ K a)) := by
+  have hx0 : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx.ne'
+  rw [PsumL_zcB, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [cpow_add _ _ hx0]
+  ring
+
+lemma re_exp_lt (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) (K : ℕ) {s : ℂ} (hs : s.re < 1 / 4)
+    (a : zeros χ × Fin K) : (s - 1 + zs χ K a).re < -1 := by
+  have := zs_re χ hGRH K a
+  simp only [add_re, sub_re, one_re]
+  linarith
+
+/-- **The Mellin transform of a block of zero terms** is the sum of their principal parts. -/
+theorem mellin_block (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (B : Finset (zeros χ)) {s : ℂ} (hs : s.re < 1 / 4) :
+    mellin ((Ioi (1:ℝ)).indicator (PsumL (zcB χ K B) (zs χ K) (zn χ K))) s =
+      ∑ ρ ∈ B, ppH χ ρ s := by
+  classical
+  set u := B ×ˢ (Finset.univ : Finset (Fin K)) with hu
+  have hw := re_exp_lt χ hGRH K hs
+  rw [mellin]
+  have hind : ∀ x ∈ Ioi (0:ℝ), (x : ℂ) ^ (s - 1) •
+      (Ioi (1:ℝ)).indicator (PsumL (zcB χ K B) (zs χ K) (zn χ K)) x =
+      (Ioi (1:ℝ)).indicator (fun x : ℝ => ∑ a ∈ u,
+        zcB χ K B a * ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ (s - 1 + zs χ K a))) x := by
+    intro x hx
+    by_cases hx1 : x ∈ Ioi (1:ℝ)
+    · rw [indicator_of_mem hx1, indicator_of_mem hx1, smul_eq_mul,
+        cpow_mul_PsumL_zcB χ K B s hx]
+    · rw [indicator_of_notMem hx1, indicator_of_notMem hx1, smul_zero]
+  rw [setIntegral_congr_fun measurableSet_Ioi hind, setIntegral_indicator measurableSet_Ioi,
+    inter_eq_right.mpr (Ioi_subset_Ioi zero_le_one),
+    integral_finsetSum _ fun a _ => (integrableOn_log_pow_cpow _ (hw a)).const_mul _]
+  have hterm : ∀ a ∈ u, ∫ x in Ioi (1:ℝ),
+      zcB χ K B a * ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ (s - 1 + zs χ K a)) =
+      zcB χ K B a * ((zn χ K a ! : ℂ) / ((1 - (a.1 : ℂ)) / 2 - s) ^ (zn χ K a + 1)) := by
+    intro a _
+    rw [integral_const_mul, integral_log_pow_cpow _ (hw a),
+      show -(s - 1 + zs χ K a + 1) = (1 - (a.1 : ℂ)) / 2 - s by simp only [zs]; ring]
+  rw [Finset.sum_congr rfl hterm, hu, Finset.sum_product]
+  refine Finset.sum_congr rfl fun ρ hρ => ?_
+  rw [ppH, ← sum_fin_ite (hK _ ρ.2)]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  simp only [zcB, hρ, ite_true, zcAll, zn]
+  split_ifs <;> simp
+
+/-- **Plancherel for a block of zero terms.** On `Re s = 1 - α`,
+`∫₁^∞ |P_B|² x^{1-2α} dx = (1/2π) ∫ |Σ_{ρ ∈ B} ppH χ ρ (s)|² dy`, and the right side is
+integrable. -/
+theorem block_plancherel (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (B : Finset (zeros χ)) {α : ℝ}
+    (hα : α ∈ Ioo (3 / 4 : ℝ) 1) :
+    (∫ x in Ioi (1:ℝ), ‖PsumL (zcB χ K B) (zs χ K) (zn χ K) x‖ ^ 2 * x ^ (1 - 2 * α) =
+      (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖∑ ρ ∈ B, ppH χ ρ (sL α y)‖ ^ 2) ∧
+    Integrable fun y : ℝ => ‖∑ ρ ∈ B, ppH χ ρ (sL α y)‖ ^ 2 := by
+  classical
+  set P := PsumL (zcB χ K B) (zs χ K) (zn χ K) with hP
+  set f : ℝ → ℂ := (Ioi (1:ℝ)).indicator P with hf
+  set u := B ×ˢ (Finset.univ : Finset (Fin K)) with hu
+  have hc : ((1 - α : ℝ) : ℂ).re < 1 / 4 := by simp; linarith [hα.1]
+  have hw := re_exp_lt χ hGRH K hc
+  -- `f` is Mellin convergent on `Re s = 1 - α`
+  have hf1 : MellinConvergent f ((1 - α : ℝ) : ℂ) := by
+    have hg : IntegrableOn (fun x : ℝ => ∑ a ∈ u, zcB χ K B a *
+        ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ (((1 - α : ℝ) : ℂ) - 1 + zs χ K a))) (Ioi 1) :=
+      integrable_finsetSum _ fun a _ => (integrableOn_log_pow_cpow _ (hw a)).const_mul _
+    refine (hg.integrable_indicator measurableSet_Ioi).integrableOn.congr_fun (fun x hx => ?_)
+      measurableSet_Ioi
+    by_cases hx1 : x ∈ Ioi (1:ℝ)
+    · rw [indicator_of_mem hx1, hf, indicator_of_mem hx1, smul_eq_mul,
+        cpow_mul_PsumL_zcB χ K B _ hx]
+    · rw [indicator_of_notMem hx1, hf, indicator_of_notMem hx1, smul_zero]
+  -- and so is `|f|²` at `2(1 - α)`
+  have hsq := integrableOn_PsumL_sq (summable_zcB χ K B) (zs_re χ hGRH K) (zn_lt χ K)
+    (α := α) hα.1
+  have hf2 : MellinConvergent (fun x => ((‖f x‖ ^ 2 : ℝ) : ℂ)) ((2 * (1 - α) : ℝ) : ℂ) := by
+    refine ((hsq.integrable_indicator measurableSet_Ioi).ofReal.integrableOn).congr_fun
+      (fun x hx => ?_) measurableSet_Ioi
+    have hx0 : 0 < x := hx
+    rw [show ((2 * (1 - α) : ℝ) : ℂ) - 1 = ((1 - 2 * α : ℝ) : ℂ) by push_cast; ring,
+      ← ofReal_cpow hx0.le, smul_eq_mul, ← ofReal_mul]
+    congr 1
+    by_cases hx1 : x ∈ Ioi (1:ℝ)
+    · rw [indicator_of_mem hx1, hf, indicator_of_mem hx1]; ring
+    · rw [indicator_of_notMem hx1, hf, indicator_of_notMem hx1]; simp
+  have hmel : ∀ y : ℝ, mellin f (((1 - α : ℝ) : ℂ) + y * I) = ∑ ρ ∈ B, ppH χ ρ (sL α y) := by
+    intro y
+    show _ = ∑ ρ ∈ B, ppH χ ρ (((1 - α : ℝ) : ℂ) + y * I)
+    rw [hf, mellin_block χ hGRH hK B (by simp; linarith [hα.1])]
+  have hpl := mellin_plancherel hf1 hf2
+  have hint := integrable_sq_mellin hf1 hf2
+  simp only [hmel] at hpl hint
+  refine ⟨?_, hint⟩
+  rw [← hpl, show 2 * (1 - α) - 1 = 1 - 2 * α by ring]
+  have hl : ∀ x ∈ Ioi (0:ℝ), ‖f x‖ ^ 2 * x ^ (1 - 2 * α) =
+      (Ioi (1:ℝ)).indicator (fun x => ‖P x‖ ^ 2 * x ^ (1 - 2 * α)) x := by
+    intro x _
+    by_cases hx1 : x ∈ Ioi (1:ℝ)
+    · rw [indicator_of_mem hx1, hf, indicator_of_mem hx1]
+    · rw [indicator_of_notMem hx1, hf, indicator_of_notMem hx1]; simp
+  rw [setIntegral_congr_fun measurableSet_Ioi hl, setIntegral_indicator measurableSet_Ioi,
+    inter_eq_right.mpr (Ioi_subset_Ioi zero_le_one)]
+
 end RiemannLab
