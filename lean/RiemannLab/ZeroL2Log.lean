@@ -348,11 +348,9 @@ theorem block_plancherel (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : �
     have hx0 : 0 < x := hx
     rw [show ((2 * (1 - α) : ℝ) : ℂ) - 1 = ((1 - 2 * α : ℝ) : ℂ) by push_cast; ring,
       ← ofReal_cpow hx0.le, smul_eq_mul, ← ofReal_mul]
-    beta_reduce
-    congr 1
     by_cases hx1 : x ∈ Ioi (1:ℝ)
-    · rw [indicator_of_mem hx1, hf, indicator_of_mem hx1]; ring
-    · rw [indicator_of_notMem hx1, hf, indicator_of_notMem hx1]; simp
+    · simp only [hf, hP, indicator_of_mem hx1]; push_cast; ring
+    · simp only [hf, indicator_of_notMem hx1]; simp
   have hmel : ∀ y : ℝ, mellin f (((1 - α : ℝ) : ℂ) + y * I) = ∑ ρ ∈ B, ppH χ ρ (sL α y) := by
     intro y
     show _ = ∑ ρ ∈ B, ppH χ ρ (((1 - α : ℝ) : ℂ) + y * I)
@@ -380,18 +378,17 @@ lemma integrable_H_mul_kerL (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
   have hc1 : 1 - α < 1 / 4 := by linarith [hα.1]
   obtain ⟨hHi, -⟩ := H_line_mem χ hχ hGRH hc0 hc1
   have hHi' : Integrable fun y : ℝ => H χ (sL α y) := hHi
-  set h := α - 3 / 4 with hh
-  have hh0 : 0 < h := by rw [hh]; linarith [hα.1]
-  have hlow : ∀ y, h ≤ ‖starRingEnd ℂ (p - sL α y)‖ := by
+  have hh0 : 0 < α - 3 / 4 := by linarith [hα.1]
+  have hlow : ∀ y : ℝ, α - 3 / 4 ≤ ‖starRingEnd ℂ (p - sL α y)‖ := by
     intro y
     rw [Complex.norm_conj]
     have h1 := abs_re_le_norm (p - sL α y)
-    have hre : (p - sL α y).re = h := by
-      simp only [sL, sub_re, add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im, hp, hh]
+    have hre : (p - sL α y).re = α - 3 / 4 := by
+      simp only [sL, sub_re, add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im, hp]
       ring
     rw [hre, abs_of_pos hh0] at h1
     exact h1
-  have hne : ∀ y, starRingEnd ℂ (p - sL α y) ≠ 0 := fun y h0 => by
+  have hne : ∀ y : ℝ, starRingEnd ℂ (p - sL α y) ≠ 0 := fun y h0 => by
     have := hlow y
     rw [h0, norm_zero] at this
     linarith
@@ -399,11 +396,13 @@ lemma integrable_H_mul_kerL (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hG
     have h1 : Continuous fun y : ℝ => (starRingEnd ℂ (p - sL α y)) ^ (j + 1) :=
       (Complex.continuous_conj.comp (continuous_const.sub (continuous_sL α))).pow _
     exact continuous_const.div h1 fun y => pow_ne_zero _ (hne y)
-  refine hHi'.mul_bdd hcont.aestronglyMeasurable (c := (j ! : ℝ) / h ^ (j + 1))
-    (Eventually.of_forall fun y => ?_)
-  rw [kerL, norm_div, norm_pow, Complex.norm_natCast]
-  exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) (pow_pos hh0 _)
-    (pow_le_pow_left₀ hh0.le (hlow y) _)
+  have hb : ∀ᵐ y ∂(volume : Measure ℝ), ‖kerL p j α y‖ ≤ (j ! : ℝ) / (α - 3 / 4) ^ (j + 1) := by
+    refine Eventually.of_forall fun y => ?_
+    rw [kerL, norm_div, norm_pow, Complex.norm_natCast]
+    exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) (pow_pos hh0 _)
+      (pow_le_pow_left₀ hh0.le (hlow y) _)
+  exact Integrable.mul_bdd (f := fun y : ℝ => H χ (sL α y)) (g := kerL p j α) hHi'
+    hcont.aestronglyMeasurable hb
 
 /-- **The cross term for a block.** `∫₁^∞ f_χ conj(P_B) x^{1-2α} dx` is
 `(1/2π) ∫ H conj(Σ_{ρ ∈ B} ppH χ ρ)` on `Re s = 1 - α`. -/
@@ -549,7 +548,8 @@ theorem tail_le_mellin (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : 
       ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) :=
     setIntegral_mono_set hfi ((ae_restrict_iff' measurableSet_Ioi).mpr
       (Eventually.of_forall fun x hx => mul_nonneg (sq_nonneg _)
-        (Real.rpow_nonneg (le_of_lt hx) _))) (Ioi_subset_Ioi zero_le_one).eventuallyLE
+        (Real.rpow_nonneg (le_of_lt hx) _)))
+      (Eventually.of_forall fun x (hx : x ∈ Ioi (1:ℝ)) => (Ioi_subset_Ioi zero_le_one hx : x ∈ Ioi (0:ℝ)))
   have hct : ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) =
       (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2 :=
     normF_eq_counterterm χ hχ hGRH hα
