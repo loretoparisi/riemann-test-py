@@ -264,6 +264,44 @@ PROVED = {
         "GRH: normTail(f_chi, X = 1) -> B implies (alpha - 3/4)^(2K-1) ||M_chi||^2_alpha -> B",
     "RiemannLab.blowup_limit_of_L2Log":
         "GRH + mult <= K + ZeroL2Log (chi primitive): (alpha - 3/4)^(2K-1) ||M_chi||^2_alpha -> blowupConst chi K",
+    "RiemannLab.norm_inv_LFunction_le_of_zeroFree":
+        "L(w, chi) != 0 for Re w > theta (0 <= theta < 1) => |1/L(w)| <= C (|Im w| + 8)^K on theta + d <= Re w <= 3",
+    "RiemannLab.differentiableOn_H_of_zeroFree":
+        "zero-free for Re w > theta => H holomorphic on -1 < Re s < (1 - theta)/2",
+    "RiemannLab.norm_H_le_of_zeroFree":
+        "zero-free for Re w > theta => |H(s)| <= E/(1 + Im s^2) on -1/2 <= Re s <= c' < (1 - theta)/2",
+    "RiemannLab.fM_eq_mellinInv_of_zeroFree":
+        "zero-free for Re w > theta => f_chi = inverse Mellin of H on Re s = c' for 0 < c' < (1 - theta)/2",
+    "RiemannLab.integrableOn_M_of_zeroFree":
+        "zero-free for Re w > theta => int_0^oo |M_chi|^2 x^(1-2alpha) < oo for (1 + theta)/2 < alpha < 1",
+    "RiemannLab.finiteNorms_of_GRH'":
+        "GRH => finite norms for alpha in (3/4, 1), re-derived at theta = 1/2",
+    "RiemannLab.LFunction_ne_zero_of_normFinite":
+        "single-alpha converse: finite norm at alpha < 1 => L(w, chi) != 0 for Re w > 2alpha - 1",
+    "RiemannLab.not_normFinite_of_one_le":
+        "the norm is infinite for alpha >= 1 (M_chi(0+) = 1/L(1, chi) != 0)",
+    "RiemannLab.not_normFinite_of_zero":
+        "a zero rho gives an infinite norm for every alpha < (1 + Re rho)/2",
+    "RiemannLab.conj_one_sub_mem_zeros":
+        "chi primitive: rho a nontrivial zero => conj(1 - rho) a nontrivial zero",
+    "RiemannLab.not_normFinite_of_zero_reflect":
+        "chi primitive: a zero rho gives an infinite norm for every alpha < (2 - Re rho)/2",
+    "RiemannLab.re_le_of_normFinite":
+        "finite norm at alpha => alpha < 1 and Re rho <= 2alpha - 1 for every nontrivial zero",
+    "RiemannLab.zeroFreeRe_Theta":
+        "L(w, chi) != 0 for Re w > Theta_chi = sup Re rho (1/2 adjoined)",
+    "RiemannLab.Theta_eq_half_iff":
+        "chi primitive: Theta_chi = 1/2 <=> GRH",
+    "RiemannLab.zeroFreeRe_half_iff":
+        "chi primitive: zero-free for Re w > 1/2 <=> GRH",
+    "RiemannLab.normFinite_iff":
+        "Theta_chi < 2alpha - 1 < 1 => finite norm; finite norm => alpha < 1 and Re rho <= 2alpha - 1",
+    "RiemannLab.isGLB_normFinite":
+        "chi primitive, quasi-GRH, a nontrivial zero exists: inf{alpha : finite norm} = (1 + Theta_chi)/2",
+    "RiemannLab.normFinite_eq_empty_iff":
+        "chi primitive: no alpha has a finite norm <=> Theta_chi = 1 (quasi-GRH fails)",
+    "RiemannLab.grh_iff_normFinite":
+        "chi primitive: GRH <=> finite norm for every alpha in (3/4, 1), re-derived through Theta_chi",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

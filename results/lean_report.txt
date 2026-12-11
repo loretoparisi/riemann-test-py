@@ -1,6 +1,6 @@
 == riemann-lab lean: combined norm identity in Lean 4 + Mathlib ==
 
-[build]    lake build: OK in 3s; files with sorry: none
+[build]    lake build: OK in 2s; files with sorry: none
 [audit]    OK
    PROVED  mellin_g                 int_0^oo x^(s-1) (e^-x - 1) dx = Gamma(s) on -1 < Re s < 0
    PROVED  integrableOn_g_norm      x^(sigma-1) |e^-x - 1| is integrable on (0, oo) for -1 < sigma < 0
@@ -32,9 +32,150 @@
    PROVED  tendsto_M_partial        sum_{n<=X} mu(n) chi(n)/n e^(-x/n^2) -> M_chi(x) (the Lean M), x > 0, chi != 1
    PROVED  tendsto_meanValue'       (alpha - 3/4) int_1^oo |sum c_i x^(s_i)|^2 x^(1-2 alpha) -> (1/2) sum |c_i|^2, Re s_i = -1/4, s_i distinct, sum |c_i| < oo
    PROVED  blowup_limit_of_expansion (alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, given GRH, the named hypothesis ZeroExpansion, absolute convergence
-   HYPOTH  ZeroExpansion            M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = -Gamma((1-rho)/2)/(2 L'(rho)), int_1^oo |r|^2 x^(-1/2) < oo; assumed in blowup_limit_of_expansion, not proved
+   PROVED  tower_comm_J0_Jp         Majorana tower D+_k on all sequences: [J0, J+] = J+
+   PROVED  tower_comm_J0_Jm         Majorana tower D+_k: [J0, J-] = -J-
+   PROVED  tower_comm_Jp_Jm         Majorana tower D+_k: [J+, J-] = -2 J0, k >= 0
+   PROVED  tower_casimir            Majorana tower D+_k: J0^2 - J0 - J+J- = k(k-1), k >= 0
+   PROVED  restMass_strictAnti      Majorana rest masses m k/(k + n) strictly decreasing, m, k > 0
+   PROVED  truncNorm_integrable     int_0^T |M_chi|^2 x^(1-2 alpha) < oo for every chi, alpha < 1, T (unconditional: a fixed cut-off cannot decide GRH)
+   PROVED  grh_iff_truncNorm_bounded GRH(chi) <=> for all alpha in (3/4, 1) the cut-off norms are bounded in T
+   PROVED  weighted_norm_eq_of_mellinInv f = inverse Mellin of h in L1 n L2 on Re s = c => int |f|^2 x^(2c-1) dx = (1/2pi) int |h|^2
+   PROVED  H_eq                     H(s) = Gamma(s) (1/L(1-2s, chi) - 1/L(1, chi)) for s != 0
+   PROVED  normF_eq_counterterm     GRH(chi) => int_0^oo |f_chi|^2 x^(1-2 alpha) = C(alpha) := (1/2pi) int |H(1-alpha+iy)|^2 dy, f_chi = M_chi - e^-x/L(1)
+   PROVED  truncF_integrable        N_T(alpha) = int_0^T |f_chi|^2 x^(1-2 alpha) < oo for every chi, alpha < 1, T
+   PROVED  truncF_mono              T -> N_T(alpha) is nondecreasing (Delta_T = N_T - C can only grow)
+   PROVED  truncF_le_counterterm_of_GRH GRH(chi) => N_T(alpha) <= C(alpha) for every fixed T >= 0
+   PROVED  grh_iff_counterterm      GRH(chi) <=> N_T(alpha) <= C(alpha) for all alpha in (3/4, 1), T >= 0 (fixed finite cut-off against a Mellin-side counterterm)
+   PROVED  not_grh_of_cutoff_excess one (alpha, T) with N_T(alpha) > C(alpha) => not GRH(chi)
+   PROVED  tower_bessel_le_counterterm GRH(chi) => sum_{m<n} |<e_m, v>|^2 <= C(alpha) for any orthonormal tower e, given the named identification ||v||^2 = norm of f_chi
+   PROVED  Gamma_add_nat_eq         Gamma(x + i) = (x)_i Gamma(x) for x > 0 (Pochhammer)
+   PROVED  alt_sum_eq_fwdDiff       sum_k (-1)^k C(n,k) f(y+k) = (-1)^n Delta^n f(y)
+   PROVED  lag_orthogonal           int_0^oo y^a e^-y lambda_m lambda_n dy = delta_mn n!/Gamma(n+a+1), a > -1 (Laguerre orthogonality, lambda_n = n!/Gamma(n+a+1) L_n^(a))
+   PROVED  levelFun_orthonormal     Majorana levels psi_n = K_n x^(2 alpha-1) e^-x lambda_n(2x): int psi_m psi_n x^(1-2 alpha) dx = delta_mn, alpha > 0
+   PROVED  levelVec_orthonormal     x^((1-2 alpha)/2) psi_n is an orthonormal family in L^2((0, oo))
+   PROVED  tower_sum_le_counterterm GRH(chi) => sum_{m<n} |int psi_m f_chi x^(1-2 alpha)|^2 <= C(alpha) for every n, alpha in (3/4, 1) (no identification hypothesis)
+   PROVED  ae_eq_zero_of_moments    u in L^2(0, oo), int |u| e^(delta x) < oo, all moments int x^k u = 0 => u = 0 a.e. (power series + Plancherel)
+   PROVED  ae_eq_zero_of_admissible a function orthogonal to every Majorana level is 0 a.e. (triangular elimination + moment uniqueness)
+   PROVED  levelVec_orthogonal_eq_bot completeness: the Majorana levels (generalised Laguerre functions) span a dense subspace of L^2((0, oo)), alpha > 0
+   PROVED  memLp_fVecFun_of_bounded sup_n sum_{m<n} |c_m|^2 < oo => f_chi in L^2((0, oo), x^(1-2 alpha) dx)
+   PROVED  grh_of_tower_bounded     bounded tower sums for every alpha in (3/4, 1) => GRH(chi)
+   PROVED  grh_iff_tower            GRH(chi) <=> sum_{m<n} |c_m(alpha)|^2 <= C(alpha) for all alpha in (3/4, 1), all n
+   PROVED  tower_hasSum_counterterm GRH(chi) => sum_m |c_m(alpha)|^2 = C(alpha) (Parseval)
+   PROVED  sum_divisor_LFunction_le zeros of L(., chi) in a disc of radius <= 77/20 around 4 + i tau, with multiplicity: at most log(10 N (|tau| + 8) Z)/log(78/77) (Jensen)
+   PROVED  norm_inv_le_of_zeroFree  |1/g| on a smaller disc from Re log g <= M (Borel-Caratheodory)
+   PROVED  exists_good_height       in every [tau0 - 1/2, tau0 + 1/2] a height tau with L(sigma + i tau) != 0 and |1/L| <= exp(O(log^2 |tau0|)) for 1/4 <= sigma <= 3
+   PROVED  integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto rectangle residue theorem, finitely many simple poles inside (vendored from mathlib4#47038)
+   PROVED  norm_Gamma_mul_le        |Gamma(s1 + iT)| Gamma(s2) <= |Gamma(s2 + iT)| Gamma(s1), 0 < s1 <= s2 (Euler product, termwise)
+   PROVED  norm_Gamma_half_sq       |Gamma(1/2 + iT)|^2 = pi / cosh(pi T)
+   PROVED  norm_Gamma_le_exp        |Gamma(sigma + iT)| <= sqrt 2 Gamma(sigma) e^(-pi |T|/2), 0 < sigma <= 1/2
+   PROVED  norm_Gamma_ge            Gamma(sigma) e^(-pi |T|/2) <= |Gamma(sigma + iT)|, sigma >= 1/2
+   PROVED  norm_Gamma_le_poly       |Gamma(sigma + iT)| <= 3 Gamma(sigma) (1 + |T|) e^(-pi |T|/2), 0 < sigma <= 3/2
+   PROVED  GRH_inv                  GRH(chi) => GRH(chi^-1), chi primitive (functional equation)
+   PROVED  norm_inv_LFunction_quarter GRH(chi) => |1/L(1/4 - it, chi)| <= C (|t| + 8)^K, chi primitive (functional equation + Gamma bounds)
+   PROVED  integrable_H_line        GRH(chi) => y -> H(3/8 + iy) is integrable, chi primitive
+   PROVED  tendsto_residue          (s - p) x^(-s) H(s) -> -c_rho x^(-p) at p = (1-rho)/2, rho a simple zero
+   PROVED  fM_eq_zeroSum            M~_chi(x) - g(x)/L(1) = (1/2pi) int x^(-(3/8+iy)) H(3/8+iy) dy + sum_rho c_rho x^(-(1-rho)/2), x > 1 (contour shift past all zeros along good heights)
+   PROVED  zeroExpansion_of_GRH     GRH(chi), simple zeros, sum |c_rho| < oo => ZeroExpansion chi, chi primitive
+   PROVED  tendsto_sub_mul_div_nhdsNE_of_hasDerivAt g(p) = 0, g'(p) != 0, f continuous at p => (s - p) f(s)/g(s) -> f(p)/g'(p) as s -> p, s != p
+   PROVED  tendsto_sub_mul_nhdsNE_of_hasDerivAt same, with the residue written as (s - p) (f/g)(s)
+   PROVED  blowup_limit             (alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, given GRH, simple zeros, absolute convergence, chi primitive
+   PROVED  abs_counterterm_sub_normSq_le GRH(chi), 3/4 < alpha < 1, t > 0 => |C(alpha) - ||M_chi||^2| <= t ||M_chi||^2 + (1 + 1/t) |C_chi|^2 Gamma(2 - 2 alpha)
+   PROVED  counterterm_blowup       (alpha - 3/4) C(alpha) -> B_chi, hypotheses of blowup_limit
+   PROVED  tower_blowup             (alpha - 3/4) sum_m |c_m(alpha)|^2 -> B_chi (Majorana tower, cutoff removed), hypotheses of blowup_limit
+   PROVED  tower_partial_blowup     (alpha - 3/4) sup_n sum_{m<n} |c_m(alpha)|^2 -> B_chi, hypotheses of blowup_limit
+   PROVED  abs_meanValue_sub_le     |h int_1^oo |sum u_i x^(s_i)|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha) for every family with |u_i| = |c_i| (phase-uniform mean value)
+   PROVED  tendsto_meanErr          meanErr(alpha) -> 0 as alpha -> 3/4+ (dominated convergence, off-diagonal pairs)
+   PROVED  abs_tail_Psum_sub_le     |h X^(2h) int_X^oo |P|^2 x^(1-2alpha) - (1/2) sum |c_i|^2| <= meanErr(alpha), X > 0
+   PROVED  abs_tail_add_sub_le      a remainder with int_1^oo |r|^2 x^(-1/2) < oo does not change the tail law
+   PROVED  xcutoff_law              h X^(2h) int_X^oo |f_chi|^2 x^(1-2alpha) -> B_chi uniformly in X >= 1, hypotheses of blowup_limit
+   PROVED  xcutoff_law_counterterm  h X^(2h) (C(alpha) - int_0^X |f_chi|^2 x^(1-2alpha)) -> B_chi uniformly in X >= 1
+   PROVED  tower_cutoff_law_of_comparison TowerTailComparison => h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps for all n >= 1, alpha near 3/4
+   PROVED  lag_ode                  y L'' + (a + 1 - y) L' + n L = 0 for the generalised Laguerre polynomial L_n^(a)
+   PROVED  levelQ_ode               -x q'' - 2 alpha q' + x q = (2m + 2 alpha) q, q_m(x) = N_m e^(-x) L_m^(2alpha-1)(2x)
+   PROVED  integral_opT_mul_levelQ  Green: int_0^L (T h) q_m = (2m + 2alpha) int_0^L h q_m, T h = -x h'' - (2-2alpha) h' + x h, h(0) = h(L) = h'(L) = 0
+   PROVED  tail_levelCoeff_le       Chebyshev: sum_{m>=n} |int_0^L q_m h|^2 <= ||x^((1-2alpha)/2) T h||^2 / (2n + 2alpha)^2
+   PROVED  fM_deriv_decay           |f_chi'(x)| <= A x^(-7/8), |f_chi''(x)| <= A x^(-3/2), x > 0 (no hypothesis on zeros)
+   PROVED  integral_x2_fM_le        int_1^L x^(3-2alpha) |f_chi|^2 <= K L^(7/2-2alpha), alpha in [3/4, 1], L >= 1, hypotheses of blowup_limit
+   PROVED  integral_opT_hcut_le     ||x^((1-2alpha)/2) T(f_chi psi_nu)||^2 <= K0 + K1 (5 nu)^(7/2-2alpha), alpha in (3/4, 7/8], nu >= 1
+   PROVED  towerGap_sub_le          C - S_n - X_2n <= delta X_2n + (1 + 1/delta) ||T(f psi_n)||^2/(2n+2alpha)^2 (Chebyshev + Bessel split at the cutoff)
+   PROVED  towerTailComparison_of_GRH TowerTailComparison chi, hypotheses of blowup_limit (Laguerre operator + Bessel, no Plancherel-Rotach)
+   PROVED  tower_cutoff_law         h (2n)^(2h) (C(alpha) - S_n(alpha)) <= B_chi + eps for all n >= 1, alpha near 3/4, hypotheses of blowup_limit
+   PROVED  integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart rectangle residue theorem for poles of any order: boundary integral = 2 pi i sum of 1/(s-p) coefficients
+   PROVED  principalPart_Fx         principal part of Gamma(s) x^(-s) / L(1-2s) at s = (1-rho)/2, rho of multiplicity mult chi rho
+   PROVED  ppCoef_zero              residue of Gamma(s) x^(-s) / L(1-2s) at (1-rho)/2 is -zeroTerm chi rho x
+   PROVED  fM_eq_zeroSumMult        contour shift past all zeros of multiplicity <= K: Mellin remainder = sum_rho zeroTerm
+   PROVED  zeroExpansionMult_of_GRH GRH(chi), multiplicities <= K, sum_rho sum_j |zeroCoef| < oo => ZeroExpansionMult chi, chi primitive
+   PROVED  integral_log_pow_cpow    int_1^oo (log x)^m x^w dx = m! / (-(w+1))^(m+1), Re w < -1
+   PROVED  tendsto_meanValueL'      (alpha-3/4)^(2K-1) int_1^oo |sum_a c_a (log x)^(n_a) x^(s_a)|^2 x^(1-2alpha) -> topConst K sum_{n_a = K-1} |c_a|^2
+   PROVED  blowup_of_meanValue      M = P + r with r square integrable and (alpha-3/4)^e int |P|^2 x^(1-2alpha) -> B => (alpha-3/4)^e ||M||^2 -> B
+   PROVED  blowup_limit_mult        (alpha-3/4)^(2K-1) ||M_chi||^2_alpha -> blowupConst chi K, GRH, multiplicities <= K, sum |zeroCoef| < oo
+   PROVED  counterterm_blowup_mult  (alpha-3/4)^(2K-1) C(alpha) -> blowupConst chi K, hypotheses of blowup_limit_mult
+   PROVED  tower_blowup_mult        (alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult
+   PROVED  tower_partial_blowup_mult (alpha-3/4)^(2K-1) sup_n sum_{m<n} |c_m(alpha)|^2 -> blowupConst chi K, hypotheses of blowup_limit_mult
+   PROVED  integral_opT_hcut_le_of_moment int_1^L x^(3-2alpha)|f_chi|^2 <= Phi(L) L^(7/2-2alpha) => ||x^((1-2alpha)/2) T(f psi_nu)||^2 <= K0 + (K1 + K2 Phi(5 nu)) (5 nu)^(7/2-2alpha)
+   PROVED  integral_Ioi_log_pow_cpow int_X^oo (log x)^m x^w dx = X^(w+1) sum_{j<=m} C(m,j) j! (log X)^(m-j) / (-(w+1))^(j+1), Re w < -1, X >= 1
+   PROVED  sum_choose_div_eq_expTrunc sum_{j<=m} C(m,j) j! L^(m-j)/(2h)^(j+1) = (m!/(2h)^(m+1)) e_m(2hL)
+   PROVED  one_add_pow_le_expTrunc  (1+u)^m <= m! e_m(u), u >= 0
+   PROVED  abs_tailL_sub_le         |h^(2K-1) X^(2h) int_X^oo |sum c_a (log x)^(n_a) x^(s_a)|^2 x^(1-2alpha) / e_(2K-2)(2h log X) - topConst K sum_{n_a=K-1}|c_a|^2| <= meanErrL(alpha), X >= 1
+   PROVED  tendsto_meanErrL         meanErrL(alpha) -> 0 as alpha -> 3/4+ (phase-uniform error of the relative cutoff law)
+   PROVED  xcutoff_law_mult         h^(2K-1) X^(2h) int_X^oo |f_chi|^2 x^(1-2alpha) / e_(2K-2)(2h log X) -> blowupConst chi K uniformly in X >= 1, hypotheses of blowup_limit_mult
+   PROVED  integral_x2_fM_le_mult   int_1^L x^(3-2alpha)|f_chi|^2 <= Kc (1 + log L)^(2K-2) L^(7/2-2alpha), hypotheses of blowup_limit_mult
+   PROVED  towerTailComparisonMult_of_GRH TowerTailComparisonMult chi K, hypotheses of blowup_limit_mult (Laguerre operator + Bessel)
+   PROVED  tower_cutoff_law_mult    h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha)) <= (blowupConst chi K + eps) e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4, hypotheses of blowup_limit_mult
+   PROVED  zeroCoef_zero_of_mult_one mult rho = 1 => zeroCoef chi rho 0 = Gamma((1-rho)/2) / (2 L'(rho, chi))
+   PROVED  blowupConst_one          simple zeros => blowupConst chi 1 = (1/8) sum_rho |Gamma((1-rho)/2)/L'(rho)|^2
+   PROVED  blowup_limit_of_mult     blowup_limit recovered from blowup_limit_mult at K = 1 (GRH, simple zeros, sum |Gamma/L'| < oo)
+   PROVED  Ipow_succ                int_R (1 + v^2)^-(k+1) dv = pi (2k)! / (4^k (k!)^2)
+   PROVED  tendsto_pow_mul_H        (s - p)^mult(rho) H(s) -> psi(p) as s -> p = (1-rho)/2 (peak of the Mellin integrand at a zero)
+   PROVED  counterterm_lower_mult   GRH only: for every finite set S of zeros of multiplicity K, eventually (alpha-3/4)^(2K-1) C(alpha) >= topConst K sum_S |zeroCoef(K-1)|^2 - eps
+   PROVED  summable_zeroCoef_of_bounded GRH only: (alpha-3/4)^(2K-1) C(alpha) <= B near 3/4 => sum_(mult = K) |zeroCoef(K-1)|^2 < oo and blowupConst chi K <= B
+   PROVED  tower_lower_mult         GRH only: the lower bound of counterterm_lower_mult for the tower sums sum_m |c_m(alpha)|^2
+   PROVED  counterterm_atTop_of_not_summable GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) C(alpha) -> oo
+   PROVED  tower_atTop_of_not_summable GRH only: sum_(mult = K) |zeroCoef(K-1)|^2 = oo => (alpha-3/4)^(2K-1) sum_m |c_m(alpha)|^2 -> oo
+   PROVED  abs_normTail_add_sub_le  |normTail(f+g) - normTail(f)| <= t normTail(f) + (1+1/t) normTail(g), normTail = h^(2K-1) X^(2h) int_X^oo |f|^2 x^(1-2alpha) / e_(2K-2)(2h log X)
+   PROVED  zeroSumT_eq_PsumL        GRH: the truncated zero sum sum_(|Im rho| <= T) zeroTerm chi rho x is a finite log-weighted sum PsumL over zeros x Fin K
+   PROVED  normTail_PsumL_le        normTail of a log-weighted sum <= (topConst K + (2K)!) (sum_a |c_a|)^2 for alpha in (3/4, 5/4], X >= 1
+   PROVED  xcutoff_law_of_tailSmall GRH + mult <= K + ZeroTailSmall: sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi) -> blowupConst chi K uniformly in X >= 1
+   PROVED  zeroTailSmall_of_summable GRH + mult <= K + sum_rho sum_j |zeroCoef| < oo (chi primitive) => ZeroTailSmall chi K
+   PROVED  xcutoff_law_of_tailSmallOn GRH + mult <= K + ZeroTailSmallOn chi K S (1 in S, S in [1, oo)): sum_(mult = K) |zeroCoef(K-1)|^2 < oo and normTail(f_chi) -> blowupConst chi K uniformly on S
+   PROVED  pair_data                GRH, Re p = 1/4: int_1^oo f_chi(x) (log x)^j x^(-conj p + 1 - 2alpha) dx = (1/2pi) int H(1-alpha+iy) j!/conj(p-s)^(j+1) dy (Fubini + Mellin inversion), integrand integrable
+   PROVED  tendsto_pair_kernel      GRH + mult <= K + h^(2K-1) int|H|^2 bounded: h^(2K-1) int H(s) j!/conj(p-s)^(j+1) dy -> Ipow K (K-1)! (-1)^K psi if mult rho = K, j = K-1, else 0 (p = (1-rho)/2)
+   PROVED  tendsto_cross_term       GRH + mult <= K + h^(2K-1) int|H|^2 bounded: h^(2K-1) int_1^oo f_chi conj(P_T) x^(1-2alpha) -> topConst K sum |top coefs of P_T|^2 (P_T = zeros with |Im| <= T)
+   PROVED  zeroTailSmallOne_of_tendsto GRH + mult <= K: normTail(f_chi, X = 1) -> blowupConst chi K implies ZeroTailSmallOn chi K {1}
+   PROVED  tendsto_iff_zeroTailSmallOne GRH + mult <= K: normTail(f_chi, X = 1) -> blowupConst chi K <=> ZeroTailSmallOn chi K {1}
+   PROVED  block_plancherel         GRH, finite set B of zeros: int_1^oo |sum_B zeroTerm|^2 x^(1-2alpha) = (1/2pi) int |sum_B ppH(1-alpha+iy)|^2 dy (principal parts of H at (1-rho)/2)
+   PROVED  tail_le_mellin           GRH: int_1^oo |f_chi - sum_B zeroTerm|^2 x^(1-2alpha) <= (1/2pi) int |H - sum_B ppH|^2 on Re s = 1-alpha
+   PROVED  mellin_tail_small        GRH + mult <= K + ZeroL2Log (chi primitive): h^(2K-1) int |H - sum_(|Im rho| <= T) ppH|^2 <= eps for T >= T0, alpha near 3/4 (blocks between good heights)
+   PROVED  zeroTailSmallOne_of_L2Log GRH + mult <= K + ZeroL2Log (chi primitive) => ZeroTailSmallOn chi K {1}
+   PROVED  normSq_blowup_of_normTail GRH: normTail(f_chi, X = 1) -> B implies (alpha - 3/4)^(2K-1) ||M_chi||^2_alpha -> B
+   PROVED  blowup_limit_of_L2Log    GRH + mult <= K + ZeroL2Log (chi primitive): (alpha - 3/4)^(2K-1) ||M_chi||^2_alpha -> blowupConst chi K
+   PROVED  norm_inv_LFunction_le_of_zeroFree L(w, chi) != 0 for Re w > theta (0 <= theta < 1) => |1/L(w)| <= C (|Im w| + 8)^K on theta + d <= Re w <= 3
+   PROVED  differentiableOn_H_of_zeroFree zero-free for Re w > theta => H holomorphic on -1 < Re s < (1 - theta)/2
+   PROVED  norm_H_le_of_zeroFree    zero-free for Re w > theta => |H(s)| <= E/(1 + Im s^2) on -1/2 <= Re s <= c' < (1 - theta)/2
+   PROVED  fM_eq_mellinInv_of_zeroFree zero-free for Re w > theta => f_chi = inverse Mellin of H on Re s = c' for 0 < c' < (1 - theta)/2
+   PROVED  integrableOn_M_of_zeroFree zero-free for Re w > theta => int_0^oo |M_chi|^2 x^(1-2alpha) < oo for (1 + theta)/2 < alpha < 1
+   PROVED  finiteNorms_of_GRH'      GRH => finite norms for alpha in (3/4, 1), re-derived at theta = 1/2
+   PROVED  LFunction_ne_zero_of_normFinite single-alpha converse: finite norm at alpha < 1 => L(w, chi) != 0 for Re w > 2alpha - 1
+   PROVED  not_normFinite_of_one_le the norm is infinite for alpha >= 1 (M_chi(0+) = 1/L(1, chi) != 0)
+   PROVED  not_normFinite_of_zero   a zero rho gives an infinite norm for every alpha < (1 + Re rho)/2
+   PROVED  conj_one_sub_mem_zeros   chi primitive: rho a nontrivial zero => conj(1 - rho) a nontrivial zero
+   PROVED  not_normFinite_of_zero_reflect chi primitive: a zero rho gives an infinite norm for every alpha < (2 - Re rho)/2
+   PROVED  re_le_of_normFinite      finite norm at alpha => alpha < 1 and Re rho <= 2alpha - 1 for every nontrivial zero
+   PROVED  zeroFreeRe_Theta         L(w, chi) != 0 for Re w > Theta_chi = sup Re rho (1/2 adjoined)
+   PROVED  Theta_eq_half_iff        chi primitive: Theta_chi = 1/2 <=> GRH
+   PROVED  zeroFreeRe_half_iff      chi primitive: zero-free for Re w > 1/2 <=> GRH
+   PROVED  normFinite_iff           Theta_chi < 2alpha - 1 < 1 => finite norm; finite norm => alpha < 1 and Re rho <= 2alpha - 1
+   PROVED  isGLB_normFinite         chi primitive, quasi-GRH, a nontrivial zero exists: inf{alpha : finite norm} = (1 + Theta_chi)/2
+   PROVED  normFinite_eq_empty_iff  chi primitive: no alpha has a finite norm <=> Theta_chi = 1 (quasi-GRH fails)
+   PROVED  grh_iff_normFinite       chi primitive: GRH <=> finite norm for every alpha in (3/4, 1), re-derived through Theta_chi
+   HYPOTH  ZeroTailSmall            for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, alpha near 3/4, X >= 1; implied under GRH, multiplicities <= K by sum_rho sum_j |zeroCoef| < oo, chi primitive (zeroTailSmall_of_summable), and at X = 1 by ZeroL2Log (zeroTailSmallOne_of_L2Log); at X = 1 equivalent to the finite blow-up limit normTail(f_chi, 1) -> blowupConst chi K (tendsto_iff_zeroTailSmallOne); not provable from GRH alone with current knowledge (needs B_chi < oo, open: lower bounds for |L^(K)(rho)|)
+   HYPOTH  ZeroL2Log                sum_rho (sum_j |zeroCoef_j|^2) log(|Im rho| + 8)^(2K+1) < oo; implies ZeroTailSmallOn chi K {1} and the blow-up limit under GRH, mult <= K, chi primitive (blowup_limit_of_L2Log)
+   HYPOTH  ZeroTailSmallOn          ZeroTailSmall restricted to X in S; ZeroTailSmall gives it on [1, oo) (ZeroTailSmall.on); on S = {1} equivalent to the blow-up limit at X = 1 under GRH (tendsto_iff_zeroTailSmallOne)
+   HYPOTH  TowerTailComparisonMult  h^(2K-1) (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) <= eps e_(2K-2)(2h log 2n) for all n >= 1, alpha near 3/4; proved (towerTailComparisonMult_of_GRH) under the hypotheses of blowup_limit_mult
+   HYPOTH  ZeroExpansionMult        M_chi(x) = sum_rho zeroTerm chi rho x + r(x) for x > 1, zeroTerm = (sum_{j<mult} zeroCoef_j (log x)^j) x^(-(1-rho)/2), int_1^oo |r|^2 x^(-1/2) < oo; proved (zeroExpansionMult_of_GRH) under GRH, multiplicities <= K, sum_rho sum_j |zeroCoef| < oo, chi primitive
+   HYPOTH  TowerTailComparison      h (2n)^(2h) (C(alpha) - S_n(alpha) - int_{2n}^oo |f_chi|^2 x^(1-2alpha)) <= eps for all n >= 1, alpha near 3/4 (Laguerre tail vs x-tail at the turning point); now proved (towerTailComparison_of_GRH) under the hypotheses of blowup_limit, via the Laguerre operator and Bessel, no Plancherel-Rotach
+   HYPOTH  ZeroExpansion            M_chi(x) = sum_rho c_rho x^(-(1-rho)/2) + r(x) for x > 1, c_rho = Gamma((1-rho)/2)/(2 L'(rho)), int_1^oo |r|^2 x^(-1/2) < oo; now proved (zeroExpansion_of_GRH) under GRH, simple zeros, sum |c_rho| < oo, chi primitive
    HYPOTH  MellinPlancherel         Mellin-Plancherel on Re s = c; now proved (mellin_plancherel) and discharged for M~_chi in combined_norm_identity_unconditional
-   OPEN    blowup_limit             (alpha - 3/4) ||M_chi||^2 -> (1/8) sum |Gamma((1-rho)/2)/L'(rho)|^2, given GRH, simple zeros, absolute convergence  [sorry]
 [numerics] OK
    mellin_g rel errors: 1.1e-31, 1.6e-30, 1.8e-31, 3.8e-31
    K(sigma) = -Gamma(sigma) rel errors: 1.1e-31, 1.0e-17, 4.1e-17
