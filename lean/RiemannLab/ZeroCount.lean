@@ -425,7 +425,6 @@ theorem exists_good_height_sep (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
       refine le_trans ?_ hf2
       rw [goodSep, hδ2]
       gcongr
-      exact hS2card
     · have hnot : ¬ (u ∈ closedBall c (77 / 20)) := fun h => huT ((hTmem u).mpr ⟨h, hu⟩)
       rw [mem_closedBall, dist_eq_norm, not_le] at hnot
       have hsq : (77 / 20 : ℝ) ^ 2 < ‖u - c‖ ^ 2 := by
