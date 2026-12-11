@@ -4,7 +4,10 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-* [Lean 4 formalisation](#lean-4-formalisation-seventh-and-eighth-runs)
+Current Lean state on `main` (after #27): 147 theorems proved on the standard axioms, 0 open. The counts quoted in
+each section below are the counts at the time of that run.
+
+* [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
 * [Original checks](#results-of-the-full-run) · [Extended criteria](#results-of-the-extended-run-new-criteria)
 * [Ramanujan × Masullo](#ramanujan--masullo-third-run) · [Majorana × Masullo](#majorana--masullo-fourth-run)
 * [Hardy–Littlewood–Ramanujan](#hardylittlewoodramanujan-investigation-fifth-run) · [Combined norm](#ramanujan--majorana--masullo-one-combined-norm-sixth-run)
