@@ -72,7 +72,6 @@ lemma pp_term (a D : ℂ) (i j : ℕ) (ha : a ≠ 0) :
   have e : (-a) ^ (j + 1) = -((-1) ^ j * a ^ (j + 1)) := by ring
   rw [e, pow_add]
   field_simp
-  ring
 
 set_option maxHeartbeats 1000000 in
 /-- `(s - p)^m ppH(s)` is the Taylor polynomial of `ψ` of degree `< m`. -/
@@ -127,10 +126,15 @@ theorem H_sub_ppH (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ} (h
 lemma differentiableAt_ppH (χ : DirichletCharacter ℂ N) (ρ : ℂ) {s : ℂ} (hs : s ≠ (1 - ρ) / 2) :
     DifferentiableAt ℂ (ppH χ ρ) s := by
   have hne : (1 - ρ) / 2 - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hs)
-  unfold ppH
-  refine DifferentiableAt.fun_sum fun j _ => ?_
-  refine (differentiableAt_const _).mul ((differentiableAt_const _).div ?_ (pow_ne_zero _ hne))
-  exact ((differentiableAt_const _).sub differentiableAt_id).pow _
+  have hb : ∀ j : ℕ, DifferentiableAt ℂ (fun z : ℂ => ((1 - ρ) / 2 - z) ^ (j + 1)) s := fun j =>
+    ((differentiableAt_const _).sub differentiableAt_id).pow _
+  have ht : ∀ j : ℕ, DifferentiableAt ℂ
+      (fun z : ℂ => zeroCoef χ ρ j * ((j ! : ℂ) / ((1 - ρ) / 2 - z) ^ (j + 1))) s := fun j =>
+    (differentiableAt_const _).mul ((differentiableAt_const _).div (hb j) (pow_ne_zero _ hne))
+  have := DifferentiableAt.fun_sum (u := Finset.range (mult χ ρ))
+    (A := fun j (z : ℂ) => zeroCoef χ ρ j * ((j ! : ℂ) / ((1 - ρ) / 2 - z) ^ (j + 1)))
+    (fun j _ => ht j)
+  exact this
 
 /-! ### The maximum principle on a rectangle, and removable singularities -/
 
@@ -218,17 +222,19 @@ theorem exists_fill (f : ℂ → ℂ) (U : Set ℂ) (S : Finset ℂ)
 ordinates of the zeros on the critical line. -/
 lemma exists_block_heights (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
     ∃ t : ℤ → ℝ, (∀ n : ℤ, t n ∈ Icc ((n : ℝ) - 1 / 4) (n + 1 / 4)) ∧
-      (∀ n : ℤ, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, LFunction χ (σ + (-2 * t n) * I) ≠ 0 ∧
-        ‖(LFunction χ (σ + (-2 * t n) * I))⁻¹‖ ≤ Real.exp (goodExp χ (-2 * n))) ∧
+      (∀ n : ℤ, ∀ σ ∈ Icc (1 / 4 : ℝ) 3, LFunction χ (σ + ((-2 * t n : ℝ) : ℂ) * I) ≠ 0 ∧
+        ‖(LFunction χ (σ + ((-2 * t n : ℝ) : ℂ) * I))⁻¹‖ ≤ Real.exp (goodExp χ (-2 * n))) ∧
       (∀ n : ℤ, ∀ u : ℂ, LFunction χ u = 0 → u.re = 1 / 2 →
         goodSep χ (-2 * n) ≤ |-2 * t n - u.im|) := by
   choose τ hτI hτb hτs using fun n : ℤ => exists_good_height_sep χ hχ (-2 * (n : ℝ))
   refine ⟨fun n => -τ n / 2, fun n => ?_, fun n => ?_, fun n => ?_⟩
   · have := hτI n
     exact ⟨by linarith [this.2], by linarith [this.1]⟩
-  · simp only [show ∀ x : ℝ, -2 * (-x / 2) = x from fun x => by ring]
+  · beta_reduce
+    rw [show (-2 * (-τ n / 2) : ℝ) = τ n by ring]
     exact hτb n
-  · simp only [show ∀ x : ℝ, -2 * (-x / 2) = x from fun x => by ring]
+  · beta_reduce
+    rw [show (-2 * (-τ n / 2) : ℝ) = τ n by ring]
     exact hτs n
 
 end RiemannLab
