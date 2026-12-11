@@ -969,7 +969,7 @@ theorem block_rem (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ 
   refine ⟨V, hV0, fun n => ?_⟩
   set Rn : Set ℂ := Icc (1 / 8 : ℝ) (3 / 8) ×ℂ Icc (t n) (t (n + 1)) with hRn
   set B := blk χ hχ t n with hB
-  set S : Finset ℂ := B.image fun ρ => (1 - (ρ : ℂ)) / 2 with hS
+  set S : Finset ℂ := B.image fun ρ : zeros χ => (1 - (ρ : ℂ)) / 2 with hS
   set f : ℂ → ℂ := fun s => H χ s - ∑ ρ ∈ B, ppH χ ρ s with hf
   have hzre : ∀ ρ : zeros χ, (ρ : ℂ).re = 1 / 2 := fun ρ => hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2
   have htn : t n < t (n + 1) := strictMono_of_heights ht1 (lt_add_one n)
@@ -1072,7 +1072,8 @@ theorem block_rem (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ 
       rw [hb, show -(ρ : ℂ).im / 2 - t n = (-2 * t n - (ρ : ℂ).im) / 2 by ring, abs_div,
         abs_two] at him'
       have h1 : goodSep χ (-2 * n) / 2 ≤ ‖(1 - (ρ : ℂ)) / 2 - s‖ := by linarith
-      calc (1 : ℝ) = 2 / goodSep χ (-2 * n) * (goodSep χ (-2 * n) / 2) := by field_simp
+      calc (1 : ℝ) = 2 / goodSep χ (-2 * n) * (goodSep χ (-2 * n) / 2) := by
+            rw [div_mul_div_comm, mul_comm (2:ℝ), div_self (mul_ne_zero hgs0' two_ne_zero)]
         _ ≤ dinv χ n * ‖(1 - (ρ : ℂ)) / 2 - s‖ :=
           mul_le_mul (two_div_le_dinv0 χ n) h1 (div_pos hgs0 two_pos).le (by linarith)
     · have hs3 := ht3 (n + 1) ρ ρ.2.2.2 (hzre ρ)
@@ -1080,11 +1081,12 @@ theorem block_rem (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ 
         abs_div, abs_two] at him'
       have h1 : goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) / 2 ≤ ‖(1 - (ρ : ℂ)) / 2 - s‖ := by linarith
       calc (1 : ℝ) = 2 / goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) *
-            (goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) / 2) := by field_simp
+            (goodSep χ (-2 * ((n + 1 : ℤ) : ℝ)) / 2) := by
+            rw [div_mul_div_comm, mul_comm (2:ℝ), div_self (mul_ne_zero hgs1' two_ne_zero)]
         _ ≤ dinv χ n * ‖(1 - (ρ : ℂ)) / 2 - s‖ :=
           mul_le_mul (two_div_le_dinv1 χ n) h1 (div_pos hgs1 two_pos).le (by linarith)
   calc ‖H χ s - ∑ ρ ∈ B, ppH χ ρ s‖ ≤ ‖H χ s‖ + ∑ ρ ∈ B, ‖ppH χ ρ s‖ :=
-        (norm_sub_le _ _).trans (add_le_add_left (norm_sum_le _ _) _)
+        (norm_sub_le _ _).trans (add_le_add le_rfl (norm_sum_le _ _))
     _ ≤ V * (1 + (n : ℝ) ^ 2)⁻¹ + ∑ ρ ∈ B,
           K ! * dinv χ n ^ K * ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ :=
         add_le_add (hV n s hs hb) (Finset.sum_le_sum hpp)
@@ -1346,5 +1348,600 @@ lemma continuous_ppH_line (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) (ρ : 
     simp only [sL, add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im] at this
     exact hα (by linarith)
   exact (differentiableAt_ppH χ ρ hne).continuousAt.comp (continuous_sL α).continuousAt
+
+
+/-! ### The Mellin-side tail estimate -/
+
+set_option maxHeartbeats 8000000 in
+/-- **Mellin-side tail estimate.** Under `ZeroL2Log` (and GRH, multiplicities `≤ K`, `χ`
+primitive), for every `ε > 0` there is `T₀` such that for `T ≥ T₀`, eventually as `α ↓ 3/4`,
+`(α - 3/4)^{2K-1} ∫ |H - Σ_{|Im ρ| ≤ T} ppH χ ρ|² ≤ ε` on the line `Re s = 1 - α`. -/
+theorem mellin_tail_small (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (hL2 : ZeroL2Log χ K) :
+    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ),
+      (α - 3 / 4) ^ (2 * K - 1) * ∫ y : ℝ, ‖H χ (sL α y) -
+        ∑ ρ ∈ (finite_zerosLE χ hχ T).toFinset, ppH χ ρ (sL α y)‖ ^ 2 ≤ ε := by
+  classical
+  intro ε hε
+  have : Countable (zeros χ) := (countable_zeros χ hχ).to_subtype
+  obtain ⟨t, ht1, ht2, ht3⟩ := exists_block_heights χ hχ
+  obtain ⟨V, hV0, hrem⟩ := block_rem χ hprim hχ hGRH hK t ht1 ht2 ht3
+  choose g hg1 hg2 using hrem
+  set I : ℤ → Set ℝ := fun n => Ioc (t n) (t (n + 1)) with hI
+  have hImeas : ∀ n, MeasurableSet (I n) := fun n => measurableSet_Ioc
+  have hIdisj : Pairwise (Function.onFun Disjoint I) := disjoint_Ioc_block ht1
+  have hIunion : (⋃ n, I n) = univ :=
+    eq_univ_of_forall fun y => mem_iUnion.mpr (exists_Ioc_block ht1 y)
+  have hIlen : ∀ n, t (n + 1) - t n ≤ 3 / 2 := fun n => by
+    have h1 := ht1 n
+    have h2 := ht1 (n + 1)
+    push_cast at h2
+    linarith [h1.1, h2.2]
+  have htn : ∀ n, t n < t (n + 1) := fun n => strictMono_of_heights ht1 (lt_add_one n)
+  -- the weights of `ZeroL2Log`
+  set W : zeros χ → ℝ := fun ρ => (∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖ ^ 2) *
+    Real.log (|(ρ : ℂ).im| + 8) ^ (2 * K + 1) with hW
+  have hW0 : ∀ ρ, 0 ≤ W ρ := fun ρ => mul_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    (pow_nonneg (Real.log_nonneg (by linarith [abs_nonneg ((ρ : ℂ).im)])) _)
+  have hWs : Summable W := hL2
+  obtain ⟨CF, hCF0, hCF⟩ := blk_F_le χ hχ hGRH ht1 hK
+  set F : ℤ → ℝ := fun n => dinv χ n ^ (2 * K) * Ablk χ hχ t n ^ 2 with hF
+  have hF0 : ∀ n, 0 ≤ F n := fun n =>
+    mul_nonneg (pow_nonneg (by linarith [eight_le_dinv χ n]) _) (sq_nonneg _)
+  have hFs : Summable F :=
+    ((summable_blk_sum χ hχ ht1 hW0 hWs).1.mul_left CF).of_nonneg_of_le hF0 hCF
+  have hAF : ∀ n, Ablk χ hχ t n ^ 2 ≤ F n := fun n => by
+    have h1 : 1 ≤ dinv χ n ^ (2 * K) := one_le_pow₀ (by linarith [eight_le_dinv χ n])
+    calc Ablk χ hχ t n ^ 2 = 1 * Ablk χ hχ t n ^ 2 := (one_mul _).symm
+      _ ≤ F n := mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
+  set CK : ℝ := topConst K + ((2 * K) ! : ℝ) with hCK
+  have hCK0 : 0 ≤ CK := by rw [hCK, topConst]; positivity
+  have hP0 : 0 ≤ 2 * Real.pi * 3 * CK * CF :=
+    mul_nonneg (mul_nonneg (by positivity) hCK0) hCF0
+  set η : ℝ := ε / (2 * (2 * Real.pi * 3 * CK * CF + 1)) with hη
+  have hη0 : 0 < η := div_pos hε (by linarith)
+  have hηe : η * (2 * Real.pi * 3 * CK * CF + 1) = ε / 2 := by
+    rw [hη]
+    field_simp
+    ring
+  obtain ⟨T₁, hT₁⟩ := tail_small χ hW0 hWs η hη0
+  refine ⟨T₁ + 3, fun T hT => ?_⟩
+  set BT := (finite_zerosLE χ hχ T).toFinset with hBT
+  have hBTmem : ∀ ρ : zeros χ, ρ ∈ BT ↔ |(ρ : ℂ).im| ≤ T := fun ρ => by
+    rw [hBT, Set.Finite.mem_toFinset]
+    rfl
+  -- far from their own block, the principal parts decay
+  choose nb hnb using exists_blk χ hχ hGRH ht1 ht3
+  set δ : zeros χ → ℝ := fun ρ => min (goodSep χ (-2 * (nb ρ : ℝ)))
+    (goodSep χ (-2 * ((nb ρ + 1 : ℤ) : ℝ))) / 2 with hδ
+  have hδ0 : ∀ ρ, 0 < δ ρ := fun ρ =>
+    div_pos (lt_min (goodSep_pos χ _) (goodSep_pos χ _)) two_pos
+  set Dρ : zeros χ → ℝ := fun ρ => 1 / δ ρ + 1 with hDρ
+  set Cρ : zeros χ → ℝ := fun ρ => 2 * ((K ! : ℝ) * Dρ ρ ^ K *
+    ∑ j ∈ Finset.range (mult χ ρ), ‖zeroCoef χ ρ j‖) ^ 2 with hCρ
+  have hCρ0 : ∀ ρ, 0 ≤ Cρ ρ := fun ρ => by simp only [hCρ]; positivity
+  have hfar : ∀ ρ : zeros χ, ∀ α y : ℝ, y ∉ I (nb ρ) →
+      ‖ppH χ ρ (sL α y)‖ ^ 2 ≤ Cρ ρ * (1 + (y - (-(ρ : ℂ).im / 2)) ^ 2)⁻¹ := by
+    intro ρ α y hy
+    have hmem := (mem_blk χ hχ t (nb ρ) ρ).mp (hnb ρ)
+    have hre := hGRH ρ ρ.2.1 ρ.2.2.1 ρ.2.2.2
+    have hs0 := ht3 (nb ρ) ρ ρ.2.2.2 hre
+    have hs1 := ht3 (nb ρ + 1) ρ ρ.2.2.2 hre
+    have e0 : |-2 * t (nb ρ) - (ρ : ℂ).im| = 2 * (-(ρ : ℂ).im / 2 - t (nb ρ)) := by
+      rw [show -2 * t (nb ρ) - (ρ : ℂ).im = 2 * (-(ρ : ℂ).im / 2 - t (nb ρ)) by ring]
+      exact abs_of_pos (by linarith [hmem.1])
+    have e1 : |-2 * t (nb ρ + 1) - (ρ : ℂ).im| = 2 * (t (nb ρ + 1) - -(ρ : ℂ).im / 2) := by
+      rw [show -2 * t (nb ρ + 1) - (ρ : ℂ).im = -(2 * (t (nb ρ + 1) - -(ρ : ℂ).im / 2)) by ring,
+        abs_neg]
+      exact abs_of_pos (by linarith [hmem.2])
+    rw [e0] at hs0
+    rw [e1] at hs1
+    have hm0 := min_le_left (goodSep χ (-2 * (nb ρ : ℝ))) (goodSep χ (-2 * ((nb ρ + 1 : ℤ) : ℝ)))
+    have hm1 := min_le_right (goodSep χ (-2 * (nb ρ : ℝ))) (goodSep χ (-2 * ((nb ρ + 1 : ℤ) : ℝ)))
+    have hdist : δ ρ ≤ |-(ρ : ℂ).im / 2 - y| := by
+      simp only [hI, mem_Ioc, not_and_or, not_lt, not_le] at hy
+      simp only [hδ]
+      rcases hy with hy | hy
+      · rw [abs_of_pos (by linarith [hmem.1])]
+        linarith
+      · rw [abs_of_neg (by linarith [hmem.2])]
+        linarith
+    have hD1 : 1 ≤ Dρ ρ := by
+      simp only [hDρ]
+      have := (one_div_pos.mpr (hδ0 ρ)).le
+      linarith
+    have him : ((1 - (ρ : ℂ)) / 2 - sL α y).im = -(ρ : ℂ).im / 2 - y := by
+      rw [sub_im, pole_im]
+      simp [sL]
+    have hnorm : δ ρ ≤ ‖(1 - (ρ : ℂ)) / 2 - sL α y‖ := by
+      have := abs_im_le_norm ((1 - (ρ : ℂ)) / 2 - sL α y)
+      rw [him] at this
+      linarith
+    have hDs : 1 ≤ Dρ ρ * ‖(1 - (ρ : ℂ)) / 2 - sL α y‖ := by
+      have hδne := (hδ0 ρ).ne'
+      have h1 : (1 : ℝ) = 1 / δ ρ * δ ρ := by field_simp
+      have h2 : 1 / δ ρ * δ ρ ≤ Dρ ρ * ‖(1 - (ρ : ℂ)) / 2 - sL α y‖ :=
+        mul_le_mul (by simp only [hDρ]; linarith) hnorm (hδ0 ρ).le (by linarith)
+      linarith
+    have hsq := sq_norm_ppH_le χ (hK _ ρ.2) hD1 hDs
+    rw [him, show (-(ρ : ℂ).im / 2 - y) ^ 2 = (y - -(ρ : ℂ).im / 2) ^ 2 by ring] at hsq
+    have hq : 0 < 1 + (y - -(ρ : ℂ).im / 2) ^ 2 := by positivity
+    rw [le_mul_inv_iff₀ hq]
+    exact hsq
+  set G : ℝ → ℝ := fun y => (BT.card : ℝ) *
+    ∑ ρ ∈ BT, Cρ ρ * (1 + (y - (-(ρ : ℂ).im / 2)) ^ 2)⁻¹ with hG
+  have hGi : Integrable G := by
+    refine Integrable.const_mul ?_ _
+    exact integrable_finsetSum _ fun ρ _ =>
+      (integrable_inv_one_add_sq.comp_sub_right _).const_mul _
+  have hP2 : ∀ n : ℤ, ∀ y ∈ I n, ∀ α : ℝ,
+      ‖∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y)‖ ^ 2 ≤ G y := by
+    intro n y hy α
+    have h1 : ‖∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y)‖ ≤
+        ∑ ρ ∈ BT \ blk χ hχ t n, ‖ppH χ ρ (sL α y)‖ := norm_sum_le _ _
+    have h2 := sq_sum_le_card_mul (BT \ blk χ hχ t n) fun ρ => ‖ppH χ ρ (sL α y)‖
+    have hcard : ((BT \ blk χ hχ t n).card : ℝ) ≤ BT.card := by
+      exact_mod_cast Finset.card_le_card Finset.sdiff_subset
+    have h3 : ∑ ρ ∈ BT \ blk χ hχ t n, ‖ppH χ ρ (sL α y)‖ ^ 2 ≤
+        ∑ ρ ∈ BT, Cρ ρ * (1 + (y - (-(ρ : ℂ).im / 2)) ^ 2)⁻¹ := by
+      refine (Finset.sum_le_sum fun ρ hρ => ?_).trans
+        (Finset.sum_le_sum_of_subset_of_nonneg Finset.sdiff_subset fun ρ _ _ => ?_)
+      · have hρn : ρ ∉ blk χ hχ t n := (Finset.mem_sdiff.mp hρ).2
+        refine hfar ρ α y fun hy' => hρn ?_
+        have hnb' : nb ρ = n := by
+          by_contra hne
+          exact Set.disjoint_left.mp (hIdisj hne) hy' hy
+        rw [← hnb']
+        exact hnb ρ
+      · exact mul_nonneg (hCρ0 ρ) (by positivity)
+    calc ‖∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y)‖ ^ 2
+        ≤ (∑ ρ ∈ BT \ blk χ hχ t n, ‖ppH χ ρ (sL α y)‖) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h1 2
+      _ ≤ ((BT \ blk χ hχ t n).card : ℝ) * ∑ ρ ∈ BT \ blk χ hχ t n, ‖ppH χ ρ (sL α y)‖ ^ 2 := h2
+      _ ≤ G y := mul_le_mul hcard h3 (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Nat.cast_nonneg _)
+  -- the blocks that reach above height `T`
+  set L : ℤ → ℝ := fun n => if blk χ hχ t n ⊆ BT then 0 else F n with hL
+  have hL0 : ∀ n, 0 ≤ L n := fun n => by
+    simp only [hL]
+    split_ifs
+    exacts [le_rfl, hF0 n]
+  have hLs : Summable L := hFs.of_nonneg_of_le hL0 fun n => by
+    simp only [hL]
+    split_ifs
+    exacts [hF0 n, le_rfl]
+  have hLtail : ∑' n, L n ≤ CF * η := by
+    set W' : zeros χ → ℝ := fun ρ => if T - 3 < |(ρ : ℂ).im| then W ρ else 0 with hW'
+    have hW'0 : ∀ ρ, 0 ≤ W' ρ := fun ρ => by
+      simp only [hW']
+      split_ifs
+      exacts [hW0 ρ, le_rfl]
+    have hW's : Summable W' := hWs.of_nonneg_of_le hW'0 fun ρ => by
+      simp only [hW']
+      split_ifs
+      exacts [le_rfl, hW0 ρ]
+    obtain ⟨hs1, hs2⟩ := summable_blk_sum χ hχ ht1 hW'0 hW's
+    have hLle : ∀ n, L n ≤ CF * ∑ ρ ∈ blk χ hχ t n, W' ρ := by
+      intro n
+      simp only [hL]
+      split_ifs with hsub
+      · exact mul_nonneg hCF0 (Finset.sum_nonneg fun ρ _ => hW'0 ρ)
+      · obtain ⟨ρ', hρ'b, hρ'T⟩ := Finset.not_subset.mp hsub
+        rw [hBTmem, not_le] at hρ'T
+        refine (hCF n).trans (mul_le_mul_of_nonneg_left
+          (le_of_eq (Finset.sum_congr rfl fun ρ hρ => ?_)) hCF0)
+        have h1 := (mem_blk χ hχ t n ρ).mp hρ
+        have h2 := (mem_blk χ hχ t n ρ').mp hρ'b
+        have h3 := hIlen n
+        have hfar' : T - 3 < |(ρ : ℂ).im| := by
+          have h4 := abs_sub_abs_le_abs_sub (ρ' : ℂ).im (ρ : ℂ).im
+          have h5 : |(ρ' : ℂ).im - (ρ : ℂ).im| < 3 :=
+            abs_lt.mpr ⟨by linarith [h1.1, h1.2, h2.1, h2.2], by linarith [h1.1, h1.2, h2.1, h2.2]⟩
+          linarith
+        simp only [hW', hfar', ite_true]
+    calc ∑' n, L n ≤ ∑' n, CF * ∑ ρ ∈ blk χ hχ t n, W' ρ :=
+          hLs.tsum_le_tsum hLle (hs1.mul_left CF)
+      _ = CF * ∑' n, ∑ ρ ∈ blk χ hχ t n, W' ρ := tsum_mul_left
+      _ ≤ CF * η := mul_le_mul_of_nonneg_left (hs2.trans (hT₁ (T - 3) (by linarith))) hCF0
+  -- the constant part
+  set S0 := ∑' n : ℤ, (1 + (n : ℝ) ^ 2)⁻¹ with hS0
+  set SF := ∑' n : ℤ, F n with hSF
+  set X : ℝ := 9 * V ^ 2 * S0 + 9 * (K ! : ℝ) ^ 2 * SF + 3 * ∫ y, G y with hX
+  have hev : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α ∈ Ioo (3 / 4 : ℝ) (7 / 8) :=
+    Ioo_mem_nhdsGT (by norm_num)
+  have hlim : Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * X) (𝓝[>] (3 / 4)) (𝓝 0) := by
+    have h1 : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) :=
+      tendsto_sub_threeQuarters.mono_right nhdsWithin_le_nhds
+    have h2 := (h1.pow (2 * K - 1)).mul_const X
+    rwa [zero_pow (by omega), zero_mul] at h2
+  filter_upwards [hev, hlim.eventually (gt_mem_nhds (by linarith : (0:ℝ) < ε / 2))]
+    with α hα hαX
+  have hh0 : 0 < α - 3 / 4 := by linarith [hα.1]
+  have hα1 : α ∈ Ioo (3 / 4 : ℝ) 1 := ⟨hα.1, by linarith [hα.2]⟩
+  have he0 : 0 < (α - 3 / 4) ^ (2 * K - 1) := pow_pos hh0 _
+  have hsLre : ∀ y, (sL α y).re = 1 - α := fun y => by simp [sL]
+  have hsLim : ∀ y, (sL α y).im = y := fun y => by simp [sL]
+  have hmemI : ∀ n, ∀ y ∈ I n, sL α y ∈ Icc (1 / 8 : ℝ) (3 / 8) ×ℂ Icc (t n) (t (n + 1)) :=
+    fun n y hy => mem_reProdIm.mpr ⟨by rw [hsLre]; constructor <;> linarith [hα.1, hα.2],
+      by rw [hsLim]; exact ⟨hy.1.le, hy.2⟩⟩
+  have hreI : ∀ y, (sL α y).re ≠ 1 / 4 := fun y h => by
+    rw [hsLre] at h
+    linarith [hα.1]
+  set Q : ℝ → ℂ := fun y => H χ (sL α y) - ∑ ρ ∈ BT, ppH χ ρ (sL α y) with hQ
+  -- integrability of `|Q|²`
+  have hc0 : 0 < 1 - α := by linarith [hα.2]
+  have hc1 : 1 - α < 1 / 4 := by linarith [hα.1]
+  obtain ⟨hHi, hH2m⟩ := H_line_mem χ hχ hGRH hc0 hc1
+  have hHi' : Integrable fun y : ℝ => H χ (sL α y) := hHi
+  have hH2m' : MemLp (fun y : ℝ => H χ (sL α y)) 2 := hH2m
+  have hH2 : Integrable fun y : ℝ => ‖H χ (sL α y)‖ ^ 2 :=
+    (memLp_two_iff_integrable_sq_norm hH2m'.aestronglyMeasurable).mp hH2m'
+  have hScont : ∀ B : Finset (zeros χ), Continuous fun y : ℝ => ∑ ρ ∈ B, ppH χ ρ (sL α y) :=
+    fun B => continuous_finset_sum _ fun ρ _ => continuous_ppH_line χ hGRH ρ hα.1.ne'
+  have hQ2 : Integrable fun y => ‖Q y‖ ^ 2 := by
+    have hS2 := (block_plancherel χ hGRH hK BT hα1).2
+    have hbd : Integrable fun y : ℝ =>
+        2 * ‖H χ (sL α y)‖ ^ 2 + 2 * ‖∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2 :=
+      (hH2.const_mul 2).add (hS2.const_mul 2)
+    refine hbd.mono' ?_ (Eventually.of_forall fun y => ?_)
+    · exact (continuous_pow 2).comp_aestronglyMeasurable
+        (hHi'.aestronglyMeasurable.sub (hScont BT).aestronglyMeasurable).norm
+    · show ‖‖H χ (sL α y) - ∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2‖ ≤
+        2 * ‖H χ (sL α y)‖ ^ 2 + 2 * ‖∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2
+      rw [Real.norm_of_nonneg (sq_nonneg _)]
+      have h1 := norm_sub_le (H χ (sL α y)) (∑ ρ ∈ BT, ppH χ ρ (sL α y))
+      have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+      nlinarith [sq_nonneg (‖H χ (sL α y)‖ - ‖∑ ρ ∈ BT, ppH χ ρ (sL α y)‖)]
+  -- the decomposition on a block
+  have hsplitQ : ∀ n : ℤ, ∀ y ∈ I n, Q y = g n (sL α y) +
+      ∑ ρ ∈ blk χ hχ t n \ BT, ppH χ ρ (sL α y) -
+        ∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y) := by
+    intro n y hy
+    rw [hg2 n _ (hmemI n y hy) (hreI y)]
+    have e1 : ∑ ρ ∈ blk χ hχ t n ∩ BT, ppH χ ρ (sL α y) +
+        ∑ ρ ∈ blk χ hχ t n \ BT, ppH χ ρ (sL α y) = ∑ ρ ∈ blk χ hχ t n, ppH χ ρ (sL α y) :=
+      Finset.sum_inter_add_sum_sdiff _ _ _
+    have e2 : ∑ ρ ∈ BT ∩ blk χ hχ t n, ppH χ ρ (sL α y) +
+        ∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y) = ∑ ρ ∈ BT, ppH χ ρ (sL α y) :=
+      Finset.sum_inter_add_sum_sdiff _ _ _
+    rw [Finset.inter_comm] at e2
+    simp only [hQ]
+    rw [← e1, ← e2]
+    ring
+  set Mq : ℤ → ℝ := fun n => 2 * V ^ 2 * (1 + (n : ℝ) ^ 2)⁻¹ + 2 * (K ! : ℝ) ^ 2 * F n with hMq
+  have hMq0 : ∀ n, 0 ≤ Mq n := fun n => by
+    simp only [hMq]
+    have := hF0 n
+    positivity
+  have hMbq : ∀ n : ℤ, (V * (1 + (n : ℝ) ^ 2)⁻¹ + K ! * dinv χ n ^ K * Ablk χ hχ t n) ^ 2 ≤
+      Mq n := by
+    intro n
+    have hq0 : 0 ≤ (1 + (n : ℝ) ^ 2)⁻¹ := by positivity
+    have hq1 : (1 + (n : ℝ) ^ 2)⁻¹ ≤ 1 := by
+      have := inv_anti₀ one_pos (show (1:ℝ) ≤ 1 + (n : ℝ) ^ 2 by nlinarith [sq_nonneg (n : ℝ)])
+      rwa [inv_one] at this
+    have hsq : ((K ! : ℝ) * dinv χ n ^ K * Ablk χ hχ t n) ^ 2 = (K ! : ℝ) ^ 2 * F n := by
+      simp only [hF]
+      ring
+    have h1 : (V * (1 + (n : ℝ) ^ 2)⁻¹) ^ 2 ≤ V ^ 2 * (1 + (n : ℝ) ^ 2)⁻¹ := by
+      rw [mul_pow]
+      exact mul_le_mul_of_nonneg_left (by nlinarith) (sq_nonneg V)
+    simp only [hMq]
+    nlinarith [sq_nonneg (V * (1 + (n : ℝ) ^ 2)⁻¹ - (K ! : ℝ) * dinv χ n ^ K * Ablk χ hχ t n)]
+  have hpt : ∀ n : ℤ, ∀ y ∈ I n, ‖Q y‖ ^ 2 ≤ 3 * Mq n +
+      3 * ‖∑ ρ ∈ blk χ hχ t n \ BT, ppH χ ρ (sL α y)‖ ^ 2 + 3 * G y := by
+    intro n y hy
+    rw [hsplitQ n y hy]
+    have ha := hg1 n _ (hmemI n y hy)
+    have hc := hP2 n y hy α
+    set a := g n (sL α y)
+    set b := ∑ ρ ∈ blk χ hχ t n \ BT, ppH χ ρ (sL α y)
+    set c := ∑ ρ ∈ BT \ blk χ hχ t n, ppH χ ρ (sL α y)
+    have h1 : ‖a + b - c‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ :=
+      (norm_sub_le _ _).trans (by linarith [norm_add_le a b])
+    have h2 : ‖a + b - c‖ ^ 2 ≤ 3 * (‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2) := by
+      have := pow_le_pow_left₀ (norm_nonneg _) h1 2
+      nlinarith [sq_nonneg (‖a‖ - ‖b‖), sq_nonneg (‖b‖ - ‖c‖), sq_nonneg (‖a‖ - ‖c‖)]
+    have h3 : ‖a‖ ^ 2 ≤ Mq n := (pow_le_pow_left₀ (norm_nonneg _) ha 2).trans (hMbq n)
+    linarith
+  -- integration over a block
+  set P1 : ℤ → ℝ → ℝ := fun n y => ‖∑ ρ ∈ blk χ hχ t n \ BT, ppH χ ρ (sL α y)‖ ^ 2 with hP1
+  set Dn : ℤ → ℝ := fun n => ∫ y, P1 n y with hDn
+  have hP1i : ∀ n, Integrable (P1 n) := fun n =>
+    (block_plancherel χ hGRH hK (blk χ hχ t n \ BT) hα1).2
+  have hDn0 : ∀ n, 0 ≤ Dn n := fun n => integral_nonneg fun y => sq_nonneg _
+  have hblock : ∀ n, ∫ y in I n, ‖Q y‖ ^ 2 ≤ 9 / 2 * Mq n + 3 * Dn n + 3 * ∫ y in I n, G y := by
+    intro n
+    have hc1 : IntegrableOn (fun _ : ℝ => 3 * Mq n) (I n) :=
+      (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => 3 * Mq n) volume
+        (t n) (t (n + 1))).1
+    have hc2 : IntegrableOn (fun y => 3 * P1 n y) (I n) := ((hP1i n).const_mul 3).integrableOn
+    have hc3 : IntegrableOn (fun y => 3 * G y) (I n) := (hGi.const_mul 3).integrableOn
+    have hle := setIntegral_mono_on (f := fun y => ‖Q y‖ ^ 2)
+      (g := fun y => 3 * Mq n + 3 * P1 n y + 3 * G y) hQ2.integrableOn
+      (by exact (hc1.add hc2).add hc3) (hImeas n) (hpt n)
+    rw [integral_add (f := fun y => 3 * Mq n + 3 * P1 n y) (g := fun y => 3 * G y)
+        (μ := volume.restrict (I n)) (by exact hc1.add hc2) (by exact hc3),
+      integral_add (f := fun _ => 3 * Mq n) (g := fun y => 3 * P1 n y)
+        (μ := volume.restrict (I n)) (by exact hc1) (by exact hc2)] at hle
+    have i1 : ∫ _ in I n, 3 * Mq n = (t (n + 1) - t n) * (3 * Mq n) := by
+      simp only [hI]
+      rw [← intervalIntegral.integral_of_le (htn n).le, intervalIntegral.integral_const,
+        smul_eq_mul]
+    have i2 : ∫ y in I n, 3 * P1 n y = 3 * ∫ y in I n, P1 n y := integral_const_mul _ _
+    have i3 : ∫ y in I n, 3 * G y = 3 * ∫ y in I n, G y := integral_const_mul _ _
+    rw [i1, i2, i3] at hle
+    have hP1le : ∫ y in I n, P1 n y ≤ Dn n :=
+      setIntegral_le_integral (hP1i n) (Eventually.of_forall fun y => sq_nonneg _)
+    have hlen := hIlen n
+    have hM := hMq0 n
+    nlinarith
+  have hIQ : HasSum (fun n => ∫ y in I n, ‖Q y‖ ^ 2) (∫ y, ‖Q y‖ ^ 2) := by
+    have := hasSum_integral_iUnion hImeas hIdisj hQ2.integrableOn
+    rwa [hIunion, Measure.restrict_univ] at this
+  have hIG : HasSum (fun n => ∫ y in I n, G y) (∫ y, G y) := by
+    have := hasSum_integral_iUnion hImeas hIdisj hGi.integrableOn
+    rwa [hIunion, Measure.restrict_univ] at this
+  -- the zero terms above height `T`
+  have hDbound : ∀ n, (α - 3 / 4) ^ (2 * K - 1) * Dn n ≤ 2 * Real.pi * CK * L n := by
+    intro n
+    obtain ⟨hpl, -⟩ := block_plancherel χ hGRH hK (blk χ hχ t n \ BT) hα1
+    have hnt := normTail_PsumL_le (c := zcB χ K (blk χ hχ t n \ BT)) hK1
+      (summable_zcB χ K _) (zs_re χ hGRH K) (zn_lt χ K) hα1.1 (by linarith [hα1.2]) le_rfl
+    rw [normTail_one, hpl, tsum_norm_zcB χ hK] at hnt
+    have hsub : (∑ ρ ∈ blk χ hχ t n \ BT, ∑ j ∈ Finset.range (mult χ ρ),
+        ‖zeroCoef χ ρ j‖) ^ 2 ≤ L n := by
+      simp only [hL]
+      split_ifs with hs
+      · rw [Finset.sdiff_eq_empty_iff_subset.mpr hs]
+        simp
+      · refine le_trans ?_ (hAF n)
+        have h0 : 0 ≤ ∑ ρ ∈ blk χ hχ t n \ BT, ∑ j ∈ Finset.range (mult χ ρ),
+            ‖zeroCoef χ ρ j‖ := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
+        refine pow_le_pow_left₀ h0 ?_ 2
+        exact Finset.sum_le_sum_of_subset_of_nonneg Finset.sdiff_subset fun _ _ _ =>
+          Finset.sum_nonneg fun _ _ => norm_nonneg _
+    have hpi := Real.pi_pos
+    have e : (α - 3 / 4) ^ (2 * K - 1) * Dn n = 2 * Real.pi *
+        ((α - 3 / 4) ^ (2 * K - 1) * (1 / (2 * Real.pi) * Dn n)) := by
+      field_simp
+    rw [e]
+    calc 2 * Real.pi * ((α - 3 / 4) ^ (2 * K - 1) * (1 / (2 * Real.pi) * Dn n))
+        ≤ 2 * Real.pi * (CK * (∑ ρ ∈ blk χ hχ t n \ BT, ∑ j ∈ Finset.range (mult χ ρ),
+            ‖zeroCoef χ ρ j‖) ^ 2) := mul_le_mul_of_nonneg_left hnt (by positivity)
+      _ ≤ 2 * Real.pi * (CK * L n) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsub hCK0) (by positivity)
+      _ = 2 * Real.pi * CK * L n := by ring
+  have hDs : Summable Dn := by
+    refine (hLs.mul_left (2 * Real.pi * CK / (α - 3 / 4) ^ (2 * K - 1))).of_nonneg_of_le hDn0
+      fun n => ?_
+    rw [div_mul_eq_mul_div, le_div_iff₀ he0]
+    linarith [hDbound n]
+  have hMqs : Summable Mq :=
+    (summable_inv_one_add_sq_int.mul_left (2 * V ^ 2)).add (hFs.mul_left (2 * (K ! : ℝ) ^ 2))
+  have s1 : Summable fun n => 9 / 2 * Mq n := hMqs.mul_left _
+  have s2 : Summable fun n => 3 * Dn n := hDs.mul_left _
+  have s3 : Summable fun n => 3 * ∫ y in I n, G y := hIG.summable.mul_left _
+  have s12 : Summable fun n => 9 / 2 * Mq n + 3 * Dn n := s1.add s2
+  have hQle : ∫ y, ‖Q y‖ ^ 2 ≤ 9 / 2 * ∑' n, Mq n + 3 * ∑' n, Dn n + 3 * ∫ y, G y := by
+    rw [← hIQ.tsum_eq]
+    calc ∑' n, ∫ y in I n, ‖Q y‖ ^ 2 ≤ ∑' n, (9 / 2 * Mq n + 3 * Dn n + 3 * ∫ y in I n, G y) :=
+          hIQ.summable.tsum_le_tsum hblock (s12.add s3)
+      _ = _ := by
+          rw [s12.tsum_add s3, s1.tsum_add s2, tsum_mul_left, tsum_mul_left, tsum_mul_left,
+            hIG.tsum_eq]
+  have hMqsum : ∑' n, Mq n = 2 * V ^ 2 * S0 + 2 * (K ! : ℝ) ^ 2 * SF := by
+    have u1 : Summable fun n : ℤ => 2 * V ^ 2 * (1 + (n : ℝ) ^ 2)⁻¹ :=
+      summable_inv_one_add_sq_int.mul_left _
+    have u2 : Summable fun n : ℤ => 2 * (K ! : ℝ) ^ 2 * F n := hFs.mul_left _
+    show ∑' n : ℤ, (2 * V ^ 2 * (1 + (n : ℝ) ^ 2)⁻¹ + 2 * (K ! : ℝ) ^ 2 * F n) = _
+    rw [u1.tsum_add u2, tsum_mul_left, tsum_mul_left]
+  have hDL : ∑' n, (α - 3 / 4) ^ (2 * K - 1) * Dn n ≤ 2 * Real.pi * CK * (CF * η) := by
+    calc ∑' n, (α - 3 / 4) ^ (2 * K - 1) * Dn n ≤ ∑' n, 2 * Real.pi * CK * L n :=
+          (hDs.mul_left _).tsum_le_tsum hDbound (hLs.mul_left _)
+      _ = 2 * Real.pi * CK * ∑' n, L n := tsum_mul_left
+      _ ≤ _ := mul_le_mul_of_nonneg_left hLtail (mul_nonneg (by positivity) hCK0)
+  calc (α - 3 / 4) ^ (2 * K - 1) * ∫ y : ℝ, ‖H χ (sL α y) - ∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2
+      ≤ (α - 3 / 4) ^ (2 * K - 1) * (9 / 2 * ∑' n, Mq n + 3 * ∑' n, Dn n + 3 * ∫ y, G y) :=
+        mul_le_mul_of_nonneg_left hQle he0.le
+    _ = (α - 3 / 4) ^ (2 * K - 1) * X + 3 * ∑' n, (α - 3 / 4) ^ (2 * K - 1) * Dn n := by
+        rw [tsum_mul_left, hMqsum, hX]
+        ring
+    _ ≤ ε / 2 + 3 * (2 * Real.pi * CK * (CF * η)) :=
+        add_le_add hαX.le (mul_le_mul_of_nonneg_left hDL (by norm_num))
+    _ ≤ ε := by nlinarith [hηe, hη0]
+
+/-! ### `ZeroL2Log` implies `ZeroTailSmallOn χ K {1}` -/
+
+/-- **`ZeroL2Log` gives the Mellin-side tail condition.** Under GRH, primitive `χ ≠ 1`,
+multiplicities `≤ K` and `ZeroL2Log χ K`: `ZeroTailSmallOn χ K {1}`. -/
+theorem zeroTailSmallOne_of_L2Log (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (hL2 : ZeroL2Log χ K) : ZeroTailSmallOn χ K {1} := by
+  classical
+  intro ε hε
+  obtain ⟨T₀, hT₀⟩ := mellin_tail_small χ hprim hχ hGRH hK1 hK hL2 ε hε
+  refine ⟨T₀, fun T hT => ?_⟩
+  filter_upwards [hT₀ T hT, Ioo_mem_nhdsGT (by norm_num : (3 / 4 : ℝ) < 1)] with α hα hα1 X hX
+  rw [mem_singleton_iff] at hX
+  subst hX
+  set BT := (finite_zerosLE χ hχ T).toFinset with hBT
+  have hcoef : zcT χ K T = zcB χ K BT := by
+    funext a
+    simp only [zcT, zcB, hBT, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+  rw [normTail_congr le_rfl (f := fun x => fM χ x - zeroSumT χ T x)
+    (g := fun x => fM χ x - PsumL (zcB χ K BT) (zs χ K) (zn χ K) x) fun x hx => by
+      rw [zeroSumT_eq_PsumL χ hχ hGRH hK T hx, hcoef], normTail_one]
+  have htl := tail_le_mellin χ hχ hGRH hK BT hα1
+  have hpe : 0 ≤ (α - 3 / 4) ^ (2 * K - 1) := pow_nonneg (by linarith [hα1.1]) _
+  have hpi := Real.pi_pos
+  have hpi1 : 1 / (2 * Real.pi) ≤ 1 := by
+    rw [div_le_one (by positivity)]
+    linarith [Real.two_le_pi]
+  calc (α - 3 / 4) ^ (2 * K - 1) * ∫ x in Ioi (1:ℝ),
+        ‖fM χ x - PsumL (zcB χ K BT) (zs χ K) (zn χ K) x‖ ^ 2 * x ^ (1 - 2 * α)
+      ≤ (α - 3 / 4) ^ (2 * K - 1) * ((1 / (2 * Real.pi)) *
+          ∫ y : ℝ, ‖H χ (sL α y) - ∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2) :=
+        mul_le_mul_of_nonneg_left htl hpe
+    _ = (1 / (2 * Real.pi)) * ((α - 3 / 4) ^ (2 * K - 1) *
+          ∫ y : ℝ, ‖H χ (sL α y) - ∑ ρ ∈ BT, ppH χ ρ (sL α y)‖ ^ 2) := by ring
+    _ ≤ (1 / (2 * Real.pi)) * ε := mul_le_mul_of_nonneg_left hα (by positivity)
+    _ ≤ ε := by nlinarith
+
+/-! ### From the `X = 1` tail to `‖M_χ‖²_α` -/
+
+lemma integral_Ioc_fM_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α : ℝ}
+    (hα : α ∈ Ioo (3 / 4 : ℝ) (7 / 8)) :
+    0 ≤ ∫ x in Ioc (0:ℝ) 1, ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) ∧
+    ∫ x in Ioc (0:ℝ) 1, ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) ≤
+      4 * (Z 1 * 1 + ‖1 / DirichletCharacter.LFunction χ 1‖ + ‖Cχ χ‖) ^ 2 := by
+  set C0 := Z 1 * 1 + ‖1 / DirichletCharacter.LFunction χ 1‖ + ‖Cχ χ‖ with hC0
+  have hα1 : α ∈ Ioo (3 / 4 : ℝ) 1 := ⟨hα.1, by linarith [hα.2]⟩
+  have hfi := integrableOn_fM_of_GRH χ hχ hGRH hα1
+  have hr0 : IntegrableOn (fun x : ℝ => x ^ (-(3 / 4) : ℝ)) (Ioc 0 1) :=
+    (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).1
+  have hrp : IntegrableOn (fun x : ℝ => C0 ^ 2 * x ^ (-(3 / 4) : ℝ)) (Ioc 0 1) :=
+    Integrable.const_mul hr0 _
+  refine ⟨setIntegral_nonneg measurableSet_Ioc fun x hx =>
+    mul_nonneg (sq_nonneg _) (Real.rpow_nonneg hx.1.le _), ?_⟩
+  have hle := setIntegral_mono_on (hfi.mono_set Ioc_subset_Ioi_self) hrp measurableSet_Ioc
+    (fun x hx => by
+      have hb := norm_fM_le_on_Ioc χ hx
+      have hx0 : 0 < x := hx.1
+      have hw : x ^ (1 - 2 * α) ≤ x ^ (-(3 / 4) : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_ge hx0 hx.2 (by linarith [hα.2])
+      have hf2 : ‖fM χ x‖ ^ 2 ≤ C0 ^ 2 :=
+        pow_le_pow_left₀ (norm_nonneg _) (by rw [hC0]; exact hb) 2
+      exact mul_le_mul hf2 hw (Real.rpow_nonneg hx0.le _) (sq_nonneg _))
+  have hval : ∫ x in Ioc (0:ℝ) 1, C0 ^ 2 * x ^ (-(3 / 4) : ℝ) = 4 * C0 ^ 2 := by
+    rw [integral_const_mul, ← intervalIntegral.integral_of_le zero_le_one,
+      integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
+    norm_num
+    ring
+  linarith
+
+/-- **From the `X = 1` tail to the weighted norm.** Under GRH, if
+`normTail K f_χ α 1 → B` then `(α - 3/4)^{2K-1} ‖M_χ‖²_α → B`. -/
+theorem normSq_blowup_of_normTail (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
+    {K : ℕ} (hK1 : 1 ≤ K) {B : ℝ}
+    (hlim : Tendsto (fun α => normTail K (fM χ) α 1) (𝓝[>] (3 / 4)) (𝓝 B)) :
+    Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * normSq χ α) (𝓝[>] (3 / 4)) (𝓝 B) := by
+  set C0 := Z 1 * 1 + ‖1 / DirichletCharacter.LFunction χ 1‖ + ‖Cχ χ‖ with hC0
+  have hε : Tendsto (fun α : ℝ => α - 3 / 4) (𝓝[>] (3 / 4)) (𝓝 0) :=
+    tendsto_sub_threeQuarters.mono_right nhdsWithin_le_nhds
+  have hεe : Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1)) (𝓝[>] (3 / 4)) (𝓝 0) := by
+    have := hε.pow (2 * K - 1)
+    rwa [zero_pow (by omega)] at this
+  have hev : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), α ∈ Ioo (3 / 4 : ℝ) (7 / 8) :=
+    Ioo_mem_nhdsGT (by norm_num)
+  -- the counterterm
+  have hct : Tendsto (fun α => (α - 3 / 4) ^ (2 * K - 1) * counterterm χ α)
+      (𝓝[>] (3 / 4)) (𝓝 B) := by
+    have h0 : Tendsto (fun α => (α - 3 / 4) ^ (2 * K - 1) *
+        ∫ x in Ioc (0:ℝ) 1, ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (𝓝[>] (3 / 4)) (𝓝 0) := by
+      have hb : Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * (4 * C0 ^ 2))
+          (𝓝[>] (3 / 4)) (𝓝 0) := by
+        simpa using hεe.mul_const (4 * C0 ^ 2)
+      refine squeeze_zero' ?_ ?_ hb
+      · filter_upwards [hev] with α hα
+        exact mul_nonneg (pow_nonneg (by linarith [hα.1]) _) (integral_Ioc_fM_le χ hχ hGRH hα).1
+      · filter_upwards [hev] with α hα
+        exact mul_le_mul_of_nonneg_left (integral_Ioc_fM_le χ hχ hGRH hα).2
+          (pow_nonneg (by linarith [hα.1]) _)
+    have h := h0.add hlim
+    rw [zero_add] at h
+    refine h.congr' ?_
+    filter_upwards [hev] with α hα
+    have hα1 : α ∈ Ioo (3 / 4 : ℝ) 1 := ⟨hα.1, by linarith [hα.2]⟩
+    have hfi := integrableOn_fM_of_GRH χ hχ hGRH hα1
+    have hsplit : ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) =
+        (∫ x in Ioc (0:ℝ) 1, ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) +
+          ∫ x in Ioi (1:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) := by
+      rw [← Ioc_union_Ioi_eq_Ioi zero_le_one, setIntegral_union Ioc_disjoint_Ioi_same
+        measurableSet_Ioi (hfi.mono_set Ioc_subset_Ioi_self)
+        (hfi.mono_set (Ioi_subset_Ioi zero_le_one))]
+    rw [normTail_one, ← mul_add, ← hsplit, normF_eq_counterterm χ hχ hGRH hα1]
+  -- from the counterterm to `normSq`
+  set Kf : ℝ → ℝ := fun α => ‖Cχ χ‖ ^ 2 * Real.Gamma (2 - 2 * α) with hKf
+  have hKt : Tendsto Kf (𝓝[>] (3 / 4)) (𝓝 (‖Cχ χ‖ ^ 2 * Real.Gamma (1 / 2))) :=
+    tendsto_Gamma_two_sub.const_mul _
+  have hs : Tendsto (fun α : ℝ => Real.sqrt (α - 3 / 4)) (𝓝[>] (3 / 4)) (𝓝 0) := by
+    have := (Real.continuous_sqrt.tendsto 0).comp hε
+    rwa [Real.sqrt_zero] at this
+  have hεe1 : Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1 - 1)) (𝓝[>] (3 / 4))
+      (𝓝 ((0:ℝ) ^ (2 * K - 1 - 1))) := hε.pow _
+  have hr0 : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) +
+      (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) * Kf α) (𝓝[>] (3 / 4)) (𝓝 0) := by
+    have := (hεe.add (hεe1.mul hs)).mul hKt
+    simpa using this
+  have hlow : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) * counterterm χ α -
+      ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) *
+        Kf α) / (1 + Real.sqrt (α - 3 / 4))) (𝓝[>] (3 / 4)) (𝓝 B) := by
+    have := (hct.sub hr0).div (tendsto_const_nhds.add hs) (by norm_num)
+    simpa using this
+  have hup : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) * counterterm χ α +
+      ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) *
+        Kf α) / (1 - Real.sqrt (α - 3 / 4))) (𝓝[>] (3 / 4)) (𝓝 B) := by
+    have := (hct.add hr0).div (tendsto_const_nhds.sub hs) (by norm_num)
+    simpa using this
+  have hkey : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), Real.sqrt (α - 3 / 4) < 1 ∧
+      |(α - 3 / 4) ^ (2 * K - 1) * counterterm χ α - (α - 3 / 4) ^ (2 * K - 1) * normSq χ α| ≤
+        Real.sqrt (α - 3 / 4) * ((α - 3 / 4) ^ (2 * K - 1) * normSq χ α) +
+          ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) *
+            Real.sqrt (α - 3 / 4)) * Kf α := by
+    filter_upwards [hev, hs.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1))] with α hα hs1
+    refine ⟨hs1, ?_⟩
+    have hh0 : 0 < α - 3 / 4 := by linarith [hα.1]
+    have hα1 : α ∈ Ioo (3 / 4 : ℝ) 1 := ⟨hα.1, by linarith [hα.2]⟩
+    have hsq0 : 0 < Real.sqrt (α - 3 / 4) := Real.sqrt_pos.mpr hh0
+    have hb := abs_counterterm_sub_normSq_le χ hχ hGRH hα1 hsq0
+    have hpe : 0 < (α - 3 / 4) ^ (2 * K - 1) := pow_pos hh0 _
+    have hss : Real.sqrt (α - 3 / 4) * Real.sqrt (α - 3 / 4) = α - 3 / 4 :=
+      Real.mul_self_sqrt hh0.le
+    rw [← mul_sub, abs_mul, abs_of_pos hpe]
+    calc (α - 3 / 4) ^ (2 * K - 1) * |counterterm χ α - normSq χ α|
+        ≤ (α - 3 / 4) ^ (2 * K - 1) * (Real.sqrt (α - 3 / 4) * normSq χ α
+            + (1 + 1 / Real.sqrt (α - 3 / 4)) * Kf α) :=
+          mul_le_mul_of_nonneg_left hb hpe.le
+      _ = Real.sqrt (α - 3 / 4) * ((α - 3 / 4) ^ (2 * K - 1) * normSq χ α)
+            + ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) *
+              Real.sqrt (α - 3 / 4)) * Kf α := by
+          have hinv : (α - 3 / 4) * (1 / Real.sqrt (α - 3 / 4)) = Real.sqrt (α - 3 / 4) := by
+            have hsne := hsq0.ne'
+            have h : Real.sqrt (α - 3 / 4) * Real.sqrt (α - 3 / 4) *
+                (1 / Real.sqrt (α - 3 / 4)) = Real.sqrt (α - 3 / 4) := by field_simp
+            rwa [hss] at h
+          have hpe' : (α - 3 / 4) ^ (2 * K - 1) = (α - 3 / 4) ^ (2 * K - 1 - 1) * (α - 3 / 4) := by
+            rw [← pow_succ]
+            congr 1
+            omega
+          rw [hpe']
+          linear_combination (α - 3 / 4) ^ (2 * K - 1 - 1) * Kf α * hinv
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow hup ?_ ?_
+  · filter_upwards [hkey] with α hα
+    obtain ⟨hs1, hk⟩ := hα
+    have hsq0 := Real.sqrt_nonneg (α - 3 / 4)
+    rw [div_le_iff₀ (by linarith)]
+    have := (abs_le.mp hk).2
+    nlinarith
+  · filter_upwards [hkey] with α hα
+    obtain ⟨hs1, hk⟩ := hα
+    rw [le_div_iff₀ (by linarith)]
+    have := (abs_le.mp hk).1
+    nlinarith
+
+/-! ### The blow-up limit under `ZeroL2Log` -/
+
+/-- **Blow-up limit under `ZeroL2Log`.** For a primitive `χ ≠ 1` under GRH with all zero
+multiplicities `≤ K`, if `Σ_ρ (Σ_j |zeroCoef χ ρ j|²) log(|Im ρ| + 8)^{2K+1} < ∞` then
+`(α - 3/4)^{2K-1} ‖M_χ‖²_α → blowupConst χ K` as `α ↓ 3/4`. -/
+theorem blowup_limit_of_L2Log (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ} (hK1 : 1 ≤ K) (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K)
+    (hL2 : ZeroL2Log χ K) :
+    Tendsto (fun α : ℝ => (α - 3 / 4) ^ (2 * K - 1) * normSq χ α) (𝓝[>] (3 / 4))
+      (𝓝 (blowupConst χ K)) :=
+  normSq_blowup_of_normTail χ hχ hGRH hK1
+    ((tendsto_iff_zeroTailSmallOne χ hχ hGRH hK1 hK).mpr
+      (zeroTailSmallOne_of_L2Log χ hprim hχ hGRH hK1 hK hL2))
 
 end RiemannLab
