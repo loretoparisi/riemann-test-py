@@ -302,7 +302,7 @@ theorem mellin_block (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : ℕ}
     integral_finsetSum _ fun a _ => (integrableOn_log_pow_cpow _ (hw a)).const_mul _]
   have hterm : ∀ a ∈ u, ∫ x in Ioi (1:ℝ),
       zcB χ K B a * ((Real.log x : ℂ) ^ zn χ K a * (x : ℂ) ^ (s - 1 + zs χ K a)) =
-      zcB χ K B a * ((zn χ K a ! : ℂ) / ((1 - (a.1 : ℂ)) / 2 - s) ^ (zn χ K a + 1)) := by
+      zcB χ K B a * (((zn χ K a) ! : ℂ) / ((1 - (a.1 : ℂ)) / 2 - s) ^ (zn χ K a + 1)) := by
     intro a _
     rw [integral_const_mul, integral_log_pow_cpow _ (hw a),
       show -(s - 1 + zs χ K a + 1) = (1 - (a.1 : ℂ)) / 2 - s by simp only [zs]; ring]
@@ -348,6 +348,7 @@ theorem block_plancherel (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : �
     have hx0 : 0 < x := hx
     rw [show ((2 * (1 - α) : ℝ) : ℂ) - 1 = ((1 - 2 * α : ℝ) : ℂ) by push_cast; ring,
       ← ofReal_cpow hx0.le, smul_eq_mul, ← ofReal_mul]
+    beta_reduce
     congr 1
     by_cases hx1 : x ∈ Ioi (1:ℝ)
     · rw [indicator_of_mem hx1, hf, indicator_of_mem hx1]; ring
@@ -369,5 +370,194 @@ theorem block_plancherel (χ : DirichletCharacter ℂ N) (hGRH : GRH χ) {K : �
     · rw [indicator_of_notMem hx1, hf, indicator_of_notMem hx1]; simp
   rw [setIntegral_congr_fun measurableSet_Ioi hl, setIntegral_indicator measurableSet_Ioi,
     inter_eq_right.mpr (Ioi_subset_Ioi zero_le_one)]
+
+/-! ### The `X = 1` tail on the Mellin side -/
+
+lemma integrable_H_mul_kerL (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {p : ℂ}
+    (hp : p.re = 1 / 4) (j : ℕ) {α : ℝ} (hα : α ∈ Ioo (3 / 4 : ℝ) 1) :
+    Integrable fun y : ℝ => H χ (sL α y) * kerL p j α y := by
+  have hc0 : 0 < 1 - α := by linarith [hα.2]
+  have hc1 : 1 - α < 1 / 4 := by linarith [hα.1]
+  obtain ⟨hHi, -⟩ := H_line_mem χ hχ hGRH hc0 hc1
+  have hHi' : Integrable fun y : ℝ => H χ (sL α y) := hHi
+  set h := α - 3 / 4 with hh
+  have hh0 : 0 < h := by rw [hh]; linarith [hα.1]
+  have hlow : ∀ y, h ≤ ‖starRingEnd ℂ (p - sL α y)‖ := by
+    intro y
+    rw [Complex.norm_conj]
+    have h1 := abs_re_le_norm (p - sL α y)
+    have hre : (p - sL α y).re = h := by
+      simp only [sL, sub_re, add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im, hp, hh]
+      ring
+    rw [hre, abs_of_pos hh0] at h1
+    exact h1
+  have hne : ∀ y, starRingEnd ℂ (p - sL α y) ≠ 0 := fun y h0 => by
+    have := hlow y
+    rw [h0, norm_zero] at this
+    linarith
+  have hcont : Continuous (kerL p j α) := by
+    have h1 : Continuous fun y : ℝ => (starRingEnd ℂ (p - sL α y)) ^ (j + 1) :=
+      (Complex.continuous_conj.comp (continuous_const.sub (continuous_sL α))).pow _
+    exact continuous_const.div h1 fun y => pow_ne_zero _ (hne y)
+  refine hHi'.mul_bdd hcont.aestronglyMeasurable (c := (j ! : ℝ) / h ^ (j + 1))
+    (Eventually.of_forall fun y => ?_)
+  rw [kerL, norm_div, norm_pow, Complex.norm_natCast]
+  exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) (pow_pos hh0 _)
+    (pow_le_pow_left₀ hh0.le (hlow y) _)
+
+/-- **The cross term for a block.** `∫₁^∞ f_χ conj(P_B) x^{1-2α} dx` is
+`(1/2π) ∫ H conj(Σ_{ρ ∈ B} ppH χ ρ)` on `Re s = 1 - α`. -/
+theorem cross_block (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (B : Finset (zeros χ)) {α : ℝ}
+    (hα : α ∈ Ioo (3 / 4 : ℝ) 1) :
+    IntegrableOn (fun x : ℝ => fM χ x * starRingEnd ℂ (PsumL (zcB χ K B) (zs χ K) (zn χ K) x) *
+      ((x ^ (1 - 2 * α) : ℝ) : ℂ)) (Ioi 1) ∧
+    Integrable (fun y : ℝ => H χ (sL α y) * starRingEnd ℂ (∑ ρ ∈ B, ppH χ ρ (sL α y))) ∧
+    ∫ x in Ioi (1:ℝ), fM χ x * starRingEnd ℂ (PsumL (zcB χ K B) (zs χ K) (zn χ K) x) *
+      ((x ^ (1 - 2 * α) : ℝ) : ℂ) =
+      (1 / (2 * Real.pi)) • ∫ y : ℝ, H χ (sL α y) * starRingEnd ℂ (∑ ρ ∈ B, ppH χ ρ (sL α y)) := by
+  classical
+  set u := B ×ˢ (Finset.univ : Finset (Fin K)) with hu
+  set pa : zeros χ × Fin K → ℂ := fun a => (1 - (a.1 : ℂ)) / 2 with hpa
+  have hpre : ∀ a, (pa a).re = 1 / 4 := by
+    intro a
+    have := hGRH a.1 a.1.2.1 a.1.2.2.1 a.1.2.2.2
+    simp only [hpa, div_re, sub_re, one_re, this]
+    norm_num
+  set g : zeros χ × Fin K → ℝ → ℂ := fun a x =>
+    (Real.log x : ℂ) ^ (a.2 : ℕ) * (x : ℂ) ^ (-(starRingEnd ℂ (pa a)) + ((1 - 2 * α : ℝ) : ℂ))
+    with hg
+  have hpt : ∀ x : ℝ, 1 < x → fM χ x *
+      starRingEnd ℂ (PsumL (zcB χ K B) (zs χ K) (zn χ K) x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ) =
+      ∑ a ∈ u, starRingEnd ℂ (zcB χ K B a) * (fM χ x * g a x) := by
+    intro x hx
+    have hx0 : (0:ℝ) < x := by linarith
+    have hxc : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx0.ne'
+    rw [PsumL_zcB, map_sum, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    simp only [hg, hpa, zs, zn, map_mul, map_pow, map_neg, Complex.conj_ofReal,
+      conj_ofReal_cpow hx0]
+    rw [Complex.ofReal_cpow hx0.le, cpow_add _ _ hxc]
+    ring
+  have hpair := fun a : zeros χ × Fin K => pair_data χ hχ hGRH (hpre a) a.2 hα
+  have hint : IntegrableOn
+      (fun x => ∑ a ∈ u, starRingEnd ℂ (zcB χ K B a) * (fM χ x * g a x)) (Ioi 1) :=
+    integrable_finsetSum _ fun a _ => (hpair a).1.const_mul _
+  have hker : ∀ y : ℝ, starRingEnd ℂ (∑ ρ ∈ B, ppH χ ρ (sL α y)) =
+      ∑ a ∈ u, starRingEnd ℂ (zcB χ K B a) * kerL (pa a) a.2 α y := by
+    intro y
+    rw [hu, Finset.sum_product, map_sum]
+    refine Finset.sum_congr rfl fun ρ hρ => ?_
+    rw [ppH, map_sum, ← sum_fin_ite (hK _ ρ.2) (fun j => starRingEnd ℂ (zeroCoef χ ρ j *
+      ((j ! : ℂ) / ((1 - (ρ : ℂ)) / 2 - sL α y) ^ (j + 1))))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [zcB, hρ, ite_true, zcAll]
+    split_ifs
+    · simp [kerL, hpa]
+    · simp
+  have hIk : ∀ a, Integrable fun y : ℝ =>
+      H χ (sL α y) * (starRingEnd ℂ (zcB χ K B a) * kerL (pa a) a.2 α y) := by
+    intro a
+    refine ((integrable_H_mul_kerL χ hχ hGRH (hpre a) a.2 hα).const_mul
+      (starRingEnd ℂ (zcB χ K B a))).congr (Eventually.of_forall fun y => ?_)
+    simp only
+    ring
+  have hHS : ∀ y : ℝ, H χ (sL α y) * starRingEnd ℂ (∑ ρ ∈ B, ppH χ ρ (sL α y)) =
+      ∑ a ∈ u, H χ (sL α y) * (starRingEnd ℂ (zcB χ K B a) * kerL (pa a) a.2 α y) := by
+    intro y
+    rw [hker, Finset.mul_sum]
+  refine ⟨hint.congr_fun (fun x hx => (hpt x hx).symm) measurableSet_Ioi,
+    (integrable_finsetSum u fun a _ => hIk a).congr
+      (Eventually.of_forall fun y => (hHS y).symm), ?_⟩
+  rw [setIntegral_congr_fun measurableSet_Ioi fun x (hx : x ∈ Ioi (1:ℝ)) => hpt x hx,
+    integral_finsetSum _ fun a _ => ((hpair a).1.const_mul _), funext hHS,
+    integral_finsetSum _ fun a _ => hIk a, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [integral_const_mul]
+  change starRingEnd ℂ (zcB χ K B a) * pairX χ (pa a) a.2 α = _
+  have e : ∫ y : ℝ, H χ (sL α y) * (starRingEnd ℂ (zcB χ K B a) * kerL (pa a) a.2 α y) =
+      starRingEnd ℂ (zcB χ K B a) * ∫ y : ℝ, H χ (sL α y) * kerL (pa a) a.2 α y := by
+    rw [← integral_const_mul]
+    congr 1
+    funext y
+    ring
+  rw [(hpair a).2, e, mul_smul_comm]
+
+/-- **The `X = 1` tail of `f_χ - P_B` is bounded by the Mellin side.**
+`∫₁^∞ |f_χ - P_B|² x^{1-2α} dx ≤ (1/2π) ∫ |H - Σ_{ρ ∈ B} ppH χ ρ|²` on `Re s = 1 - α`. -/
+theorem tail_le_mellin (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {K : ℕ}
+    (hK : ∀ ρ ∈ zeros χ, mult χ ρ ≤ K) (B : Finset (zeros χ)) {α : ℝ}
+    (hα : α ∈ Ioo (3 / 4 : ℝ) 1) :
+    ∫ x in Ioi (1:ℝ), ‖fM χ x - PsumL (zcB χ K B) (zs χ K) (zn χ K) x‖ ^ 2 * x ^ (1 - 2 * α) ≤
+      (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖H χ (sL α y) - ∑ ρ ∈ B, ppH χ ρ (sL α y)‖ ^ 2 := by
+  set P := PsumL (zcB χ K B) (zs χ K) (zn χ K) with hP
+  set S : ℝ → ℂ := fun y => ∑ ρ ∈ B, ppH χ ρ (sL α y) with hS
+  obtain ⟨hci, hHSi, hcross⟩ := cross_block χ hχ hGRH hK B hα
+  obtain ⟨hpl, hS2⟩ := block_plancherel χ hGRH hK B hα
+  have hfi := integrableOn_fM_of_GRH χ hχ hGRH hα
+  have h3 : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1) :=
+    hfi.mono_set (Ioi_subset_Ioi zero_le_one)
+  have h4 : IntegrableOn (fun x : ℝ => ‖P x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1) :=
+    integrableOn_PsumL_sq (summable_zcB χ K B) (zs_re χ hGRH K) (zn_lt χ K) (α := α) hα.1
+  have hc0 : 0 < 1 - α := by linarith [hα.2]
+  have hc1 : 1 - α < 1 / 4 := by linarith [hα.1]
+  obtain ⟨-, h2⟩ := H_line_mem χ hχ hGRH hc0 hc1
+  have h2' : MemLp (fun y : ℝ => H χ (sL α y)) 2 := h2
+  have hH2 : Integrable fun y : ℝ => ‖H χ (sL α y)‖ ^ 2 :=
+    (memLp_two_iff_integrable_sq_norm h2'.aestronglyMeasurable).mp h2'
+  -- the `x`-side expansion
+  have hx : ∫ x in Ioi (1:ℝ), ‖fM χ x - P x‖ ^ 2 * x ^ (1 - 2 * α) =
+      (∫ x in Ioi (1:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) +
+        (∫ x in Ioi (1:ℝ), ‖P x‖ ^ 2 * x ^ (1 - 2 * α)) -
+        2 * (∫ x in Ioi (1:ℝ), fM χ x * starRingEnd ℂ (P x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re := by
+    have hre' : (∫ x in Ioi (1:ℝ), fM χ x * starRingEnd ℂ (P x) *
+        ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re = ∫ x in Ioi (1:ℝ), (fM χ x * starRingEnd ℂ (P x) *
+          ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re := (integral_re hci).symm
+    have hpt : ∀ x ∈ Ioi (1:ℝ), ‖fM χ x - P x‖ ^ 2 * x ^ (1 - 2 * α) =
+        ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) + ‖P x‖ ^ 2 * x ^ (1 - 2 * α) -
+          2 * (fM χ x * starRingEnd ℂ (P x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re := by
+      intro x _
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
+        Complex.normSq_sub, Complex.re_mul_ofReal]
+      ring
+    rw [hre', setIntegral_congr_fun measurableSet_Ioi hpt,
+      integral_sub (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) + ‖P x‖ ^ 2 * x ^ (1 - 2 * α))
+        (g := fun x => 2 * (fM χ x * starRingEnd ℂ (P x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re)
+        (μ := volume.restrict (Ioi 1)) (by exact h3.add h4) (by exact hci.re.const_mul 2),
+      integral_add (f := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
+        (g := fun x => ‖P x‖ ^ 2 * x ^ (1 - 2 * α)) (μ := volume.restrict (Ioi 1))
+        (by exact h3) (by exact h4), integral_const_mul]
+  -- the Mellin-side expansion
+  have hy : ∫ y : ℝ, ‖H χ (sL α y) - S y‖ ^ 2 =
+      (∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2) + (∫ y : ℝ, ‖S y‖ ^ 2) -
+        2 * (∫ y : ℝ, H χ (sL α y) * starRingEnd ℂ (S y)).re := by
+    have hre' : (∫ y : ℝ, H χ (sL α y) * starRingEnd ℂ (S y)).re =
+        ∫ y : ℝ, (H χ (sL α y) * starRingEnd ℂ (S y)).re := (integral_re hHSi).symm
+    have hpt : (fun y : ℝ => ‖H χ (sL α y) - S y‖ ^ 2) = fun y =>
+        ‖H χ (sL α y)‖ ^ 2 + ‖S y‖ ^ 2 - 2 * (H χ (sL α y) * starRingEnd ℂ (S y)).re := by
+      funext y
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
+        Complex.normSq_sub]
+    rw [hre', hpt,
+      integral_sub (f := fun y => ‖H χ (sL α y)‖ ^ 2 + ‖S y‖ ^ 2)
+        (g := fun y => 2 * (H χ (sL α y) * starRingEnd ℂ (S y)).re) (μ := volume)
+        (by exact hH2.add hS2) (by exact hHSi.re.const_mul 2),
+      integral_add (f := fun y => ‖H χ (sL α y)‖ ^ 2) (g := fun y => ‖S y‖ ^ 2) (μ := volume)
+        hH2 hS2, integral_const_mul]
+  -- the pieces
+  have hmono : ∫ x in Ioi (1:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) ≤
+      ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) :=
+    setIntegral_mono_set hfi ((ae_restrict_iff' measurableSet_Ioi).mpr
+      (Eventually.of_forall fun x hx => mul_nonneg (sq_nonneg _)
+        (Real.rpow_nonneg (le_of_lt hx) _))) (Ioi_subset_Ioi zero_le_one).eventuallyLE
+  have hct : ∫ x in Ioi (0:ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) =
+      (1 / (2 * Real.pi)) * ∫ y : ℝ, ‖H χ (sL α y)‖ ^ 2 :=
+    normF_eq_counterterm χ hχ hGRH hα
+  have hcr : (∫ x in Ioi (1:ℝ), fM χ x * starRingEnd ℂ (P x) * ((x ^ (1 - 2 * α) : ℝ) : ℂ)).re =
+      (1 / (2 * Real.pi)) * (∫ y : ℝ, H χ (sL α y) * starRingEnd ℂ (S y)).re := by
+    rw [hcross, smul_re, smul_eq_mul]
+  rw [hx, hy, hpl, hcr]
+  have hpi : 0 < 1 / (2 * Real.pi) := by positivity
+  nlinarith
 
 end RiemannLab
