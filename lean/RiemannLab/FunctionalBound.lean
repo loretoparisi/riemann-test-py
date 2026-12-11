@@ -303,9 +303,10 @@ lemma poly_exp_le (m : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     _ = m ! * (Real.exp (1 + r) * Real.exp (-(Real.pi * r) / 2)) := by ring
     _ ≤ m ! * Real.exp 1 := by gcongr
 
-/-- **`H` is integrable on `Re s = 3/8`** (primitive `χ ≠ 1`, GRH). -/
-theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
-    (hGRH : GRH χ) : Integrable fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
+/-- **`H` on `Re s = 3/8`** decays like `(1 + y²)⁻¹` (primitive `χ ≠ 1`, GRH). -/
+theorem norm_H_three_eighths_le (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) (hGRH : GRH χ) :
+    ∃ B : ℝ, ∀ y : ℝ, ‖H χ (((3 / 8 : ℝ) : ℂ) + y * I)‖ ≤ B * (1 + y ^ 2)⁻¹ := by
   obtain ⟨C, K, hC, hK, hbd⟩ := norm_inv_LFunction_quarter χ hprim hχ hGRH
   obtain ⟨A, hA, hΓ⟩ := exists_Gamma_upper (x := 11 / 8) (by norm_num) (by norm_num)
   set P0 := ‖phi χ 0‖ with hP0
@@ -313,16 +314,7 @@ theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
   set B : ℝ := 8 / 3 * A * (C * 24 ^ K + P0) * (m ! * Real.exp 1) with hB
   have hs0 : ∀ y : ℝ, ((3 / 8 : ℝ) : ℂ) + y * I ≠ 0 := fun y h => by
     have := congrArg re h; simp at this
-  have hLne : ∀ y : ℝ, LFunction χ (1 - 2 * (((3 / 8 : ℝ) : ℂ) + y * I)) ≠ 0 := fun y h => by
-    have := hGRH _ (by simp; norm_num) (by simp) h
-    simp at this; norm_num at this
-  have hcont : Continuous fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
-    refine continuous_iff_continuousAt.mpr fun y => ?_
-    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp; norm_num)).continuousAt).comp
-      (f := fun y : ℝ => ((3 / 8 : ℝ) : ℂ) + y * I) ?_
-    fun_prop
-  refine (integrable_inv_one_add_sq.const_mul B).mono' hcont.aestronglyMeasurable
-    (Eventually.of_forall fun y => ?_)
+  refine ⟨B, fun y => ?_⟩
   set s : ℂ := ((3 / 8 : ℝ) : ℂ) + y * I with hs
   have hT := abs_nonneg y
   -- `phi s = 1/L(1 - (3/4 + 2iy))`
@@ -374,5 +366,22 @@ theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitiv
           ((1 + |y|) ^ ⌈K⌉₊ * (1 + |y|) ^ 2 * (1 + |y|) * Real.exp (-(Real.pi * |y|) / 2)) := by
         ring
     _ ≤ B := by rw [hB]; gcongr
+
+/-- **`H` is integrable on `Re s = 3/8`** (primitive `χ ≠ 1`, GRH). -/
+theorem integrable_H_line (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hGRH : GRH χ) : Integrable fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
+  obtain ⟨B, hB⟩ := norm_H_three_eighths_le χ hprim hχ hGRH
+  have hs0 : ∀ y : ℝ, ((3 / 8 : ℝ) : ℂ) + y * I ≠ 0 := fun y h => by
+    have := congrArg re h; simp at this
+  have hLne : ∀ y : ℝ, LFunction χ (1 - 2 * (((3 / 8 : ℝ) : ℂ) + y * I)) ≠ 0 := fun y h => by
+    have := hGRH _ (by simp; norm_num) (by simp) h
+    simp at this; norm_num at this
+  have hcont : Continuous fun y : ℝ => H χ (((3 / 8 : ℝ) : ℂ) + y * I) := by
+    refine continuous_iff_continuousAt.mpr fun y => ?_
+    refine ((differentiableAt_H_of_ne χ hχ (hs0 y) (hLne y) (by simp; norm_num)).continuousAt).comp
+      (f := fun y : ℝ => ((3 / 8 : ℝ) : ℂ) + y * I) ?_
+    fun_prop
+  exact (integrable_inv_one_add_sq.const_mul B).mono' hcont.aestronglyMeasurable
+    (Eventually.of_forall hB)
 
 end RiemannLab

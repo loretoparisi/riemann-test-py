@@ -309,15 +309,21 @@ theorem norm_finprod_zpow_bounds {D : ℂ → ℤ} {s : Finset ℂ} {w : ℂ} {�
   · gcongr with u hu
     exact hnear u hu
 
+/-- The separation of a good height from the zeros on the critical line:
+`1 / (2 (log (10 N (|τ| + 8) Z) / log (78/77) + 1))`, of order `1 / log (|τ| + 8)`. -/
+def goodSep (_χ : DirichletCharacter ℂ N) (τ : ℝ) : ℝ :=
+  1 / (2 * (Real.log (10 * N * (|τ| + 8) * Z (3 / 2)) / Real.log (78 / 77) + 1))
+
 set_option maxHeartbeats 4000000 in
 /-- **Good heights.** For every `τ₀` there is a height `τ ∈ [τ₀ - 1/2, τ₀ + 1/2]` such that on the
 whole horizontal segment `1/4 ≤ σ ≤ 3`, `L(σ + iτ, χ) ≠ 0` and
 `|1/L(σ + iτ, χ)| ≤ exp (goodExp χ τ₀)`, where `goodExp χ τ₀ = O(log²(|τ₀| + 8))`. No hypothesis
 on the zeros is used. -/
-theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ₀ : ℝ) :
-    ∃ τ ∈ Icc (τ₀ - 1 / 2) (τ₀ + 1 / 2), ∀ σ ∈ Icc (1 / 4 : ℝ) 3,
+theorem exists_good_height_sep (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ₀ : ℝ) :
+    ∃ τ ∈ Icc (τ₀ - 1 / 2) (τ₀ + 1 / 2), (∀ σ ∈ Icc (1 / 4 : ℝ) 3,
       LFunction χ (σ + τ * I) ≠ 0 ∧
-        ‖(LFunction χ (σ + τ * I))⁻¹‖ ≤ Real.exp (goodExp χ τ₀) := by
+        ‖(LFunction χ (σ + τ * I))⁻¹‖ ≤ Real.exp (goodExp χ τ₀)) ∧
+      ∀ u : ℂ, LFunction χ u = 0 → u.re = 1 / 2 → goodSep χ τ₀ ≤ |τ - u.im| := by
   set L : ℂ → ℂ := LFunction χ with hLdef
   set c : ℂ := 4 + τ₀ * I with hc
   set B : ℝ := 10 * N * (|τ₀| + 8) with hB
@@ -408,7 +414,34 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
   have hS2card : (S2.card : ℝ) ≤ K :=
     (Nat.cast_le.mpr Finset.card_image_le).trans hTcard
   have hδ2pos : 0 < δ2 := by positivity
-  refine ⟨τ, ⟨hτI.1, by linarith [hτI.2]⟩, ?_⟩
+  have hsep : ∀ u : ℂ, L u = 0 → u.re = 1 / 2 → goodSep χ τ₀ ≤ |τ - u.im| := by
+    intro u hu hre
+    have hgs : goodSep χ τ₀ ≤ 1 / 2 := by
+      rw [goodSep, div_le_div_iff₀ (by positivity) (by norm_num)]
+      have : 0 ≤ Real.log (10 * N * (|τ₀| + 8) * Z (3 / 2)) / Real.log (78 / 77) := hK0
+      linarith
+    by_cases huT : u ∈ T
+    · have hf2 := hτfar u.im (Finset.mem_image_of_mem _ huT)
+      refine le_trans ?_ hf2
+      rw [goodSep, hδ2]
+      gcongr
+    · have hnot : ¬ (u ∈ closedBall c (77 / 20)) := fun h => huT ((hTmem u).mpr ⟨h, hu⟩)
+      rw [mem_closedBall, dist_eq_norm, not_le] at hnot
+      have hsq : (77 / 20 : ℝ) ^ 2 < ‖u - c‖ ^ 2 := by
+        exact pow_lt_pow_left₀ hnot (by norm_num) (by norm_num)
+      rw [Complex.sq_norm, Complex.normSq_apply] at hsq
+      simp only [sub_re, sub_im, hcre, hcim, hre] at hsq
+      have him : (8 / 5 : ℝ) ^ 2 < (u.im - τ₀) ^ 2 := by nlinarith
+      have habs : 8 / 5 < |u.im - τ₀| := by
+        nlinarith [sq_abs (u.im - τ₀), abs_nonneg (u.im - τ₀)]
+      have h1 := hτI.1
+      have h2 := hτI.2
+      rcases le_or_gt 0 (u.im - τ₀) with h | h
+      · rw [abs_of_nonneg h] at habs
+        rw [abs_of_neg (by linarith)]; linarith
+      · rw [abs_of_neg h] at habs
+        rw [abs_of_pos (by linarith)]; linarith
+  refine ⟨τ, ⟨hτI.1, by linarith [hτI.2]⟩, ?_, hsep⟩
   intro σ hσ
   -- factor out the zeros in `closedBall c ρ`
   obtain ⟨g, hg, hg0, hfac⟩ := exists_factor_zeros (c := c) (ρ := ρ) hLd hLc
@@ -622,5 +655,13 @@ theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ�
   have hpi : Real.pi ≤ 4 := Real.pi_le_four
   nlinarith [mul_le_mul_of_nonneg_left hδ2log hn0, mul_le_mul_of_nonneg_left hδ1log hn0,
     abs_nonneg (Real.log Z')]
+
+/-- **Good heights** (bound only). -/
+theorem exists_good_height (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (τ₀ : ℝ) :
+    ∃ τ ∈ Icc (τ₀ - 1 / 2) (τ₀ + 1 / 2), ∀ σ ∈ Icc (1 / 4 : ℝ) 3,
+      LFunction χ (σ + τ * I) ≠ 0 ∧
+        ‖(LFunction χ (σ + τ * I))⁻¹‖ ≤ Real.exp (goodExp χ τ₀) := by
+  obtain ⟨τ, hτ, hb, -⟩ := exists_good_height_sep χ hχ τ₀
+  exact ⟨τ, hτ, hb⟩
 
 end RiemannLab

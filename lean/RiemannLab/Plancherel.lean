@@ -167,4 +167,45 @@ theorem mellin_plancherel {f : ℝ → ℂ} {c : ℝ} (hf1 : MellinConvergent f 
   rw [plancherel hg1 hg2, ← mul_assoc, one_div,
     inv_mul_cancel₀ (by positivity : (2 * Real.pi) ≠ 0), one_mul]
 
+
+/-- **The Mellin transform on the line `Re s = c` is square integrable** under the hypotheses of
+`mellin_plancherel`. -/
+theorem integrable_sq_mellin {f : ℝ → ℂ} {c : ℝ} (hf1 : MellinConvergent f c)
+    (hf2 : MellinConvergent (fun x => ((‖f x‖ ^ 2 : ℝ) : ℂ)) ((2 * c : ℝ) : ℂ)) :
+    Integrable fun t : ℝ => ‖mellin f (c + t * I)‖ ^ 2 := by
+  have hg1 : Integrable (fun u : ℝ => Real.exp (-c * u) • f (Real.exp (-u))) :=
+    integrable_of_mellinConvergent hf1
+  have hg2' := integrable_of_mellinConvergent hf2
+  have hnorm : ∀ u : ℝ, ‖Real.exp (-c * u) • f (Real.exp (-u))‖ ^ 2
+      = Real.exp (-(2 * c) * u) * ‖f (Real.exp (-u))‖ ^ 2 := by
+    intro u
+    have he : Real.exp (-c * u) ^ 2 = Real.exp (-(2 * c) * u) := by
+      rw [sq, ← Real.exp_add]; congr 1; ring
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), he]
+  have hg2 : MemLp (fun u : ℝ => Real.exp (-c * u) • f (Real.exp (-u))) 2 := by
+    rw [memLp_two_iff_integrable_sq_norm hg1.aestronglyMeasurable]
+    refine hg2'.norm.congr (Eventually.of_forall fun u => ?_)
+    show ‖Real.exp (-(2 * c) * u) • ((‖f (Real.exp (-u))‖ ^ 2 : ℝ) : ℂ)‖
+      = ‖Real.exp (-c * u) • f (Real.exp (-u))‖ ^ 2
+    rw [hnorm u, norm_smul, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_pos (Real.exp_pos _), abs_of_nonneg (sq_nonneg _)]
+  set G : ℝ → ℝ := fun ξ => ‖𝓕 (fun u : ℝ => Real.exp (-c * u) • f (Real.exp (-u))) ξ‖ ^ 2
+    with hG
+  have hGi : Integrable G := by
+    have hF := Lp.memLp (𝓕 (hg2.toLp _) : Lp ℂ 2 (volume : Measure ℝ))
+    have hi := (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable _)).mp hF
+    refine hi.congr ?_
+    filter_upwards [fourier_toLp_ae hg1 hg2] with ξ hξ
+    simp only [hG]
+    rw [hξ]
+  have hpt : ∀ t : ℝ, ‖mellin f (c + t * I)‖ ^ 2 = G (t / (2 * Real.pi)) := by
+    intro t
+    have hre : ((c : ℂ) + t * I).re = c := by simp
+    have him : ((c : ℂ) + t * I).im = t := by simp
+    rw [mellin_eq_fourier, hre, him]
+  refine (hGi.comp_mul_left' (R := (2 * Real.pi)⁻¹) (by positivity)).congr
+    (Eventually.of_forall fun t => ?_)
+  show G ((2 * Real.pi)⁻¹ * t) = ‖mellin f (c + t * I)‖ ^ 2
+  rw [hpt t, div_eq_inv_mul]
+
 end RiemannLab

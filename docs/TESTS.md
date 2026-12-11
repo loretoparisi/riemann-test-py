@@ -80,8 +80,13 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `pair_data` | under GRH, for Re p = 1/4: ∫₁^∞ f_χ(x)(log x)^j x^{−p̄+1−2α} dx = (1/2π)∫ H(1−α+iy)·j!/conj(p−s)^{j+1} dy (Fubini with Mellin inversion), and the integrand is integrable |
 | proved | `tendsto_pair_kernel` | under GRH, multiplicities ≤ K and a bound on h^{2K−1}∫\|H\|²: h^{2K−1}∫H(s)·j!/conj(p−s)^{j+1}dy → Ipow K·(K−1)!·(−1)^K ψ_ρ for the top term (mult ρ = K, j = K−1) and → 0 otherwise |
 | proved | `tendsto_cross_term` | the cross term h^{2K−1}∫₁^∞ f_χ conj(P_T) x^{1−2α} tends to topConst K·Σ\|top coefficients of P_T\|², P_T = zeros with \|Im ρ\| ≤ T |
-| proved | `zeroTailSmallOne_of_tendsto` | Σ_{mult ρ = K}\|zeroCoef(K−1)\|² < ∞ and normTail(f_χ, X = 1) → blowupConst χ K imply `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K) |
-| proved | `tendsto_iff_zeroTailSmallOne` | under GRH and multiplicities ≤ K: (Σ_{mult ρ = K}\|zeroCoef(K−1)\|² < ∞ and normTail(f_χ, 1) → blowupConst χ K) ⇔ `ZeroTailSmallOn χ K {1}` |
+| proved | `zeroTailSmallOne_of_tendsto` | normTail(f_χ, X = 1) → blowupConst χ K implies `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K) |
+| proved | `tendsto_iff_zeroTailSmallOne` | under GRH and multiplicities ≤ K: normTail(f_χ, 1) → blowupConst χ K ⇔ `ZeroTailSmallOn χ K {1}` |
+| proved | `block_plancherel`, `tail_le_mellin` | for a finite set B of zeros, Plancherel for Σ_B zeroTerm against the principal parts ppH of H at (1−ρ)/2, and ∫₁^∞\|f_χ − Σ_B zeroTerm\|²x^{1−2α} ≤ (1/2π)∫\|H − Σ_B ppH\|² on Re s = 1 − α |
+| proved (named hyp.) | `mellin_tail_small` | under GRH, multiplicities ≤ K, χ primitive and `ZeroL2Log χ K` (Σ_ρ(Σ_j\|zeroCoef_j\|²)·log(\|Im ρ\| + 8)^{2K+1} < ∞): h^{2K−1}∫\|H − Σ_{\|Im ρ\| ≤ T} ppH\|² ≤ ε for T ≥ T₀ and α near 3/4 |
+| proved (named hyp.) | `zeroTailSmallOne_of_L2Log` | `ZeroL2Log χ K` implies `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K, χ primitive) |
+| proved | `normSq_blowup_of_normTail` | under GRH, normTail(f_χ, 1) → B implies (α − 3/4)^{2K−1}‖M_χ‖²_α → B |
+| proved (named hyp.) | `blowup_limit_of_L2Log` | under GRH, multiplicities ≤ K, χ primitive and `ZeroL2Log χ K`: (α − 3/4)^{2K−1}‖M_χ‖²_α → blowupConst χ K |
 | proved | `zeroSumT_eq_PsumL`, `abs_normTail_add_sub_le`, `normTail_PsumL_le` | the truncated zero sum as a finite log-weighted sum; the perturbation bound for normalised tails; normTail(P) ≤ (topConst K + (2K)!)(Σ\|c\|)² |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
