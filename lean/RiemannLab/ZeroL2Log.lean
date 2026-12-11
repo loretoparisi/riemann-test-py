@@ -1880,14 +1880,16 @@ theorem normSq_blowup_of_normTail (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
     have := (hct.sub hr0).div
       ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (1:ℝ)) (𝓝[>] (3 / 4)) (𝓝 1)).add hs)
       (by norm_num)
-    simpa using this
+    rw [sub_zero, add_zero, div_one] at this
+    exact this
   have hup : Tendsto (fun α : ℝ => ((α - 3 / 4) ^ (2 * K - 1) * counterterm χ α +
       ((α - 3 / 4) ^ (2 * K - 1) + (α - 3 / 4) ^ (2 * K - 1 - 1) * Real.sqrt (α - 3 / 4)) *
         Kf α) / (1 - Real.sqrt (α - 3 / 4))) (𝓝[>] (3 / 4)) (𝓝 B) := by
     have := (hct.add hr0).div
       ((tendsto_const_nhds : Tendsto (fun _ : ℝ => (1:ℝ)) (𝓝[>] (3 / 4)) (𝓝 1)).sub hs)
       (by norm_num)
-    simpa using this
+    rw [add_zero, sub_zero, div_one] at this
+    exact this
   have hkey : ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), Real.sqrt (α - 3 / 4) < 1 ∧
       |(α - 3 / 4) ^ (2 * K - 1) * counterterm χ α - (α - 3 / 4) ^ (2 * K - 1) * normSq χ α| ≤
         Real.sqrt (α - 3 / 4) * ((α - 3 / 4) ^ (2 * K - 1) * normSq χ α) +

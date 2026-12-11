@@ -144,3 +144,9 @@ import RiemannLab
 #print axioms RiemannLab.tendsto_cross_term
 #print axioms RiemannLab.zeroTailSmallOne_of_tendsto
 #print axioms RiemannLab.tendsto_iff_zeroTailSmallOne
+#print axioms RiemannLab.block_plancherel
+#print axioms RiemannLab.tail_le_mellin
+#print axioms RiemannLab.mellin_tail_small
+#print axioms RiemannLab.zeroTailSmallOne_of_L2Log
+#print axioms RiemannLab.normSq_blowup_of_normTail
+#print axioms RiemannLab.blowup_limit_of_L2Log
