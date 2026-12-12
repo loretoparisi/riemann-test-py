@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -87,6 +87,11 @@ def main(argv=None):
     cl.add_argument("--quick", action="store_true")
     cl.add_argument("--only", nargs="*", help="subset, e.g. tower_coeffs cutoff_law corrected_detect richardson_free "
                     "counterterm_blowup verdict")
+    cv = sub.add_parser("converse", help="Step 1 converse on a planted off-line zero: D = L(chi_-4)(1 - 2^beta0 2^-w), "
+                        "M_D ~ c x^(-(1-beta0)/2), norm divergent exactly for alpha <= (1+beta0)/2, tower, DH Mellin side")
+    cv.add_argument("--quick", action="store_true")
+    cv.add_argument("--only", nargs="*", help="subset, e.g. identity leading_coeff slopes threshold convergence tower "
+                    "dh_mellin verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -126,6 +131,9 @@ def main(argv=None):
     elif a.cmd == "majorana-cl":
         from . import majorana_cutoff_checks
         majorana_cutoff_checks.run(a.quick, a.only)
+    elif a.cmd == "converse":
+        from . import converse_checks
+        converse_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge
