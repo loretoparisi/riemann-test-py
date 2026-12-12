@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -96,6 +96,10 @@ def main(argv=None):
                         "tail int_1^oo |M|^2 x^(1-2alpha) for alpha > 1, divergence at 0 for alpha >= 1, planted-zero rate")
     un.add_argument("--quick", action="store_true")
     un.add_argument("--only", nargs="*", help="subset, e.g. decay tail zero_end planted verdict")
+    ep = sub.add_parser("endpoint", help="Step 2 alpha = 1 endpoint: int_0^oo |f_chi|^2 dx/x = C(1) = (1/2pi) int |H(it)|^2 dt "
+                        "(no GRH), Parseval in Majorana's tower at alpha = 1, size of 1/L(1 + it)")
+    ep.add_argument("--quick", action="store_true")
+    ep.add_argument("--only", nargs="*", help="subset, e.g. mellin x_side tower inv_L_bound verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -141,6 +145,9 @@ def main(argv=None):
     elif a.cmd == "uncond":
         from . import uncond_checks
         uncond_checks.run(a.quick, a.only)
+    elif a.cmd == "endpoint":
+        from . import endpoint_checks
+        endpoint_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge

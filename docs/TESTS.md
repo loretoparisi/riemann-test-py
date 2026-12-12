@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the first unconditional results, Step 2 U1): 192 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the α = 1 endpoint, Step 2 U2): 202 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -106,6 +106,9 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `exists_Theta_lowHeight_lt_one`, `exists_max_real_zero_lt_one` | unconditional, ineffective: the zeros with \|Im ρ\| ≤ T, and the real zeros, lie in Re ρ ≤ θ for some θ < 1 |
 | proved | `tendsto_M_atTop`, `integrableOn_M_tail_of_one_lt` | unconditional: M_χ(x) → 0 as x → ∞ (summation by parts against Σ_{n≤X} μχ(n)/n → 1/L(1, χ), the weight e^{−x/n²} increasing in n), and ∫₁^∞\|M_χ\|²x^{1−2α} < ∞ for α > 1 |
 | proved | `fM_eq_bracketed_zeroSum` | χ primitive, no GRH, no multiplicity bound, no summability: along good heights τ₁(k) → −∞, τ₂(k) → ∞ (independent of x), Σ_{τ₁<Im ρ<τ₂} zeroTerm(ρ, x) → f_χ(x) − R(x) for x > 1, with R the absolutely convergent integral on Re s = 3/4 plus the residue at s = 1/2 from the trivial zero w = 0 (even χ). Inputs: Mellin inversion on Re s = −1/4 (Euler product, `fM_eq_mellinInv_left`), \|1/L(w)\| ≤ C(1 + \|Im w\|)³\|1/L(1 − w̄)\| on −1/2 ≤ Re w ≤ 1/4 (functional equation, `inv_LFunction_left`), good heights extended to −1/2 ≤ σ ≤ 3 |
+| proved | `invLLineBound` | χ ≠ 1, unconditional: \|1/L(w, χ)\| ≤ C(\|Im w\| + 2)⁴ on 1 ≤ Re w ≤ 3. Proof: the 3-4-1 inequality (`norm_LFunction_product_ge_one`) with \|L(1 + x, χ₀)\| ≤ D/x and \|L(1 + x + 2iy, χ²)\| ≤ D(\|y\| + 2) (`norm_riemannZeta_le`: \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s, for χ² = 1) gives \|L(1 + x + iy)\|⁴ ≥ c x³/T; a mean value step with \|L′\| ≤ BT (Cauchy, `exists_norm_deriv_LFunction_le`) at x₀ = c/(16B⁴T⁵) reaches Re w = 1; the Dirichlet series of 1/L for Re w ≥ 3/2 and compactness for \|Im w\| ≤ 1 |
+| proved | `norm_H_le_endpoint`, `fM_eq_mellinInv_zero` | given the 1/L bound: \|H(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0, and f_χ is the inverse Mellin transform of H on Re s = 0 (contour shift from Re s = −1/2; L ≠ 0 on Re w ≥ 1) |
+| proved | `integrableOn_fM_endpoint'`, `normF_eq_counterterm_one'`, `tower_hasSum_counterterm_one'` | χ ≠ 1, unconditional, the α = 1 endpoint: ∫₀^∞\|f_χ\|²x⁻¹dx < ∞ and equals C(1) = (1/2π)∫\|H(iy)\|²dy (Plancherel on Re s = 0), and Σ_m\|c_m(1)\|² = C(1) (Parseval in Majorana's level basis) |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -782,3 +785,14 @@ to 10^−5–10^−7 and sup x^{1/4}\|M − trivial\| stays at 0.99–1.00 of th
 finite and independent of the cut (spread ≤ 2·10^−16), while ∫_ε^1 diverges like \|1/L(1)\|²ε^{2−2α}/(2α − 2)
 (log(1/ε) at α = 1). The planted series with a zero at 0.8 also tends to 0, with slope −0.100002: M → 0 is
 unconditional, its rate sees Θ.
+
+## The α = 1 endpoint (Step 2, U2, numerics)
+
+Done criteria: [endpoint_done_criteria.md](endpoint_done_criteria.md). `python -m riemann_lab endpoint`: 5/5 in 230 s (full
+output in `results/endpoint_report.txt`). For χ₋₄, χ5_1 (complex) and χ5_2 (real, mod 5): C(1) = (1/2π)∫\|H(it)\|²dt =
+0.0747785278072, 0.0334429621673, 2.0896713196112 (Gauss–Legendre vs tanh-sinh to 1.4·10^−13); the direct x-side
+integral ∫₀^∞\|f_χ\|²x⁻¹dx agrees with C(1) to 2·10^−15 by two methods. The tower partial sums S_n = Σ_{m<n}\|c_m(1)\|²
+are nondecreasing, stay below C(1), and the gap C(1) − S_n at n = 2000 is 2.8·10^−6, 4.4·10^−5, 8.4·10^−4; it matches
+the x-side tail ∫_{2n}^∞\|f_χ\|²x⁻¹dx to 3·10^−4 relative, with rate n^{−1/2} when the zeros dominate (χ5_1) and n^{−1}
+when the trivial x^{−1/2} term dominates (χ5_2). On \|t\| ≤ 1000, \|1/L(1 + it)\|/log(\|t\| + 3) ≤ 2.2 and max\|1/L\| ≤ 3.05:
+the proved (\|t\| + 2)⁴ bound is far from sharp, as expected (classically O(log t)).
