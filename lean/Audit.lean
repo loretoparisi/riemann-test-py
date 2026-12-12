@@ -169,3 +169,12 @@ import RiemannLab
 #print axioms RiemannLab.isGLB_normFinite
 #print axioms RiemannLab.normFinite_eq_empty_iff
 #print axioms RiemannLab.grh_iff_normFinite
+#print axioms RiemannLab.K_mul_LFunction_eq_on_strip
+#print axioms RiemannLab.norm_I1_le_of_normFinite
+#print axioms RiemannLab.not_normFinite_of_zero_le
+#print axioms RiemannLab.not_normFinite_of_zero_reflect_le
+#print axioms RiemannLab.re_lt_of_normFinite
+#print axioms RiemannLab.tower_not_bounded_of_zero
+#print axioms RiemannLab.tower_tendsto_atTop_of_zero
+#print axioms RiemannLab.truncNormSq_isBigO
+#print axioms RiemannLab.truncNormSq_not_isBigO

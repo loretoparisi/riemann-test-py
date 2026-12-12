@@ -100,7 +100,9 @@ theorem normFinite_iff (χ : DirichletCharacter ℂ N) (_hprim : χ.IsPrimitive)
   exact integrableOn_M_of_zeroFree χ hχ (by linarith) (by linarith) (zeroFreeRe_Theta χ hχ)
     (by linarith) h2
 
-/-- **Θ from the norm.** `(1 + Θ_χ)/2` is the infimum of the `α` with finite norm. -/
+/-- **Θ from the norm.** `(1 + Θ_χ)/2` is the infimum of the `α` with finite norm. The hypothesis
+`(zeros χ).Nonempty` is true unconditionally (L(s, χ) has infinitely many nontrivial zeros) but is
+not formalized in Mathlib; it makes `Θ_χ` the true supremum rather than the adjoined `1/2`. -/
 theorem isGLB_normFinite (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
     (hq : QuasiGRH χ) (hne : (zeros χ).Nonempty) :
     IsGLB {α | NormFinite χ α} ((1 + Theta χ) / 2) := by

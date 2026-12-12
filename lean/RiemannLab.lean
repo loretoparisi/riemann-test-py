@@ -37,3 +37,5 @@ import RiemannLab.ZeroFreeInvL
 import RiemannLab.ZeroFreeNorm
 import RiemannLab.Converse
 import RiemannLab.ConverseTheta
+import RiemannLab.ConverseEndpoint
+import RiemannLab.ConverseRates

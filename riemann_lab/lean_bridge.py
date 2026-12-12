@@ -302,6 +302,24 @@ PROVED = {
         "chi primitive: no alpha has a finite norm <=> Theta_chi = 1 (quasi-GRH fails)",
     "RiemannLab.grh_iff_normFinite":
         "chi primitive: GRH <=> finite norm for every alpha in (3/4, 1), re-derived through Theta_chi",
+    "RiemannLab.K_mul_LFunction_eq_on_strip":
+        "finite norm at alpha < 1 => K(s) L(1-2s, chi) = Gamma(s+1) on -1 < Re s < 1 - alpha (identity theorem)",
+    "RiemannLab.norm_I1_le_of_normFinite":
+        "pointwise Cauchy-Schwarz: |I1(s)| <= lam/2 int_1^oo |M|^2 x^(1-2alpha) + 1/(4 lam (1 - alpha - Re s)) for Re s < 1 - alpha",
+    "RiemannLab.not_normFinite_of_zero_le":
+        "strict endpoint: a zero rho gives an infinite norm for every alpha <= (1 + Re rho)/2",
+    "RiemannLab.not_normFinite_of_zero_reflect_le":
+        "chi primitive: a zero rho gives an infinite norm for every alpha <= (2 - Re rho)/2",
+    "RiemannLab.re_lt_of_normFinite":
+        "finite norm at alpha => alpha < 1 and Re rho < 2alpha - 1 for every nontrivial zero",
+    "RiemannLab.tower_not_bounded_of_zero":
+        "a zero rho: the tower sums sum_(m<n) |c_m(alpha)|^2 are unbounded for 0 < alpha <= (1 + Re rho)/2",
+    "RiemannLab.tower_tendsto_atTop_of_zero":
+        "a zero rho: sum_(m<n) |c_m(alpha)|^2 -> oo for 0 < alpha <= (1 + Re rho)/2",
+    "RiemannLab.truncNormSq_isBigO":
+        "chi primitive, Theta + eps < 1: int_0^X |M|^2 x^(1-2alpha) = O(X^(1 + Theta + eps - 2alpha))",
+    "RiemannLab.truncNormSq_not_isBigO":
+        "a zero rho, alpha < 1: int_0^X |M|^2 x^(1-2alpha) is not O(X^eta) for eta < 1 + Re rho - 2alpha",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
