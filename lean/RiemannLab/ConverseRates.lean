@@ -107,11 +107,11 @@ lemma truncNormSq_le_normSq (χ : DirichletCharacter ℂ N) {b : ℝ} (hfin : No
     (Eventually.of_forall fun _ hx => Ioc_subset_Ioi_self hx)
 
 /-- **Upper rate.** Under quasi-GRH, `N_α(X) = O(X^{1+Θ+ε-2α})`. -/
-theorem truncNormSq_isBigO (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+theorem truncNormSq_isBigO (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
     {α ε : ℝ} (hε : 0 < ε) (hq : Theta χ + ε < 1) (hα : α ≤ (1 + Theta χ + ε) / 2) :
     (fun X => truncNormSq χ α X) =O[atTop] (fun X => X ^ (1 + Theta χ + ε - 2 * α)) := by
   have hfin : NormFinite χ ((1 + Theta χ + ε) / 2) :=
-    (normFinite_iff χ hprim hχ).1 ⟨by linarith, by linarith⟩
+    (normFinite_iff χ hχ).1 ⟨by linarith, by linarith⟩
   refine IsBigO.of_bound (normSq χ ((1 + Theta χ + ε) / 2)) ?_
   filter_upwards [eventually_gt_atTop 0] with X hX
   rw [Real.norm_of_nonneg (truncNormSq_nonneg χ α X),

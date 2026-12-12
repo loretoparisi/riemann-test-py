@@ -178,3 +178,10 @@ import RiemannLab
 #print axioms RiemannLab.tower_tendsto_atTop_of_zero
 #print axioms RiemannLab.truncNormSq_isBigO
 #print axioms RiemannLab.truncNormSq_not_isBigO
+#print axioms RiemannLab.normFinite_iff_strict
+#print axioms RiemannLab.not_normFinite_Theta_of_attained
+#print axioms RiemannLab.normFinite_of_tower_bounded
+#print axioms RiemannLab.integrableOn_fM_of_normFinite
+#print axioms RiemannLab.tower_bounded_of_normFinite
+#print axioms RiemannLab.tower_bounded_iff_normFinite
+#print axioms RiemannLab.tower_tendsto_atTop_of_not_normFinite

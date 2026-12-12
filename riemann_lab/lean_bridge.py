@@ -295,11 +295,11 @@ PROVED = {
     "RiemannLab.zeroFreeRe_half_iff":
         "chi primitive: zero-free for Re w > 1/2 <=> GRH",
     "RiemannLab.normFinite_iff":
-        "Theta_chi < 2alpha - 1 < 1 => finite norm; finite norm => alpha < 1 and Re rho <= 2alpha - 1",
+        "Theta_chi < 2alpha - 1 < 1 => finite norm; finite norm => alpha < 1 and Re rho <= 2alpha - 1 (no primitivity)",
     "RiemannLab.isGLB_normFinite":
         "chi primitive, quasi-GRH, a nontrivial zero exists: inf{alpha : finite norm} = (1 + Theta_chi)/2",
     "RiemannLab.normFinite_eq_empty_iff":
-        "chi primitive: no alpha has a finite norm <=> Theta_chi = 1 (quasi-GRH fails)",
+        "no alpha has a finite norm <=> Theta_chi = 1 (quasi-GRH fails)",
     "RiemannLab.grh_iff_normFinite":
         "chi primitive: GRH <=> finite norm for every alpha in (3/4, 1), re-derived through Theta_chi",
     "RiemannLab.K_mul_LFunction_eq_on_strip":
@@ -317,9 +317,23 @@ PROVED = {
     "RiemannLab.tower_tendsto_atTop_of_zero":
         "a zero rho: sum_(m<n) |c_m(alpha)|^2 -> oo for 0 < alpha <= (1 + Re rho)/2",
     "RiemannLab.truncNormSq_isBigO":
-        "chi primitive, Theta + eps < 1: int_0^X |M|^2 x^(1-2alpha) = O(X^(1 + Theta + eps - 2alpha))",
+        "Theta + eps < 1: int_0^X |M|^2 x^(1-2alpha) = O(X^(1 + Theta + eps - 2alpha))",
     "RiemannLab.truncNormSq_not_isBigO":
         "a zero rho, alpha < 1: int_0^X |M|^2 x^(1-2alpha) is not O(X^eta) for eta < 1 + Re rho - 2alpha",
+    "RiemannLab.normFinite_iff_strict":
+        "Theta_chi < 2alpha - 1 < 1 => finite norm; finite norm => alpha < 1 and Re rho < 2alpha - 1 (strict, no primitivity)",
+    "RiemannLab.not_normFinite_Theta_of_attained":
+        "if Theta_chi = Re rho for a nontrivial zero rho, the norm at (1 + Theta_chi)/2 is infinite",
+    "RiemannLab.normFinite_of_tower_bounded":
+        "0 < alpha < 1: bounded tower sums sum_(m<n) |c_m(alpha)|^2 => finite norm of M_chi at alpha",
+    "RiemannLab.integrableOn_fM_of_normFinite":
+        "alpha < 1: finite norm of M_chi => finite norm of f_chi = M_chi - C_chi e^(-x)",
+    "RiemannLab.tower_bounded_of_normFinite":
+        "0 < alpha < 1, finite norm: sum_(m<n) |c_m(alpha)|^2 <= int_0^oo |f_chi|^2 x^(1-2alpha) (Bessel, no GRH)",
+    "RiemannLab.tower_bounded_iff_normFinite":
+        "0 < alpha < 1: tower sums bounded <=> finite norm of M_chi at alpha (no GRH)",
+    "RiemannLab.tower_tendsto_atTop_of_not_normFinite":
+        "0 < alpha < 1, infinite norm => sum_(m<n) |c_m(alpha)|^2 -> oo",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -68,7 +68,7 @@ theorem listed as open stops needing it.
 | Suite | Command | Result |
 | --- | --- | --- |
 | Unit tests | `pytest -q` | 138 tests: 137 pass, the Lean audit test skips when lake is absent |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (175 proved, 0 open) |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (182 proved, 0 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |

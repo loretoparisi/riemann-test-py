@@ -39,3 +39,4 @@ import RiemannLab.Converse
 import RiemannLab.ConverseTheta
 import RiemannLab.ConverseEndpoint
 import RiemannLab.ConverseRates
+import RiemannLab.ConverseTower
