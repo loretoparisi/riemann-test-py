@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state on `main` (after #27): 147 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the single-α converse): 166 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -91,6 +91,12 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `normSq_blowup_of_normTail` | under GRH, normTail(f_χ, 1) → B implies (α − 3/4)^{2K−1}‖M_χ‖²_α → B |
 | proved (named hyp.) | `blowup_limit_of_L2Log` | under GRH, multiplicities ≤ K, χ primitive and `ZeroL2Log χ K`: (α − 3/4)^{2K−1}‖M_χ‖²_α → blowupConst χ K |
 | proved | `zeroSumT_eq_PsumL`, `abs_normTail_add_sub_le`, `normTail_PsumL_le` | the truncated zero sum as a finite log-weighted sum; the perturbation bound for normalised tails; normTail(P) ≤ (topConst K + (2K)!)(Σ\|c\|)² |
+| proved | `norm_inv_LFunction_le_of_zeroFree` | if L(w, χ) ≠ 0 for Re w > θ (0 ≤ θ < 1): \|1/L(w)\| ≤ C(\|Im w\| + 8)^K on θ + d ≤ Re w ≤ 3 (the GRH bound at θ = 1/2, Borel–Carathéodory on discs of radius 4 − θ − d/2) |
+| proved | `norm_H_le_of_zeroFree`, `fM_eq_mellinInv_of_zeroFree`, `integrableOn_M_of_zeroFree` | zero-free for Re w > θ ⇒ H holomorphic and O(1/(1 + t²)) on −1/2 ≤ Re s ≤ c′ < (1 − θ)/2, f_χ is its inverse Mellin transform, and ∫₀^∞\|M_χ\|²x^{1−2α} < ∞ for (1 + θ)/2 < α < 1 |
+| proved | `LFunction_ne_zero_of_normFinite` | single-α converse: a finite norm at one α < 1 gives L(w, χ) ≠ 0 for every Re w > 2α − 1 |
+| proved | `not_normFinite_of_one_le`, `not_normFinite_of_zero`, `not_normFinite_of_zero_reflect` | the norm is infinite for α ≥ 1 (M_χ(0+) = 1/L(1, χ) ≠ 0), and for α < (1 + Re ρ)/2 or (χ primitive) α < (2 − Re ρ)/2 for any nontrivial zero ρ |
+| proved | `normFinite_iff`, `zeroFreeRe_Theta`, `Theta_eq_half_iff` | with Θ_χ = sup Re ρ (1/2 adjoined): Θ_χ < 2α − 1 < 1 ⇒ finite norm, and a finite norm ⇒ α < 1 and Re ρ ≤ 2α − 1 for all ρ; Θ_χ = 1/2 ⇔ GRH (χ primitive) |
+| proved | `isGLB_normFinite`, `normFinite_eq_empty_iff`, `grh_iff_normFinite` | χ primitive: under quasi-GRH (Θ_χ < 1) and with at least one nontrivial zero, inf{α : finite norm} = (1 + Θ_χ)/2; no α has a finite norm iff Θ_χ = 1; GRH ⇔ finite norms on (3/4, 1) re-derived through Θ_χ |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
