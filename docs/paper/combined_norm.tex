@@ -42,14 +42,14 @@ Hardy--Littlewood--Ramanujan criterion for GRH, with a Lean~4 verification of it
 
 \author{Loreto Parisi}
 \email{loretoparisi@gmail.com}
-\date{November 2026}
+\date{December 2026}
 
 \sloppy
 \begin{document}
 
 \begin{abstract}
 For a Dirichlet character $\chi$ let $M_\chi(x)=\sum_{n\ge1}\mu(n)\chi(n)n^{-1}e^{-x/n^2}$. Hardy and
-Littlewood (1918, for $\zeta$) and Garg and Maji (2022, for primitive $\chi$) showed that the generalised Riemann
+Littlewood (1916, for $\zeta$) and Garg and Maji (2023, for primitive $\chi$) showed that the generalised Riemann
 hypothesis for $\chi$ is equivalent to $M_\chi(x)=O(x^{-1/4+\varepsilon})$. We restate this criterion as membership
 in a Hilbert scale: one weighted norm, which can be read as a discrete-series norm of $SL(2,\R)$, as a Laplace-side
 integral, or as a line seminorm of Masullo's Hardy--Sobolev spaces, equals $\frac1{2\pi}\int|\Gamma(c+it)/L(1-2c-2it,\chi)|^2\,dt$.
@@ -60,10 +60,20 @@ theorem in integral form for $L^1\cap L^2$ functions and its Mellin version on a
 finiteness of the norm for all $c$ is equivalent to GRH, and we verify this equivalence in Lean as well: ``finite
 norms imply GRH'' by holomorphic continuation and the identity theorem, and ``GRH implies finite norms'' by a
 polynomial bound for $1/L$ from Borel--Carath\'eodory, Mellin inversion, a contour shift and Plancherel. Neither side
-of the equivalence is proved. Under GRH and simplicity of zeros the norm blows up at $c=1/4$ with an explicit constant
-$B_\chi=\frac18\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|^2$ when this sum converges absolutely; this is also a
-Lean theorem, through a formalised contour shift past all the zeros along heights where $1/L$ is controlled. We report numerical evidence for every part and a visibility
-estimate showing why such evidence says nothing about high zeros. Nothing in this paper proves GRH.
+of the equivalence is proved. The same arguments work at a single exponent. If the norm is finite at some $\alpha<1$,
+every nontrivial zero satisfies $\Re\rho<2\alpha-1$, the endpoint included; conversely the norm is finite for
+$(1+\Theta_\chi)/2<\alpha<1$, where $\Theta_\chi$ is the supremum of the real parts of the nontrivial zeros, so that for
+primitive $\chi$ with $\Theta_\chi<1$ the infimum of the exponents with finite norm is $(1+\Theta_\chi)/2$, and it is not
+attained when some zero has real part $\Theta_\chi$. For $0<\alpha<1$, and with no hypothesis, the partial sums of the
+squared coefficients of $M_\chi-e^{-x}/L(1,\chi)$ in Majorana's Laguerre tower are bounded if and only if the norm is
+finite, and tend to $+\infty$ otherwise. Under GRH and simplicity of zeros the norm blows up at $c=1/4$ with an explicit
+constant $B_\chi=\frac18\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|^2$ when this sum converges absolutely; we extend
+this to zeros of any multiplicity $K$ (with the rate $(\alpha-\frac34)^{2K-1}$), show that GRH alone gives a lower bound,
+and obtain the limit under a \emph{named hypothesis} on the zero coefficients, \texttt{ZeroL2Log}, which we do not prove.
+All of this is a Lean theorem: 182 audited declarations in 42 modules and about 18\,400 lines depend only on Lean's
+standard axioms, and the unproved named hypotheses are listed in Table~\ref{tab:hyp}. We report numerical
+evidence for the identity, the blow-up constant and the zero expansion, and a visibility estimate showing why such
+evidence says nothing about high zeros. Nothing in this paper proves GRH.
 \end{abstract}
 
 \maketitle
@@ -86,22 +96,43 @@ means floating-point evidence, which is not a certificate.
 
 \subsection*{Prior art}
 \begin{itemize}[leftmargin=1.5em]
-\item Hardy and Littlewood \cite{HL} proved $\mathrm{RH}\iff\sum_k(-x)^k/(k!\,\zeta(2k+1))=O(x^{-1/4+\varepsilon})$ and
-corrected Ramanujan's $\alpha\beta=\pi$ identity, which needs simple zeros.
+\item Riesz \cite{Riesz} showed that RH holds if and only if $F(x)=x\sum_n\mu(n)n^{-2}e^{-x/n^2}=O(x^{1/4+\varepsilon})$,
+through the Mellin pair $\Gamma(1-s)/\zeta(2s)$ (up to normalisation): the ratio $\Gamma/L$ of the present paper.
+\item Hardy and Littlewood \cite{HL} proved $\mathrm{RH}\iff\sum_k(-x)^k/(k!\,\zeta(2k+1))=O(x^{-1/4+\varepsilon})$
+(\S2.5). In \S2.51 they \emph{record}, without proof and assuming simple zeros, an identity for
+$\alpha\beta=\pi$ that they attribute to Ramanujan, with a sum over the zeros of the shape
+$\sum_\rho\Gamma(\frac{1-\rho}2)\beta^\rho/\zeta'(\rho)$. In \S2.52 they say that a proof would need a contour integral to
+tend to $0$ along a sequence of heights, that it is highly probable that the series over the zeros converges very rapidly,
+and that they cannot prove this even under the Riemann hypothesis.
 \item Dixit \cite{Dixit} gave the character analogues of the $\alpha\beta$ identity for even and odd primitive $\chi$.
+Dixit, Roy and Zaharescu \cite{DRZ} proved a further character analogue (their Theorem~1.2, $\alpha\beta=1$, with a Gauss
+sum) in which a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$ of a residue-type quantity, so that
+simplicity is no longer assumed; the zero sum is bracketed over close pairs of zeros. The same residue mechanism gives our
+multiplicity expansions (Section~\ref{sec:multiplicity}).
 \item Garg and Maji \cite{GM} proved that GRH for primitive $\chi$ holds if and only if
 \[\textstyle\sum\chi(n)\mu(n)n^{-k}e^{-x/n^\ell}=O(x^{-k/\ell+1/(2\ell)+\varepsilon}),\]
 and $k=1$, $\ell=2$ is $M_\chi$.
+\item B\'aez-Duarte \cite{BD} gave an $L^2$ formulation of RH of Nyman--Beurling type: RH holds if and only if the indicator
+of $(0,1]$ lies in the $L^2(0,\infty)$ closure of the span of the functions $x\mapsto\{1/(kx)\}$, $k\in\N$, with $\{\cdot\}$ the fractional part.
+It is in the same family as our statement, a Hilbert-space condition that holds exactly when RH does, but it concerns a different function and norm.
 \end{itemize}
 
 \subsection*{What is new, and of what kind}
 \begin{enumerate}[leftmargin=1.5em]
 \item The criterion as membership in a Hilbert scale, with one norm computed four ways (Theorem~\ref{thm:combined}),
 a \emph{reformulation}.
-\item A Lean~4 proof of the unconditional half, including Plancherel and Mellin--Plancherel, and of the
-direction ``finite norms $\Rightarrow$ GRH'' (Section~\ref{sec:lean}), the main new artefact.
+\item A Lean~4 proof of the unconditional half, including Plancherel and Mellin--Plancherel, and of both directions of the
+equivalence between GRH and finite norms on $(3/4,1)$ (\lean{finiteNorms_of_GRH}, \lean{grh_of_finiteNorms'},
+\lean{grh_iff_finite_norm}; Section~\ref{sec:lean}), the main new artefact.
+\item The converse at a single exponent, and the threshold $(1+\Theta_\chi)/2$ with its endpoint (Section~\ref{sec:converse}):
+an unconditional Lean theorem obtained by running the Hardy--Littlewood--Garg--Maji argument at one exponent. It is elementary
+and may be known elsewhere.
+\item The equivalence, with no hypothesis, between a finite norm at $\alpha\in(0,1)$ and bounded partial sums of Majorana's
+tower (Theorem~\ref{thm:tower}), and the counterterm calculus under GRH (Section~\ref{sec:counterterm}).
 \item The blow-up constant at the critical exponent (Proposition~\ref{prop:blowup}), a \emph{conditional
-corollary}, proved in Lean under its hypotheses. We have not found it stated in \cite{HL,Dixit,GM}; it is elementary and may be known elsewhere.
+corollary}, proved in Lean under its hypotheses, with its extension to zeros of any multiplicity, a GRH-only lower bound, and
+the limit under the \emph{named hypothesis} \lean{ZeroL2Log} (Section~\ref{sec:multiplicity}). We have not found the constant
+stated in \cite{HL,Dixit,GM,DRZ}; it is elementary and may be known elsewhere.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
 
@@ -236,14 +267,269 @@ series keeps the diagonal only. The remainder and the range $(0,1]$ contribute $
 $\alpha-\frac34$. Both halves use only the standard axioms.
 \end{remark}
 
-\begin{remark}[Coarse and fine spaces]
-A zero $\rho=\beta+i\gamma$ with $\beta>1/2$ moves the divergence to $\alpha=(1+\beta)/2>3/4$: the norm stays finite for
-$\alpha>(1+\beta)/2$. Coarse members of the scale ($\alpha$ near $1$) therefore cannot see an off-line zero, and only the
-finest ones ($\alpha\downarrow3/4$) exclude it; membership there \emph{is} GRH. This is the precise form in which the
-hypothesis ``GRH is a topological phenomenon of a coarse enough Hilbert space'' fails as a proof strategy, and it is
-the same gap as in Connes' trace-formula approach \cite{Connes}: the positivity needed is exactly the statement to be
-proved.
+\begin{remark}[Coarse and fine spaces]\label{rem:coarse}
+A zero $\rho=\beta+i\gamma$ with $\beta>1/2$ moves the divergence to $\alpha=(1+\beta)/2>3/4$. The norm is infinite for every
+$\alpha\le(1+\beta)/2$ (Theorems~\ref{thm:single} and~\ref{thm:endpoint}) and finite for $\alpha>(1+\Theta_\chi)/2$
+(Theorem~\ref{thm:theta}). Coarse members of the scale ($\alpha$ near $1$) are therefore finite as soon as $\Theta_\chi<2\alpha-1$:
+they cannot see a zero whose real part is below $2\alpha-1$, and only the finest ones ($\alpha\downarrow3/4$) exclude an
+off-line zero near the critical line; membership there \emph{is} GRH. This locates where \emph{our} criterion carries
+its content: at the fine end of the scale, not at the coarse end.
+
+We do not claim that this refutes Masullo's proposal that GRH is a ``topological phenomenon of a coarse enough Hilbert
+space'' \cite{Masullo}, nor his trace formula, and the two settings are not comparable. Our norm diverges for every zero
+to the right of, or on, the line $\Re w=2\alpha-1$. As we read the draft, Masullo's Hardy--Sobolev completion is built so that
+the spectral side of his trace formula only sums over zeros in a strip around the critical line, so zeros outside the strip are
+dropped by construction rather than detected, and his test functions are compactly supported, whereas $M_\chi$ is not.
+What the coarse/fine analysis shows is only that membership of $M_\chi$ in a coarse space of our scale carries no information
+about zeros near the critical line. The comparison with Connes' trace formula \cite{Connes} is an analogy, not a theorem: in
+both approaches the positivity statement that would give GRH is itself equivalent to GRH, and neither paper shows it.
 \end{remark}
+
+\section{The converse at a single exponent}\label{sec:converse}
+
+For $\alpha\in\R$ write $\|M_\chi\|_\alpha^2=\int_0^\infty|M_\chi(x)|^2x^{1-2\alpha}\,dx$ and say that the norm is finite at
+$\alpha$ if this integral converges (\lean{NormFinite}). The nontrivial zeros of $L(\cdot,\chi)$ are the $\rho$ with
+$0<\Re\rho<1$ and $L(\rho,\chi)=0$ (\lean{zeros}). Put
+\[\Theta_\chi=\sup\bigl(\{1/2\}\cup\{\Re\rho:\rho\text{ a nontrivial zero}\}\bigr)\in[1/2,1]\]
+(\lean{Theta}); the $1/2$ is adjoined so that the set is nonempty. For primitive $\chi\ne1$, $\Theta_\chi=1/2$ if and only if
+GRH (\lean{Theta_eq_half_iff}). Quasi-GRH means $\Theta_\chi<1$. Everything in this section is unconditional and applies to
+every $\chi\ne1$ unless primitivity is stated.
+
+\begin{theorem}[Single-exponent converse]\label{thm:single}\status{Lean: \lean{LFunction_ne_zero_of_normFinite},
+\lean{not_normFinite_of_one_le}, \lean{not_normFinite_of_zero}, \lean{re_le_of_normFinite}, \lean{not_normFinite_of_zero_reflect}}
+Let $\chi\ne1$ and $\alpha\in\R$. If the norm of $M_\chi$ is finite at $\alpha$, then $\alpha<1$, $L(w,\chi)\ne0$ for
+$\Re w>2\alpha-1$, and $\Re\rho\le2\alpha-1$ for every nontrivial zero $\rho$. Equivalently, a nontrivial zero $\rho$ makes the norm
+infinite for every $\alpha<(1+\Re\rho)/2$, and the norm is infinite for every $\alpha\ge1$. If $\chi$ is primitive, a zero $\rho$ also makes the
+norm infinite for every $\alpha<(2-\Re\rho)/2$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For $\alpha\ge1$, $M_\chi(x)\to1/L(1,\chi)\ne0$ as $x\to0^+$ and $x^{1-2\alpha}$ is not integrable at $0$. For $\alpha<1$,
+Cauchy--Schwarz gives $\int_1^\infty x^{\sigma-1}|M_\chi|\,dx<\infty$ for $\sigma<1-\alpha$, so the function $K(s)$ of the proof of
+Theorem~\ref{thm:combined}(iii) is holomorphic on $-1<\Re s<1-\alpha$. As in that proof $K(s)L(1-2s,\chi)=\Gamma(s+1)$ on
+$-1<\Re s<0$, and by the identity theorem on the whole strip (\lean{K_mul_LFunction_eq_on_strip}). Since $\Gamma(s+1)\ne0$, $L(w,\chi)\ne0$
+for $2\alpha-1<\Re w<3$, and $L(w,\chi)\ne0$ for $\Re w\ge1$ by Mathlib. For primitive $\chi$ the functional equation and
+$L(s,\chi^{-1})=\overline{L(\bar s,\chi)}$ send a zero $\rho$ to the zero $\overline{1-\rho}$ (\lean{conj_one_sub_mem_zeros}), which gives the reflected range.
+\end{proof}
+
+The converse in Theorem~\ref{thm:single} needs no primitivity and no hypothesis on $\chi^{-1}$. The forward direction is the proof
+of Theorem~\ref{thm:combined}(iii) with $1/2$ replaced by an arbitrary zero-free abscissa $\theta$.
+
+\begin{theorem}[Zero-free half-plane implies finite norms]\label{thm:zerofree}\status{Lean: \lean{integrableOn_M_of_zeroFree}}
+Let $\chi\ne1$ and $0\le\theta<1$ and suppose $L(w,\chi)\ne0$ for $\Re w>\theta$. Then the norm of $M_\chi$ is finite for
+every $\alpha$ with $(1+\theta)/2<\alpha<1$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+This is the proof of Theorem~\ref{thm:combined}(iii), $\Rightarrow$, with $1/2$ replaced by $\theta$: Borel--Carath\'eodory gives
+$|1/L(w,\chi)|\le C(|\Im w|+8)^K$ on $\theta+\delta\le\Re w\le3$ (\lean{norm_inv_LFunction_le_of_zeroFree}); $H$ is holomorphic on
+$-1<\Re s<(1-\theta)/2$ with $|H(s)|\le E/(1+\Im^2s)$ on $-1/2\le\Re s\le c'<(1-\theta)/2$ (\lean{differentiableOn_H_of_zeroFree},
+\lean{norm_H_le_of_zeroFree}); $f_\chi=M_\chi-e^{-x}/L(1,\chi)$ is the inverse Mellin transform of $H$ on $\Re s=c'=1-\alpha$
+(\lean{fM_eq_mellinInv_of_zeroFree}); and Plancherel finishes. The case $\theta=1/2$, under GRH, recovers
+\lean{finiteNorms_of_GRH} (\lean{finiteNorms_of_GRH'}).
+\end{proof}
+
+\begin{theorem}[The threshold $\Theta_\chi$]\label{thm:theta}\status{Lean: \lean{zeroFreeRe_Theta}, \lean{normFinite_iff},
+\lean{isGLB_normFinite}, \lean{normFinite_eq_empty_iff}, \lean{grh_iff_normFinite}}
+Let $\chi\ne1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $L(w,\chi)\ne0$ for $\Re w>\Theta_\chi$.
+\item If $\Theta_\chi<2\alpha-1$ and $\alpha<1$ then the norm is finite at $\alpha$; if the norm is finite at $\alpha$ then
+$\alpha<1$ and $\Re\rho\le2\alpha-1$ for every nontrivial zero.
+\item No exponent has a finite norm if and only if $\Theta_\chi=1$.
+\item If $\chi$ is primitive, $\Theta_\chi<1$ and $L(\cdot,\chi)$ has a nontrivial zero, then
+$\inf\{\alpha:\text{ the norm is finite at }\alpha\}=(1+\Theta_\chi)/2$.
+\item If $\chi$ is primitive, GRH for $\chi$ holds if and only if the norm is finite for every $\alpha\in(3/4,1)$
+(the equivalence of Theorem~\ref{thm:combined}(iii), re-derived through $\Theta_\chi$; \lean{grh_iff_normFinite}).
+\end{enumerate}
+\end{theorem}
+
+\noindent The existence of a nontrivial zero in (d) is classical (indeed there are infinitely many) but is not in Mathlib, so it is a hypothesis in Lean.
+Part (a) is immediate from the definition of $\Theta_\chi$ and the nonvanishing of $L(\cdot,\chi)$ on $\Re w\ge1$; (b) combines Theorem~\ref{thm:zerofree} (with $\theta=\Theta_\chi$) and Theorem~\ref{thm:single}.
+
+\begin{theorem}[Strict endpoint]\label{thm:endpoint}\status{Lean: \lean{not_normFinite_of_zero_le}, \lean{not_normFinite_of_zero_reflect_le},
+\lean{re_lt_of_normFinite}, \lean{normFinite_iff_strict}, \lean{not_normFinite_Theta_of_attained}}
+Let $\chi\ne1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item A nontrivial zero $\rho$ makes the norm infinite for every $\alpha\le(1+\Re\rho)/2$, endpoint included; for primitive $\chi$ also for every
+$\alpha\le(2-\Re\rho)/2$.
+\item If the norm is finite at $\alpha$ then $\alpha<1$ and $\Re\rho<2\alpha-1$ \emph{strictly} for every nontrivial zero.
+Hence $\Theta_\chi<2\alpha-1$ and $\alpha<1$ give a finite norm, and a finite norm gives $\alpha<1$ and $\Re\rho<2\alpha-1$ for all $\rho$ (\lean{normFinite_iff_strict}).
+\item If $\Theta_\chi=\Re\rho$ for some nontrivial zero $\rho$, the norm at $\alpha=(1+\Theta_\chi)/2$ is infinite.
+\end{enumerate}
+In particular, if $\Theta_\chi<1$ is attained by a zero, the set of exponents with finite norm is exactly the open interval $\bigl((1+\Theta_\chi)/2,\,1\bigr)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Suppose the norm is finite at $\alpha=(1+\Re\rho)/2$ and put $p=(1-\rho)/2$, so $\Re p=1-\alpha$. By Cauchy--Schwarz in AM--GM form, for $\Re s<1-\alpha$ and $\lambda>0$,
+$|I_1(s)|\le\frac\lambda2\int_1^\infty|M_\chi|^2x^{1-2\alpha}dx+1/\bigl(4\lambda(1-\alpha-\Re s)\bigr)$ (\lean{norm_I1_le_of_normFinite}), where
+$I_1(s)=\int_1^\infty x^{s-1}M_\chi\,dx$. Along $s_t=p-t^2$ with $\lambda=1/t$ this is $O(1/t)$, so $|K(s_t)|=O(1/t)$. Since $1-2s_t=\rho+2t^2$ and $L(\rho,\chi)=0$,
+$|L(\rho+2t^2,\chi)|=O(t^2)$, so $|\Gamma(s_t+1)|=|K(s_t)||L(1-2s_t,\chi)|=O(t)\to0$, contradicting $\Gamma(p+1)\ne0$.
+\end{proof}
+
+The two-sided information also controls the truncated norm $N_\alpha(X)=\int_0^X|M_\chi|^2x^{1-2\alpha}dx$ (\lean{truncNormSq}).
+
+\begin{proposition}[Growth rates]\status{Lean: \lean{truncNormSq_isBigO}, \lean{truncNormSq_not_isBigO}}
+Let $\chi\ne1$. If $\varepsilon>0$, $\Theta_\chi+\varepsilon<1$ and $\alpha\le(1+\Theta_\chi+\varepsilon)/2$, then
+$N_\alpha(X)=O\bigl(X^{1+\Theta_\chi+\varepsilon-2\alpha}\bigr)$ as $X\to\infty$. If $\rho$ is a nontrivial zero, $\alpha<1$ and
+$\eta<1+\Re\rho-2\alpha$, then $N_\alpha(X)$ is not $O(X^\eta)$.
+\end{proposition}
+
+\begin{remark}
+A finite norm at one exponent $\alpha<1$ is a zero-free half-plane statement, $\Re w>2\alpha-1$, and nothing more. GRH is the
+limiting case $\alpha\downarrow3/4$, which is why the equivalence with GRH needs the whole range $(3/4,1)$.
+\end{remark}
+
+\section{Cutoffs, the counterterm and Majorana's tower}\label{sec:counterterm}
+
+Put $C_\chi=1/L(1,\chi)$ and $f_\chi=M_\chi-C_\chi e^{-x}=\Mt-C_\chi(e^{-x}-1)$. By Lemma~\ref{lem:euler} and Proposition~\ref{prop:mellin} the
+Mellin transform of $f_\chi$ on $-1<\Re s<0$ is $H(s)=\Gamma(s)\bigl(1/L(1-2s,\chi)-1/L(1,\chi)\bigr)$ (\lean{H_eq}). The \emph{counterterm} is
+\[C(\alpha)=\frac1{2\pi}\int_\R|H(1-\alpha+iy)|^2\,dy,\]
+the right side of a Plancherel identity (\lean{counterterm}), and the \emph{cutoff norm} is $N_T(\alpha)=\int_0^T|f_\chi|^2x^{1-2\alpha}dx$.
+
+\begin{proposition}[Cutoffs and the counterterm]\label{prop:counterterm}\status{Lean: \lean{truncF_integrable}, \lean{truncF_mono},
+\lean{normF_eq_counterterm}, \lean{truncF_le_counterterm_of_GRH}, \lean{grh_iff_counterterm}, \lean{not_grh_of_cutoff_excess},
+\lean{truncNorm_integrable}, \lean{grh_iff_truncNorm_bounded}}
+Let $\chi\ne1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every $\chi$, $\alpha<1$ and $T$, $N_T(\alpha)<\infty$ and $T\mapsto N_T(\alpha)$ is nondecreasing; likewise $\int_0^T|M_\chi|^2x^{1-2\alpha}dx<\infty$.
+A fixed cutoff therefore cannot decide GRH.
+\item Under GRH and for $\alpha\in(3/4,1)$, $\int_0^\infty|f_\chi|^2x^{1-2\alpha}dx=C(\alpha)$, hence $N_T(\alpha)\le C(\alpha)$ for every $T\ge0$.
+\item For primitive $\chi$, GRH holds if and only if $N_T(\alpha)\le C(\alpha)$ for all $\alpha\in(3/4,1)$ and $T\ge0$, and if and only if for each $\alpha\in(3/4,1)$ the
+cutoff norms $\int_0^T|M_\chi|^2x^{1-2\alpha}dx$ are bounded in $T$. A single pair $(\alpha,T)$ with $N_T(\alpha)>C(\alpha)$ refutes GRH.
+\end{enumerate}
+\end{proposition}
+
+\noindent The comparison of $\|M_\chi\|_\alpha^2$ with $C(\alpha)$ is quantitative: under GRH, for $3/4<\alpha<1$ and every $t>0$,
+$|C(\alpha)-\|M_\chi\|_\alpha^2|\le t\|M_\chi\|_\alpha^2+(1+1/t)|C_\chi|^2\Gamma(2-2\alpha)$ (\lean{abs_counterterm_sub_normSq_le}).
+
+\paragraph{Majorana's tower.}
+For $\alpha>0$ let $\psi_n(x)=K_nx^{2\alpha-1}e^{-x}\lambda_n(2x)$, where $\lambda_n=\frac{n!}{\Gamma(n+2\alpha)}L_n^{(2\alpha-1)}$ is a rescaled generalised Laguerre polynomial and $K_n=\sqrt{2^{2\alpha}\Gamma(n+2\alpha)/n!}$ (\lean{levelFun}); these are the level functions of Majorana's tower. Mathlib has no Laguerre polynomials, so Lean proves
+their orthogonality (\lean{lag_orthogonal}) and the orthonormality $\int_0^\infty\psi_m\psi_nx^{1-2\alpha}dx=\delta_{mn}$ (\lean{levelFun_orthonormal}, \lean{levelVec_orthonormal}), and completeness:
+a function orthogonal to every level is zero almost everywhere (\lean{levelVec_orthogonal_eq_bot}, through moment uniqueness, \lean{ae_eq_zero_of_moments}).
+Lean also checks the commutation relations of the ladder operators of the tower on all sequences, the Casimir value $k(k-1)$, and the strict
+decrease of the rest masses (\lean{tower_comm_J0_Jp}, \lean{tower_comm_J0_Jm}, \lean{tower_comm_Jp_Jm}, \lean{tower_casimir}, \lean{restMass_strictAnti}).
+The tower coefficients of $f_\chi$ are
+\[c_m(\alpha)=\int_0^\infty\psi_m(x)f_\chi(x)\,x^{1-2\alpha}dx\]
+(\lean{towerCoeff}).
+
+\begin{proposition}[The tower under GRH]\status{Lean: \lean{tower_sum_le_counterterm}, \lean{tower_hasSum_counterterm},
+\lean{grh_of_tower_bounded}, \lean{grh_iff_tower}}
+Under GRH, for $\alpha\in(3/4,1)$ and every $n$, $\sum_{m<n}|c_m(\alpha)|^2\le C(\alpha)$, and $\sum_m|c_m(\alpha)|^2=C(\alpha)$ (Parseval).
+For primitive $\chi\ne1$, if for every $\alpha\in(3/4,1)$ the sums $\sum_{m<n}|c_m(\alpha)|^2$ are bounded in $n$, then GRH holds; thus GRH holds if and
+only if $\sum_{m<n}|c_m(\alpha)|^2\le C(\alpha)$ for all $\alpha\in(3/4,1)$ and all $n$.
+\end{proposition}
+
+The relation with the single-exponent norm needs no GRH at all, and extends the range of $\alpha$ to $(0,1)$.
+
+\begin{theorem}[Tower and norm]\label{thm:tower}\status{Lean: \lean{tower_bounded_iff_normFinite}, \lean{tower_tendsto_atTop_of_not_normFinite},
+\lean{tower_not_bounded_of_zero}, \lean{tower_tendsto_atTop_of_zero}}
+Let $0<\alpha<1$. Then $\sup_n\sum_{m<n}|c_m(\alpha)|^2<\infty$ if and only if the norm of $M_\chi$ is finite at $\alpha$. If the norm is infinite,
+$\sum_{m<n}|c_m(\alpha)|^2\to+\infty$ as $n\to\infty$. In particular, for $\chi\ne1$, if $\rho$ is a nontrivial zero and $0<\alpha\le(1+\Re\rho)/2$, the partial sums
+tend to $+\infty$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If the norm of $M_\chi$ is finite then so is that of $f_\chi$ (since $e^{-x}$ has finite norm at every $\alpha<1$, \lean{integrableOn_fM_of_normFinite}), and Bessel's inequality for the orthonormal
+levels gives $\sum_{m<n}|c_m|^2\le\int_0^\infty|f_\chi|^2x^{1-2\alpha}dx$ (\lean{tower_bounded_of_normFinite}). Conversely, bounded partial sums define an element of
+$L^2\bigl((0,\infty),x^{1-2\alpha}dx\bigr)$ by completeness (\lean{memLp_fVecFun_of_bounded}), which is $f_\chi$, so the norm of $f_\chi$ and then of $M_\chi$
+is finite (\lean{normFinite_of_tower_bounded}). The partial sums are nondecreasing, which gives the divergence to $+\infty$. The last sentence is Theorem~\ref{thm:endpoint}(i).
+\end{proof}
+
+
+\section{Multiplicities, lower bounds and named hypotheses}\label{sec:multiplicity}
+
+\paragraph{Zeros of any multiplicity.}
+Let $m_\rho=\operatorname{ord}_{w=\rho}L(w,\chi)$ (\lean{mult}). The contribution of a nontrivial zero $\rho$ to $M_\chi(x)$ is
+$x^{-(1-\rho)/2}\sum_{j<m_\rho}a_j(\rho)(\log x)^j$ (\lean{zeroTerm}), where the coefficients $a_j(\rho)$ (\lean{zeroCoef}) come from the principal part at $p=(1-\rho)/2$ of
+$x^{-s}H(s)$; for a simple zero the only coefficient is $a_0(\rho)=c_\rho=\Gamma(\frac{1-\rho}2)/(2L'(\rho,\chi))$ (\lean{zeroCoef_zero_of_mult_one}).
+For $K\ge1$ put $\mathrm{top}_K=(2K-2)!/2^{2K-1}$ and
+\[B_{\chi,K}=\mathrm{top}_K\sum_{m_\rho=K}|a_{K-1}(\rho)|^2\]
+(\lean{blowupConst}, with \lean{topConst}), so that $B_{\chi,1}=B_\chi$ when all zeros are simple (\lean{blowupConst_one}).
+
+\begin{proposition}[Blow-up with multiplicity]\label{prop:mult}\status{conditional; Lean: \lean{blowup_limit_mult}, from \lean{zeroExpansionMult_of_GRH}}
+Let $\chi\ne1$ be primitive and assume GRH, that $m_\rho\le K$ for every nontrivial zero, and that $\sum_\rho\sum_{j<m_\rho}|a_j(\rho)|<\infty$. Then
+\[\lim_{\alpha\to3/4^+}\Bigl(\alpha-\frac34\Bigr)^{2K-1}\int_0^\infty|M_\chi(x)|^2x^{1-2\alpha}\,dx=B_{\chi,K}.\]
+The same limit holds for the counterterm $C(\alpha)$, for $\sum_m|c_m(\alpha)|^2$ and for $\sup_n\sum_{m<n}|c_m(\alpha)|^2$
+(\lean{counterterm_blowup_mult}, \lean{tower_blowup_mult}, \lean{tower_partial_blowup_mult}); for simple zeros these are \lean{counterterm_blowup}, \lean{tower_blowup} and \lean{tower_partial_blowup}.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+The zero expansion \lean{ZeroExpansionMult} (\lean{zeroExpansionMult_of_GRH}) is Remark~\ref{rem:blowup-lean} with residues of higher order. Writing $h=\alpha-\frac34$, the leading
+contribution of a zero of multiplicity $K$ involves $\int_1^\infty(\log x)^{2K-2}x^{-1-2h}dx=(2K-2)!/(2h)^{2K-1}$, and the mean-value lemma of Remark~\ref{rem:blowup-lean} has a logarithmic version (\lean{tendsto_meanValueL'}), which gives the
+constant $\mathrm{top}_K\sum_{m_\rho=K}|a_{K-1}|^2$; zeros of smaller multiplicity and the cross terms between distinct zeros contribute $o(h^{-(2K-1)})$.
+\end{proof}
+
+\paragraph{Cutoff laws.}
+The mass responsible for the blow-up sits in the tail: for every fixed cutoff $X\ge1$ the rescaled mass $h\int_0^X|f_\chi|^2x^{1-2\alpha}dx$ tends to $0$. Precisely, with simple zeros and $\sum|c_\rho|<\infty$,
+$h\,X^{2h}\int_X^\infty|f_\chi|^2x^{1-2\alpha}dx\to B_\chi$ and $h\,X^{2h}\bigl(C(\alpha)-\int_0^X|f_\chi|^2x^{1-2\alpha}dx\bigr)\to B_\chi$, uniformly in $X\ge1$ (\lean{xcutoff_law}, \lean{xcutoff_law_counterterm}).
+For zeros of multiplicity $\le K$ the same holds for the normalised tail $\operatorname{normTail}_K$, in which $X^{2h}$ is divided by the truncated exponential
+$\sum_{j\le2K-2}(2h\log X)^j/j!$ (\lean{xcutoff_law_mult}). For the tower, with $S_n(\alpha)=\sum_{m<n}|c_m(\alpha)|^2$ and $n\ge1$, the gap $C(\alpha)-S_n(\alpha)$ satisfies $h(2n)^{2h}(C(\alpha)-S_n(\alpha))\le B_\chi+\varepsilon$
+for $\alpha$ close to $3/4$ (\lean{tower_cutoff_law}, with the version for multiplicities \lean{tower_cutoff_law_mult}). The proof compares the Laguerre tail with the $x$-tail at the turning point $x=2n$; the comparison
+(\lean{TowerTailComparison}, \lean{TowerTailComparisonMult}) was first a named hypothesis and is now proved under the hypotheses of Proposition~\ref{prop:blowup} and Proposition~\ref{prop:mult}
+(\lean{towerTailComparison_of_GRH}, \lean{towerTailComparisonMult_of_GRH}).
+
+\paragraph{What GRH alone gives.}
+We do not know how to derive the zero expansion with an $L^2$ remainder, or the summability hypothesis above, from GRH alone, but a lower bound is available.
+
+\begin{proposition}[Lower bound under GRH]\label{prop:lower}\status{Lean: \lean{counterterm_lower_mult}, \lean{tower_lower_mult}, \lean{summable_zeroCoef_of_bounded},
+\lean{counterterm_atTop_of_not_summable}, \lean{tower_atTop_of_not_summable}}
+Let $\chi\ne1$ satisfy GRH and let $K\ge1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every finite set $S$ of zeros of multiplicity exactly $K$ and every $\varepsilon>0$, eventually as $\alpha\downarrow3/4$,
+$(\alpha-\frac34)^{2K-1}C(\alpha)\ge\mathrm{top}_K\sum_{\rho\in S}|a_{K-1}(\rho)|^2-\varepsilon$, and the same for $\sum_m|c_m(\alpha)|^2$.
+\item If $(\alpha-\frac34)^{2K-1}C(\alpha)\le B$ for $\alpha$ near $3/4$, then $\sum_{m_\rho=K}|a_{K-1}(\rho)|^2<\infty$ and $B_{\chi,K}\le B$.
+\item If $\sum_{m_\rho=K}|a_{K-1}(\rho)|^2=\infty$ then $(\alpha-\frac34)^{2K-1}C(\alpha)\to+\infty$, and the same for the tower.
+\end{enumerate}
+\end{proposition}
+
+\noindent So under GRH the rescaled counterterm either stays bounded, in which case $B_{\chi,K}<\infty$ and it is at least $B_{\chi,K}$ in the limit, or diverges.
+Finiteness of $B_{\chi,K}$ is a statement about the size of $1/L^{(K)}$ at the zeros, with the factor $\Gamma$ taken into account. It is necessary for any finite
+limit, and we do not know how to derive it from GRH.
+
+\paragraph{Named hypotheses.}
+Write $\operatorname{normTail}_K(f;\alpha,X)=\dfrac{h^{2K-1}X^{2h}}{\sum_{j\le2K-2}(2h\log X)^j/j!}\displaystyle\int_X^\infty|f|^2x^{1-2\alpha}dx$ with $h=\alpha-\frac34$, and
+$f_{\chi,T}=f_\chi-\sum_{|\Im\rho|\le T}\mathrm{zeroTerm}_\rho$ for the function with the zeros of height at most $T$ removed.
+
+\begin{hypothesis}[\texttt{ZeroTailSmall}]\label{hyp:tail}\status{named hypothesis; not proved}
+For every $\varepsilon>0$ there is $T_0$ such that for all $T\ge T_0$, eventually as $\alpha\downarrow3/4$ and for all $X\ge1$,
+$\operatorname{normTail}_K(f_{\chi,T};\alpha,X)\le\varepsilon$. (\lean{ZeroTailSmallOn}$\;\chi\,K\,S$ is the same with $X$ restricted to the set $S$.)
+\end{hypothesis}
+
+\begin{theorem}[The tail hypothesis]\label{thm:tail}\status{Lean: \lean{xcutoff_law_of_tailSmall} (given \lean{ZeroTailSmall}), \lean{zeroTailSmall_of_summable},
+\lean{tendsto_iff_zeroTailSmallOne}, \lean{normSq_blowup_of_normTail}}
+Let $\chi\ne1$ satisfy GRH with $m_\rho\le K$ for all $\rho$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If \lean{ZeroTailSmall}$\;\chi\,K$ holds then $\sum_{m_\rho=K}|a_{K-1}(\rho)|^2<\infty$ and $\operatorname{normTail}_K(f_\chi;\alpha,X)\to B_{\chi,K}$ uniformly in $X\ge1$.
+\item For primitive $\chi$, the hypothesis of Proposition~\ref{prop:mult}, $\sum_\rho\sum_j|a_j(\rho)|<\infty$, implies \lean{ZeroTailSmall}$\;\chi\,K$.
+\item At $X=1$ the hypothesis is equivalent to its conclusion: $\operatorname{normTail}_K(f_\chi;\alpha,1)\to B_{\chi,K}$ if and only if \lean{ZeroTailSmallOn}$\;\chi\,K\,\{1\}$.
+\item If $\operatorname{normTail}_K(f_\chi;\alpha,1)\to B$ then $(\alpha-\frac34)^{2K-1}\|M_\chi\|_\alpha^2\to B$.
+\end{enumerate}
+\end{theorem}
+
+Item (iii) says that the finite blow-up law at $X=1$ is exactly as strong as \lean{ZeroTailSmallOn}, so no weaker hypothesis of this form can give it. The hypothesis \lean{ZeroTailSmall} is not provable from GRH
+by what we know, since by item (i) it implies $B_{\chi,K}<\infty$. It is implied by the absolute summability of Proposition~\ref{prop:mult} (item (ii)) and is stated through finite zero sums only.
+At $X=1$ it can be replaced by a weighted $\ell^2$ condition on the zero coefficients.
+
+\begin{hypothesis}[\texttt{ZeroL2Log}]\label{hyp:l2log}\status{named hypothesis; not proved}
+$\displaystyle\sum_\rho\Bigl(\sum_{j<m_\rho}|a_j(\rho)|^2\Bigr)\log\bigl(|\Im\rho|+8\bigr)^{2K+1}<\infty$.
+\end{hypothesis}
+
+\begin{theorem}[Blow-up from \texttt{ZeroL2Log}]\label{thm:l2log}\status{Lean, given \lean{ZeroL2Log}: \lean{blowup_limit_of_L2Log}, \lean{zeroTailSmallOne_of_L2Log}}
+Let $\chi\ne1$ be primitive, $K\ge1$, assume GRH, $m_\rho\le K$ for every nontrivial zero, and \lean{ZeroL2Log}$\;\chi\,K$. Then
+$(\alpha-\frac34)^{2K-1}\|M_\chi\|_\alpha^2\to B_{\chi,K}$ as $\alpha\downarrow3/4$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By Theorem~\ref{thm:tail}(iii),(iv) it is enough to show \lean{ZeroTailSmallOn}$\;\chi\,K\,\{1\}$ (\lean{zeroTailSmallOne_of_L2Log}). This is done on the Mellin side: the line $\Re s=1/4-h$ is cut into blocks between good heights $t_n\in[n-\frac14,n+\frac14]$
+that stay $\gtrsim1/\log n$ away from the zeros; on a block $H$ is the sum of the principal parts of its poles plus a holomorphic remainder, which the maximum principle bounds by its boundary values. This bounds $h^{2K-1}\int_{\mathrm{block}}|H|^2$ uniformly in $h$ by quantities whose
+sum over the blocks is finite under \lean{ZeroL2Log} (\lean{mellin_tail_small}), and Plancherel on the tail $x>1$ (\lean{block_plancherel}, \lean{tail_le_mellin}) turns this into the tail estimate.
+\end{proof}
+
+\noindent\textbf{Status of \lean{ZeroL2Log}.} It is an assumption about the zeros, proved neither from GRH nor from anything else here; it is of the same kind as the statement that Hardy and Littlewood call highly probable and
+that they could not prove even under the Riemann hypothesis, namely that the series over the zeros converges rapidly (\cite{HL}, \S2.52). It is for $K=1$ a weighted $\ell^2$ bound on $\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)$ over the zeros. Every Lean statement that uses it carries the label \status{Lean, given H}.
+Table~\ref{tab:hyp} lists all named hypotheses, including those that were hypotheses in earlier versions and are now theorems.
+
 
 \section{The value $\sum\mu(n)\chi(n)/n=1/L(1,\chi)$}\label{sec:musum}
 
@@ -271,8 +557,8 @@ assumed, and every statement about $M_\chi$ in this paper is about that series.
 
 \section{Formal verification in Lean 4}\label{sec:lean}
 
-The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. The file
-\path{RiemannLab/CombinedNorm.lean} contains the Mellin identity, \path{RiemannLab/Plancherel.lean} the two
+The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. It consists of 42 modules in \path{RiemannLab/} and the root file
+\path{RiemannLab.lean}. The first modules, in the order of the paper: \path{RiemannLab/CombinedNorm.lean} contains the Mellin identity, \path{RiemannLab/Plancherel.lean} the two
 Plancherel theorems, \path{RiemannLab/MtBounds.lean} the bounds on $\Mt$,
 \path{RiemannLab/CombinedNormFull.lean} the hypothesis-free norm identity and
 \path{RiemannLab/GRHFromNorm.lean} the direction ``finite norms $\Rightarrow$ GRH'';
@@ -283,8 +569,20 @@ direction ``GRH $\Rightarrow$ finite norms'', \path{RiemannLab/GRHIff.lean} the 
 residue theorem for rectangles), \path{RiemannLab/SimplePole.lean}, \path{RiemannLab/GammaBounds.lean},
 \path{RiemannLab/FunctionalBound.lean} and \path{RiemannLab/ContourShift.lean} prove \lean{ZeroExpansion}, and
 \path{RiemannLab/BlowupLimit.lean} the blow-up (Remark~\ref{rem:blowup-lean}).
-\path{RiemannLab/Open.lean} contains only definitions; no theorem uses \texttt{sorry}.
-The main statements, verbatim:
+\path{RiemannLab/Open.lean} contains only definitions (\lean{GRH}, \lean{zeros}, \lean{normSq}); no theorem uses \texttt{sorry}.
+
+The later modules are as follows.
+\emph{Step~1, the converse} (Section~\ref{sec:converse}): \path{RiemannLab/ZeroFreeInvL.lean} (the bound on $1/L$ on a zero-free half-plane) and
+\path{RiemannLab/ZeroFreeNorm.lean} (zero-free half-plane $\Rightarrow$ finite norm), \path{RiemannLab/Converse.lean} (the single-exponent converse),
+\path{RiemannLab/ConverseTheta.lean} ($\Theta_\chi$), \path{RiemannLab/ConverseEndpoint.lean} (the strict endpoint), \path{RiemannLab/ConverseRates.lean} (growth rates of the truncated norm) and
+\path{RiemannLab/ConverseTower.lean} (tower $\Leftrightarrow$ norm).
+\emph{The tower and the counterterm} (Section~\ref{sec:counterterm}): \path{RiemannLab/MajoranaTower.lean} (the algebra of the tower and the cutoff norms),
+\path{RiemannLab/Counterterm.lean}, \path{RiemannLab/MajoranaBasis.lean} (the Laguerre levels and orthonormality) and \path{RiemannLab/MajoranaComplete.lean} (completeness and the two-sided tower criterion).
+\emph{Cutoff laws and the blow-up for the tower}: \path{RiemannLab/CutoffLaw.lean}, \path{RiemannLab/TailComparison.lean} and \path{RiemannLab/TowerBlowup.lean} for simple zeros;
+\path{RiemannLab/ZeroMult.lean}, \path{RiemannLab/ContourShiftMult.lean}, \path{RiemannLab/BlowupMult.lean}, \path{RiemannLab/CutoffLawMult.lean} and \path{RiemannLab/TowerBlowupMult.lean} for zeros of any multiplicity.
+\emph{GRH alone and the named hypotheses} (Section~\ref{sec:multiplicity}): \path{RiemannLab/BlowupLower.lean} (the lower bound), \path{RiemannLab/GRHOnlyTail.lean} (\lean{ZeroTailSmall}),
+\path{RiemannLab/ZeroTailConverse.lean} (the equivalence at $X=1$) and \path{RiemannLab/ZeroL2Log.lean} (the blow-up from \lean{ZeroL2Log}).
+The main statements of the first part, verbatim:
 
 \begin{Verbatim}
 \kw{def} g (t : $\mathbb{R}$) : $\mathbb{C}$ := ((Real.exp (-t) - 1 : $\mathbb{R}$) : $\mathbb{C}$)
@@ -341,6 +639,40 @@ The main statements, verbatim:
       (nhds ((1 / 8) * $\sum$' $\rho$ : zeros $\chi$, $\Vert$Gamma ((1 - $\rho$) / 2) / deriv (LFunction $\chi$) $\rho\Vert$ ^ 2))
 \end{Verbatim}
 
+The main statements of the later parts that the paper relies on, verbatim:
+
+\begin{Verbatim}
+\kw{def} Theta ($\chi$ : DirichletCharacter $\mathbb{C}$ N) : $\mathbb{R}$ := sSup (insert (1 / 2 : $\mathbb{R}$) (Complex.re '' zeros $\chi$))
+
+\kw{def} NormFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) ($\alpha$ : $\mathbb{R}$) : \kw{Prop} :=
+  IntegrableOn (\kw{fun} x : $\mathbb{R}$ => $\Vert$M $\chi$ x$\Vert$ ^ 2 * x ^ (1 - 2 * $\alpha$)) (Ioi 0)
+
+\kw{theorem} re_le_of_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) \textbraceleft{}$\alpha$ : $\mathbb{R}$\textbraceright{}
+    (hfin : NormFinite $\chi$ $\alpha$) : $\alpha$ < 1 $\wedge$ $\forall$ $\rho$ $\in$ zeros $\chi$, $\rho$.re $\le$ 2 * $\alpha$ - 1
+
+\kw{theorem} normFinite_iff_strict ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) \textbraceleft{}$\alpha$ : $\mathbb{R}$\textbraceright{} :
+    (Theta $\chi$ < 2 * $\alpha$ - 1 $\wedge$ $\alpha$ < 1 $\to$ NormFinite $\chi$ $\alpha$) $\wedge$
+    (NormFinite $\chi$ $\alpha$ $\to$ $\alpha$ < 1 $\wedge$ $\forall$ $\rho$ $\in$ zeros $\chi$, $\rho$.re < 2 * $\alpha$ - 1)
+
+\kw{theorem} not_normFinite_Theta_of_attained ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) \textbraceleft{}$\rho$ : $\mathbb{C}$\textbraceright{}
+    (h$\rho$ : $\rho$ $\in$ zeros $\chi$) (h$\Theta$ : $\rho$.re = Theta $\chi$) : $\neg$ NormFinite $\chi$ ((1 + Theta $\chi$) / 2)
+
+\kw{theorem} grh_iff_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) :
+    GRH $\chi$ $\leftrightarrow$ $\forall$ $\alpha$ $\in$ Ioo (3 / 4 : $\mathbb{R}$) 1, NormFinite $\chi$ $\alpha$
+
+\kw{theorem} tower_bounded_iff_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) \textbraceleft{}$\alpha$ : $\mathbb{R}$\textbraceright{} (h$\alpha$0 : 0 < $\alpha$) (h$\alpha$1 : $\alpha$ < 1) :
+    ($\exists$ C : $\mathbb{R}$, $\forall$ n, $\sum$ m $\in$ Finset.range n, $\Vert$towerCoeff $\chi$ $\alpha$ m$\Vert$ ^ 2 $\le$ C) $\leftrightarrow$ NormFinite $\chi$ $\alpha$
+
+\kw{def} ZeroL2Log ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (K : $\mathbb{N}$) : \kw{Prop} :=
+  Summable \kw{fun} $\rho$ : zeros $\chi$ =>
+    ($\sum$ j $\in$ Finset.range (mult $\chi$ $\rho$), $\Vert$zeroCoef $\chi$ $\rho$ j$\Vert$ ^ 2) * Real.log (|($\rho$ : $\mathbb{C}$).im| + 8) ^ (2 * K + 1)
+
+\kw{theorem} blowup_limit_of_L2Log ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) (hGRH : GRH $\chi$)
+    \textbraceleft{}K : $\mathbb{N}$\textbraceright{} (hK1 : 1 $\le$ K) (hK : $\forall$ $\rho$ $\in$ zeros $\chi$, mult $\chi$ $\rho$ $\le$ K) (hL2 : ZeroL2Log $\chi$ K) :
+    Tendsto (\kw{fun} $\alpha$ : $\mathbb{R}$ => ($\alpha$ - 3 / 4) ^ (2 * K - 1) * normSq $\chi$ $\alpha$) (nhdsWithin (3 / 4) (Ioi (3 / 4)))
+      (nhds (blowupConst $\chi$ K))
+\end{Verbatim}
+
 The proof of \lean{mellin_g} uses Mathlib's integration by parts on $(0,\infty)$
 (\lean{integral_Ioi_mul_deriv_eq_deriv_mul}) and $\Gamma(s+1)=s\Gamma(s)$; \lean{mellin_Mt} uses
 \lean{integral_tsum_of_summable_integral_norm} (Fubini--Tonelli), \lean{mellin_comp_mul_left} (scaling) and
@@ -352,9 +684,13 @@ and \lean{IsPrimitive.completedLFunction_one_sub}. \lean{finiteNorms_of_GRH} use
 \lean{Complex.borelCaratheodory}, \lean{integral_boundary_rect_eq_zero_of_differentiableOn},
 \lean{mellinInv_mellin_eq} and \lean{differentiableOn_dslope}. \lean{zeroExpansion_of_GRH} uses Mathlib's Jensen formula
 (\lean{AnalyticOnNhd.sum_divisor_le}), \lean{Complex.GammaSeq_tendsto_Gamma} and
-\lean{Complex.Gamma_mul_Gamma_one_sub}. In total about 7400 lines.
+\lean{Complex.Gamma_mul_Gamma_one_sub}. The 42 modules of \path{RiemannLab/} and the root file \path{RiemannLab.lean} contain 18\,422 lines in total.
+The proofs of the later parts use Mathlib's Bessel inequality for orthonormal families (\lean{Orthonormal.sum_inner_products_le}), the residue
+theorem for rectangles proved in \path{RiemannLab/RectResidue.lean} (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto}, vendored from mathlib4\,\#47038) together with a
+principal-part version (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart}), and dominated convergence for double series in the mean-value lemmas.
 
 \subsection*{What Lean checks and what it does not}
+\noindent Part 1: the identity, the equivalence with GRH, and the blow-up for simple zeros.
 \begin{center}
 \small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
 \toprule
@@ -383,11 +719,71 @@ twisted PNT, Landau and the $L(1)$ tail bound (\path{MuSum.lean}) & proved & sta
 \bottomrule
 \end{tabular}
 \end{center}
-The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The Python launcher
+\noindent Part 2: the tower, the counterterm, multiplicities, lower bounds and the named hypotheses.
+\begin{center}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Declaration & Status & \#print axioms \\
+\midrule
+\lean{tower_comm_J0_Jp}, \lean{tower_comm_J0_Jm}, \lean{tower_comm_Jp_Jm}, \lean{tower_casimir}, \lean{restMass_strictAnti} & proved & standard three \\
+\lean{truncNorm_integrable}, \lean{grh_iff_truncNorm_bounded} & proved & standard three \\
+\lean{truncF_integrable}, \lean{truncF_mono}, \lean{normF_eq_counterterm}, \lean{truncF_le_counterterm_of_GRH}, \lean{grh_iff_counterterm}, \lean{not_grh_of_cutoff_excess} & proved & standard three \\
+\lean{lag_orthogonal}, \lean{levelFun_orthonormal}, \lean{levelVec_orthonormal}, \lean{levelVec_orthogonal_eq_bot} & proved & standard three \\
+\lean{tower_sum_le_counterterm}, \lean{tower_hasSum_counterterm}, \lean{grh_of_tower_bounded}, \lean{grh_iff_tower} & proved & standard three \\
+\lean{abs_counterterm_sub_normSq_le}, \lean{counterterm_blowup}, \lean{tower_blowup}, \lean{tower_partial_blowup} & proved & standard three \\
+\lean{xcutoff_law}, \lean{xcutoff_law_counterterm}, \lean{tower_cutoff_law} & proved from the hypotheses of \lean{blowup_limit} & standard three \\
+\lean{zeroExpansionMult_of_GRH}, \lean{blowup_limit_mult}, \lean{blowup_limit_of_mult}, \lean{blowupConst_one} & proved & standard three \\
+\lean{counterterm_blowup_mult}, \lean{tower_blowup_mult}, \lean{tower_partial_blowup_mult}, \lean{xcutoff_law_mult}, \lean{tower_cutoff_law_mult} & proved & standard three \\
+\lean{counterterm_lower_mult}, \lean{tower_lower_mult}, \lean{summable_zeroCoef_of_bounded}, \lean{counterterm_atTop_of_not_summable}, \lean{tower_atTop_of_not_summable} & proved, GRH only & standard three \\
+\lean{zeroTailSmall_of_summable}, \lean{tendsto_iff_zeroTailSmallOne}, \lean{zeroTailSmallOne_of_tendsto}, \lean{normSq_blowup_of_normTail} & proved & standard three \\
+\lean{xcutoff_law_of_tailSmall}, \lean{xcutoff_law_of_tailSmallOn} & proved given the tail hypothesis & standard three \\
+\lean{zeroTailSmallOne_of_L2Log}, \lean{blowup_limit_of_L2Log} & proved from \lean{ZeroL2Log} & standard three \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Part 3: the converse at a single exponent (Step~1).
+\begin{center}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Declaration & Status & \#print axioms \\
+\midrule
+\lean{norm_inv_LFunction_le_of_zeroFree}, \lean{differentiableOn_H_of_zeroFree}, \lean{norm_H_le_of_zeroFree}, \lean{fM_eq_mellinInv_of_zeroFree} & proved & standard three \\
+\lean{integrableOn_M_of_zeroFree}, \lean{finiteNorms_of_GRH'} & proved & standard three \\
+\lean{LFunction_ne_zero_of_normFinite}, \lean{not_normFinite_of_one_le}, \lean{not_normFinite_of_zero}, \lean{conj_one_sub_mem_zeros}, \lean{not_normFinite_of_zero_reflect}, \lean{re_le_of_normFinite} & proved & standard three \\
+\lean{zeroFreeRe_Theta}, \lean{Theta_eq_half_iff}, \lean{zeroFreeRe_half_iff}, \lean{normFinite_iff}, \lean{normFinite_eq_empty_iff}, \lean{grh_iff_normFinite} & proved & standard three \\
+\lean{isGLB_normFinite} & proved (given a nontrivial zero) & standard three \\
+\lean{K_mul_LFunction_eq_on_strip}, \lean{norm_I1_le_of_normFinite}, \lean{not_normFinite_of_zero_le}, \lean{not_normFinite_of_zero_reflect_le} & proved & standard three \\
+\lean{re_lt_of_normFinite}, \lean{normFinite_iff_strict}, \lean{not_normFinite_Theta_of_attained} & proved & standard three \\
+\lean{truncNormSq_isBigO}, \lean{truncNormSq_not_isBigO} & proved & standard three \\
+\lean{normFinite_of_tower_bounded}, \lean{integrableOn_fM_of_normFinite}, \lean{tower_bounded_of_normFinite}, \lean{tower_bounded_iff_normFinite}, \lean{tower_tendsto_atTop_of_not_normFinite} & proved & standard three \\
+\lean{tower_not_bounded_of_zero}, \lean{tower_tendsto_atTop_of_zero} & proved & standard three \\
+\bottomrule
+\end{tabular}
+\end{center}
+The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \texttt{Audit.lean} prints \texttt{\#print axioms} for 182
+declarations, which include all those named in the three tables, and every one of them depends only on the standard three.
+No declaration depends on \texttt{sorryAx}, and none is left open. The Python launcher
 \texttt{python -m riemann\_lab lean} runs \texttt{lake build}, parses the \texttt{\#print axioms} output of
 \texttt{Audit.lean}, and fails if a theorem listed as proved depends on \texttt{sorryAx} or on any other axiom, or if a
 theorem listed as open no longer depends on \texttt{sorryAx}. The same check runs in continuous integration.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.26\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Name & Content & Status \\
+\midrule
+\lean{ZeroL2Log} & weighted $\ell^2$ bound on the zero coefficients (Hypothesis~\ref{hyp:l2log}) & \textbf{unproved hypothesis}; gives the blow-up limit (\lean{blowup_limit_of_L2Log}) \\
+\lean{ZeroTailSmall} & the zeros of large height carry little tail mass, uniformly in $X\ge1$ (Hypothesis~\ref{hyp:tail}) & \textbf{unproved hypothesis}; implied by absolute summability (\lean{zeroTailSmall_of_summable}); implies $B_{\chi,K}<\infty$ \\
+\lean{ZeroTailSmallOn} & the same with $X$ restricted to a set $S$ & \textbf{unproved hypothesis}; for $S=\{1\}$ equivalent to the blow-up law at $X=1$ (\lean{tendsto_iff_zeroTailSmallOne}) and implied by \lean{ZeroL2Log} \\
+\lean{ZeroExpansion}, \lean{ZeroExpansionMult} & expansion of $M_\chi$ over the zeros with $L^2$ remainder & discharged: \lean{zeroExpansion_of_GRH}, \lean{zeroExpansionMult_of_GRH} (GRH, primitive $\chi$, summability) \\
+\lean{TowerTailComparison}, \lean{TowerTailComparisonMult} & Laguerre tail against the $x$-tail & discharged: \lean{towerTailComparison_of_GRH}, \lean{towerTailComparisonMult_of_GRH} \\
+\lean{MellinPlancherel} & Mellin--Plancherel on a line & discharged: \lean{mellin_plancherel}, \lean{combined_norm_identity_unconditional} \\
+\bottomrule
+\end{tabular}
+\caption{Named hypotheses of the Lean development. Only the first three are assumptions that remain unproved; the others were hypotheses in earlier versions and are now theorems.}\label{tab:hyp}
+\end{table}
+
 
 Caveats. First, Lean's Bochner integral is $0$ for non-integrable functions, so
 \lean{combined_norm_identity} states an equality of integrals and does not by itself assert that they are finite;
@@ -397,6 +793,11 @@ Plancherel for an $L^1\cap L^2$ function. Second, $M_\chi$ is defined in Lean as
 would be $0$; \lean{tendsto_M_partial} proves that this $M_\chi$ is the limit of the partial sums, so nothing is
 assumed. Third, \lean{grh_iff_finite_norm} is an equivalence between two open
 statements: it proves neither GRH nor the finiteness of any norm on $(3/4,1)$.
+Fourth, a result marked \status{Lean, given H} takes a named hypothesis $H$ as an argument and proves nothing without it; the unproved ones are \lean{ZeroL2Log},
+\lean{ZeroTailSmall} and \lean{ZeroTailSmallOn} (Table~\ref{tab:hyp}), all concerning the tail of the zero expansion. Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
+over a nonempty set, and \lean{isGLB_normFinite} assumes that a nontrivial zero exists: this is classical but not in Mathlib. Sixth, the numerical checks in Section~\ref{sec:numerics} cover the identity, the blow-up
+constant and the zero expansion; the results of Sections~\ref{sec:converse}--\ref{sec:multiplicity} are Lean theorems and are not tested numerically in this note.
+
 
 \section{Numerical evidence}\label{sec:numerics}
 
@@ -431,17 +832,29 @@ about high zeros, and none of the numbers above bear on GRH beyond the zeros alr
 The Hardy--Littlewood--Ramanujan criterion has a natural Hilbert-scale form in which Ramanujan's Master Theorem,
 Majorana's discrete-series norm and Masullo's line seminorms compute the same number. Its unconditional half is now a
 Lean theorem with no hypothesis, and so is the equivalence between GRH and finiteness of the norms on $(3/4,1)$.
-Both sides of that equivalence remain open. Under GRH, simple zeros and absolute convergence, the blow-up constant
-$B_\chi$ is a Lean theorem too and gives a quantitative form of the criterion, and the coarse/fine analysis shows
-that no coarse member of the scale can exclude off-line zeros.
+Both sides of that equivalence remain open. The converse also holds at a single exponent: a finite norm at $\alpha<1$ forces
+$\Re\rho<2\alpha-1$ for every nontrivial zero, the exponents with finite norm are those above $(1+\Theta_\chi)/2$ (the endpoint
+being excluded when $\Theta_\chi$ is attained by a zero), and for $0<\alpha<1$ the partial sums of Majorana's tower are bounded exactly when the norm is finite,
+with no assumption on the zeros. Under GRH, simple zeros and absolute convergence the blow-up constant $B_\chi$ is a Lean theorem too; it extends to zeros of any multiplicity,
+a lower bound holds under GRH alone, and the full limit follows from the named hypothesis \texttt{ZeroL2Log}, which we do not prove. The Lean development has 182 audited
+declarations, all depending only on the standard axioms, with no \texttt{sorry}.
 
-\begin{thebibliography}{9}
+The coarse/fine analysis shows where our criterion carries its content: finiteness at a coarse exponent only excludes zeros with real part above $2\alpha-1$, and the
+equivalence with GRH is the fine end $\alpha\downarrow3/4$. We do not claim that this refutes Masullo's trace formula on Hardy--Sobolev completions, whose test functions and strip of
+admissible zeros differ from the setting here, and the comparison with Connes' trace formula is an analogy rather than a theorem. Nothing in this paper proves GRH.
+
+\begin{thebibliography}{99}
+\bibitem{Riesz} M.~Riesz, \emph{Sur l'hypoth\`ese de Riemann}, Acta Math. \textbf{40} (1916), 185--190.
 \bibitem{HL} G.~H. Hardy and J.~E. Littlewood, \emph{Contributions to the theory of the Riemann zeta-function and the
-theory of the distribution of primes}, Acta Math. \textbf{41} (1918), 119--196.
+theory of the distribution of primes}, Acta Math. \textbf{41} (1916), 119--196.
 \bibitem{Dixit} A.~Dixit, \emph{Character analogues of Ramanujan-type integrals involving the Riemann $\Xi$-function},
 Pacific J. Math. \textbf{255} (2012), 317--348. arXiv:1102.2680.
+\bibitem{DRZ} A.~Dixit, A.~Roy and A.~Zaharescu, \emph{Riesz-type criteria and theta transformation analogues},
+J. Number Theory \textbf{160} (2016), 385--408.
 \bibitem{GM} M.~Garg and B.~Maji, \emph{Hardy--Littlewood--Riesz type equivalent criteria for the generalized Riemann
-hypothesis}, arXiv:2208.07596.
+hypothesis}, Monatsh. Math. \textbf{201} (2023), 771--788. arXiv:2208.07596.
+\bibitem{BD} L.~B\'aez-Duarte, \emph{A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis},
+Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl. (9) \textbf{14} (2003), 5--11. arXiv:math/0202141.
 \bibitem{Connes} A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function},
 Selecta Math. \textbf{5} (1999), 29--106.
 \bibitem{Masullo} A.~M. Masullo, \emph{The Music of the Primes}, manuscript, 2026.
