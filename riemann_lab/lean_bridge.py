@@ -374,6 +374,16 @@ PROVED = {
         "chi != 1, unconditional: int_0^oo |f_chi|^2 x^(-1) dx = C(1) = (1/2pi) int |H(iy)|^2 dy",
     "RiemannLab.tower_hasSum_counterterm_one'":
         "chi != 1, unconditional: sum_m |c_m(1)|^2 = C(1) (Parseval in Majorana's tower at alpha = 1)",
+    "RiemannLab.exists_H_bound_of_zeroFreeRegion":
+        "given ZeroFreeRegion: H is holomorphic and |H(s)| <= K e^(-|Im s|) on 0 <= Re s <= min(sigma_0, c_1/log(|Im s| + 3)) (low zeros via the ineffective theta of U1)",
+    "RiemannLab.norm_fM_le_rect":
+        "rectangle contour shift from Re s = 0 to Re s = sigma on |Im s| <= T: |f_chi(x)| <= K x^(-sigma) + 5K e^(-T/2)",
+    "RiemannLab.norm_fM_le_of_zeroFreeRegion":
+        "given ZeroFreeRegion: |f_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (T = sqrt(log x), sigma ~ 1/log T; constants ineffective)",
+    "RiemannLab.norm_M_le_of_zeroFreeRegion":
+        "given ZeroFreeRegion: |M_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2",
+    "RiemannLab.truncNormSq_le_of_zeroFreeRegion":
+        "given ZeroFreeRegion, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
@@ -403,6 +413,9 @@ NAMED_HYPOTHESES = {
                                 "sum |c_rho| < oo, chi primitive",
     "RiemannLab.MellinPlancherel": "Mellin-Plancherel on Re s = c; now proved (mellin_plancherel) and "
                                    "discharged for M~_chi in combined_norm_identity_unconditional",
+    "RiemannLab.ZeroFreeRegion": "assumed, classical (de la Vallee Poussin / Landau): for |Im w| >= 1 and "
+                                 "1 - c/log(|Im w| + 3) <= Re w <= 3, L(w, chi) != 0 and |1/L(w, chi)| <= C log(|Im w| + 3)^A; "
+                                 "used by norm_M_le_of_zeroFreeRegion and truncNormSq_le_of_zeroFreeRegion",
 }
 
 

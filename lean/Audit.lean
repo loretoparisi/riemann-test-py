@@ -205,3 +205,8 @@ import RiemannLab
 #print axioms RiemannLab.integrableOn_fM_endpoint'
 #print axioms RiemannLab.normF_eq_counterterm_one'
 #print axioms RiemannLab.tower_hasSum_counterterm_one'
+#print axioms RiemannLab.exists_H_bound_of_zeroFreeRegion
+#print axioms RiemannLab.norm_fM_le_rect
+#print axioms RiemannLab.norm_fM_le_of_zeroFreeRegion
+#print axioms RiemannLab.norm_M_le_of_zeroFreeRegion
+#print axioms RiemannLab.truncNormSq_le_of_zeroFreeRegion
