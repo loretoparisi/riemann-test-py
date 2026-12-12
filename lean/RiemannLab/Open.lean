@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.LSeries.DirichletContinuation
 This file holds the definitions shared by the whole library (`M`, `GRH`, `zeros`, `normSq`). It used
 to hold the statements Lean did not check, each ending in `sorry`; none is left.
 
-* `grh_iff_finite_norm`, the GRH-equivalent half of the combined equation (Hardy–Littlewood 1918 for
+* `grh_iff_finite_norm`, the GRH-equivalent half of the combined equation (Hardy–Littlewood 1916 for
   `ζ`, Garg–Maji 2022 for `χ`), is proved in `GRHIff.lean`. Only the equivalence is proved, GRH
   itself stays open.
 * `blowup_limit`, the conditional corollary `(α - 3/4) ‖F_χ‖² → B_χ` under GRH, simple zeros and

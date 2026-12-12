@@ -1,0 +1,71 @@
+== riemann-lab: Step 2 U1, unconditional statements (criteria in docs/uncond_done_criteria.md) ==
+   (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
+
+[decay] CONSISTENT  (52.1s)
+    zeta    series vs zeros x^1/4|diff| 2.8e-13; Moebius (N = 1e+07) vs zeros incl. budget 2.5e-10 on [1e2, 1e11]
+            decade max |M|, x in [1e2, 1e11]: 1.37e-02 4.58e-04 1.58e-05 1.65e-06 9.37e-07 4.77e-07 2.73e-07 1.56e-07 8.95e-08  (decreasing: True; slope -0.587; sqrt-log fit b = 4.50)
+            x^1/4 |M - trivial|: sup 2.9341e-05 <= A = 2.9341e-05; decade RMS/sqrt(B) 0.984..1.014; envelope slope of |M - trivial| -0.2494 (GRH: -1/4)
+            Landau max_[T/10,T] |A(t)|/t at T = 1e+05: 3.57e-03, 1e+06: 1.10e-03, 1e+07: 4.05e-04
+    chi4    series vs zeros x^1/4|diff| 2.7e-17; Moebius (N = 1e+07) vs zeros incl. budget 2.4e-10 on [1e2, 1e11]
+            decade max |M|, x in [1e2, 1e11]: 9.83e-03 1.78e-03 1.15e-03 6.96e-04 3.26e-04 1.99e-04 1.19e-04 6.81e-05 3.98e-05  (decreasing: True; slope -0.272; sqrt-log fit b = 2.03)
+            x^1/4 |M - trivial|: sup 1.3176e-02 <= A = 1.3179e-02; decade RMS/sqrt(B) 0.949..1.046; envelope slope of |M - trivial| -0.2467 (GRH: -1/4)
+            Landau max_[T/10,T] |A(t)|/t at T = 1e+05: 3.69e-03, 1e+06: 1.79e-03, 1e+07: 4.42e-04
+    chi5_1  series vs zeros x^1/4|diff| 1.1e-16; Moebius (N = 1e+07) vs zeros incl. budget 2.4e-10 on [1e2, 1e11]
+            decade max |M|, x in [1e2, 1e11]: 1.13e-02 6.98e-03 3.95e-03 2.13e-03 1.17e-03 6.24e-04 3.70e-04 2.23e-04 1.34e-04  (decreasing: True; slope -0.246; sqrt-log fit b = 1.81)
+            x^1/4 |M - trivial|: sup 4.3730e-02 <= A = 4.3806e-02; decade RMS/sqrt(B) 0.989..1.009; envelope slope of |M - trivial| -0.2512 (GRH: -1/4)
+            Landau max_[T/10,T] |A(t)|/t at T = 1e+05: 5.36e-03, 1e+06: 1.75e-03, 1e+07: 4.95e-04
+    chi5_2  series vs zeros x^1/4|diff| 2.2e-16; Moebius (N = 1e+07) vs zeros incl. budget 2.4e-10 on [1e2, 1e11]
+            decade max |M|, x in [1e2, 1e11]: 1.82e-01 5.77e-02 1.89e-02 6.10e-03 1.76e-03 4.84e-04 2.05e-04 9.32e-05 2.60e-05  (decreasing: True; slope -0.480; sqrt-log fit b = 3.54)
+            x^1/4 |M - trivial|: sup 6.6234e-03 <= A = 6.6645e-03; decade RMS/sqrt(B) 0.911..1.086; envelope slope of |M - trivial| -0.2510 (GRH: -1/4)
+            Landau max_[T/10,T] |A(t)|/t at T = 1e+05: 5.16e-03, 1e+06: 1.50e-03, 1e+07: 3.31e-04
+    M -> 0 for every function (unconditional); the x^(-1/4) envelope with x^1/4|M - trivial| <= A is the
+    GRH signature of zeros on the line (zeta: the trivial x^(-3/2) dominates until x ~ 1e9, A = 2.9e-5). 
+
+[tail] CONSISTENT  (7.0s)
+    zeta    alpha = 1.1: I(oo) = 5.0310789178e-01 (X0 = 20/30/50 spread 0.0e+00); I(X) + tail(X) = I(oo) to 2.2e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 6.7e-16; tail(X) X^(2alpha-2) at X = 1e+03: 6.50e-08, 1e+05: 1.93e-12, 1e+07: 1.85e-13, 1e+09: 1.95e-14, 1e+11: 1.99e-15; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.031
+    zeta    alpha = 1.5: I(oo) = 2.5850149551e-01 (X0 = 20/30/50 spread 0.0e+00); I(X) + tail(X) = I(oo) to 0.0e+00; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 3.1e-15; tail(X) X^(2alpha-2) at X = 1e+03: 5.19e-08, 1e+05: 8.84e-13, 1e+07: 8.22e-14, 1e+09: 9.17e-15, 1e+11: 9.66e-16; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.071
+    chi4    alpha = 1.1: I(oo) = 2.0724732088e-01 (X0 = 20/30/50 spread 1.1e-16); I(X) + tail(X) = I(oo) to 1.1e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 1.9e-15; tail(X) X^(2alpha-2) at X = 1e+03: 3.15e-06, 1e+05: 3.70e-07, 1e+07: 3.51e-08, 1e+09: 4.11e-09, 1e+11: 3.28e-10; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 0.877
+    chi4    alpha = 1.5: I(oo) = 1.4599642370e-01 (X0 = 20/30/50 spread 2.2e-16); I(X) + tail(X) = I(oo) to 2.2e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 2.2e-15; tail(X) X^(2alpha-2) at X = 1e+03: 1.19e-06, 1e+05: 1.75e-07, 1e+07: 1.49e-08, 1e+09: 2.12e-09, 1e+11: 1.32e-10; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 0.756
+    chi5_1  alpha = 1.1: I(oo) = 1.1728662555e-01 (X0 = 20/30/50 spread 2.2e-16); I(X) + tail(X) = I(oo) to 1.1e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 6.7e-16; tail(X) X^(2alpha-2) at X = 1e+03: 6.25e-05, 1e+05: 6.31e-06, 1e+07: 5.98e-07, 1e+09: 5.98e-08, 1e+11: 6.32e-09; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.018
+    chi5_1  alpha = 1.5: I(oo) = 8.5904148014e-02 (X0 = 20/30/50 spread 2.2e-16); I(X) + tail(X) = I(oo) to 2.2e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 2.9e-15; tail(X) X^(2alpha-2) at X = 1e+03: 2.99e-05, 1e+05: 2.95e-06, 1e+07: 2.66e-07, 1e+09: 2.70e-08, 1e+11: 3.05e-09; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.051
+    chi5_2  alpha = 1.1: I(oo) = 2.3145265810e+00 (X0 = 20/30/50 spread 2.2e-16); I(X) + tail(X) = I(oo) to 0.0e+00; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 1.1e-15; tail(X) X^(2alpha-2) at X = 1e+03: 2.85e-03, 1e+05: 2.81e-05, 1e+07: 2.85e-07, 1e+09: 4.45e-09, 1e+11: 9.44e-11; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.104
+    chi5_2  alpha = 1.5: I(oo) = 1.3277859028e+00 (X0 = 20/30/50 spread 2.2e-16); I(X) + tail(X) = I(oo) to 2.2e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 3.3e-16; tail(X) X^(2alpha-2) at X = 1e+03: 1.71e-03, 1e+05: 1.69e-05, 1e+07: 1.61e-07, 1e+09: 2.99e-09, 1e+11: 3.71e-11; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 0.930
+    The tail beyond X is o(X^(2-2alpha)) (unconditional: M bounded and -> 0); with the zeros on the line
+    it is ~ B X^(3/2-2alpha)/(2alpha-3/2), B = sum |c_rho|^2 (the ratio oscillates by the cross terms). 
+
+[zero-end] CONSISTENT  (6.9s)
+    chi4    alpha = 1: I_eps/(|1/L(1)|^2 log(1/eps)) - 1 at eps = 1e-02: 2.4e-01, 1e-04: 1.2e-01, 1e-06: 8.1e-02, 1e-08: 6.1e-02, 1e-10: 4.9e-02, 1e-12: 4.0e-02; I - |a0|^2 log(1/eps) -> -1.8106364525 (increments 2.6e-02, 2.6e-04, 2.6e-06, 2.6e-08, 2.6e-10); quad vs closed 4.4e-16
+    chi4    alpha = 1.1: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 5.1e-01, 1e-04: 2.0e-01, 1e-06: 8.2e-02, 1e-08: 3.2e-02, 1e-10: 1.3e-02, 1e-12: 5.1e-03; R = I - |a0|^2 (eps^(2-2alpha) - 1)/(2alpha-2) -> -2.3648740671 (increments 8.0e-02, 2.0e-03, 5.1e-05, 1.3e-06, 3.2e-08); quad vs closed 6.7e-16
+    chi4    alpha = 1.5: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 7.4e-02, 1e-04: 1.5e-03, 1e-06: 2.2e-05, 1e-08: 3.0e-07, 1e-10: 3.7e-09, 1e-12: 4.5e-11; R - b1 log(1/eps) -> 1.7929401484, b1 = 2Re(a0 conj a1) = -2.628091 (increments 2.3e-02, 2.3e-04, 2.3e-06, 2.3e-08, 2.3e-10); quad vs closed 1.6e-15
+    chi5_1  alpha = 1: I_eps/(|1/L(1)|^2 log(1/eps)) - 1 at eps = 1e-02: 2.6e-01, 1e-04: 1.3e-01, 1e-06: 8.7e-02, 1e-08: 6.5e-02, 1e-10: 5.2e-02, 1e-12: 4.3e-02; I - |a0|^2 log(1/eps) -> -1.5166687450 (increments 2.2e-02, 2.2e-04, 2.2e-06, 2.2e-08, 2.2e-10); quad vs closed 4.4e-16
+    chi5_1  alpha = 1.1: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 5.2e-01, 1e-04: 2.1e-01, 1e-06: 8.3e-02, 1e-08: 3.3e-02, 1e-10: 1.3e-02, 1e-12: 5.2e-03; R = I - |a0|^2 (eps^(2-2alpha) - 1)/(2alpha-2) -> -1.9859947309 (increments 6.8e-02, 1.7e-03, 4.3e-05, 1.1e-06, 2.7e-08); quad vs closed 4.4e-16
+    chi5_1  alpha = 1.5: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 7.9e-02, 1e-04: 1.6e-03, 1e-06: 2.4e-05, 1e-08: 3.2e-07, 1e-10: 4.1e-09, 1e-12: 4.9e-11; R - b1 log(1/eps) -> 1.6048470765, b1 = 2Re(a0 conj a1) = -2.245684 (increments 2.1e-02, 2.1e-04, 2.1e-06, 2.1e-08, 2.1e-10); quad vs closed 1.6e-15
+    chi5_2  alpha = 1: I_eps/(|1/L(1)|^2 log(1/eps)) - 1 at eps = 1e-02: 1.6e-01, 1e-04: 8.1e-02, 1e-06: 5.4e-02, 1e-08: 4.1e-02, 1e-10: 3.3e-02, 1e-12: 2.7e-02; I - |a0|^2 log(1/eps) -> -4.0479416407 (increments 5.4e-02, 5.4e-04, 5.4e-06, 5.4e-08, 5.4e-10); quad vs closed 7.8e-16
+    chi5_2  alpha = 1.1: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 4.7e-01, 1e-04: 1.9e-01, 1e-06: 7.5e-02, 1e-08: 3.0e-02, 1e-10: 1.2e-02, 1e-12: 4.8e-03; R = I - |a0|^2 (eps^(2-2alpha) - 1)/(2alpha-2) -> -5.2355278300 (increments 1.7e-01, 4.2e-03, 1.0e-04, 2.6e-06, 6.6e-08); quad vs closed 5.6e-16
+    chi5_2  alpha = 1.5: I_eps (2alpha-2) eps^(2alpha-2)/|1/L(1)|^2 - 1 at eps = 1e-02: 5.1e-02, 1e-04: 9.7e-04, 1e-06: 1.4e-05, 1e-08: 1.9e-07, 1e-10: 2.4e-09, 1e-12: 2.8e-11; R - b1 log(1/eps) -> 3.0016093206, b1 = 2Re(a0 conj a1) = -5.435902 (increments 3.7e-02, 3.7e-04, 3.7e-06, 3.7e-08, 3.7e-10); quad vs closed 1.6e-15
+    zeta    alpha = 1.1: 1/zeta(1) = 0, I_eps converges: I = 1.9501623250e-01; increments 9.6e-05, 2.4e-08, 6.1e-12, 1.5e-15, 3.8e-19; quad vs closed 6.7e-16
+    zeta    alpha = 1.5: 1/zeta(1) = 0, I_eps converges: I = 4.1592853418e-01; increments 6.8e-03, 6.9e-05, 6.9e-07, 6.9e-09, 6.9e-11; quad vs closed 8.9e-16
+    For chi != 1, M(0+) = 1/L(1) != 0 makes int_0^1 diverge for every alpha >= 1 at the predicted rate;
+    zeta (1/zeta(1) = 0) is the exception: its eps-cut integrals converge for alpha < 2. 
+
+[planted] CONSISTENT  (7.8s)
+    M_D by composition sum r^k M_chi(x/4^k) vs direct Dirichlet sum (N = 1e+07, tails at 70 digits) at x = 1e+03, 1e+06, 1e+09, 1e+11: max |diff| 5.3e-12
+    slope of log|M_D| on [1e6, 1e11]: -0.100002 (predicted -(1 - beta0)/2 = -0.1); x^0.1 M_D(1e11)/c = 1.000105
+    decade max |M_D|, 1e2 ... 1e11: 5.820 4.624 3.673 2.918 2.318 1.841 1.463 1.162 0.923 (decreasing: True) -> M_D -> 0
+    chi_-4 itself: decade-envelope slope on [1e6, 1e11] -0.2293 (-1/4); x^1/4|M_D| grows x5.62 from 1e6 to 1e11 (predicted 10^0.75 = 5.62) and reaches 412.3 >> A(chi_-4) = 0.0132
+    Landau max_[T/10,T] |A_D(t)|/t at T = 1e+05: 4.40e-01, 1e+06: 2.91e-01, 1e+07: 1.92e-01 (log-slope -0.180, predicted beta0 - 1 = -0.2); chi_-4: 3.69e-03, 1.79e-03, 4.42e-04
+    The planted zero leaves M_D -> 0 (A_D(t) = o(t), same partial summation) but sets the rate x^-0.1:
+    M -> 0 is unconditional, the rate x^(-(1-Theta)/2) is where the zeros enter. 
+
+[verdict] CONSISTENT  (0.0s)
+    statement (PR U1)                                  | status      | where checked
+    M_chi(x) -> 0 (Landau A(t) = o(t) + partial summation) | proved      | decay, planted
+    int_1^oo |M|^2 x^(1-2alpha) < oo, alpha > 1, tail o(X^(2-2alpha)) | proved | tail
+    int_eps^1 ~ |1/L(1)|^2 eps^(2-2alpha)/(2alpha-2) (log at 1) | proved | zero-end
+    x^(1/4)|M - trivial| <= A, slope -1/4              | GRH         | decay (zeros on the line)
+    tail ~ B X^(3/2-2alpha)/(2alpha-3/2)                | GRH         | tail
+    M_D ~ c x^(-(1-beta0)/2) for a planted zero         | converse    | planted
+    The limit M -> 0 is the same with or without the planted zero; only the rate sees Theta.
+    Numerical evidence for the statements, not proof. 
+
+5/5 checks consistent; done in 73.9s

@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -92,6 +92,10 @@ def main(argv=None):
     cv.add_argument("--quick", action="store_true")
     cv.add_argument("--only", nargs="*", help="subset, e.g. identity leading_coeff slopes threshold convergence tower "
                     "dh_mellin verdict")
+    un = sub.add_parser("uncond", help="Step 2 U1 unconditional statements: M_chi -> 0 vs the zero expansion to 1e11, "
+                        "tail int_1^oo |M|^2 x^(1-2alpha) for alpha > 1, divergence at 0 for alpha >= 1, planted-zero rate")
+    un.add_argument("--quick", action="store_true")
+    un.add_argument("--only", nargs="*", help="subset, e.g. decay tail zero_end planted verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -134,6 +138,9 @@ def main(argv=None):
     elif a.cmd == "converse":
         from . import converse_checks
         converse_checks.run(a.quick, a.only)
+    elif a.cmd == "uncond":
+        from . import uncond_checks
+        uncond_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge
