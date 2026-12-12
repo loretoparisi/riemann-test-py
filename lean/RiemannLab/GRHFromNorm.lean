@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.LSeries.Nonvanishing
 # Finite weighted norms of `M_χ` imply GRH for `χ`
 
 This is the "finite norms ⇒ GRH" half of the GRH-equivalent part of the combined equation
-(Hardy–Littlewood 1918 for `ζ`, Garg–Maji 2022 for `χ`), proved here with no `sorry`.
+(Hardy–Littlewood 1916 for `ζ`, Garg–Maji 2022 for `χ`), proved here with no `sorry`.
 
 Write `C_χ = 1/L(1, χ)` and `M_χ = M̃_χ + C_χ` (see `Open.lean` for why `M_χ` is defined this way).
 Assume `∫₀^∞ |M_χ(x)|² x^{1-2α} dx < ∞` for every `α ∈ (3/4, 1)`.

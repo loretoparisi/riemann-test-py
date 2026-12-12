@@ -334,6 +334,26 @@ PROVED = {
         "0 < alpha < 1: tower sums bounded <=> finite norm of M_chi at alpha (no GRH)",
     "RiemannLab.tower_tendsto_atTop_of_not_normFinite":
         "0 < alpha < 1, infinite norm => sum_(m<n) |c_m(alpha)|^2 -> oo",
+    "RiemannLab.normFinite_nonempty_iff":
+        "unconditional: some alpha has a finite norm <=> quasi-GRH (Theta_chi < 1)",
+    "RiemannLab.exists_Theta_lowHeight_lt_one":
+        "unconditional, ineffective: for every T there is theta < 1 with Re rho <= theta for all zeros with |Im rho| <= T",
+    "RiemannLab.exists_max_real_zero_lt_one":
+        "unconditional, ineffective: the real zeros in (0, 1) lie below some theta < 1 (the Siegel-zero slot)",
+    "RiemannLab.tendsto_M_atTop":
+        "unconditional: M_chi(x) -> 0 as x -> oo (summation by parts against sum_(n<=X) mu chi(n)/n -> 1/L(1, chi))",
+    "RiemannLab.exists_bound_M_Ici":
+        "unconditional: M_chi is bounded on [1, oo)",
+    "RiemannLab.integrableOn_M_tail_of_one_lt":
+        "unconditional: int_1^oo |M_chi|^2 x^(1-2alpha) < oo for alpha > 1",
+    "RiemannLab.inv_LFunction_left":
+        "chi primitive: for -1/2 <= Re w <= 1/4, |w| >= 1/2: |1/L(w)| <= C (1 + |Im w|)^3 |1/L(1 - conj w)| (functional equation, Gamma bounds on strips)",
+    "RiemannLab.fM_eq_mellinInv_left":
+        "unconditional: f_chi = inverse Mellin transform of H on Re s = -1/4",
+    "RiemannLab.integrable_H_right_line":
+        "chi primitive, unconditional: H is integrable on Re s = 3/4",
+    "RiemannLab.fM_eq_bracketed_zeroSum":
+        "chi primitive, no GRH, no multiplicity bound, no summability: along good heights tau_1(k) -> -oo, tau_2(k) -> oo, sum_(zeros with tau_1 < Im rho < tau_2) zeroTerm(rho, x) -> f_chi(x) - R(x), R = (1/2pi) int on Re s = 3/4 + residue at s = 1/2 (trivial zero w = 0, even chi)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

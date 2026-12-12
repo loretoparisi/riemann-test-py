@@ -67,8 +67,8 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 138 tests: 137 pass, the Lean audit test skips when lake is absent |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (182 proved, 0 open) |
+| Unit tests | `pytest -q` | 143 tests: 142 pass, the Lean audit test skips when lake is absent |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (192 proved, 0 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -79,6 +79,7 @@ theorem listed as open stops needing it.
 | Majorana regularisation of the norm | `python -m riemann_lab majorana-reg` | 5/5 consistent |
 | Majorana counterterm at a fixed cutoff | `python -m riemann_lab majorana-ct` | 5/5 consistent |
 | Converse on a planted off-line zero | `python -m riemann_lab converse` | 8/8 consistent |
+| Unconditional statements (M → 0, α > 1 tail) | `python -m riemann_lab uncond` | 5/5 consistent |
 | Majorana tower cutoff law | `python -m riemann_lab majorana-cl` | 8/8 consistent |
 
 Raw output is in [`results/`](results/); what each check measures, and the convergence log of every run, is in

@@ -185,3 +185,13 @@ import RiemannLab
 #print axioms RiemannLab.tower_bounded_of_normFinite
 #print axioms RiemannLab.tower_bounded_iff_normFinite
 #print axioms RiemannLab.tower_tendsto_atTop_of_not_normFinite
+#print axioms RiemannLab.normFinite_nonempty_iff
+#print axioms RiemannLab.exists_Theta_lowHeight_lt_one
+#print axioms RiemannLab.exists_max_real_zero_lt_one
+#print axioms RiemannLab.tendsto_M_atTop
+#print axioms RiemannLab.exists_bound_M_Ici
+#print axioms RiemannLab.integrableOn_M_tail_of_one_lt
+#print axioms RiemannLab.inv_LFunction_left
+#print axioms RiemannLab.fM_eq_mellinInv_left
+#print axioms RiemannLab.integrable_H_right_line
+#print axioms RiemannLab.fM_eq_bracketed_zeroSum

@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the strict endpoint, rates and tower criterion of the converse): 182 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the first unconditional results, Step 2 U1): 192 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -102,6 +102,10 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `tower_bounded_iff_normFinite`, `tower_bounded_of_normFinite`, `normFinite_of_tower_bounded`, `tower_tendsto_atTop_of_not_normFinite` | 0 < α < 1, no GRH: the tower sums Σ_{m<n}\|c_m(α)\|² are bounded iff ∫₀^∞\|M_χ\|²x^{1−2α} < ∞ (Bessel one way, completeness of the level basis the other), and diverge to ∞ otherwise |
 | proved | `normFinite_iff_strict`, `not_normFinite_Theta_of_attained` | the iff of `normFinite_iff` with Re ρ < 2α − 1 strict; if Θ_χ is attained by a zero, the endpoint (1 + Θ_χ)/2 has infinite norm |
 | proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1; a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
+| proved | `normFinite_nonempty_iff` | unconditional: some α has a finite norm ⇔ quasi-GRH (Θ_χ < 1); so no finite-norm statement at any α is provable unconditionally with current knowledge |
+| proved | `exists_Theta_lowHeight_lt_one`, `exists_max_real_zero_lt_one` | unconditional, ineffective: the zeros with \|Im ρ\| ≤ T, and the real zeros, lie in Re ρ ≤ θ for some θ < 1 |
+| proved | `tendsto_M_atTop`, `integrableOn_M_tail_of_one_lt` | unconditional: M_χ(x) → 0 as x → ∞ (summation by parts against Σ_{n≤X} μχ(n)/n → 1/L(1, χ), the weight e^{−x/n²} increasing in n), and ∫₁^∞\|M_χ\|²x^{1−2α} < ∞ for α > 1 |
+| proved | `fM_eq_bracketed_zeroSum` | χ primitive, no GRH, no multiplicity bound, no summability: along good heights τ₁(k) → −∞, τ₂(k) → ∞ (independent of x), Σ_{τ₁<Im ρ<τ₂} zeroTerm(ρ, x) → f_χ(x) − R(x) for x > 1, with R the absolutely convergent integral on Re s = 3/4 plus the residue at s = 1/2 from the trivial zero w = 0 (even χ). Inputs: Mellin inversion on Re s = −1/4 (Euler product, `fM_eq_mellinInv_left`), \|1/L(w)\| ≤ C(1 + \|Im w\|)³\|1/L(1 − w̄)\| on −1/2 ≤ Re w ≤ 1/4 (functional equation, `inv_LFunction_left`), good heights extended to −1/2 ≤ σ ≤ 3 |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -768,3 +772,13 @@ The log-slopes of |M_D|²x^{1−2α} are 1 + β₀ − 2α to 2·10^−5 for α 
 with the predicted tail (spread 2.2·10^−6). The tower sums track the x-side norm cut at 2n (S_n/N_{2n} = 1.00005 at
 n = 1600) and their dyadic increment ratios are 2^{1+β₀−2α} to 10^−3. On the Mellin side, the Davenport–Heilbronn
 off-line zero gives (c − σ)∫\|Γ/f\|² → π\|R\|² (0.9908 at c − σ = 10^−3, extrapolated 0.9998).
+
+## Unconditional statements (Step 2, U1, numerics)
+
+Done criteria: [uncond_done_criteria.md](uncond_done_criteria.md). `python -m riemann_lab uncond`: 5/5 in 74 s (full output
+in `results/uncond_report.txt`). For ζ, χ₋₄ and the characters mod 5, the Möbius sum to N = 10^7 and the power series
+agree with the Γ-weighted zero expansion to 2.5·10^−10 x^{−1/4} on [10², 10^11]; the decade maxima of \|M_χ\| decrease
+to 10^−5–10^−7 and sup x^{1/4}\|M − trivial\| stays at 0.99–1.00 of the amplitude A_χ. The α > 1 tail integrals are
+finite and independent of the cut (spread ≤ 2·10^−16), while ∫_ε^1 diverges like \|1/L(1)\|²ε^{2−2α}/(2α − 2)
+(log(1/ε) at α = 1). The planted series with a zero at 0.8 also tends to 0, with slope −0.100002: M → 0 is
+unconditional, its rate sees Θ.
