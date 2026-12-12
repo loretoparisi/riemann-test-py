@@ -354,6 +354,26 @@ PROVED = {
         "chi primitive, unconditional: H is integrable on Re s = 3/4",
     "RiemannLab.fM_eq_bracketed_zeroSum":
         "chi primitive, no GRH, no multiplicity bound, no summability: along good heights tau_1(k) -> -oo, tau_2(k) -> oo, sum_(zeros with tau_1 < Im rho < tau_2) zeroTerm(rho, x) -> f_chi(x) - R(x), R = (1/2pi) int on Re s = 3/4 + residue at s = 1/2 (trivial zero w = 0, even chi)",
+    "RiemannLab.norm_riemannZeta_le":
+        "Re s > 1: |zeta(s)| <= |s|/|s - 1| + |s|/Re s (Abel summation, floor t = t - fract t)",
+    "RiemannLab.norm_LFunctionTrivChar_le":
+        "Re s > 1: |L(s, chi_0 mod N)| <= 2^omega(N) (|s|/|s - 1| + |s|/Re s)",
+    "RiemannLab.exists_norm_LFunction_sq_le":
+        "0 < x <= 1, |y| >= 1: |L(1 + x + 2iy, chi^2)| <= D (|y| + 2) (both chi^2 = 1 and chi^2 != 1)",
+    "RiemannLab.exists_norm_deriv_LFunction_le":
+        "chi != 1, 1 <= Re z <= 2: |L'(z, chi)| <= B (|Im z| + 2) (Cauchy estimate on radius 1/2)",
+    "RiemannLab.invLLineBound":
+        "chi != 1, unconditional: |1/L(w, chi)| <= C (|Im w| + 2)^4 on 1 <= Re w <= 3 (3-4-1 inequality + mean value step + compactness)",
+    "RiemannLab.norm_H_le_endpoint":
+        "given InvLLineBound: |H(s)| <= E (1 + Im^2 s)^-1 on -1/2 <= Re s <= 0",
+    "RiemannLab.fM_eq_mellinInv_zero":
+        "given InvLLineBound: f_chi = inverse Mellin transform of H on Re s = 0",
+    "RiemannLab.integrableOn_fM_endpoint'":
+        "chi != 1, unconditional: int_0^oo |f_chi|^2 x^(-1) dx < oo (the alpha = 1 endpoint)",
+    "RiemannLab.normF_eq_counterterm_one'":
+        "chi != 1, unconditional: int_0^oo |f_chi|^2 x^(-1) dx = C(1) = (1/2pi) int |H(iy)|^2 dy",
+    "RiemannLab.tower_hasSum_counterterm_one'":
+        "chi != 1, unconditional: sum_m |c_m(1)|^2 = C(1) (Parseval in Majorana's tower at alpha = 1)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

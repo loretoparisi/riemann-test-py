@@ -194,6 +194,16 @@
    PROVED  fM_eq_mellinInv_left     unconditional: f_chi = inverse Mellin transform of H on Re s = -1/4
    PROVED  integrable_H_right_line  chi primitive, unconditional: H is integrable on Re s = 3/4
    PROVED  fM_eq_bracketed_zeroSum  chi primitive, no GRH, no multiplicity bound, no summability: along good heights tau_1(k) -> -oo, tau_2(k) -> oo, sum_(zeros with tau_1 < Im rho < tau_2) zeroTerm(rho, x) -> f_chi(x) - R(x), R = (1/2pi) int on Re s = 3/4 + residue at s = 1/2 (trivial zero w = 0, even chi)
+   PROVED  norm_riemannZeta_le      Re s > 1: |zeta(s)| <= |s|/|s - 1| + |s|/Re s (Abel summation, floor t = t - fract t)
+   PROVED  norm_LFunctionTrivChar_le Re s > 1: |L(s, chi_0 mod N)| <= 2^omega(N) (|s|/|s - 1| + |s|/Re s)
+   PROVED  exists_norm_LFunction_sq_le 0 < x <= 1, |y| >= 1: |L(1 + x + 2iy, chi^2)| <= D (|y| + 2) (both chi^2 = 1 and chi^2 != 1)
+   PROVED  exists_norm_deriv_LFunction_le chi != 1, 1 <= Re z <= 2: |L'(z, chi)| <= B (|Im z| + 2) (Cauchy estimate on radius 1/2)
+   PROVED  invLLineBound            chi != 1, unconditional: |1/L(w, chi)| <= C (|Im w| + 2)^4 on 1 <= Re w <= 3 (3-4-1 inequality + mean value step + compactness)
+   PROVED  norm_H_le_endpoint       given InvLLineBound: |H(s)| <= E (1 + Im^2 s)^-1 on -1/2 <= Re s <= 0
+   PROVED  fM_eq_mellinInv_zero     given InvLLineBound: f_chi = inverse Mellin transform of H on Re s = 0
+   PROVED  integrableOn_fM_endpoint' chi != 1, unconditional: int_0^oo |f_chi|^2 x^(-1) dx < oo (the alpha = 1 endpoint)
+   PROVED  normF_eq_counterterm_one' chi != 1, unconditional: int_0^oo |f_chi|^2 x^(-1) dx = C(1) = (1/2pi) int |H(iy)|^2 dy
+   PROVED  tower_hasSum_counterterm_one' chi != 1, unconditional: sum_m |c_m(1)|^2 = C(1) (Parseval in Majorana's tower at alpha = 1)
    HYPOTH  ZeroTailSmall            for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, alpha near 3/4, X >= 1; implied under GRH, multiplicities <= K by sum_rho sum_j |zeroCoef| < oo, chi primitive (zeroTailSmall_of_summable), and at X = 1 by ZeroL2Log (zeroTailSmallOne_of_L2Log); at X = 1 equivalent to the finite blow-up limit normTail(f_chi, 1) -> blowupConst chi K (tendsto_iff_zeroTailSmallOne); not provable from GRH alone with current knowledge (needs B_chi < oo, open: lower bounds for |L^(K)(rho)|)
    HYPOTH  ZeroL2Log                sum_rho (sum_j |zeroCoef_j|^2) log(|Im rho| + 8)^(2K+1) < oo; implies ZeroTailSmallOn chi K {1} and the blow-up limit under GRH, mult <= K, chi primitive (blowup_limit_of_L2Log)
    HYPOTH  ZeroTailSmallOn          ZeroTailSmall restricted to X in S; ZeroTailSmall gives it on [1, oo) (ZeroTailSmall.on); on S = {1} equivalent to the blow-up limit at X = 1 under GRH (tendsto_iff_zeroTailSmallOne)

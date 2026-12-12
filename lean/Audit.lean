@@ -195,3 +195,13 @@ import RiemannLab
 #print axioms RiemannLab.fM_eq_mellinInv_left
 #print axioms RiemannLab.integrable_H_right_line
 #print axioms RiemannLab.fM_eq_bracketed_zeroSum
+#print axioms RiemannLab.norm_riemannZeta_le
+#print axioms RiemannLab.norm_LFunctionTrivChar_le
+#print axioms RiemannLab.exists_norm_LFunction_sq_le
+#print axioms RiemannLab.exists_norm_deriv_LFunction_le
+#print axioms RiemannLab.invLLineBound
+#print axioms RiemannLab.norm_H_le_endpoint
+#print axioms RiemannLab.fM_eq_mellinInv_zero
+#print axioms RiemannLab.integrableOn_fM_endpoint'
+#print axioms RiemannLab.normF_eq_counterterm_one'
+#print axioms RiemannLab.tower_hasSum_counterterm_one'
