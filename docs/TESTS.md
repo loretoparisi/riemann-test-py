@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the strict endpoint and rates of the converse): 175 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the strict endpoint, rates and tower criterion of the converse): 182 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -96,10 +96,12 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `LFunction_ne_zero_of_normFinite` | single-α converse: a finite norm at one α < 1 gives L(w, χ) ≠ 0 for every Re w > 2α − 1 |
 | proved | `not_normFinite_of_one_le`, `not_normFinite_of_zero`, `not_normFinite_of_zero_reflect` | the norm is infinite for α ≥ 1 (M_χ(0+) = 1/L(1, χ) ≠ 0), and for α < (1 + Re ρ)/2 or (χ primitive) α < (2 − Re ρ)/2 for any nontrivial zero ρ |
 | proved | `normFinite_iff`, `zeroFreeRe_Theta`, `Theta_eq_half_iff` | with Θ_χ = sup Re ρ (1/2 adjoined): Θ_χ < 2α − 1 < 1 ⇒ finite norm, and a finite norm ⇒ α < 1 and Re ρ ≤ 2α − 1 for all ρ; Θ_χ = 1/2 ⇔ GRH (χ primitive) |
-| proved | `isGLB_normFinite`, `normFinite_eq_empty_iff`, `grh_iff_normFinite` | χ primitive: under quasi-GRH (Θ_χ < 1) and with at least one nontrivial zero, inf{α : finite norm} = (1 + Θ_χ)/2; no α has a finite norm iff Θ_χ = 1; GRH ⇔ finite norms on (3/4, 1) re-derived through Θ_χ |
+| proved | `isGLB_normFinite`, `normFinite_eq_empty_iff`, `grh_iff_normFinite` | χ primitive, quasi-GRH (Θ_χ < 1) and at least one nontrivial zero: inf{α : finite norm} = (1 + Θ_χ)/2; for any χ ≠ 1, no α has a finite norm iff Θ_χ = 1; GRH ⇔ finite norms on (3/4, 1) re-derived through Θ_χ |
 | proved | `not_normFinite_of_zero_le`, `not_normFinite_of_zero_reflect_le`, `re_lt_of_normFinite` | strict endpoint: a zero ρ makes the norm infinite for every α ≤ (1 + Re ρ)/2 (and, χ primitive, α ≤ (2 − Re ρ)/2); a finite norm forces Re ρ < 2α − 1. Proof: near p = (1 − ρ)/2 the pointwise Cauchy–Schwarz bound \|I₁(p − t²)\| = O(1/t) (`norm_I1_le_of_normFinite`) makes \|Γ(s+1)\| = \|K(s)\|·\|L(1 − 2s)\| = O(t), against Γ(p + 1) ≠ 0 |
 | proved | `tower_not_bounded_of_zero`, `tower_tendsto_atTop_of_zero` | a zero ρ: Σ_{m<n}\|c_m(α)\|² → ∞ for 0 < α ≤ (1 + Re ρ)/2 |
-| proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1 (χ primitive); a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
+| proved | `tower_bounded_iff_normFinite`, `tower_bounded_of_normFinite`, `normFinite_of_tower_bounded`, `tower_tendsto_atTop_of_not_normFinite` | 0 < α < 1, no GRH: the tower sums Σ_{m<n}\|c_m(α)\|² are bounded iff ∫₀^∞\|M_χ\|²x^{1−2α} < ∞ (Bessel one way, completeness of the level basis the other), and diverge to ∞ otherwise |
+| proved | `normFinite_iff_strict`, `not_normFinite_Theta_of_attained` | the iff of `normFinite_iff` with Re ρ < 2α − 1 strict; if Θ_χ is attained by a zero, the endpoint (1 + Θ_χ)/2 has infinite norm |
+| proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1; a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);

@@ -91,8 +91,7 @@ lemma exists_re_ge_half (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
     linarith
 
 /-- **The iff.** -/
-theorem normFinite_iff (χ : DirichletCharacter ℂ N) (_hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
-    {α : ℝ} :
+theorem normFinite_iff (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {α : ℝ} :
     (Theta χ < 2 * α - 1 ∧ α < 1 → NormFinite χ α) ∧
     (NormFinite χ α → α < 1 ∧ ∀ ρ ∈ zeros χ, ρ.re ≤ 2 * α - 1) := by
   refine ⟨fun ⟨h1, h2⟩ => ?_, re_le_of_normFinite χ hχ⟩
@@ -108,7 +107,7 @@ theorem isGLB_normFinite (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive
     IsGLB {α | NormFinite χ α} ((1 + Theta χ) / 2) := by
   unfold QuasiGRH at hq
   refine ⟨fun α hα => ?_, fun b hb => ?_⟩
-  · obtain ⟨_, hre⟩ := (normFinite_iff χ hprim hχ).2 hα
+  · obtain ⟨_, hre⟩ := (normFinite_iff χ hχ).2 hα
     obtain ⟨ρ, hρ, hρh⟩ := exists_re_ge_half χ hprim hχ hne
     have hb : 1 / 2 ≤ 2 * α - 1 := le_trans hρh (hre ρ hρ)
     have := Theta_le_of_forall χ hb hre
@@ -121,24 +120,23 @@ theorem isGLB_normFinite (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive
     have hm1' : m ≤ 1 := min_le_right _ _
     set α := ((1 + Theta χ) / 2 + m) / 2 with hα
     have hαs : α ∈ {α | NormFinite χ α} :=
-      (normFinite_iff χ hprim hχ).1 ⟨by linarith, by linarith⟩
+      (normFinite_iff χ hχ).1 ⟨by linarith, by linarith⟩
     have := hb hαs
     linarith
 
-theorem normFinite_eq_empty_iff (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
-    (hχ : χ ≠ 1) : {α | NormFinite χ α} = ∅ ↔ ¬ QuasiGRH χ := by
+theorem normFinite_eq_empty_iff (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) : {α | NormFinite χ α} = ∅ ↔ ¬ QuasiGRH χ := by
   unfold QuasiGRH
   constructor
   · intro hE hq
     have hmem : (3 + Theta χ) / 4 ∈ {α | NormFinite χ α} :=
-      (normFinite_iff χ hprim hχ).1 ⟨by linarith, by linarith⟩
+      (normFinite_iff χ hχ).1 ⟨by linarith, by linarith⟩
     rw [hE] at hmem
     exact hmem
   · intro hq
     rw [not_lt] at hq
     rw [eq_empty_iff_forall_notMem]
     intro α hα
-    obtain ⟨hα1, hre⟩ := (normFinite_iff χ hprim hχ).2 hα
+    obtain ⟨hα1, hre⟩ := (normFinite_iff χ hχ).2 hα
     have := Theta_le_of_forall χ (le_max_left (1 / 2) (2 * α - 1))
       fun ρ hρ => le_trans (hre ρ hρ) (le_max_right _ _)
     have hmax : max (1 / 2) (2 * α - 1) < 1 := max_lt (by norm_num) (by linarith)
@@ -150,14 +148,14 @@ theorem grh_iff_normFinite (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimiti
   rw [← Theta_eq_half_iff χ hprim hχ]
   constructor
   · rintro hT α ⟨h1, h2⟩
-    exact (normFinite_iff χ hprim hχ).1 ⟨by rw [hT]; linarith, h2⟩
+    exact (normFinite_iff χ hχ).1 ⟨by rw [hT]; linarith, h2⟩
   · intro h
     refine le_antisymm (Theta_le_of_forall χ le_rfl fun ρ hρ => ?_) (half_le_Theta χ)
     by_contra hgt
     rw [not_le] at hgt
     have hρ1 := hρ.2.1
     have hα : (1 + (1 / 2 + ρ.re) / 2) / 2 ∈ Ioo (3 / 4 : ℝ) 1 := ⟨by linarith, by linarith⟩
-    have := ((normFinite_iff χ hprim hχ).2 (h _ hα)).2 ρ hρ
+    have := ((normFinite_iff χ hχ).2 (h _ hα)).2 ρ hρ
     linarith
 
 end RiemannLab

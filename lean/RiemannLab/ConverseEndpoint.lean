@@ -297,4 +297,19 @@ theorem tower_tendsto_atTop_of_zero (χ : DirichletCharacter ℂ N) (hχ : χ �
   simp only [not_exists, not_le] at h
   exact tower_not_bounded_of_zero χ hχ hρ hα0 hα ⟨b, fun n => (h n).le⟩
 
+/-- **The strict iff** (no primitivity needed). -/
+theorem normFinite_iff_strict (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {α : ℝ} :
+    (Theta χ < 2 * α - 1 ∧ α < 1 → NormFinite χ α) ∧
+    (NormFinite χ α → α < 1 ∧ ∀ ρ ∈ zeros χ, ρ.re < 2 * α - 1) := by
+  refine ⟨fun ⟨h1, h2⟩ => ?_, re_lt_of_normFinite χ hχ⟩
+  have h12 := half_le_Theta χ
+  exact integrableOn_M_of_zeroFree χ hχ (by linarith) (by linarith) (zeroFreeRe_Theta χ hχ)
+    (by linarith) h2
+
+/-- If `Θ_χ` is attained by a nontrivial zero, the norm is infinite at the endpoint
+`α = (1 + Θ_χ)/2`. -/
+theorem not_normFinite_Theta_of_attained (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {ρ : ℂ}
+    (hρ : ρ ∈ zeros χ) (hΘ : ρ.re = Theta χ) : ¬ NormFinite χ ((1 + Theta χ) / 2) :=
+  not_normFinite_of_zero_le χ hχ hρ (by rw [hΘ])
+
 end RiemannLab
