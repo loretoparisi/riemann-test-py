@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the zero-free-region bounds, Step 2 U3): 207 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the ζ case, Step 2 U4): 220 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -112,6 +112,9 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | hypothesis | `ZeroFreeRegion χ c A` | assumed, classical (de la Vallée Poussin / Landau): for \|Im w\| ≥ 1 and 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|1/L(w, χ)\| ≤ C log(\|Im w\| + 3)^A. The non-vanishing is stated explicitly, since the bound alone does not exclude zeros when (0)⁻¹ = 0 |
 | proved | `exists_H_bound_of_zeroFreeRegion`, `norm_fM_le_rect` | given the region: H is holomorphic with \|H(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)) (low zeros \|Im w\| ≤ 1 excluded by the ineffective θ < 1 of U1); a rectangle contour shift from Re s = 0 to Re s = σ on \|Im s\| ≤ T gives \|f_χ(x)\| ≤ K x^{−σ} + 5K e^{−T/2} |
 | proved | `norm_M_le_of_zeroFreeRegion`, `norm_fM_le_of_zeroFreeRegion`, `truncNormSq_le_of_zeroFreeRegion` | given the region: \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2 (T = √log x, σ ≍ 1/log T), and for α < 1, ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)); constants ineffective (Siegel) |
+| proved | `Hzeta_zero`, `Hzeta_eq_of_ne`, `differentiableAt_Hzeta`, `mellin_Mzeta`, `Mzeta_eq_mellinInv_left` | ζ case: M_ζ(x) = Σμ(n)/n·e^{−x/n²} (`Mt` for the trivial character mod 1, no constant term: Mathlib's ζ(1) is a junk value); its Mellin transform on −1 < Re s < 0 is Γ(s)/ζ(1 − 2s) = H_ζ(s) = −2Γ(s+1)/ζ₁(1 − 2s), ζ₁(w) = (w − 1)ζ(w), analytic at s = 0 with H_ζ(0) = −2 (the poles of Γ and ζ cancel; no counterterm); inversion on Re s = −1/4 unconditionally |
+| proved | `norm_riemannZeta_le_of_re_pos`, `norm_inv_riemannZeta_le` | \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s on Re s > 0 (Abel summation for ζ₁ continued by the identity theorem); under RH, \|1/ζ(w)\| ≤ C(\|Im w\| + 8)^K on 1/2 + d ≤ Re w ≤ 3, \|Im w\| ≥ 8 (holomorphic log + Borel–Carathéodory on discs avoiding the pole) |
+| proved | `riemannZeta_ne_zero_of_normFiniteZeta`, `riemannHypothesis_iff_finite_norm_zeta` | Step 1 threshold for ζ: a finite norm of M_ζ at α < 1 excludes zeros with Re w > 2α − 1; and RH (Mathlib's `RiemannHypothesis`) ⇔ ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞ for every α ∈ (3/4, 1), the L² form of Hardy–Littlewood 1918 |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -808,3 +811,13 @@ c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.32 with no growth across wi
 region). The shifted contour reproduces f_χ(x) to 3.5·10^−15 (no residue crossed), and \|f_χ\| ≤ the Lean majorant
 K x^{−σ} + 5K e^{−T/2} at all 34 test points x ∈ [2, 10^11]. The bound is far from sharp (ratio up to 6.5·10^5); a √log
 fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays flat, as GRH predicts.
+
+## The ζ case (Step 2, U4, numerics)
+
+Done criteria: [zeta_done_criteria.md](zeta_done_criteria.md). `python -m riemann_lab zeta-u4`: 6/6 in 100 s (full output in
+`results/zeta_u4_report.txt`). H_ζ(s) = Γ(s)/ζ(1 − 2s) = −2 − 2γs + O(s²) at s = 0 (error ratio 10.00 per decade), and
+∫₀^∞M_ζ(x)dx/x = −2. The Mellin transform matches on −1 < Re s < 0 to 10^−16. The decade maxima of x^{1/4}\|M_ζ(x)\| settle
+at 0.9994–0.9999 of the zero-expansion amplitude A = 2.934·10^−5 up to 10^11 (Möbius sum to N = 10^7 agrees to 2.5·10^−10
+x^{−1/4}): the Hardy–Littlewood RH signature, bounded on the range tested. The norms at α = 0.8, 0.9, 0.95 are finite
+(1.1205, 0.9230, 0.8489) and equal the Plancherel line integral to 2·10^−16; they blow up as α → 3/4⁺ with hN → B. A
+planted zero at 0.8 makes the norm diverge exactly from α* = 0.9 down (log divergence at α*), as for χ.

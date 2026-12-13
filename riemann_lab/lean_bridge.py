@@ -384,6 +384,32 @@ PROVED = {
         "given ZeroFreeRegion: |M_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2",
     "RiemannLab.truncNormSq_le_of_zeroFreeRegion":
         "given ZeroFreeRegion, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
+    "RiemannLab.Hzeta_zero":
+        "H_zeta(s) = -2 Gamma(s+1)/riemannZeta_1(1-2s) is -2 at s = 0 (poles of Gamma and zeta cancel)",
+    "RiemannLab.Hzeta_eq_of_ne":
+        "s != 0: H_zeta(s) = Gamma(s)/zeta(1-2s)",
+    "RiemannLab.differentiableAt_Hzeta":
+        "H_zeta is holomorphic at s with Re s > -1 when s = 0 or zeta(1-2s) != 0",
+    "RiemannLab.mellin_Mzeta":
+        "Mellin(M_zeta)(s) = Gamma(s)/zeta(1-2s) on -1 < Re s < 0, M_zeta = sum mu(n)/n e^(-x/n^2) (no constant term)",
+    "RiemannLab.norm_riemannZeta_le_of_re_pos":
+        "Re s > 0, s != 1: |zeta(s)| <= |s|/|s-1| + |s|/Re s (Abel summation continued by the identity theorem)",
+    "RiemannLab.Mzeta_eq_mellinInv_left":
+        "unconditional: M_zeta = inverse Mellin transform of H_zeta on Re s = -1/4",
+    "RiemannLab.norm_inv_riemannZeta_le":
+        "RH: |1/zeta(w)| <= C (|Im w| + 8)^K on 1/2 + d <= Re w <= 3, |Im w| >= 8 (Borel-Caratheodory)",
+    "RiemannLab.riemannZeta_ne_zero_of_normFiniteZeta":
+        "alpha < 1: finite norm of M_zeta at alpha => zeta(w) != 0 for Re w > 2alpha - 1, w != 1 (Step 1 threshold for zeta)",
+    "RiemannLab.riemannHypothesis_of_finite_norm_zeta":
+        "finite norms of M_zeta for all alpha in (3/4, 1) => RiemannHypothesis (Mathlib's)",
+    "RiemannLab.norm_Hzeta_le":
+        "RH, 0 < c' < 1/4: |H_zeta(s)| <= E (1 + Im^2 s)^-1 on -1/4 <= Re s <= c'",
+    "RiemannLab.Mzeta_eq_mellinInv":
+        "RH: M_zeta = inverse Mellin transform of H_zeta on Re s = c' in (0, 1/4)",
+    "RiemannLab.finite_norm_zeta_of_RH":
+        "RH => int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1)",
+    "RiemannLab.riemannHypothesis_iff_finite_norm_zeta":
+        "RiemannHypothesis <=> int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1) (Hardy-Littlewood 1918, L^2 form)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
