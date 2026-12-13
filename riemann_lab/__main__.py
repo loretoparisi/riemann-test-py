@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -104,6 +104,11 @@ def main(argv=None):
                         "contour |f_chi(x)| <= B(x) with T = sqrt(log x), decay shape, N_alpha bound shape for alpha < 1")
     zf.add_argument("--quick", action="store_true")
     zf.add_argument("--only", nargs="*", help="subset, e.g. region contour shape n_alpha verdict")
+    zu = sub.add_parser("zeta-u4", help="Step 2 U4 zeta case: H = Gamma(s)/zeta(1-2s) analytic at 0 (= -2), Mellin identity, "
+                        "x^(1/4)|M_zeta| bounded to 1e11, norms on (3/4, 1) = line integrals and the blow-up at 3/4, "
+                        "planted zero threshold; writes results/zeta_u4_report.txt")
+    zu.add_argument("--quick", action="store_true")
+    zu.add_argument("--only", nargs="*", help="subset, e.g. analytic mellin rh-signature norms planted verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -155,6 +160,9 @@ def main(argv=None):
     elif a.cmd == "zfr":
         from . import zfr_checks
         zfr_checks.run(a.quick, a.only)
+    elif a.cmd == "zeta-u4":
+        from . import zeta_u4_checks
+        zeta_u4_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge

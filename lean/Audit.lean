@@ -210,3 +210,16 @@ import RiemannLab
 #print axioms RiemannLab.norm_fM_le_of_zeroFreeRegion
 #print axioms RiemannLab.norm_M_le_of_zeroFreeRegion
 #print axioms RiemannLab.truncNormSq_le_of_zeroFreeRegion
+#print axioms RiemannLab.Hzeta_zero
+#print axioms RiemannLab.Hzeta_eq_of_ne
+#print axioms RiemannLab.differentiableAt_Hzeta
+#print axioms RiemannLab.mellin_Mzeta
+#print axioms RiemannLab.norm_riemannZeta_le_of_re_pos
+#print axioms RiemannLab.Mzeta_eq_mellinInv_left
+#print axioms RiemannLab.norm_inv_riemannZeta_le
+#print axioms RiemannLab.riemannZeta_ne_zero_of_normFiniteZeta
+#print axioms RiemannLab.riemannHypothesis_of_finite_norm_zeta
+#print axioms RiemannLab.norm_Hzeta_le
+#print axioms RiemannLab.Mzeta_eq_mellinInv
+#print axioms RiemannLab.finite_norm_zeta_of_RH
+#print axioms RiemannLab.riemannHypothesis_iff_finite_norm_zeta

@@ -209,6 +209,19 @@
    PROVED  norm_fM_le_of_zeroFreeRegion given ZeroFreeRegion: |f_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (T = sqrt(log x), sigma ~ 1/log T; constants ineffective)
    PROVED  norm_M_le_of_zeroFreeRegion given ZeroFreeRegion: |M_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2
    PROVED  truncNormSq_le_of_zeroFreeRegion given ZeroFreeRegion, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))
+   PROVED  Hzeta_zero               H_zeta(s) = -2 Gamma(s+1)/riemannZeta_1(1-2s) is -2 at s = 0 (poles of Gamma and zeta cancel)
+   PROVED  Hzeta_eq_of_ne           s != 0: H_zeta(s) = Gamma(s)/zeta(1-2s)
+   PROVED  differentiableAt_Hzeta   H_zeta is holomorphic at s with Re s > -1 when s = 0 or zeta(1-2s) != 0
+   PROVED  mellin_Mzeta             Mellin(M_zeta)(s) = Gamma(s)/zeta(1-2s) on -1 < Re s < 0, M_zeta = sum mu(n)/n e^(-x/n^2) (no constant term)
+   PROVED  norm_riemannZeta_le_of_re_pos Re s > 0, s != 1: |zeta(s)| <= |s|/|s-1| + |s|/Re s (Abel summation continued by the identity theorem)
+   PROVED  Mzeta_eq_mellinInv_left  unconditional: M_zeta = inverse Mellin transform of H_zeta on Re s = -1/4
+   PROVED  norm_inv_riemannZeta_le  RH: |1/zeta(w)| <= C (|Im w| + 8)^K on 1/2 + d <= Re w <= 3, |Im w| >= 8 (Borel-Caratheodory)
+   PROVED  riemannZeta_ne_zero_of_normFiniteZeta alpha < 1: finite norm of M_zeta at alpha => zeta(w) != 0 for Re w > 2alpha - 1, w != 1 (Step 1 threshold for zeta)
+   PROVED  riemannHypothesis_of_finite_norm_zeta finite norms of M_zeta for all alpha in (3/4, 1) => RiemannHypothesis (Mathlib's)
+   PROVED  norm_Hzeta_le            RH, 0 < c' < 1/4: |H_zeta(s)| <= E (1 + Im^2 s)^-1 on -1/4 <= Re s <= c'
+   PROVED  Mzeta_eq_mellinInv       RH: M_zeta = inverse Mellin transform of H_zeta on Re s = c' in (0, 1/4)
+   PROVED  finite_norm_zeta_of_RH   RH => int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1)
+   PROVED  riemannHypothesis_iff_finite_norm_zeta RiemannHypothesis <=> int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1) (Hardy-Littlewood 1918, L^2 form)
    HYPOTH  ZeroTailSmall            for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, alpha near 3/4, X >= 1; implied under GRH, multiplicities <= K by sum_rho sum_j |zeroCoef| < oo, chi primitive (zeroTailSmall_of_summable), and at X = 1 by ZeroL2Log (zeroTailSmallOne_of_L2Log); at X = 1 equivalent to the finite blow-up limit normTail(f_chi, 1) -> blowupConst chi K (tendsto_iff_zeroTailSmallOne); not provable from GRH alone with current knowledge (needs B_chi < oo, open: lower bounds for |L^(K)(rho)|)
    HYPOTH  ZeroL2Log                sum_rho (sum_j |zeroCoef_j|^2) log(|Im rho| + 8)^(2K+1) < oo; implies ZeroTailSmallOn chi K {1} and the blow-up limit under GRH, mult <= K, chi primitive (blowup_limit_of_L2Log)
    HYPOTH  ZeroTailSmallOn          ZeroTailSmall restricted to X in S; ZeroTailSmall gives it on [1, oo) (ZeroTailSmall.on); on S = {1} equivalent to the blow-up limit at X = 1 under GRH (tendsto_iff_zeroTailSmallOne)
