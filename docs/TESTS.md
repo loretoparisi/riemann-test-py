@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the α = 1 endpoint, Step 2 U2): 202 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the zero-free-region bounds, Step 2 U3): 207 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -109,6 +109,9 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `invLLineBound` | χ ≠ 1, unconditional: \|1/L(w, χ)\| ≤ C(\|Im w\| + 2)⁴ on 1 ≤ Re w ≤ 3. Proof: the 3-4-1 inequality (`norm_LFunction_product_ge_one`) with \|L(1 + x, χ₀)\| ≤ D/x and \|L(1 + x + 2iy, χ²)\| ≤ D(\|y\| + 2) (`norm_riemannZeta_le`: \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s, for χ² = 1) gives \|L(1 + x + iy)\|⁴ ≥ c x³/T; a mean value step with \|L′\| ≤ BT (Cauchy, `exists_norm_deriv_LFunction_le`) at x₀ = c/(16B⁴T⁵) reaches Re w = 1; the Dirichlet series of 1/L for Re w ≥ 3/2 and compactness for \|Im w\| ≤ 1 |
 | proved | `norm_H_le_endpoint`, `fM_eq_mellinInv_zero` | given the 1/L bound: \|H(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0, and f_χ is the inverse Mellin transform of H on Re s = 0 (contour shift from Re s = −1/2; L ≠ 0 on Re w ≥ 1) |
 | proved | `integrableOn_fM_endpoint'`, `normF_eq_counterterm_one'`, `tower_hasSum_counterterm_one'` | χ ≠ 1, unconditional, the α = 1 endpoint: ∫₀^∞\|f_χ\|²x⁻¹dx < ∞ and equals C(1) = (1/2π)∫\|H(iy)\|²dy (Plancherel on Re s = 0), and Σ_m\|c_m(1)\|² = C(1) (Parseval in Majorana's level basis) |
+| hypothesis | `ZeroFreeRegion χ c A` | assumed, classical (de la Vallée Poussin / Landau): for \|Im w\| ≥ 1 and 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|1/L(w, χ)\| ≤ C log(\|Im w\| + 3)^A. The non-vanishing is stated explicitly, since the bound alone does not exclude zeros when (0)⁻¹ = 0 |
+| proved | `exists_H_bound_of_zeroFreeRegion`, `norm_fM_le_rect` | given the region: H is holomorphic with \|H(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)) (low zeros \|Im w\| ≤ 1 excluded by the ineffective θ < 1 of U1); a rectangle contour shift from Re s = 0 to Re s = σ on \|Im s\| ≤ T gives \|f_χ(x)\| ≤ K x^{−σ} + 5K e^{−T/2} |
+| proved | `norm_M_le_of_zeroFreeRegion`, `norm_fM_le_of_zeroFreeRegion`, `truncNormSq_le_of_zeroFreeRegion` | given the region: \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2 (T = √log x, σ ≍ 1/log T), and for α < 1, ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)); constants ineffective (Siegel) |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -796,3 +799,12 @@ are nondecreasing, stay below C(1), and the gap C(1) − S_n at n = 2000 is 2.8�
 the x-side tail ∫_{2n}^∞\|f_χ\|²x⁻¹dx to 3·10^−4 relative, with rate n^{−1/2} when the zeros dominate (χ5_1) and n^{−1}
 when the trivial x^{−1/2} term dominates (χ5_2). On \|t\| ≤ 1000, \|1/L(1 + it)\|/log(\|t\| + 3) ≤ 2.2 and max\|1/L\| ≤ 3.05:
 the proved (\|t\| + 2)⁴ bound is far from sharp, as expected (classically O(log t)).
+
+## Zero-free-region bounds (Step 2, U3, numerics)
+
+Done criteria: [zfr_done_criteria.md](zfr_done_criteria.md). `python -m riemann_lab zfr`: 5/5 in 96 s (full output in
+`results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.30 on the curves Re w = 1 − c/log(\|t\| + 3),
+c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.32 with no growth across windows (a finite scan, not a proof of the
+region). The shifted contour reproduces f_χ(x) to 3.5·10^−15 (no residue crossed), and \|f_χ\| ≤ the Lean majorant
+K x^{−σ} + 5K e^{−T/2} at all 34 test points x ∈ [2, 10^11]. The bound is far from sharp (ratio up to 6.5·10^5); a √log
+fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays flat, as GRH predicts.

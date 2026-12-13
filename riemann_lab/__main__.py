@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -100,6 +100,10 @@ def main(argv=None):
                         "(no GRH), Parseval in Majorana's tower at alpha = 1, size of 1/L(1 + it)")
     ep.add_argument("--quick", action="store_true")
     ep.add_argument("--only", nargs="*", help="subset, e.g. mellin x_side tower inv_L_bound verdict")
+    zf = sub.add_parser("zfr", help="Step 2 U3 decay from the zero-free region: the hypothesis on R(c), the shifted Mellin "
+                        "contour |f_chi(x)| <= B(x) with T = sqrt(log x), decay shape, N_alpha bound shape for alpha < 1")
+    zf.add_argument("--quick", action="store_true")
+    zf.add_argument("--only", nargs="*", help="subset, e.g. region contour shape n_alpha verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -148,6 +152,9 @@ def main(argv=None):
     elif a.cmd == "endpoint":
         from . import endpoint_checks
         endpoint_checks.run(a.quick, a.only)
+    elif a.cmd == "zfr":
+        from . import zfr_checks
+        zfr_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge
