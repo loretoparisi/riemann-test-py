@@ -491,7 +491,7 @@ def section_extended(lines, alpha=0.9):
         out[("moved", lab)] = r
         lines.append(f"moved beta = 0.75 {lab}: local {_fmt(r['local'], '{:.3f}')}; LS {r['ls']:.4f} (rms {r['rms']:.1e})")
     lines.append("   With several terms of comparable size the local estimate carries a log-periodic error at the beat frequencies")
-    lines.append("   |gamma_i - gamma_j|/2 (barely damped by the window) and a drift n^(-(Theta - 1/2)/2) from the partner terms:")
+    lines.append("   |gamma_i - gamma_j|/2 (barely damped by the window) and a second power n^(-(Theta - 1/2)) in the mass from the beta/(1-beta) cross term (two-power fit in s33b_semigroup gives 0.747):")
     lines.append("   it does not settle to 3 digits at reachable n; the LS slope is the closest consistent exponent.")
     return out
 

@@ -1,0 +1,142 @@
+S3.3b Stream B steps 1-2: Laguerre diffusion semigroup / Abel norm and tail isolation (numerical evidence, not proof)
+
+== 1(a) generator L_alpha psi_n = n psi_n and Hille-Hardy kernel (mpmath, 40 digits) ==
+max relative residual over alpha in (0.76, 0.8, 0.9, 1.0), n in (0,1,2,5,10,20), x in (0.3,1.7,6,15): expanded 4.4e-39, Sturm-Liouville form 4.4e-39
+Hille-Hardy alpha 0.8, t 0.5, (x, x') = (0.7, 1.3): series 0.447757082298166, kernel 0.447757082298166, rel 0.0e+00
+Hille-Hardy alpha 0.8, t 0.5, (x, x') = (2.0, 3.5): series 0.203464238948084, kernel 0.203464238948084, rel 0.0e+00
+Hille-Hardy alpha 0.76, t 0.1, (x, x') = (1.0, 1.5): series 0.467534822166964, kernel 0.467534822166964, rel 0.0e+00
+Hille-Hardy alpha 0.95, t 1.0, (x, x') = (0.2, 4.0): series 0.003059410022890, kernel 0.003059410022890, rel 0.0e+00
+   [gen: 1.3s]
+
+== 1(b) the plan's oscillation-CV claim (pole pair s = 0.1 -+ i gamma1/2, d = 1, alpha = 0.77) ==
+nmax 512: increment CV sharp (|c_n|^2, n = 50..450) 0.9343; Abel increments t in [0.002, 0.05], 50 log-spaced 0.1795 (ratio 5.20), 50 linear 1.3689 (ratio 0.68)
+   detrended log-ripple, matched levels N = 1/(2t) in [10, 250]: S_N 4.43e-02, A(t) 3.87e-03 (ratio 11.4)
+nmax 16384: increment CV sharp (|c_n|^2, n = 50..450) 0.9343; Abel increments t in [0.002, 0.05], 50 log-spaced 0.2243 (ratio 4.16), 50 linear 1.4769 (ratio 0.63)
+   detrended log-ripple, matched levels N = 1/(2t) in [10, 250]: S_N 4.43e-02, A(t) 5.70e-03 (ratio 7.8)
+   The 0.931 / 0.1795 pair is reproduced only for the log-spaced t grid; on a linear grid the same 'CV' says Abel is
+   1.5x WORSE: increment CV measures the power-law trend and the grid, not oscillation. At t = 0.002 and N = 512,
+   e^(-2Nt) = 0.13, so the plan's A(t) was also truncation-dominated. The meaningful number is the detrended ripple at
+   matched levels. Ripple of |c_n|^2 here is 100% (1 + cos(gamma1 log 2n)); theory relative ripple at f = gamma1 = 6.02,
+   delta = 0.26: S_N delta/|delta + i f| = 4.3e-02, A(t) |Gamma(delta + i f)/Gamma(delta)| = 3.7e-05; the A(t) residual above is the detrending floor (non-power terms), not ripple.
+   Verdict: Abel IS smoother (>= 8x in log-ripple at matched levels), but the '5.2x CV' figure is a grid artifact.
+   [cv: 2.2s]
+
+== 1(c) Theorem 1.2 inequalities on towers (nmax = 8192) ==
+chi4 GRH alpha 0.8: A(t) strictly decreasing on t in [2e-3, 2]: True; Abel-summation identity rel err 4.4e-16; lower/upper bound violations 0/0 of 320; A(2e-3)/S_nmax = 0.990618
+planted beta0 0.8 alpha 0.8: A(t) strictly decreasing on t in [2e-3, 2]: True; Abel-summation identity rel err 6.7e-16; lower/upper bound violations 0/0 of 320; A(2e-3)/S_nmax = 0.358989
+GRH chi4 alpha 0.8: C(alpha) (Mellin, zero-free) = 0.1104606113 >= A(t) at t = 2e-3, 1e-2, 1e-1: 0.1091174485, 0.1060412558, 0.0856257423  (sup_t A = S_oo = C under GRH)
+   bounds (3) hold by termwise comparison; the upper bound is vacuous when T_N = oo (off-line zero, 2alpha < 1 + beta).
+   [ineq: 41.2s]
+
+== 1(b) Abelian asymptotics of A(t) ==
+planted beta0 0.8, alpha 0.8 (delta = +0.20): C = 2^(2-2a)|c|^2 2^-(1-b0) = 97.83371 (tail fit / C = 0.999996); t = 1e-02, 3e-03, 1e-03, 3e-04: A/(C Gamma(delta)(2t)^-delta) = 0.5439, 0.6368, 0.7068, 0.7690; A - C Gamma(delta)(2t)^-delta = -447.98, -453.86, -456.34, -457.55 -> K_0 (C zeta(1-delta) = -434.14)
+planted beta0 0.7, alpha 0.8 (delta = +0.10): C = 2^(2-2a)|c|^2 2^-(1-b0) = 41.60555 (tail fit / C = 1.000084); t = 1e-02, 3e-03, 1e-03, 3e-04: A/(C Gamma(delta)(2t)^-delta) = 0.3144, 0.3886, 0.4509, 0.5127; A - C Gamma(delta)(2t)^-delta = -401.31, -403.66, -404.59, -405.02 -> K_0 (C zeta(1-delta) = -392.35)
+planted beta0 0.6, alpha 0.9 (delta = -0.20): C = 19.77150 (tail fit / C = 1.000283); (S_oo - A)/(-C Gamma(delta)(2t)^-delta) = 0.9714, 0.9874, 0.9942, 0.9976
+GRH chi4: C(alpha) - A(t) = A_0 Gamma(1-g) (2t)^g + K_1 t + ..., g = 2alpha - 3/2 (C zero-free, Mellin side);
+   raw tower (nmax 8192) vs cleaned tower (minus trivial-zero + small-x part; its S_oo from the expansion):
+alpha 0.8 (g = 0.10): raw: free power slope 0.7726; 2-term fit amplitude/A_0Gamma(1-g) = 1.550, K_1 = 0.3447 (low-mode O(t) term dominates); clean: slope 0.0704, (S_oo - A)/(A_0 Gamma(1-g)(2t)^g) at t = 2.5e-3, 2.5e-2: 0.988, 0.921; LS fallback a (2t)^g + b t, g scanned: g = 0.095
+alpha 0.9 (g = 0.30): raw: free power slope 0.8937; 2-term fit amplitude/A_0Gamma(1-g) = 3.035, K_1 = 0.1982 (low-mode O(t) term dominates); clean: slope 0.1975, (S_oo - A)/(A_0 Gamma(1-g)(2t)^g) at t = 2.5e-3, 2.5e-2: 0.937, 0.736; LS fallback a (2t)^g + b t, g scanned: g = 0.275
+alpha 1.0 (g = 0.50): raw: free power slope 0.9274; 2-term fit amplitude/A_0Gamma(1-g) = 5.427, K_1 = 0.1123 (low-mode O(t) term dominates); clean: slope 0.3063, (S_oo - A)/(A_0 Gamma(1-g)(2t)^g) at t = 2.5e-3, 2.5e-2: 0.826, 0.525; LS fallback a (2t)^g + b t, g scanned: g = 0.450
+   [abel: 145.8s]
+
+== 1(b) estimators of Theta = sup Re rho at nominal levels n = [128, 256, 512, 1024] (error Theta_hat - Theta) ==
+   G = Gaussian window sigma 0.6 (s33_tower); A_k = Abel moment D_k, t = max(k,1)/(2n); k = 0 is dlog A/dlog t.
+planted b0 0.8 a 0.8: G +0.0045, +0.0019, +0.0012; A0 +0.1077, +0.0891, +0.0741; A1 +0.0107, +0.0059, +0.0033; A2 +0.0063, +0.0031, +0.0017; A3 +0.0054, +0.0024, +0.0014; A4 +0.0051, +0.0021, +0.0013
+planted b0 0.6 a 0.9: G +0.0101, +0.0038, +0.0026; A1 +0.0382, +0.0240, +0.0151; A2 +0.0161, +0.0079, +0.0046; A3 +0.0125, +0.0051, +0.0033; A4 +0.0114, +0.0038, +0.0029
+planted b0 0.8 a 1.0: G +0.0092, +0.0043, +0.0023; A1 +0.0387, +0.0242, +0.0151; A2 +0.0157, +0.0081, +0.0042; A3 +0.0116, +0.0056, +0.0030; A4 +0.0103, +0.0047, +0.0026
+GRH chi4 clean a 0.8: G +0.0200, +0.0392, -0.0016; A1 +0.1315, +0.0768, +0.0346; A2 +0.0490, +0.0485, +0.0015; A3 +0.0405, +0.0491, -0.0165; A4 +0.0673, +0.0325, -0.0257
+moved 0.75 chi4 clean a 0.8: G -0.0681, -0.0420, -0.0629; A0 +0.3671, +0.2637, +0.1944; A1 +0.0094, -0.0260, -0.0480; A2 -0.0576, -0.0372, -0.0614; A3 -0.0637, -0.0234, -0.0831; A4 -0.0320, -0.0276, -0.1082
+GRH chi4 clean a 1.0: G +0.0107, +0.0441, +0.0139; A1 +0.2529, +0.1712, +0.1120; A2 +0.0936, +0.0624, +0.0219; A3 +0.0474, +0.0426, +0.0071; A4 +0.0515, +0.0252, +0.0080
+moved 0.75 chi4 clean a 1.0: G -0.0770, -0.0424, -0.0524; A1 +0.1021, +0.0385, -0.0020; A2 -0.0247, -0.0320, -0.0543; A3 -0.0551, -0.0372, -0.0689; A4 -0.0387, -0.0477, -0.0796
+   ripple damping at f = 1.06 / 2.11 / 6.02 (beat, beat, gamma1): Gauss 8.2e-01 / 4.5e-01 / 1.5e-03; A1 5.2e-01 / 1.5e-01 / 6.1e-04; A3 8.1e-01 / 4.6e-01 / 1.0e-02
+   [theta: 99.9s]
+
+== 1(b) extended to n = 2^15 on the nontrivial-zero expansion, alpha = 0.9: local octave values and LS slope ==
+GRH chi4 G: local 0.515, 0.542, 0.506, 0.462, 0.487, 0.539, 0.520, 0.464; max|err| last 4 octaves 0.039; LS 0.5047 (rms 1.4e-02)
+GRH chi4 A1: local 0.683, 0.616, 0.566, 0.532, 0.522, 0.522, 0.512, 0.499; max|err| last 4 octaves 0.022; LS 0.5462 (rms 3.8e-02)
+GRH chi4 A3: local 0.542, 0.545, 0.496, 0.483, 0.484, 0.517, 0.539, 0.471; max|err| last 4 octaves 0.039; LS 0.5060 (rms 1.5e-02)
+GRH chi4 two-power LS (partner cross term n^-(Theta-1/2) modelled): G 0.5005 (rms 1.4e-02); A1 0.5005 (rms 3.6e-02); A3 0.5005 (rms 1.5e-02)
+moved 0.75 chi4 G: local 0.677, 0.708, 0.692, 0.675, 0.694, 0.731, 0.732, 0.704; max|err| last 4 octaves 0.056; LS 0.7021 (rms 1.4e-02)
+moved 0.75 chi4 A1: local 0.798, 0.749, 0.719, 0.703, 0.705, 0.715, 0.716, 0.713; max|err| last 4 octaves 0.045; LS 0.7191 (rms 1.6e-02)
+moved 0.75 chi4 A3: local 0.690, 0.719, 0.674, 0.682, 0.703, 0.706, 0.740, 0.719; max|err| last 4 octaves 0.047; LS 0.7009 (rms 1.4e-02)
+moved 0.75 chi4 two-power LS (partner cross term n^-(Theta-1/2) modelled): G 0.7470 (rms 9.0e-03); A1 0.6680 (rms 9.4e-03); A3 0.7435 (rms 1.1e-02)
+   The common bias of all windows on the moved model is the beta/(1 - beta) pair interference (same gamma, no
+   oscillation): a second power n^-(Theta - 1/2) in the mass (the amplitude ratio d_(1-b) x^(-b/2) / d_b x^(-(1-b)/2)
+   is x^-(b - 1/2); a fit with exponent (Theta - 1/2)/2 diverged: 0.806 G / 0.644 A1). Not a window effect. The A1
+   (Rayleigh) window is too wide/one-sided for the two-power model (its low-n leakage is a third power) and diverges.
+   On GRH data the two-power model is degenerate (Theta = 1/2 gives e2 = e1); scanned on [0.5, 1] it returns the 0.5 edge,
+   and on [0.3, 1] it runs to the 0.3 edge: it refines Theta only AFTER an off-line pair is detected, it is not a detector.
+   [ext: 28.9s]
+
+== 2 unit-sphere diagnostics and tail isolation, chi4, first zero moved to beta = 0.8 ==
+alpha 0.85 N 256: GRH S 0.098467 IPR 0.2860 EffDim 3.50 frac(n<10) 0.9769 frac(n>=128) 0.00049 E[n] 1.73 A(0.01) 0.095498
+            moved: S 0.098582 IPR 0.2854 EffDim 3.50 frac(n<10) 0.9759 frac(n>=128) 0.00087 E[n] 1.81 A(0.01) 0.095567
+   tail-projected sum_(M<=n<N): [0,512) GRH 9.8507e-02 moved 9.8635e-02 (+0.1%); [100,512) GRH 8.9437e-05 moved 1.3990e-04 (+56.4%); [1000,8192) GRH 3.2746e-05 moved 1.2839e-04 (+292.1%); [4000,8192) GRH 1.0521e-05 moved 5.6098e-05 (+433.2%)
+alpha 0.8 N 256: GRH S 0.109980 IPR 0.2542 EffDim 3.93 frac(n<10) 0.9697 frac(n>=128) 0.00080 E[n] 2.11 A(0.01) 0.106041
+            moved: S 0.110149 IPR 0.2537 EffDim 3.94 frac(n<10) 0.9683 frac(n>=128) 0.00142 E[n] 2.23 A(0.01) 0.106132
+   tail-projected sum_(M<=n<N): [0,512) GRH 1.1005e-01 moved 1.1025e-01 (+0.2%); [100,512) GRH 1.6604e-04 moved 2.5895e-04 (+56.0%); [1000,8192) GRH 7.8055e-05 moved 3.0835e-04 (+295.0%); [4000,8192) GRH 2.6929e-05 moved 1.4276e-04 (+430.1%)
+alpha 0.77 N 256: GRH S 0.118062 IPR 0.2386 EffDim 4.19 frac(n<10) 0.9644 frac(n>=128) 0.00107 E[n] 2.37 A(0.01) 0.113384
+            moved: S 0.118277 IPR 0.2381 EffDim 4.20 frac(n<10) 0.9628 frac(n>=128) 0.00189 E[n] 2.54 A(0.01) 0.113490
+   tail-projected sum_(M<=n<N): [0,512) GRH 1.1817e-01 moved 1.1843e-01 (+0.2%); [100,512) GRH 2.4076e-04 moved 3.7480e-04 (+55.7%); [1000,8192) GRH 1.3163e-04 moved 5.2242e-04 (+296.9%); [4000,8192) GRH 4.7336e-05 moved 2.5008e-04 (+428.3%)
+   Plan's claim: tail(n>=100) at N = 512, alpha 0.77, changes by +1.30e-8 (2.407578e-4 -> 2.407708e-4). Measured: 2.407578e-04 -> 3.747966e-04 (+1.34e-04). GRH value reproduced,
+   moved value NOT: the off-line residue is |d_beta| = 3.3e-3 (|d|^2 ~ 1e-5, not 1e-7) and the moved term already
+   dominates the raw tower above n* ~ 1.6e2 (see horizon).
+   [sphere: 21.0s]
+
+== 2 detection horizon n*(beta, gamma) of an off-line zero (alpha-independent leading-power formula) ==
+   chi4 (trivial s_t = 1, |d_t| = 0.857); zero k moved to beta (pair split as in `majorana_reg.model_terms`).
+k 1 gamma 6.021 beta 0.6: |d_beta| 3.25e-03, sqrt(sum' |d_rho|^2) 1.48e-04; n*_t 345, n*_o 7.37e-28, n* 345
+k 1 gamma 6.021 beta 0.7: |d_beta| 3.28e-03, sqrt(sum' |d_rho|^2) 1.48e-04; n*_t 232, n*_o 1.75e-14, n* 232
+k 1 gamma 6.021 beta 0.8: |d_beta| 3.30e-03, sqrt(sum' |d_rho|^2) 1.48e-04; n*_t 164, n*_o 5.09e-10, n* 164
+k 1 gamma 6.021 beta 0.9: |d_beta| 3.32e-03, sqrt(sum' |d_rho|^2) 1.48e-04; n*_t 120, n*_o 8.76e-08, n* 120
+k 2 gamma 10.244 beta 0.6: |d_beta| 7.45e-05, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 3.87e+04, n*_o 2.64e+38, n* 2.64e+38
+k 2 gamma 10.244 beta 0.7: |d_beta| 7.50e-05, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.98e+04, n*_o 1.07e+19, n* 1.07e+19
+k 2 gamma 10.244 beta 0.8: |d_beta| 7.53e-05, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.09e+04, n*_o 3.75e+12, n* 3.75e+12
+k 2 gamma 10.244 beta 0.9: |d_beta| 7.54e-05, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 6.46e+03, n*_o 2.25e+09, n* 2.25e+09
+k 3 gamma 12.988 beta 0.6: |d_beta| 6.96e-06, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 7.49e+05, n*_o 1.04e+59, n* 1.04e+59
+k 3 gamma 12.988 beta 0.7: |d_beta| 7.00e-06, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 3.22e+05, n*_o 2.14e+29, n* 2.14e+29
+k 3 gamma 12.988 beta 0.8: |d_beta| 7.02e-06, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.53e+05, n*_o 2.79e+19, n* 2.79e+19
+k 3 gamma 12.988 beta 0.9: |d_beta| 7.01e-06, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 7.86e+04, n*_o 3.24e+14, n* 3.24e+14
+k 4 gamma 16.343 beta 0.6: |d_beta| 4.73e-07, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 2.16e+07, n*_o 2.36e+82, n* 2.36e+82
+k 4 gamma 16.343 beta 0.7: |d_beta| 4.74e-07, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 7.64e+06, n*_o 1.04e+41, n* 1.04e+41
+k 4 gamma 16.343 beta 0.8: |d_beta| 4.74e-07, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 3.05e+06, n*_o 1.77e+27, n* 1.77e+27
+k 4 gamma 16.343 beta 0.9: |d_beta| 4.71e-07, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.35e+06, n*_o 2.37e+20, n* 2.37e+20
+k 5 gamma 18.292 beta 0.6: |d_beta| 9.21e-08, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.67e+08, n*_o 3.74e+96, n* 3.74e+96
+k 5 gamma 18.292 beta 0.7: |d_beta| 9.25e-08, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 5.23e+07, n*_o 1.32e+48, n* 1.32e+48
+k 5 gamma 18.292 beta 0.8: |d_beta| 9.23e-08, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 1.88e+07, n*_o 9.67e+31, n* 9.67e+31
+k 5 gamma 18.292 beta 0.9: |d_beta| 9.16e-08, sqrt(sum' |d_rho|^2) 6.43e-03; n*_t 7.56e+06, n*_o 8.5e+23, n* 8.5e+23
+verification (Gaussian-window masses W_n, sigma 0.6): crossing of W(off-line pair)/W(background) = 1;
+   window-corrected formula n*_W = n* exp(sigma^2 ((2alpha)^2 - (1 + beta - 2alpha)^2) / (2 (1 + beta))) (power-law window factors)
+   k 1 beta 0.7: pointwise n* 232; window-corrected at alpha 0.8 / 0.9 / 1.0: 304 / 327 / 351; measured: 301 / 324 / 347
+   k 1 beta 0.8: pointwise n* 164; window-corrected at alpha 0.8 / 0.9 / 1.0: 211 / 226 / 243; measured: 208 / 223 / 239
+   k 1 beta 0.9: pointwise n* 120; window-corrected at alpha 0.8 / 0.9 / 1.0: 152 / 163 / 175; measured: 149 / 160 / 171
+   k 2 beta 0.8 (cleaned, alpha 0.9): W_off/W_bg at n = [1024, 8192, 65536]: measured 1.33e-03, 2.48e-03, 4.60e-03, formula 1.35e-03, 2.52e-03, 4.71e-03; n* = 3.75e+12
+   k 2 beta 0.9 (cleaned, alpha 0.9): W_off/W_bg at n = [1024, 8192, 65536]: measured 2.86e-03, 6.58e-03, 1.50e-02, formula 2.90e-03, 6.67e-03, 1.53e-02; n* = 2.25e+09
+   log10 n*_o ~ (pi/(2 ln 10)) (gamma_k - gamma_1)/(beta - 1/2) = 0.682 (gamma_k - gamma_1)/(beta - 1/2) is the leading
+   rate only; the exact n*_o = (1/2)(sum'|d_rho|^2/|d_beta|^2)^(1/(beta - 1/2)) adds the L'/Gamma-power constants
+   (k 2, beta 0.8: rate 9.6 decades, exact 12.6):
+   only the LOWEST zero of chi4 is visible at reachable n; a zero at height gamma above the first is hidden
+   behind the first on-line zero until n ~ 10^(0.68 (gamma - gamma_1)/(beta - 1/2)), at every alpha.
+   [horizon: 39.7s]
+
+== verdict on the S3.3b plan (Pillars 1-2) ==
+CONFIRMED  L_alpha psi_n = n psi_n (both forms) and the Hille-Hardy kernel; Theorem 1.2 (1)-(4) incl. the Abel
+           summation identity A(t) = (1 - e^-2t) sum e^-2nt S_(n+1); plan table B (GRH chi4, zeta not rerun) reproduced.
+CONFIRMED  Abelian law: A - C Gamma(delta)(2t)^-delta -> K_0 (delta > 0); (S_oo - A) ~ -C Gamma(delta)(2t)^-delta (delta < 0).
+           The ratio A/(C Gamma(delta)(2t)^-delta) converges only like 1 + O(t^delta) (0.77 at t = 3e-4, delta = 0.2).
+CORRECTED  '5.2x lower oscillation CV': reproduced only for a log-spaced t grid (linear grid: 0.68x, Abel 'worse');
+           A(t) at t = 0.002, N = 512 is truncation-dominated. Abel IS smoother at matched levels (log-ripple 8-11x).
+CORRECTED  'Abel estimator of sup Re rho from dlog A/dlog t converges faster': k = 0 has error 0.07-0.11 (planted)
+           and needs delta > 0; k = 1 (Rayleigh E_p(t)[n]) is 2-4x worse than the Gaussian window; k = 3-4 ties it.
+           GRH tail exponent from C(alpha) - A(t): raw data dominated by the low-mode K_1 t term; cleaned + 2-term LS
+           gives g within 5-10% (same quality as the sharp-tail fit of s33_tower).
+CORRECTED  'moving chi4's first zero to beta = 0.80 shifts tail(n>=100) at N = 512 by 1.3e-8': it shifts it by
+           +1.34e-4 (+56%); [1000, 8192) by +297%. The total S_N / A(t) / EffDim / E[n] move by 0.1-7%.
+NEW        detection horizon n*(beta, gamma) alpha-independent; verified to 1-2% (window-corrected) for k = 1 and
+           in the ratio law for k = 2. The first zero of chi4 is visible at n ~ 1e2-3.5e2; the second at beta = 0.9 needs
+           n ~ 2e9, at beta = 0.6 ~ 1e38. Fixed-alpha tower detectors only see the lowest zeros.
+DETECTOR   detection = any local high-pass statistic beyond n* (tail projection, Gaussian window, Abel D_k k >= 3 are
+           equivalent: the horizon is a property of the data). Estimation of Theta: Gaussian sigma 0.6 ~ Abel k = 3-4 at
+           matched centres; plain LS slope (fallback) on GRH; two-power LS (cross term n^-(Theta - 1/2)) after detection.
+   [verdict: 0.0s]
+
