@@ -1,0 +1,312 @@
+"""Step 3 S3.2: checks for the zeta parity results, with done criteria in docs/zeta_s32_done_criteria.md.
+Run with `python -m riemann_lab zeta-s32 [--quick] [--only ...]`; the full run writes results/zeta_s32_report.txt.
+
+The polynomial bound for 1/Z1 on 1 <= Re w <= 3 (A1), the endpoint Plancherel identity
+int_0^oo |M_zeta|^2 dx/x = C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy and Mellin inversion on Re s = 0 (A2), the Majorana
+tower for zeta: Parseval at alpha = 1 and bounded partial sums for alpha in (3/4, 1) (A3), the classical zero-free
+region with |1/zeta| << log t (A4), and the decay |M_zeta(x)| <= C exp(-c' sqrt(log x)) with the truncated-norm bound
+(A5). Numerical evidence, not proof.
+"""
+from __future__ import annotations
+
+import math
+import os
+import time
+
+import mpmath as mp
+import numpy as np
+
+from . import combined as Cb, endpoint as E, hlr, lean_bridge as LB, majorana_counterterm as K, uncond as U
+from . import zeta_s32 as S, zeta_u4 as Z, zfr as F
+from .endpoint_checks import _pool
+from .extended import Check, _timed
+
+RES = (1.0, 1.05, 1.5, 2.0, 3.0)
+INV_XS = (0.5, 2.0, 10.0, 50.0)
+TOWER_ALPHAS = (0.8, 0.9, 0.95)
+NS = (50, 200, 800, 2000)
+C_REGION = 0.05
+C1S = (0.025, 0.05)
+CPS = (0.5, 1.0, 2.0)
+NORM_ALPHAS = (0.6, 0.8, 0.95)
+DECAY_XS = (2.0, 10.0, 100.0, 1e3, 1e5, 1e7, 1e9, 1e11)
+
+_cache: dict = {}
+
+
+def _setup():
+    if "ze" not in _cache:
+        _cache.update(ze=Z.expansion(80.0), ser=hlr.Series(None, 0, xmax=100.0), ser30=hlr.Series(None, 0, xmax=30.0))
+    return _cache["ze"], _cache["ser"], _cache["ser30"]
+
+
+def _C1() -> float:
+    """C_zeta(1) by tanh-sinh + mp.zeta (the reference value for A2 and A3)."""
+    if "C1" not in _cache:
+        _cache["C1"] = S.C1_mp()
+    return _cache["C1"]
+
+
+# ------------------------------------------------------------------ A1. 1/Z1 on 1 <= Re w <= 3
+def check_inv_zeta1(quick: bool) -> Check:
+    T = 200.0 if quick else 1000.0
+    pts = np.array([1 + 0.5j, 1 + 7j, 1 - 63j, 1.05 + 150j, 2 - 199j, 3 + 5j])
+    with mp.workdps(25):
+        ref = np.array([complex((mp.mpc(w) - 1) * mp.zeta(mp.mpc(w))) for w in pts])
+        near = np.array([1 + 0.2j, 1.1 + 0j, 1 - 0.15j, 1.2 + 0.1j])
+        ref_near = np.array([complex(Z.Z1_stieltjes(mp.mpc(w))) for w in near])
+    e_vec = float(np.max(np.abs(S.zeta1_vec(pts) / ref - 1)))
+    e_near = float(np.max(np.abs(S.zeta1_vec(near) / ref_near - 1)))
+    circ = 1 + 0.24 * np.exp(2j * math.pi * np.arange(16) / 16)
+    seam = float(np.max(np.abs(S.zeta1_vec(circ, near=0.3) / S.zeta1_vec(circ, near=0.01) - 1)))
+    lines = [f"vectorised Z1 = (w - 1) zeta(w) vs mpmath at 6 points of 1 <= Re w <= 3: {e_vec:.1e}; Stieltjes branch "
+             f"(|w - 1| < 1/4) vs zeta_u4.Z1_stieltjes: {e_near:.1e}; both branches on |w - 1| = 0.24: {seam:.1e}"]
+    ok = e_vec <= 1e-12 and e_near <= 1e-12 and seam <= 1e-12
+    sc = S.inv_zeta1_scan(RES, T)
+    t = sc["t"]
+    edges = (0.0, 10.0, 100.0, T)
+    for re in RES:
+        v = sc[re]
+        win = S.window_max(t, v, edges)
+        k = S.poly_exponent(t, v)
+        lg = float(np.max(v * (np.abs(t) + 1) / np.log(np.abs(t) + 3)))
+        lines.append(f"Re w = {re:<4}: max |1/Z1| over |t| <= 10, [10, 100], [100, {T:.0f}]: " +
+                     ", ".join(f"{w:.4f}" for w in win) + f"; growth exponent K (dyadic windows) {k:+.3f}; "
+                     f"max (|t| + 1)|1/Z1|/log(|t| + 3) = {lg:.4f}")
+        ok &= max(win) <= 1.0 + 1e-12 and win[-1] < win[0] and k <= 0 and lg <= 2
+    lines.append("|1/Z1(w)| <= 1 on the strip, attained at w = 1 (Z1(1) = 1): the Lean bound C(|Im w| + 2)^K holds with")
+    lines.append("C = 1, K = 0 on this range. 1/Z1 = 1/((w - 1) zeta(w)) even decays like log(|t|)/|t| (classical O(log t)")
+    lines.append("for 1/zeta on Re w = 1); the proof only needs some polynomial, since Gamma decays like e^(-pi|t|/2).")
+    return Check("inv-zeta1", ok, lines)
+
+
+# ------------------------------------------------------------------ A2. the endpoint
+def _xside_job(which):
+    ze = Z.expansion(80.0)
+    if which == "A":
+        return which, S.x_side(ze)
+    if which == "A2":
+        return which, S.x_side(ze, h=0.2)
+    return which, S.x_side_mobius(ze)
+
+
+def check_endpoint(quick: bool) -> Check:
+    _, ser, _ = _setup()
+    C1 = _C1()
+    gl, gl2 = S.C1_vec(), S.C1_vec(40.0, 0.5)
+    cut = S.C1_cut(30.0) / C1
+    h0, h0v = S.H_series_at_zero()
+    e_mp, e_gl = abs(gl / C1 - 1), abs(gl / gl2 - 1)
+    sym = max(abs(abs(complex(S.H_mp(complex(0, y)))) / abs(complex(S.H_mp(complex(0, -y)))) - 1) for y in (0.5, 3.0, 10.0))
+    lines = [f"C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy = {C1:.13f} (tanh-sinh, mp.zeta); Gauss-Legendre + vectorised Z1 "
+             f"{gl:.13f} (rel {e_mp:.1e}); width 1/|y|<=30 vs 0.5/|y|<=40 {e_gl:.1e}; cut at |y| = 30 {cut:.1e}",
+             f"H_zeta(0) = {h0.real:+.12f} (Stieltjes form), vectorised H at 0: {h0v.real:+.12f}; |H(iy)|/|H(-iy)| - 1 {sym:.1e}"]
+    ok = e_mp <= 1e-12 and e_gl <= 1e-12 and cut <= 1e-30 and h0 == -2 and abs(h0v + 2) <= 1e-14 and sym <= 1e-12
+    line = S.LineH()
+    rows, e_inv, e_lean = [], 0.0, 0.0
+    for x in INV_XS:
+        m = complex(ser(x)).real
+        inv = line.inverse(x)
+        lean = LB.Mt_direct(None, x).real
+        e_inv = max(e_inv, abs(inv - m))
+        e_lean = max(e_lean, abs(lean - m))
+        rows.append(f"x = {x:g}: {m:+.15f}")
+    lines.append("Mellin inversion on Re s = 0, (1/2pi) int H(iy) x^(-iy) dy vs the power series: max |diff| "
+                 f"{e_inv:.1e}; Lean Mzeta = sum mu(n)/n (e^(-x/n^2) - 1) (n <= 2e5) vs series {e_lean:.1e}; " + ", ".join(rows))
+    ok &= e_inv <= 1e-13 and e_lean <= 1e-10
+    res = dict(_pool(_xside_job, ["A", "A2", "B"]))
+    A, A2, B = res["A"], res["A2"], res["B"]
+    eA, eB, eAB, eh = (abs(A["total"] / C1 - 1), abs(B["total"] / C1 - 1), abs(A["total"] / B["total"] - 1),
+                       abs(A["total"] / A2["total"] - 1))
+    with mp.workdps(30):
+        b1 = float(-1 / mp.zeta(3))
+    small = abs(complex(ser(1e-6)).real / 1e-6 - b1) / abs(b1)
+    lines.append(f"x side: A (series on [1e-8, 50] + zero tail {A['tail']:.4e}) = {A['total']:.13f}, rel to C(1) {eA:.1e}; "
+                 f"B (Moebius N = 1e5 on [1e-6, 1e4] + zero tail {B['tail']:.4e}) = {B['total']:.13f}, rel {eB:.1e}; "
+                 f"A vs B {eAB:.1e}; h = 0.1 vs 0.2 {eh:.1e}")
+    lines.append(f"M_zeta(0+) = 0 and M_zeta'(0) = -1/zeta(3) = {b1:.12f}: |M(1e-6)/1e-6 - M'(0)|/|M'(0)| {small:.1e}")
+    ok &= eA <= 1e-12 and eB <= 1e-12 and eAB <= 1e-12 and eh <= 1e-12 and small <= 1e-5
+    lines.append("int_0^oo |M_zeta|^2 dx/x = C_zeta(1) from the x side two ways: the endpoint Plancherel identity for zeta")
+    lines.append("holds to the precision of the quadratures. It reads zeta only on Re w = 1 (no zeros): no RH.")
+    return Check("endpoint", ok, lines)
+
+
+# ------------------------------------------------------------------ A3. the tower
+def _tower_job(args):
+    alpha, nmax, K1, K2, N1, N2 = args
+    S1 = np.cumsum(np.abs(K.tower_coeffs_f(None, alpha, nmax, K1, N1)) ** 2)
+    SK = np.cumsum(np.abs(K.tower_coeffs_f(None, alpha, nmax, K2, N1)) ** 2)
+    SN = np.cumsum(np.abs(K.tower_coeffs_f(None, alpha, nmax, K1, N2)) ** 2) if N2 else S1
+    return alpha, (S1, float(np.max(np.abs(SK - S1))), float(np.max(np.abs(SN - S1))))
+
+
+def check_tower(quick: bool) -> Check:
+    ze, _, ser30 = _setup()
+    C1 = _C1()
+    nmax, K1, K2, N2 = (2048, 2 ** 15, 2 ** 16, 6000) if quick else (4096, 2 ** 16, 2 ** 17, 10000)
+    jobs = [(1.0, nmax, K1, K2, 3000, N2)] + [(a, nmax, K1, K2, 3000, 0) for a in TOWER_ALPHAS]
+    res = dict(_pool(_tower_job, jobs))
+    ns = list(NS) + ([] if quick else [4000])
+    i200, i2000 = ns.index(200), ns.index(2000)
+    lines, ok = [], True
+    S1, eK, eN = res[1.0]
+    gap_all = C1 - S1
+    gap = np.array([gap_all[n - 1] for n in ns])
+    law = E.gap_law(ze, ns)
+    ratio = gap / law
+    nfit = np.unique(np.round(np.logspace(math.log10(200), math.log10(2000), 11)).astype(int))
+    sl = E.loglog_fit(nfit, [gap_all[n - 1] for n in nfit])
+    sl_law = E.loglog_fit(nfit, E.gap_law(ze, nfit))
+    mono = bool(np.all(np.diff(S1) >= 0))
+    lines.append(f"alpha = 1: FFT 2^{int(math.log2(K1))} vs 2^{int(math.log2(K2))} {eK:.1e}, Holo N = 3000 vs {N2} {eN:.1e}; "
+                 f"S_n nondecreasing: {mono}; min_(n<={nmax}) C(1) - S_n = {gap_all.min():.3e} > 0")
+    lines.append("   S_n at n = " + ", ".join(f"{n}: {S1[n - 1]:.13f}" for n in ns) + f" (C(1) = {C1:.13f})")
+    lines.append("   gap C(1) - S_n: " + ", ".join(f"{g:.4e}" for g in gap) + "; gap/tail(2n): " +
+                 ", ".join(f"{r:.5f}" for r in ratio) + f"; log-log slope on [200, 2000] {sl:+.4f} (tail(2n) {sl_law:+.4f})")
+    ok &= eK <= 1e-12 and eN <= 1e-12 and mono and gap_all.min() > 0
+    ok &= bool(np.all(np.diff(gap) < 0)) and bool(np.all(np.abs(ratio[i200:i2000 + 1] - 1) <= 1e-2))
+    ok &= abs(sl - sl_law) <= 0.05 and sl <= -2.5
+    s2, c2 = Cb._terms(ze, 100.0, tol=1e-24)
+    for a in TOWER_ALPHAS:
+        Sa, eKa, _ = res[a]
+        Na = Cb.line_norm_x(1 - a, ser30, ze, 30.0)
+        g = np.array([Na - Sa[n - 1] for n in ns])
+        lw = np.array([U.closed_tail(s2, c2, a, 2 * n) for n in ns])
+        r = g / lw
+        mono_a = bool(np.all(np.diff(Sa) >= 0))
+        below = float((Na - Sa).min())
+        lines.append(f"alpha = {a}: N(alpha) = int |M|^2 x^(1-2alpha) = {Na:.12f}; S_n at n = " +
+                     ", ".join(f"{n}: {Sa[n - 1]:.12f}" for n in ns) + f"; FFT {eKa:.1e}; nondecreasing {mono_a}; "
+                     f"min N - S_n {below:.2e}; gap/tail(2n) " + ", ".join(f"{v:.4f}" for v in r))
+        ok &= eKa <= 1e-12 and mono_a and below > 0 and bool(np.all(np.abs(r[i200:i2000 + 1] - 1) <= 0.05))
+        ok &= g[i2000] <= g[0] / 1000
+    lines.append("Parseval at alpha = 1: S_n increases to C_zeta(1) from below; the gap is the x-side tail beyond 2n, here")
+    lines.append("~n^(-3) from the trivial x^(-3/2) term (the zero part, 4B(2n)^(-1/2), is below 1e-10). For alpha in (3/4, 1)")
+    lines.append("the tower sums are bounded by the finite norm N(alpha) and converge to it (bounded <=> finite norm; with")
+    lines.append("on-line zeros below 80 used for the reference tail, so this tests the identities, not RH).")
+    return Check("tower", ok, lines)
+
+
+# ------------------------------------------------------------------ A4. the zero-free region
+def check_region(quick: bool) -> Check:
+    T = 100.0
+    step = 0.02 if quick else 0.005
+    lines, ok = [], True
+    pts = [p for p in (1.0, -1.0, 7.0, -7.0, 14.13, 63.0, -63.0, 99.0)]
+    with mp.workdps(25):
+        ref = np.array([complex(mp.zeta(mp.mpc(F.re_curve(p, C_REGION), p))) for p in pts])
+    eZ = float(np.max(np.abs(S.zeta_vec(F.re_curve(pts, C_REGION) + 1j * np.array(pts)) / ref - 1)))
+    lines.append(f"c = {C_REGION}, 1 <= |t| <= {T:.0f} (step {step}): vectorised zeta vs mp.zeta on the boundary curve {eZ:.1e}")
+    ok &= eZ <= 1e-12
+    for name, mn, win in S.region_scan(C_REGION, T, step):
+        lines.append(f"   {name:<12} min |zeta| = {mn:.4f}; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: " +
+                     ", ".join(f"{w:.4f}" for w in win))
+        ok &= mn >= 0.2 and max(win) <= 1.5
+    bm, bre, bt = S.box_min(C_REGION, T, 12 if quick else 24, step)
+    lines.append(f"   2-D grid of the region (boundary to Re w = 3): min |zeta| = {bm:.4f} at w = {bre:.4f}{bt:+.3f}i")
+    ok &= bm >= 0.2
+    n0, marg = S.zero_margins(C_REGION, T)
+    lines.append(f"   the {n0} zeros 1/2 + i gamma with gamma <= {T:.0f}: smallest margin (1 - c/log(gamma + 3)) - 1/2 = {marg:.4f} > 0")
+    ok &= n0 == 29 and marg > 0
+    lines.append("zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) with no growth across windows: the")
+    lines.append("shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the")
+    lines.append("zeros found are on Re w = 1/2).")
+    return Check("region", ok, lines)
+
+
+# ------------------------------------------------------------------ A5. decay and the truncated norm
+def check_decay(quick: bool) -> Check:
+    ze, ser, ser30 = _setup()
+    lines, ok = [], True
+    Ts = [F.T_of(x) for x in DECAY_XS]
+    line = S.LineH(Ts)
+    for c1 in C1S:
+        Kc = S.lean_K(c1)
+        e_sig, worst, ratio_max, cneed = 0.0, 0.0, 0.0, 0.0
+        for x in DECAY_XS:
+            d = S.contour(line, x, c1)
+            m = S.M_reference(ze, ser, x)
+            e_sig = max(e_sig, abs(d["signed"] - m))
+            maj = Kc * x ** (-d["sigma"]) + 5 * Kc * math.exp(-d["T"] / 2)
+            worst = max(worst, abs(m) / d["B"], d["B"] / maj)
+            ratio_max = max(ratio_max, d["B"] / max(abs(m), 1e-300))
+            cneed = max(cneed, F.c_needed(d["T"], c1))
+        lines.append(f"c1 = {c1}: K = max |H_zeta| e^|Im s| on the thin region = {Kc:.4f}; shifted contour vs M_zeta at "
+                     f"{len(DECAY_XS)} x in [2, 1e11]: max |diff| {e_sig:.1e}; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): "
+                     f"{worst:.4f} (<= 1); B/|M| up to {ratio_max:.1e}; right edge needs c >= {cneed:.4f}")
+        ok &= e_sig <= 1e-13 and worst <= 1 and cneed <= 0.15
+    N = 10 ** 6 if quick else 10 ** 7
+    xmax = 9 if quick else 11
+    mob = hlr.MobiusSum(N, None)
+    e_mob = 0.0
+    for x in np.logspace(2, xmax, 8):
+        v, b = mob(float(x))
+        e_mob = max(e_mob, abs(v - ze(float(x))[0]) + b)
+    lines.append(f"Moebius sum (N = {N:.0e}, no zeros) vs zero expansion at 8 points of [1e2, 1e{xmax}], incl. budget: {e_mob:.1e}")
+    ok &= e_mob <= 1e-12
+    prof = F.decade_profile(ze, 0, 11)
+    for cp in CPS:
+        wm = F.weighted_max(prof, lambda u: np.exp(cp * np.sqrt(u)))
+        lines.append(f"   c' = {cp}: decade max of |M| exp(c' sqrt(log x)), x in [1, 1e11): " + " ".join(f"{v:.3e}" for v in wm))
+        ok &= float(wm[-1]) < float(wm.max()) and float(wm.max()) <= 10
+    cs, rs = F.fit_sqrtlog(prof[3:])
+    p, rp = F.fit_power(prof[3:])
+    lines.append(f"   decade maxima on [1e3, 1e11): sqrt-log fit c' = {cs:.3f} (RMS {rs:.3f}), power fit p = {p:+.3f} (RMS {rp:.3f})")
+    Xs = np.logspace(1.5, 11, 20)
+    for a in NORM_ALPHAS:
+        IX = S.truncated_norms(a, ser30, ze, Xs)
+        mono = bool(np.all(np.diff(IX) >= 0))
+        rr = [float(np.max(IX / F.bound_shape(Xs, a, cp))) for cp in CPS]
+        lines.append(f"   alpha = {a}: N_alpha(X), X = 10^1.5 ... 10^11: {IX[0]:.6f} ... {IX[-1]:.10f} (nondecreasing {mono}); "
+                     "max N_alpha(X)/(1 + X^(2-2alpha) e^(-c' sqrt(log X))) for c' = " + ", ".join(f"{cp}: {v:.4f}" for cp, v in zip(CPS, rr)))
+        ok &= mono and max(rr) <= 2
+    lines.append("|M_zeta(x)| stays below the Lean majorant K x^(-sigma) + 5K e^(-T/2) (T = sqrt(log x), sigma = c1/log(T + 3))")
+    lines.append("and |M| exp(c' sqrt(log x)) is bounded for c' <= 2: the shape of norm_Mzeta_le_zfr. The bound is far from")
+    lines.append("sharp: the data decay like x^(-1/4) (RH), which no finite range can tell from exp(-c' sqrt(log x)).")
+    return Check("decay", ok, lines)
+
+
+# ------------------------------------------------------------------ 6. verdict
+def check_verdict(quick: bool) -> Check:
+    lines = ["statement (Step 3 S3.2, zeta)                                      | status            | where checked",
+             "|1/Z1(w)| <= C (|Im w| + 2)^K on 1 <= Re w <= 3                     | Lean              | inv-zeta1 (C = 1, K = 0 seen)",
+             "M_zeta = inverse Mellin of H_zeta on Re s = 0                       | Lean, no RH       | endpoint",
+             "int_0^oo |M_zeta|^2 dx/x = C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy  | Lean, no RH       | endpoint",
+             "sum_m |c_m^zeta(1)|^2 = C_zeta(1) (Parseval, Majorana tower)         | Lean, no RH       | tower",
+             "tower bounded at alpha <=> finite norm; RH <=> bounded on (3/4, 1)  | Lean (equivalence)| tower (bounded, -> N(alpha))",
+             "zeta != 0, |1/zeta| <= C log(|t| + 3) on R(c), |t| >= 1              | Lean, no RH       | region (c = 0.05, |t| <= 100)",
+             "|M_zeta(x)| <= C exp(-c' sqrt(log x)), x >= 2                       | Lean, no RH       | decay",
+             "int_0^X |M_zeta|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) e^(-c' sqrt(log X))) | Lean, no RH | decay",
+             "Numerical evidence for the statements, not proof."]
+    return Check("verdict", True, lines)
+
+
+ALL = [check_inv_zeta1, check_endpoint, check_tower, check_region, check_decay, check_verdict]
+
+
+def run(quick: bool = False, only=None, out: str | None = None):
+    t0 = time.time()
+    buf = []
+
+    def emit(s=""):
+        print(s, flush=True)
+        buf.append(s)
+
+    emit("== riemann-lab: Step 3 S3.2, zeta parity (criteria in docs/zeta_s32_done_criteria.md) ==")
+    emit("   (numerical evidence, not proof; 'CONSISTENT' = every criterion met)\n")
+    res = []
+    for f in ALL:
+        name = f.__name__.replace("check_", "").replace("_", "-")
+        if only and name not in only and f.__name__.replace("check_", "") not in only:
+            continue
+        c = _timed(lambda: f(quick))
+        emit(str(c) + "\n")
+        res.append(c)
+    emit(f"{sum(c.ok for c in res)}/{len(res)} checks consistent; done in {time.time() - t0:.1f}s")
+    if out is None and not quick and not only:
+        out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "zeta_s32_report.txt")
+    if out:
+        os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+        with open(out, "w") as fh:
+            fh.write("\n".join(buf) + "\n")
+    return res
