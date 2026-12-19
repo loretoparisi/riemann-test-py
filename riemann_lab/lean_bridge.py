@@ -568,6 +568,18 @@ PROVED = {
         "GRH => sum_{m=n}^{M-1} |c_m(alpha)|^2 <= C n^(2 alpha' - 2 alpha) for 3/4 < alpha' < alpha <= 1",
     "RiemannLab.tower_tail_grh":
         "GRH => sum_{m>=n} |c_m(alpha)|^2 <= C n^(2 alpha' - 2 alpha) for 3/4 < alpha' < alpha <= 1 (tail rate of Majorana's tower)",
+    "RiemannLab.levelN_lower":
+        "(m+1)^(-a/2) <= N_m = levelNorm m!/Gamma(m+2 alpha) for 1/2 < alpha <= 1",
+    "RiemannLab.fM_le_towerCoeff":
+        "unconditional: |f(2m+2)| <= C (m+1)^(a/2) |c_m(alpha)| + C (m+1)^(-1/2)(1 + log(m+1)) (lower pointwise bound)",
+    "RiemannLab.integral_tail_le_of_tower":
+        "unconditional: int_{2n}^{2M} |f|^2 x^(1-2 alpha) <= C sum_{m=n}^{M-1} |c_m|^2 + C n^(-a/2)",
+    "RiemannLab.normFinite_of_tower_tail":
+        "tower tail <= C n^(2 alpha' - 2 alpha) at alpha => NormFinite at every alpha'' in (alpha', alpha) (dyadic blocks)",
+    "RiemannLab.grh_of_tower_tail":
+        "chi primitive: the tower tail rate at ONE alpha in (3/4, 1] => GRH(chi)",
+    "RiemannLab.grh_iff_tower_tail":
+        "chi primitive: GRH(chi) <=> sum_{m>=n} |c_m(alpha)|^2 << n^(2 alpha' - 2 alpha) for all alpha' in (3/4, alpha), at any single alpha in (3/4, 1]",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

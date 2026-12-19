@@ -73,3 +73,5 @@ import RiemannLab.TowerG
 import RiemannLab.TowerCoeff
 import RiemannLab.TowerSum
 import RiemannLab.TowerTail
+import RiemannLab.TowerLower
+import RiemannLab.TowerConverse
