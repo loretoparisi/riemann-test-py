@@ -214,6 +214,23 @@ theorem norm_riemannZeta_le_of_re_pos {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) 
   calc ‖s‖ * ‖Rfrac s‖ ≤ ‖s‖ * (1 / s.re) := mul_le_mul_of_nonneg_left (norm_Rfrac_le hs) (norm_nonneg _)
     _ = ‖s‖ / s.re := by ring
 
+/-! ### Public access to `R(s)` -/
+
+/-- Public form of `R(s) = ∫₁^∞ {t} t^{-s-1} dt`. -/
+def zetaFracIntegral (s : ℂ) : ℂ := Rfrac s
+
+theorem zetaFracIntegral_eq (s : ℂ) : zetaFracIntegral s =
+    ∫ t in Ioi (1:ℝ), (t : ℂ) ^ (-s - 1) • (((t - ⌊t⌋₊ : ℝ)) : ℂ) := rfl
+
+theorem differentiableAt_zetaFracIntegral {s : ℂ} (hs : 0 < s.re) :
+    DifferentiableAt ℂ zetaFracIntegral s := differentiableAt_Rfrac hs
+
+theorem norm_zetaFracIntegral_le {s : ℂ} (hs : 0 < s.re) : ‖zetaFracIntegral s‖ ≤ 1 / s.re :=
+  norm_Rfrac_le hs
+
+theorem riemannZeta₁_eq_zetaFracIntegral {s : ℂ} (hs : 0 < s.re) :
+    riemannZeta₁ s = s - s * (s - 1) * zetaFracIntegral s := riemannZeta₁_eq_Rfrac hs
+
 /-! ### `Hzeta` on the line `Re s = -1/4` -/
 
 /-- On `Re w = 3/2`: `ζ(w) ≠ 0` and `|1/ζ(w)| ≤ Z(1/4)`. -/

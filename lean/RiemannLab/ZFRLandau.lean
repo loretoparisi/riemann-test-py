@@ -107,16 +107,15 @@ private lemma landau_factor {f : ℂ → ℂ} {z₀ : ℂ} {R : ℝ} (hR : 0 < R
     exact hball.of_subset_closure hf.continuousOn hcont ball_subset_closedBall
       (by rw [closure_ball z₀ hR.ne'])
 
-/-- **Landau's lemma.** -/
-theorem landau_logDeriv : ∃ K : ℝ, 0 < K ∧ ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ), 0 < R → 0 ≤ M →
+/-- **Landau's lemma**, with the explicit constant `K = 48`. -/
+theorem landau_logDeriv_const48 : ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ), 0 < R → 0 ≤ M →
     AnalyticOnNhd ℂ f (closedBall z₀ R) → f z₀ ≠ 0 →
     (∀ z ∈ closedBall z₀ R, ‖f z‖ ≤ Real.exp M * ‖f z₀‖) →
     ∃ S : Finset ℂ, ∃ m : ℂ → ℕ,
       (∀ u ∈ S, f u = 0 ∧ ‖u - z₀‖ ≤ R / 2 ∧ 1 ≤ m u) ∧
       (∀ u ∈ closedBall z₀ (R / 2), f u = 0 → u ∈ S) ∧
       ∀ z ∈ closedBall z₀ (R / 4), f z ≠ 0 →
-        ‖deriv f z / f z - ∑ u ∈ S, (m u : ℂ) / (z - u)‖ ≤ K * (M + 1) / R := by
-  refine ⟨48, by norm_num, ?_⟩
+        ‖deriv f z / f z - ∑ u ∈ S, (m u : ℂ) / (z - u)‖ ≤ 48 * (M + 1) / R := by
   intro f z₀ R M hR hM hf hf0 hfM
   obtain ⟨T, d, g₁, hg₁, hg₁0, hT, hTall, hfac⟩ := landau_factor hR hf hf0
   set U : Set ℂ := closedBall z₀ R with hU
@@ -296,5 +295,16 @@ theorem landau_logDeriv : ∃ K : ℝ, 0 < K ∧ ∀ (f : ℂ → ℂ) (z₀ : �
   refine hcauchy.trans (le_of_eq ?_)
   field_simp
   ring
+
+/-- **Landau's lemma.** -/
+theorem landau_logDeriv : ∃ K : ℝ, 0 < K ∧ ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ), 0 < R → 0 ≤ M →
+    AnalyticOnNhd ℂ f (closedBall z₀ R) → f z₀ ≠ 0 →
+    (∀ z ∈ closedBall z₀ R, ‖f z‖ ≤ Real.exp M * ‖f z₀‖) →
+    ∃ S : Finset ℂ, ∃ m : ℂ → ℕ,
+      (∀ u ∈ S, f u = 0 ∧ ‖u - z₀‖ ≤ R / 2 ∧ 1 ≤ m u) ∧
+      (∀ u ∈ closedBall z₀ (R / 2), f u = 0 → u ∈ S) ∧
+      ∀ z ∈ closedBall z₀ (R / 4), f z ≠ 0 →
+        ‖deriv f z / f z - ∑ u ∈ S, (m u : ℂ) / (z - u)‖ ≤ K * (M + 1) / R :=
+  ⟨48, by norm_num, landau_logDeriv_const48⟩
 
 end RiemannLab
