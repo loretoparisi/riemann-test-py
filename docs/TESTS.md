@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the proof of the zero-free region, Step 3 S3.1): 233 theorems proved on the standard
+Current Lean state (after the ζ parity results, Step 3 S3.2): 251 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -113,7 +113,7 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | named hypothesis (now discharged) | `ZeroFreeRegion χ c A` | for \|Im w\| ≥ 1 and 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|1/L(w, χ)\| ≤ C log(\|Im w\| + 3)^A (de la Vallée Poussin / Landau). The non-vanishing is stated explicitly, since the bound alone does not exclude zeros when (0)⁻¹ = 0. Kept as a definition; proved with A = 1 for every χ ≠ 1 by `zeroFreeRegion_holds` (below) |
 | proved | `exists_H_bound_of_zeroFreeRegion`, `norm_fM_le_rect` | given the region: H is holomorphic with \|H(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)) (low zeros \|Im w\| ≤ 1 excluded by the ineffective θ < 1 of U1); a rectangle contour shift from Re s = 0 to Re s = σ on \|Im s\| ≤ T gives \|f_χ(x)\| ≤ K x^{−σ} + 5K e^{−T/2} |
 | proved | `norm_M_le_of_zeroFreeRegion`, `norm_fM_le_of_zeroFreeRegion`, `truncNormSq_le_of_zeroFreeRegion` | given the region: \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2 (T = √log x, σ ≍ 1/log T), and for α < 1, ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)); constants ineffective (Siegel) |
-| proved | `landau_logDeriv` | Landau's lemma: f analytic on \|z − z₀\| ≤ R, f(z₀) ≠ 0, \|f\| ≤ e^M\|f(z₀)\| there ⇒ for \|z − z₀\| ≤ R/4 with f(z) ≠ 0, \|f′/f(z) − Σ_ρ m_ρ/(z − ρ)\| ≤ K(M + 1)/R, the sum over the zeros in \|ρ − z₀\| ≤ R/2 with multiplicity (Jensen zero count, division by the zero polynomial, Borel–Carathéodory for the logarithm of the quotient, Cauchy estimate) |
+| proved | `landau_logDeriv` | Landau's lemma: f analytic on \|z − z₀\| ≤ R, f(z₀) ≠ 0, \|f\| ≤ e^M\|f(z₀)\| there ⇒ for \|z − z₀\| ≤ R/4 with f(z) ≠ 0, \|f′/f(z) − Σ_ρ m_ρ/(z − ρ)\| ≤ K(M + 1)/R, the sum over the zeros in \|ρ − z₀\| ≤ R/2 with multiplicity (no zero count is needed: the zeros in the half-radius disc are factored out, the quotient is bounded by the maximum modulus principle, then Borel–Carathéodory for its logarithm and a Cauchy estimate) |
 | proved | `exists_vonMangoldt_sum_le`, `norm_logDeriv_LFunction_le`, `logDeriv_341`, `norm_inv_LFunction_le_of_one_lt`, `exists_norm_LFunction_strip_le` | Dirichlet inputs, any ψ mod N on Re s > 1: Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + C on (1, 3] (ζ = ζ₁/(s − 1) with ζ₁ zero-free on [1, 3]); \|L′/L(s, ψ)\| ≤ Σ Λ(n)n^{−Re s}; the 3-4-1 inequality for log-derivatives, Re(3(−L′/L)(σ, 1) + 4(−L′/L)(σ + it, χ) + (−L′/L)(σ + 2it, χ²)) ≥ 0 (termwise 3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ≥ 0); L(s, ψ) ≠ 0 and \|1/L(s, ψ)\| ≤ 1 + 1/(Re s − 1); \|L(s, ψ)\| ≤ C(\|Im s\| + 3) on 1/4 ≤ Re s ≤ 4, \|Im s\| ≥ 1/4 (ψ = 1 through ζ and the Euler factors at p \| N) |
 | proved | `exists_zeroFree_LFunction` | χ ≠ 1 (not necessarily primitive): every zero ρ with \|Im ρ\| ≥ 1/2 has Re ρ ≤ 1 − c/log(\|Im ρ\| + 3) (de la Vallée Poussin). Landau's lemma at σ + iγ and σ + 2iγ, σ = 1 + δ/log(\|γ\| + 3), with the strip growth bound for M = O(log(\|γ\| + 3)), and the 3-4-1 inequality: 4/(σ − β) ≤ 3 log/δ + O_δ(log), so 1 − β ≫ δ/log for small δ |
 | proved | `exists_norm_logDeriv_LFunction_le_log`, `zeroFreeRegion_holds` | χ ≠ 1, unconditional: on \|Im w\| ≥ 1, 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|L′/L(w, χ)\| ≤ K log(\|Im w\| + 3) (Landau's lemma at s₁ = 1 + η/log + it, with the zeros of the disc kept at distance ≫ 1/log by `exists_zeroFree_LFunction`); then Gronwall along x ↦ L(x + it) from Re w to Re s₁ gives \|1/L(w)\| ≤ e^{O(1)}(1 + log/η) ≪ log(\|Im w\| + 3): `ZeroFreeRegion χ c 1` |
@@ -121,6 +121,11 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `Hzeta_zero`, `Hzeta_eq_of_ne`, `differentiableAt_Hzeta`, `mellin_Mzeta`, `Mzeta_eq_mellinInv_left` | ζ case: M_ζ(x) = Σμ(n)/n·e^{−x/n²} (`Mt` for the trivial character mod 1, no constant term: Mathlib's ζ(1) is a junk value); its Mellin transform on −1 < Re s < 0 is Γ(s)/ζ(1 − 2s) = H_ζ(s) = −2Γ(s+1)/ζ₁(1 − 2s), ζ₁(w) = (w − 1)ζ(w), analytic at s = 0 with H_ζ(0) = −2 (the poles of Γ and ζ cancel; no counterterm); inversion on Re s = −1/4 unconditionally |
 | proved | `norm_riemannZeta_le_of_re_pos`, `norm_inv_riemannZeta_le` | \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s on Re s > 0 (Abel summation for ζ₁ continued by the identity theorem); under RH, \|1/ζ(w)\| ≤ C(\|Im w\| + 8)^K on 1/2 + d ≤ Re w ≤ 3, \|Im w\| ≥ 8 (holomorphic log + Borel–Carathéodory on discs avoiding the pole) |
 | proved | `riemannZeta_ne_zero_of_normFiniteZeta`, `riemannHypothesis_iff_finite_norm_zeta` | Step 1 threshold for ζ: a finite norm of M_ζ at α < 1 excludes zeros with Re w > 2α − 1; and RH (Mathlib's `RiemannHypothesis`) ⇔ ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞ for every α ∈ (3/4, 1), the L² form of Hardy–Littlewood 1918 |
+| proved | `invZeta₁LineBound`, `differentiableOn_Hzeta_endpoint`, `norm_Hzeta_le_endpoint`, `Mzeta_eq_mellinInv_zero` | ζ, unconditional: ζ₁(w) ≠ 0 and \|1/ζ₁(w)\| ≤ C(\|Im w\| + 2)^K on 1 ≤ Re w ≤ 3 (ζ₁(w) = (w − 1)ζ(w)); H_ζ is holomorphic with \|H_ζ(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0; M_ζ is the inverse Mellin transform of H_ζ on Re s = 0 |
+| proved | `integrableOn_Mzeta_endpoint`, `normMzeta_eq_countertermZeta_one` | ζ, unconditional, the α = 1 endpoint: ∫₀^∞\|M_ζ\|²x⁻¹dx < ∞ and equals 𝓒_ζ(1) = (1/2π)∫\|H_ζ(iy)\|²dy (`countertermZeta`; no e^{−x} counterterm, since M_ζ(0+) = 0) |
+| proved | `towerZeta_bounded_iff_normFiniteZeta`, `towerZeta_tendsto_atTop_of_not_normFiniteZeta`, `riemannHypothesis_iff_towerZeta_bounded`, `towerZeta_hasSum_countertermZeta_one` | Majorana's tower for ζ (`towerCoeffZeta`): for 0 < α < 1 the sums Σ_{m<n}\|c_m^ζ(α)\|² are bounded iff ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞, and tend to ∞ otherwise; RH ⇔ bounded for every α ∈ (3/4, 1); Σ_m\|c_m^ζ(1)\|² = 𝓒_ζ(1) unconditionally (Parseval at α = 1) |
+| proved | `exists_zeroFree_riemannZeta`, `zeroFreeRegion_zeta` | ζ, unconditional: zeros with \|Im ρ\| ≥ 1/2 have Re ρ ≤ 1 − c/log(\|Im ρ\| + 3) for some 0 < c ≤ 1/8 (de la Vallée Poussin); ζ(w) ≠ 0 and \|1/ζ(w)\| ≤ C log(\|Im w\| + 3) on \|Im w\| ≥ 1, 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3 |
+| proved | `exists_Hzeta_bound_zfr`, `norm_Mzeta_le_zfr`, `truncNormSqZeta_le_zfr` | ζ, unconditional: \|H_ζ(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)); \|M_ζ(x)\| ≤ C exp(−c′√log x) for x ≥ 2; ∫₀^X\|M_ζ\|²x^{1−2α} ≤ C(1 + X^{2−2α}exp(−c′√log X)) for α < 1 (`truncNormSqZeta`); constants ineffective |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -837,3 +842,20 @@ at 0.9994–0.9999 of the zero-expansion amplitude A = 2.934·10^−5 up to 10^1
 x^{−1/4}): the Hardy–Littlewood RH signature, bounded on the range tested. The norms at α = 0.8, 0.9, 0.95 are finite
 (1.1205, 0.9230, 0.8489) and equal the Plancherel line integral to 2·10^−16; they blow up as α → 3/4⁺ with hN → B. A
 planted zero at 0.8 makes the norm diverge exactly from α* = 0.9 down (log divergence at α*), as for χ.
+
+## ζ parity (Step 3, S3.2, numerics)
+
+Done criteria: [zeta_s32_done_criteria.md](zeta_s32_done_criteria.md). `python -m riemann_lab zeta-s32`: 6/6 in 51 s
+(`--quick`: 6/6 in 25 s; full output in `results/zeta_s32_report.txt`). On 1 ≤ Re w ≤ 3, \|t\| ≤ 1000, \|1/ζ₁(w)\| is
+at most 1, attained at w = 1 (ζ₁(1) = 1), and decays like log\|t\|/\|t\| (dyadic growth exponent −1.00 … −0.97), so the
+polynomial bound of `invZeta₁LineBound` holds with C = 1, K = 0 on this range. 𝓒_ζ(1) = (1/2π)∫\|H_ζ(iy)\|²dy =
+0.7878817920220 (Gauss–Legendre with a vectorised ζ₁ vs tanh-sinh with mp.zeta: 1.7·10⁻¹⁵); the x side ∫₀^∞\|M_ζ\|²dx/x
+agrees to 5.6·10⁻¹⁶ (power series + zero tail) and 4.4·10⁻¹⁶ (Möbius sum + zero tail), and the inverse Mellin integral on
+Re s = 0 reproduces M_ζ(x) to 3.3·10⁻¹⁶. The ζ tower at α = 1 increases to 𝓒_ζ(1) from below, with gap 1.5·10⁻¹⁰ at
+n = 4000 equal to the x-side tail beyond 2n to 2.4·10⁻⁴ relative; it falls like n⁻³ because the trivial x^{−3/2} term of
+M_ζ dominates the zero part (B = 2.1·10⁻¹⁰). At α = 0.8, 0.9, 0.95 the tower sums stay below N(α) = 1.1205315,
+0.9229653, 0.8488880 and converge to it. In the region c = 0.05, 1 ≤ \|t\| ≤ 100: min\|ζ\| = 0.317 and
+\|1/ζ\|/log(\|t\| + 3) ≤ 1.11 with no growth between windows. The rectangle contour from Re s = 0 to
+Re s = c₁/log(T + 3), T = √log x, reproduces M_ζ(x) to 1.2·10⁻¹⁶ at x ∈ [2, 10¹¹], and \|M_ζ\| ≤ B(x) ≤ K x^{−σ} + 5K e^{−T/2}
+(K = 2.53 at c₁ = 0.025); the bound is far from sharp (B/\|M\| up to 2·10⁷), since the data decay like x^{−1/4}.
+N_α(X)/(1 + X^{2−2α}exp(−c′√log X)) ≤ 1.30 for α = 0.6, 0.8, 0.95 and c′ ≤ 2.

@@ -87,11 +87,11 @@ private lemma zfrp_one_le_log {y : ℝ} (hy : 1 ≤ |y|) : 1 ≤ Real.log (|y| +
 variable {N : ℕ} [NeZero N]
 
 set_option maxHeartbeats 1000000 in
-theorem exists_norm_logDeriv_LFunction_le_log (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+theorem exists_norm_logDeriv_LFunction_le_log_gen (χ : DirichletCharacter ℂ N) :
     ∃ c K : ℝ, 0 < c ∧ 0 ≤ K ∧ ∀ w : ℂ, 1 ≤ |w.im| → 1 - c / Real.log (|w.im| + 3) ≤ w.re →
       w.re ≤ 3 → LFunction χ w ≠ 0 ∧
         ‖deriv (LFunction χ) w / LFunction χ w‖ ≤ K * Real.log (|w.im| + 3) := by
-  obtain ⟨c₀, hc₀, hc₀8, hzf⟩ := exists_zeroFree_LFunction χ hχ
+  obtain ⟨c₀, hc₀, hc₀8, hzf⟩ := exists_zeroFree_LFunction_gen χ
   obtain ⟨KL, hKL, hland⟩ := landau_logDeriv
   obtain ⟨CΛ, hCΛ, hΛ⟩ := exists_vonMangoldt_sum_le
   obtain ⟨CS, hCS, hstrip⟩ := exists_norm_LFunction_strip_le χ
@@ -106,8 +106,10 @@ theorem exists_norm_logDeriv_LFunction_le_log (χ : DirichletCharacter ℂ N) (h
   have hB0 : 0 ≤ B := by linarith
   have hk' : 1 ≤ 2 + 1 / k := by have : 0 < 1 / k := by positivity
                                  linarith
-  have hanalytic : AnalyticOnNhd ℂ (LFunction χ) univ :=
-    (differentiable_LFunction hχ).differentiableOn.analyticOnNhd isOpen_univ
+  have hanalytic : AnalyticOnNhd ℂ (LFunction χ) {z : ℂ | z.im ≠ 0} := by
+    have hd : DifferentiableOn ℂ (LFunction χ) {z : ℂ | z.im ≠ 0} := fun z hz =>
+      (differentiableAt_LFunction χ z (Or.inl fun h => hz (by rw [h, one_im]))).differentiableWithinAt
+    exact hd.analyticOnNhd (isOpen_ne_fun continuous_im continuous_const)
   refine ⟨c₀ / 4, (2 + 1 / k) * B, by positivity, by positivity, fun w hw1 hwl hw3 => ?_⟩
   obtain ⟨ℓ, hℓ⟩ : ∃ ℓ, ℓ = Real.log (|w.im| + 3) := ⟨_, rfl⟩
   rw [← hℓ] at hwl ⊢
@@ -189,8 +191,18 @@ theorem exists_norm_logDeriv_LFunction_le_log (χ : DirichletCharacter ℂ N) (h
           _ ≤ 2 * CS * (|t| + 3) * (Real.exp (16 * ℓ) * ‖LFunction χ s₁‖) := by gcongr
           _ = _ := by ring
       nlinarith
+    have hsub : closedBall s₁ (1 / 2) ⊆ {z : ℂ | z.im ≠ 0} := by
+      intro z hz
+      rw [mem_closedBall, dist_eq_norm] at hz
+      have him := (abs_le.mp ((Complex.abs_im_le_norm (z - s₁)).trans hz))
+      simp only [sub_im, hs₁im] at him
+      show z.im ≠ 0
+      intro h0
+      rw [h0] at him
+      have : |t| ≤ 1 / 2 := abs_le.mpr ⟨by linarith, by linarith⟩
+      linarith
     obtain ⟨S, m, hS, -, happrox⟩ := hland (LFunction χ) s₁ (1 / 2) M (by norm_num) hM0
-      (hanalytic.mono (subset_univ _)) hLs₁0 hbound
+      (hanalytic.mono hsub) hLs₁0 hbound
     obtain ⟨E, hE⟩ : ∃ E, E = KL * (M + 1) / (1 / 2) := ⟨_, rfl⟩
     have hEle : E ≤ 2 * KL * (Real.log (2 * CS) + 18) * ℓ := by
       have h1 : Real.log (2 * CS) + 17 * ℓ + 1 ≤ (Real.log (2 * CS) + 18) * ℓ := by
@@ -273,11 +285,10 @@ theorem exists_norm_logDeriv_LFunction_le_log (χ : DirichletCharacter ℂ N) (h
       _ ≤ (2 + 1 / k) * (B * ℓ) := by gcongr
       _ = (2 + 1 / k) * B * ℓ := by ring
 
-/-- **The classical zero-free region holds** (no hypothesis): `ZeroFreeRegion χ c 1`. -/
-theorem zeroFreeRegion_holds (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+/-- The classical zero-free region for every `χ` (including `χ = 1`). -/
+theorem zeroFreeRegion_holds_gen (χ : DirichletCharacter ℂ N) :
     ∃ c : ℝ, ZeroFreeRegion χ c 1 := by
-  obtain ⟨c, KL, hc, hKL, hlog⟩ := exists_norm_logDeriv_LFunction_le_log χ hχ
-  have hdiff := differentiable_LFunction hχ
+  obtain ⟨c, KL, hc, hKL, hlog⟩ := exists_norm_logDeriv_LFunction_le_log_gen χ
   have hX0 : 0 ≤ KL * (1 + c) := by positivity
   have hX1 : 1 ≤ Real.exp (KL * (1 + c)) := Real.one_le_exp hX0
   refine ⟨c, hc, 2 * Real.exp (KL * (1 + c)), fun w hw1 hwl hw3 => ?_⟩
@@ -314,7 +325,13 @@ theorem zeroFreeRegion_holds (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
       intro x; simp
     have hderiv : ∀ x : ℝ, HasDerivAt g (deriv (LFunction χ) ((x : ℂ) + (t : ℂ) * I)) x := by
       intro x
-      have h1 := (hdiff ((x : ℂ) + (t : ℂ) * I)).hasDerivAt
+      have hne1 : (x : ℂ) + (t : ℂ) * I ≠ 1 := by
+        intro h
+        have := congrArg Complex.im h
+        rw [(hpt x).2, one_im] at this
+        rw [this, abs_zero] at hw1
+        linarith
+      have h1 := (differentiableAt_LFunction χ _ (Or.inl hne1)).hasDerivAt
       have h2 : HasDerivAt (fun z : ℂ => z + (t : ℂ) * I) 1 (x : ℂ) :=
         (hasDerivAt_id _).add_const _
       have h3 := h1.comp (x : ℂ) h2
@@ -374,5 +391,16 @@ theorem zeroFreeRegion_holds (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
             nlinarith
           exact mul_le_mul_of_nonneg_right this (norm_nonneg _)
       _ = _ := by ring
+
+theorem exists_norm_logDeriv_LFunction_le_log (χ : DirichletCharacter ℂ N) (_hχ : χ ≠ 1) :
+    ∃ c K : ℝ, 0 < c ∧ 0 ≤ K ∧ ∀ w : ℂ, 1 ≤ |w.im| → 1 - c / Real.log (|w.im| + 3) ≤ w.re →
+      w.re ≤ 3 → LFunction χ w ≠ 0 ∧
+        ‖deriv (LFunction χ) w / LFunction χ w‖ ≤ K * Real.log (|w.im| + 3) :=
+  exists_norm_logDeriv_LFunction_le_log_gen χ
+
+/-- **The classical zero-free region holds** (no hypothesis): `ZeroFreeRegion χ c 1`. -/
+theorem zeroFreeRegion_holds (χ : DirichletCharacter ℂ N) (_hχ : χ ≠ 1) :
+    ∃ c : ℝ, ZeroFreeRegion χ c 1 :=
+  zeroFreeRegion_holds_gen χ
 
 end RiemannLab
