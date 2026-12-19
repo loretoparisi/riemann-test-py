@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ in S3.3): 265 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ and counterterm Pick positivity in S3.3): 270 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -940,3 +940,21 @@ Landau's lemma.
 
 The parameters come from the optimizer in `riemann_lab/s33_constants.py`. `python -m riemann_lab zeta-s32`: 8/8.
 `python -m riemann_lab lean`: 265 proved, 0 open.
+
+## S3.3, Lean: Pick positivity of the counterterm
+
+`lean/RiemannLab/CountertermPick.lean`, 5 audited theorems on standard axioms only (`python -m riemann_lab lean`:
+PASS, 270 proved, 0 open).
+
+* **`counterterm_pick_psd_of_grh`.** Under GRH, for nodes a_j ∈ (3/4, 1) and real ξ_j,
+  Σ_{j,k} ξ_j ξ_k 𝓒((a_j+a_k)/2) ≥ 0. The proof writes each entry as ∫₀^∞ |f_χ|² x^{1−(a_j+a_k)} dx
+  (`normF_eq_counterterm`) and factors x^{1−(a_j+a_k)} = x^{(1−2a_j)/2}x^{(1−2a_k)/2}, so the form equals
+  ∫ |f_χ|² (Σ_j ξ_j x^{(1−2a_j)/2})² dx.
+* **`counterterm_midpoint_sq_le_of_grh`.** The two-node case 𝓒((a+b)/2)² ≤ 𝓒(a)𝓒(b), via the discriminant of the 2×2
+  form.
+* **`not_grh_of_counterterm_pick_neg` and `not_grh_of_counterterm_midpoint`.** These are finite certificates against
+  GRH: each needs only finitely many values of 𝓒, and each value is one integral of |H|² on a vertical line.
+
+Numerics in `riemann_lab/s33_gram.py` (S3.3) cover both sides. For χ₋₄ all 222 node pairs on [0.77, 0.99] satisfy the
+inequality, with minimum defect +9.6·10⁻⁵. In the planted model (β₀ = 0.8), 94 of the 108 pairs straddling α* = 0.9
+violate it.

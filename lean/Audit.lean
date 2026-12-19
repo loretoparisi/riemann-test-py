@@ -268,3 +268,8 @@ import RiemannLab
 #print axioms RiemannLab.Mzeta_eq_mellinInv
 #print axioms RiemannLab.finite_norm_zeta_of_RH
 #print axioms RiemannLab.riemannHypothesis_iff_finite_norm_zeta
+#print axioms RiemannLab.rpow_midpoint_weight
+#print axioms RiemannLab.counterterm_pick_psd_of_grh
+#print axioms RiemannLab.counterterm_midpoint_sq_le_of_grh
+#print axioms RiemannLab.not_grh_of_counterterm_pick_neg
+#print axioms RiemannLab.not_grh_of_counterterm_midpoint
