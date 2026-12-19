@@ -296,6 +296,191 @@ theorem landau_logDeriv_const48 : ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ)
   field_simp
   ring
 
+/-- **Landau's lemma at the centre**, with the constant `32/7`: Borel–Carathéodory and the Cauchy
+estimate on radius `R/16` around `z₀` only. -/
+theorem landau_logDeriv_center : ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ), 0 < R → 0 ≤ M →
+    AnalyticOnNhd ℂ f (closedBall z₀ R) → f z₀ ≠ 0 →
+    (∀ z ∈ closedBall z₀ R, ‖f z‖ ≤ Real.exp M * ‖f z₀‖) →
+    ∃ S : Finset ℂ, ∃ m : ℂ → ℕ,
+      (∀ u ∈ S, f u = 0 ∧ ‖u - z₀‖ ≤ R / 2 ∧ 1 ≤ m u) ∧
+      (∀ u ∈ closedBall z₀ (R / 2), f u = 0 → u ∈ S) ∧
+      ‖deriv f z₀ / f z₀ - ∑ u ∈ S, (m u : ℂ) / (z₀ - u)‖ ≤ 32 / 7 * (M + 1) / R := by
+  intro f z₀ R M hR hM hf hf0 hfM
+  obtain ⟨T, d, g₁, hg₁, hg₁0, hT, hTall, hfac⟩ := landau_factor hR hf hf0
+  set U : Set ℂ := closedBall z₀ R with hU
+  set S : Finset ℂ := T.filter (fun u => ‖u - z₀‖ ≤ R / 2) with hS
+  set S' : Finset ℂ := T.filter (fun u => ¬ ‖u - z₀‖ ≤ R / 2) with hS'
+  set P : ℂ → ℂ := fun z => ∏ u ∈ S, (z - u) ^ d u with hP
+  set g : ℂ → ℂ := fun z => (∏ u ∈ S', (z - u) ^ d u) * g₁ z with hg
+  have hfPg : ∀ w ∈ U, f w = P w * g w := by
+    intro w hw
+    rw [hfac w hw, hP, hg, ← mul_assoc, hS, hS', Finset.prod_filter_mul_prod_filter_not]
+  refine ⟨S, d, ?_, ?_, ?_⟩
+  · intro u hu
+    rw [hS, Finset.mem_filter] at hu
+    exact ⟨(hT u hu.1).2.1, hu.2, (hT u hu.1).2.2⟩
+  · intro u hu h0
+    rw [hS, Finset.mem_filter]
+    have huU : u ∈ U := closedBall_subset_closedBall (by linarith) hu
+    rw [mem_closedBall, dist_eq_norm] at hu
+    exact ⟨hTall u huU h0, hu⟩
+  set z := z₀ with hzz
+  have hfz : f z ≠ 0 := hf0
+  -- basic properties of `g`
+  have hQd : Differentiable ℂ (fun z => ∏ u ∈ S', (z - u) ^ d u) := by fun_prop
+  have hgd : DifferentiableOn ℂ g U := hQd.differentiableOn.mul hg₁.differentiableOn
+  have hg0 : ∀ w ∈ closedBall z₀ (R / 2), g w ≠ 0 := by
+    intro w hw
+    have hwU : w ∈ U := closedBall_subset_closedBall (by linarith) hw
+    refine mul_ne_zero ?_ (hg₁0 w hwU)
+    rw [Finset.prod_ne_zero_iff]
+    intro u hu
+    rw [hS', Finset.mem_filter] at hu
+    refine pow_ne_zero _ (sub_ne_zero.mpr ?_)
+    rintro rfl
+    rw [mem_closedBall, dist_eq_norm] at hw
+    exact hu.2 hw
+  have hz₀U : z₀ ∈ U := mem_closedBall_self hR.le
+  have hgz₀ : g z₀ ≠ 0 := hg0 z₀ (mem_closedBall_self (by linarith))
+  have hgz₀pos : 0 < ‖g z₀‖ := norm_pos_iff.mpr hgz₀
+  -- bound on the circle of radius `R`
+  have hsphere : ∀ w ∈ frontier (ball z₀ R), ‖g w‖ ≤ Real.exp M * ‖g z₀‖ := by
+    intro w hw
+    rw [frontier_ball z₀ hR.ne', mem_sphere, dist_eq_norm] at hw
+    have hwU : w ∈ U := by rw [hU, mem_closedBall, dist_eq_norm, hw]
+    have hfar : ∀ u ∈ S, R / 2 ≤ ‖w - u‖ := by
+      intro u hu
+      rw [hS, Finset.mem_filter] at hu
+      have h2 := norm_sub_norm_le (w - z₀) (u - z₀)
+      rw [show w - z₀ - (u - z₀) = w - u by ring] at h2
+      linarith [hu.2]
+    have hPle : ‖P z₀‖ ≤ ‖P w‖ := by
+      simp only [hP, norm_prod, norm_pow]
+      gcongr with u hu
+      have h1 := hfar u hu
+      rw [hS, Finset.mem_filter] at hu
+      rw [norm_sub_rev]
+      linarith [hu.2]
+    have hPpos : 0 < ‖P w‖ := by
+      rw [norm_pos_iff, hP, Finset.prod_ne_zero_iff]
+      intro u hu
+      refine pow_ne_zero _ fun h => ?_
+      have h1 := hfar u hu
+      rw [h, norm_zero] at h1
+      linarith
+    have h1 := hfM w hwU
+    rw [hfPg w hwU, hfPg z₀ hz₀U, norm_mul (P w) (g w), norm_mul (P z₀) (g z₀)] at h1
+    have h2 : ‖P w‖ * ‖g w‖ ≤ ‖P w‖ * (Real.exp M * ‖g z₀‖) := by
+      calc ‖P w‖ * ‖g w‖ ≤ Real.exp M * (‖P z₀‖ * ‖g z₀‖) := h1
+        _ ≤ Real.exp M * (‖P w‖ * ‖g z₀‖) := by gcongr
+        _ = ‖P w‖ * (Real.exp M * ‖g z₀‖) := by ring
+    exact le_of_mul_le_mul_left h2 hPpos
+  have hgbound : ∀ w ∈ U, ‖g w‖ ≤ Real.exp M * ‖g z₀‖ := by
+    intro w hw
+    refine Complex.norm_le_of_forall_mem_frontier_norm_le isBounded_ball
+      (hgd.diffContOnCl_ball subset_rfl) hsphere ?_
+    rwa [closure_ball z₀ hR.ne']
+  -- a holomorphic logarithm on the half disc
+  have hR2 : 0 < R / 2 := by linarith
+  obtain ⟨F, hFd, hFc, hFexp⟩ := exists_log_on_ball hR2
+    (hgd.mono (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith))))
+    (fun w hw => hg0 w (ball_subset_closedBall hw))
+  set H : ℂ → ℂ := fun w => F w - F z₀ with hH
+  have hHd : DifferentiableOn ℂ H (ball z₀ (R / 2)) := hFd.sub (differentiableOn_const _)
+  have hReF : ∀ w ∈ ball z₀ (R / 2), Real.exp (F w).re = ‖g w‖ := by
+    intro w hw
+    rw [← hFexp w hw, Complex.norm_exp]
+  have hReH : ∀ w ∈ ball z₀ (R / 2), (H w).re ≤ M + 1 := by
+    intro w hw
+    have hz₀b : z₀ ∈ ball z₀ (R / 2) := mem_ball_self hR2
+    have h1 : Real.exp (H w).re ≤ Real.exp M := by
+      rw [hH, sub_re, Real.exp_sub, hReF w hw, hReF z₀ hz₀b, div_le_iff₀ hgz₀pos]
+      exact hgbound w (ball_subset_closedBall.trans (closedBall_subset_closedBall
+        (by linarith)) hw)
+    linarith [Real.exp_le_exp.mp h1]
+  -- Borel–Carathéodory: `‖H‖ ≤ 2/7 (M + 1)` on `closedBall z₀ (R/16)`
+  have hHbound : ∀ w ∈ closedBall z₀ (R / 16), ‖H w‖ ≤ 2 / 7 * (M + 1) := by
+    intro w hw
+    rw [mem_closedBall, dist_eq_norm] at hw
+    set h' : ℂ → ℂ := fun x => H (z₀ + x) with hh'
+    have hmaps : MapsTo (fun x : ℂ => z₀ + x) (ball 0 (R / 2)) (ball z₀ (R / 2)) := by
+      intro x hx
+      rw [mem_ball, dist_eq_norm] at hx ⊢
+      simpa using hx
+    have hh'd : DifferentiableOn ℂ h' (ball 0 (R / 2)) :=
+      hHd.comp ((differentiableOn_const _).add differentiableOn_id) hmaps
+    have hh'maps : MapsTo h' (ball 0 (R / 2)) {x | x.re ≤ M + 1} :=
+      fun x hx => hReH _ (hmaps hx)
+    have hxmem : w - z₀ ∈ ball (0 : ℂ) (R / 2) := by
+      rw [mem_ball, dist_zero_right]; linarith
+    have hbc := Complex.borelCaratheodory_zero (by linarith) hh'd hh'maps hR2 hxmem
+      (by simp [hh', hH])
+    have hh'w : h' (w - z₀) = H w := by simp [hh']
+    rw [hh'w] at hbc
+    refine hbc.trans ?_
+    rw [div_le_iff₀ (by linarith)]
+    nlinarith [norm_nonneg (w - z₀)]
+  -- Cauchy estimate at `z₀`
+  have hR8 : 0 < R / 16 := by linarith
+  have hsub : closedBall z (R / 16) ⊆ ball z₀ (R / 2) := by
+    intro x hx
+    rw [mem_closedBall, dist_eq_norm] at hx
+    rw [mem_ball, dist_eq_norm]
+    linarith
+  have hcauchy : ‖deriv H z‖ ≤ 2 / 7 * (M + 1) / (R / 16) := by
+    refine Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hR8
+      (hHd.diffContOnCl_ball hsub) fun x hx => hHbound x ?_
+    rw [mem_sphere, dist_eq_norm] at hx
+    rw [mem_closedBall, dist_eq_norm]
+    linarith
+  -- the identity `f'/f - Σ m/(z - u) = H'`
+  have hzb : z ∈ ball z₀ (R / 2) := hsub (mem_closedBall_self hR8.le)
+  have hzU : z ∈ ball z₀ R := by
+    rw [mem_ball, dist_eq_norm]; rw [mem_ball, dist_eq_norm] at hzb; linarith
+  have hFdz : DifferentiableAt ℂ F z := (hFd z hzb).differentiableAt (isOpen_ball.mem_nhds hzb)
+  have hderivH : deriv H z = deriv F z := by
+    rw [hH]
+    exact deriv_sub_const _
+  have hgz : g z ≠ 0 := hg0 z (ball_subset_closedBall hzb)
+  have hPz : P z ≠ 0 := by
+    intro h
+    exact hfz (by rw [hfPg z (ball_subset_closedBall hzU), h, zero_mul])
+  have hgdz : DifferentiableAt ℂ g z :=
+    (hgd z (ball_subset_closedBall hzU)).differentiableAt
+      (mem_of_superset (isOpen_ball.mem_nhds hzU) ball_subset_closedBall)
+  have hPdz : DifferentiableAt ℂ P z := by
+    have : Differentiable ℂ P := by rw [hP]; fun_prop
+    exact this z
+  have hev : f =ᶠ[𝓝 z] P * g := by
+    filter_upwards [isOpen_ball.mem_nhds hzU] with x hx
+    exact hfPg x (ball_subset_closedBall hx)
+  have hlogf : logDeriv f z = logDeriv P z + logDeriv g z := by
+    rw [(logDeriv_congr_nhds hev).self_of_nhds]
+    exact logDeriv_mul z hPz hgz hPdz hgdz
+  have hlogP : logDeriv P z = ∑ u ∈ S, (d u : ℂ) / (z - u) := by
+    have hne : ∀ u ∈ S, (z - u) ^ d u ≠ 0 := by
+      intro u hu
+      rw [hP, Finset.prod_ne_zero_iff] at hPz
+      exact hPz u hu
+    rw [hP, logDeriv_fun_prod hne (fun u _ => by fun_prop)]
+    refine Finset.sum_congr rfl fun u hu => ?_
+    rw [logDeriv_fun_pow (by fun_prop)]
+    simp [logDeriv_apply, div_eq_mul_inv]
+  have hlogg : logDeriv g z = deriv F z := by
+    have hev' : g =ᶠ[𝓝 z] Complex.exp ∘ F := by
+      filter_upwards [isOpen_ball.mem_nhds hzb] with x hx
+      exact (hFexp x hx).symm
+    rw [(logDeriv_congr_nhds hev').self_of_nhds,
+      logDeriv_comp Complex.differentiable_exp.differentiableAt hFdz]
+    simp [logDeriv_apply, Complex.exp_ne_zero]
+  have hid : deriv f z / f z - ∑ u ∈ S, (d u : ℂ) / (z - u) = deriv H z := by
+    rw [hderivH, ← logDeriv_apply, hlogf, hlogP, hlogg]
+    ring
+  rw [hid]
+  refine hcauchy.trans (le_of_eq ?_)
+  field_simp
+  ring
+
 /-- **Landau's lemma.** -/
 theorem landau_logDeriv : ∃ K : ℝ, 0 < K ∧ ∀ (f : ℂ → ℂ) (z₀ : ℂ) (R M : ℝ), 0 < R → 0 ≤ M →
     AnalyticOnNhd ℂ f (closedBall z₀ R) → f z₀ ≠ 0 →

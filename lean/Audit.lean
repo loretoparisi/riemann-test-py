@@ -244,6 +244,7 @@ import RiemannLab
 #print axioms RiemannLab.vonMangoldt_sum_le_explicit
 #print axioms RiemannLab.norm_riemannZeta_strip_le_explicit
 #print axioms RiemannLab.landau_logDeriv_48
+#print axioms RiemannLab.landau_logDeriv_center
 #print axioms RiemannLab.riemannZeta₁_ne_zero_low
 #print axioms RiemannLab.riemannZeta_zeroFree_explicit
 #print axioms RiemannLab.norm_inv_riemannZeta_le_explicit
