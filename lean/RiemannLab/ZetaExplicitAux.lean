@@ -283,7 +283,7 @@ theorem norm_riemannZeta₁_ge_box : ∀ w : ℂ, 9 / 10 ≤ w.re → w.re ≤ 3
 theorem riemannZeta_ne_zero_strip_explicit : ∀ w : ℂ, |w.im| ≤ 1 → 1 - cZetaZFR / 2 ≤ w.re →
     w ≠ 1 → riemannZeta w ≠ 0 := by
   intro w him hre hw1 hz
-  have hc : cZetaZFR = 1 / 10 ^ 10 := rfl
+  have hc : cZetaZFR = 5 / 10 ^ 5 := rfl
   rcases le_or_gt (1 / 2) |w.im| with h | h
   · have hb := riemannZeta_zeroFree_explicit w hz h
     have hl0 : 0 < Real.log (|w.im| + 3) := Real.log_pos (by linarith)

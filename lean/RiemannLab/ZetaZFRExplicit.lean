@@ -16,7 +16,7 @@ noncomputable section
 namespace RiemannLab
 
 /-- The explicit zero-free-region constant for `ζ`. -/
-def cZetaZFR : ℝ := 1 / 10 ^ 10
+def cZetaZFR : ℝ := 5 / 10 ^ 5
 
 variable {N : ℕ} [NeZero N]
 
@@ -24,9 +24,9 @@ variable {N : ℕ} [NeZero N]
 private theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) (M : ℝ),
     0 ≤ M → 1 < z₀.re → 1 / 2 ≤ |z₀.im| →
     (∀ z ∈ Metric.closedBall z₀ (1 / 4), ‖LFunction ψ z‖ ≤ Real.exp M * ‖LFunction ψ z₀‖) →
-    (-(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re ≤ 4 * 48 * (M + 1)) ∧
+    (-(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re ≤ 128 / 7 * (M + 1)) ∧
     ∀ ρ : ℂ, LFunction ψ ρ = 0 → ‖ρ - z₀‖ ≤ 1 / 8 →
-      -(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re + (1 / (z₀ - ρ)).re ≤ 4 * 48 * (M + 1) := by
+      -(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re + (1 / (z₀ - ρ)).re ≤ 128 / 7 * (M + 1) := by
   intro ψ z₀ M hM hre him hb
   have hz0 : LFunction ψ z₀ ≠ 0 := by
     refine LFunction_ne_zero_of_one_le_re ψ (Or.inr ?_) hre.le
@@ -44,16 +44,16 @@ private theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) 
     have hd : DifferentiableOn ℂ (LFunction ψ) {1}ᶜ := fun w hw =>
       (differentiableAt_LFunction ψ w (Or.inl hw)).differentiableWithinAt
     exact hd.analyticAt (isOpen_compl_singleton.mem_nhds (hne1 z hz))
-  obtain ⟨S, m, hS, hS2, hS3⟩ := landau_logDeriv_48 (LFunction ψ) z₀ (1 / 4) M (by norm_num) hM han hz0 hb
-  have key := hS3 z₀ (Metric.mem_closedBall_self (by norm_num)) hz0
+  obtain ⟨S, m, hS, hS2, key⟩ :=
+    landau_logDeriv_center (LFunction ψ) z₀ (1 / 4) M (by norm_num) hM han hz0 hb
   have hmain : -(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re +
-      (∑ u ∈ S, (m u : ℂ) / (z₀ - u)).re ≤ 4 * 48 * (M + 1) := by
+      (∑ u ∈ S, (m u : ℂ) / (z₀ - u)).re ≤ 128 / 7 * (M + 1) := by
     have h1 := Complex.abs_re_le_norm
       (deriv (LFunction ψ) z₀ / LFunction ψ z₀ - ∑ u ∈ S, (m u : ℂ) / (z₀ - u))
     have h2 := neg_abs_le (deriv (LFunction ψ) z₀ / LFunction ψ z₀ -
       ∑ u ∈ S, (m u : ℂ) / (z₀ - u)).re
     rw [sub_re] at h1 h2
-    have h3 : 48 * (M + 1) / (1 / 4) = 4 * 48 * (M + 1) := by ring
+    have h3 : 32 / 7 * (M + 1) / (1 / 4) = 128 / 7 * (M + 1) := by ring
     linarith
   have hpos : ∀ u, LFunction ψ u = 0 → ‖u - z₀‖ ≤ 1 / 8 → 0 ≤ (1 / (z₀ - u)).re := by
     intro u h0 hd
@@ -83,17 +83,17 @@ private theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) 
     nlinarith
   linarith
 
-/-- On `closedBall z₀ (1/4)` (with `Re z₀ = 1 + d`, `1/2 ≤ |Im z₀| ≤ 2g`), `‖L(z, ψ)‖` is at most
-`exp M · ‖L(z₀, ψ)‖` with `M = log Cm + log 2 + 2ℓ + 2T`. -/
-private theorem zzfrx_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ T g : ℝ}
+/-- On `closedBall z₀ (1/4)` (with `Re z₀ = 1 + d`, `d = 1/(Dℓ)`, `1/2 ≤ |Im z₀| ≤ 2g`),
+`‖L(z, ψ)‖` is at most `exp M · ‖L(z₀, ψ)‖` with `M = log Cm + log 2 + ℓ + log(1 + Dℓ)`. -/
+private theorem zzfrx_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ D g : ℝ}
     (hC : 1 ≤ Cψ) (hCm : Cψ ≤ Cm)
     (hstrip : ∀ s : ℂ, 1 / 4 ≤ s.re → s.re ≤ 4 → 1 / 4 ≤ |s.im| →
       ‖LFunction ψ s‖ ≤ Cψ * (|s.im| + 3))
-    (hT : 1 ≤ T) (hℓ1 : 1 ≤ ℓ) (hg : Real.exp ℓ = g + 3) (hg0 : 0 ≤ g)
-    (hd : d = 1 / (T ^ 2 * ℓ)) (hd9 : d ≤ 1 / 9) {z₀ : ℂ} (hre : z₀.re = 1 + d)
+    (hD : 1 ≤ D) (hℓ1 : 1 ≤ ℓ) (hg : Real.exp ℓ = g + 3) (hg0 : 0 ≤ g)
+    (hd : d = 1 / (D * ℓ)) (hd9 : d ≤ 1 / 9) {z₀ : ℂ} (hre : z₀.re = 1 + d)
     (him1 : 1 / 2 ≤ |z₀.im|) (him2 : |z₀.im| ≤ 2 * g) :
     ∀ z ∈ Metric.closedBall z₀ (1 / 4), ‖LFunction ψ z‖ ≤
-      Real.exp (Real.log Cm + Real.log 2 + ℓ + ℓ + 2 * T) * ‖LFunction ψ z₀‖ := by
+      Real.exp (Real.log Cm + Real.log 2 + ℓ + Real.log (1 + D * ℓ)) * ‖LFunction ψ z₀‖ := by
   intro z hz
   rw [Metric.mem_closedBall, dist_eq_norm] at hz
   have h1 := abs_re_le_norm (z - z₀)
@@ -112,32 +112,24 @@ private theorem zzfrx_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ T
     linarith
   have hLz := hstrip z hzre1 hzre2 hzim
   have hinv := norm_inv_LFunction_le_of_one_lt ψ (s := z₀) (by rw [hre]; linarith)
-  have hval : 1 / (z₀.re - 1) = T ^ 2 * ℓ := by rw [hre, hd, add_sub_cancel_left, one_div_one_div]
+  have hval : 1 / (z₀.re - 1) = D * ℓ := by rw [hre, hd, add_sub_cancel_left, one_div_one_div]
   rw [hval, norm_inv] at hinv
   have hLpos : 0 < ‖LFunction ψ z₀‖ := norm_pos_iff.mpr hinv.1
-  have hQ : 1 ≤ ‖LFunction ψ z₀‖ * (1 + T ^ 2 * ℓ) :=
+  have hQ : 1 ≤ ‖LFunction ψ z₀‖ * (1 + D * ℓ) :=
     calc (1 : ℝ) = ‖LFunction ψ z₀‖ * ‖LFunction ψ z₀‖⁻¹ := (mul_inv_cancel₀ hLpos.ne').symm
       _ ≤ _ := mul_le_mul_of_nonneg_left hinv.2 hLpos.le
-  have hexp : Real.exp (Real.log Cm + Real.log 2 + ℓ + ℓ + 2 * T) =
-      Cm * 2 * (g + 3) * (g + 3) * Real.exp (2 * T) := by
-    rw [Real.exp_add, Real.exp_add, Real.exp_add, Real.exp_add, Real.exp_log (by linarith),
-      Real.exp_log (by norm_num), hg]
-  have hE2 : 2 * T ^ 2 ≤ Real.exp (2 * T) := by
-    have := Real.quadratic_le_exp_of_nonneg (x := 2 * T) (by linarith)
-    nlinarith
-  have hgl : ℓ ≤ g + 3 := by have := Real.add_one_le_exp ℓ; linarith
-  have h3 : ℓ * (2 * T ^ 2) ≤ (g + 3) * Real.exp (2 * T) :=
-    mul_le_mul hgl hE2 (by positivity) (by linarith)
-  have h4 : 1 ≤ T ^ 2 * ℓ := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hT) hℓ1
-  have h5 : 1 + T ^ 2 * ℓ ≤ (g + 3) * Real.exp (2 * T) := by nlinarith
+  have hDℓ : 0 < 1 + D * ℓ := by nlinarith
+  have hexp : Real.exp (Real.log Cm + Real.log 2 + ℓ + Real.log (1 + D * ℓ)) =
+      Cm * 2 * (g + 3) * (1 + D * ℓ) := by
+    rw [Real.exp_add, Real.exp_add, Real.exp_add, Real.exp_log (by linarith),
+      Real.exp_log (by norm_num), hg, Real.exp_log hDℓ]
   have hCm0 : 0 ≤ Cm * (2 * (g + 3)) := by
     have : 0 ≤ Cm := by linarith
     positivity
   calc ‖LFunction ψ z‖ ≤ Cψ * (|z.im| + 3) := hLz
     _ ≤ Cm * (2 * (g + 3)) := mul_le_mul hCm (by linarith) (by positivity) (by linarith)
-    _ ≤ Cm * (2 * (g + 3)) * (‖LFunction ψ z₀‖ * (1 + T ^ 2 * ℓ)) :=
+    _ ≤ Cm * (2 * (g + 3)) * (‖LFunction ψ z₀‖ * (1 + D * ℓ)) :=
         le_mul_of_one_le_right hCm0 hQ
-    _ ≤ Cm * (2 * (g + 3)) * (‖LFunction ψ z₀‖ * ((g + 3) * Real.exp (2 * T))) := by gcongr
     _ = _ := by rw [hexp]; ring
 
 private theorem zzfrx_strip (ψ : DirichletCharacter ℂ 1) : ∀ s : ℂ, 1 / 4 ≤ s.re → s.re ≤ 4 →
@@ -146,13 +138,13 @@ private theorem zzfrx_strip (ψ : DirichletCharacter ℂ 1) : ∀ s : ℂ, 1 / 4
   rw [LFunction_modOne_eq]
   exact norm_riemannZeta_strip_le_explicit s h1 h2 h3
 
-/-- The zero-free region for `ζ` with the explicit constant `1 / (8 · 4000²)`. -/
+/-- The zero-free region for `ζ` with the explicit constant `13 / (87 · 2700)`. -/
 private theorem zzfrx_main : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 / 2 ≤ |ρ.im| →
-    ρ.re ≤ 1 - 1 / (8 * (4000 : ℝ) ^ 2) / Real.log (|ρ.im| + 3) := by
+    ρ.re ≤ 1 - 13 / (87 * (2700 : ℝ)) / Real.log (|ρ.im| + 3) := by
   set χ : DirichletCharacter ℂ 1 := 1 with hχ
-  obtain ⟨T, hT⟩ : ∃ T : ℝ, T = 4000 := ⟨_, rfl⟩
-  rw [← hT]
-  have hT3 : 3 ≤ T := by rw [hT]; norm_num
+  obtain ⟨D, hDv⟩ : ∃ D : ℝ, D = 2700 := ⟨_, rfl⟩
+  rw [← hDv]
+  have hD1 : 1 ≤ D := by rw [hDv]; norm_num
   intro ρ hρz hγ
   have hρ : LFunction χ ρ = 0 := by rw [LFunction_modOne_eq]; exact hρz
   obtain ⟨g, hg⟩ : ∃ g, g = |ρ.im| := ⟨_, rfl⟩
@@ -166,13 +158,15 @@ private theorem zzfrx_main : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 / 2 ≤ |ρ.
     have := Real.exp_one_lt_d9
     linarith
   have hℓ0 : 0 < ℓ := by linarith
-  obtain ⟨d, hd⟩ : ∃ d, d = 1 / (T ^ 2 * ℓ) := ⟨_, rfl⟩
+  obtain ⟨d, hd⟩ : ∃ d, d = 1 / (D * ℓ) := ⟨_, rfl⟩
   have hd0 : 0 < d := by rw [hd]; positivity
   have hd9 : d ≤ 1 / 9 := by
     rw [hd, div_le_div_iff_of_pos_left (by norm_num) (by positivity) (by norm_num)]
-    have : (9 : ℝ) ≤ T ^ 2 := by nlinarith
-    nlinarith
-  have hcd : 1 / (8 * T ^ 2) / ℓ = d / 8 := by rw [hd]; field_simp
+    rw [hDv]; nlinarith
+  have hd10 : d ≤ 1 / 10 := by
+    rw [hd, div_le_div_iff_of_pos_left (by norm_num) (by positivity) (by norm_num)]
+    rw [hDv]; nlinarith
+  have hcd : 13 / (87 * D) / ℓ = 13 * d / 87 := by rw [hd]; field_simp
   rw [hcd]
   by_contra hcon
   push Not at hcon
@@ -182,9 +176,11 @@ private theorem zzfrx_main : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 / 2 ≤ |ρ.
     rintro rfl
     simp only [one_im, abs_zero] at hg
     linarith
-  have hM : 0 ≤ Real.log 11 + Real.log 2 + ℓ + ℓ + 2 * T := by
+  have hDℓ1 : 1 ≤ 1 + D * ℓ := by nlinarith
+  have hM : 0 ≤ Real.log 11 + Real.log 2 + ℓ + Real.log (1 + D * ℓ) := by
     have := Real.log_nonneg (show (1 : ℝ) ≤ 2 by norm_num)
     have := Real.log_nonneg (show (1 : ℝ) ≤ 11 by norm_num)
+    have := Real.log_nonneg hDℓ1
     linarith
   -- the two centres
   have hz1re : ((((1 + d : ℝ)) : ℂ) + (ρ.im : ℂ) * I).re = 1 + d := by simp
@@ -192,9 +188,9 @@ private theorem zzfrx_main : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 / 2 ≤ |ρ.
   have hz2re : ((((1 + d : ℝ)) : ℂ) + 2 * (ρ.im : ℂ) * I).re = 1 + d := by simp
   have hz2im : ((((1 + d : ℝ)) : ℂ) + 2 * (ρ.im : ℂ) * I).im = 2 * ρ.im := by simp
   have hab2 : |2 * ρ.im| = 2 * g := by rw [abs_mul, abs_two, hg]
-  have hb1 := zzfrx_ball_bound χ (by norm_num) le_rfl (zzfrx_strip χ) (by linarith) hℓ1 hexpℓ
+  have hb1 := zzfrx_ball_bound χ (by norm_num) le_rfl (zzfrx_strip χ) hD1 hℓ1 hexpℓ
     hg0 hd hd9 hz1re (by rw [hz1im, ← hg]; exact hγ) (by rw [hz1im, ← hg]; linarith)
-  have hb2 := zzfrx_ball_bound (χ ^ 2) (by norm_num) le_rfl (zzfrx_strip (χ ^ 2)) (by linarith)
+  have hb2 := zzfrx_ball_bound (χ ^ 2) (by norm_num) le_rfl (zzfrx_strip (χ ^ 2)) hD1
     hℓ1 hexpℓ hg0 hd hd9 hz2re (by rw [hz2im, hab2]; linarith) (by rw [hz2im, hab2])
   obtain ⟨-, hA⟩ := zzfrx_landau χ _ _ hM (by rw [hz1re]; linarith)
     (by rw [hz1im, ← hg]; exact hγ) hb1
@@ -230,23 +226,34 @@ private theorem zzfrx_main : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 / 2 ≤ |ρ.
   obtain ⟨e, he⟩ : ∃ e, e = 1 + d - ρ.re := ⟨_, rfl⟩
   rw [← he] at hA'
   have he0 : 0 < e := by linarith
-  have hinvd : 1 / d = T ^ 2 * ℓ := by rw [hd, one_div_one_div]
-  have hW : 3 * 1 + 20 * 48 * (Real.log 11 + Real.log 2 + ℓ + ℓ + 2 * T + 1) ≤
-      T ^ 2 * ℓ / 2 := by
-    have hl2 : Real.log 2 ≤ 1 := by
-      have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
-    have hl11 : Real.log 11 ≤ 10 := by
-      have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 11 by norm_num); linarith
-    have hTℓ : T ≤ T * ℓ := le_mul_of_one_le_right (by linarith) hℓ1
-    have hTT : T ^ 2 * ℓ = 4000 * (T * ℓ) := by rw [hT]; ring
-    nlinarith
-  have hfin : 4 / e ≤ 7 / 2 * (1 / d) := by
+  have hinvd : 1 / d = D * ℓ := by rw [hd, one_div_one_div]
+  have hW : 3 * 1 + 5 * (128 / 7) * (Real.log 11 + Real.log 2 + ℓ + Real.log (1 + D * ℓ) + 1) ≤
+      D * ℓ * (12 / 25) := by
+    have he1 := Real.exp_one_gt_d9
+    have h22 : Real.log 11 + Real.log 2 ≤ 4 := by
+      have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+      rw [← Real.log_mul (by norm_num) (by norm_num), Real.log_le_iff_le_exp (by norm_num), h4]
+      have : (2.7182818283 : ℝ) ^ 4 ≤ Real.exp 1 ^ 4 := pow_le_pow_left₀ (by norm_num) he1.le 4
+      norm_num at this ⊢; linarith
+    have hlD : Real.log (1 + D) ≤ 8 := by
+      have h8 : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+      rw [Real.log_le_iff_le_exp (by linarith), h8, hDv]
+      have : (2.7182818283 : ℝ) ^ 8 ≤ Real.exp 1 ^ 8 := pow_le_pow_left₀ (by norm_num) he1.le 8
+      norm_num at this ⊢; linarith
+    have hlℓ : Real.log ℓ ≤ ℓ - 1 := Real.log_le_sub_one_of_pos hℓ0
+    have hsplit : Real.log (1 + D * ℓ) ≤ Real.log (1 + D) + Real.log ℓ := by
+      rw [← Real.log_mul (by linarith) hℓ0.ne']
+      exact Real.log_le_log (by linarith) (by nlinarith)
+    have hDℓ : D * ℓ * (12 / 25) = 1296 * ℓ := by rw [hDv]; ring
+    rw [hDℓ]
+    linarith
+  have hfin : 4 / e ≤ 87 / 25 * (1 / d) := by
     rw [hinvd] at hZ ⊢
     have : 4 / e = 4 * (1 / e) := by ring
     linarith
-  have hed : 8 * d ≤ 7 * e := by
+  have hed : 100 * d ≤ 87 * e := by
     rw [div_le_iff₀ he0] at hfin
-    have : 7 / 2 * (1 / d) * e = 7 * e / (2 * d) := by field_simp
+    have : 87 / 25 * (1 / d) * e = 87 * e / (25 * d) := by field_simp
     rw [this, le_div_iff₀ (by positivity)] at hfin
     linarith
   linarith
@@ -257,7 +264,7 @@ theorem riemannZeta_zeroFree_explicit : ∀ ρ : ℂ, riemannZeta ρ = 0 → 1 /
   have h := zzfrx_main ρ hρ hγ
   have hℓ : 0 < Real.log (|ρ.im| + 3) :=
     Real.log_pos (by have := abs_nonneg ρ.im; linarith)
-  have hc : cZetaZFR ≤ 1 / (8 * (4000 : ℝ) ^ 2) := by unfold cZetaZFR; norm_num
+  have hc : cZetaZFR ≤ 13 / (87 * (2700 : ℝ)) := by unfold cZetaZFR; norm_num
   have := div_le_div_of_nonneg_right hc hℓ.le
   linarith
 
