@@ -106,3 +106,30 @@ def test_effective_zeros_compatible():
     rep, g = S.zeros_upto(200.0)
     assert rep.all_on_line and len(g) == 79
     assert S.explicit_margin(float(c), g) > 0                                  # riemannZeta_zeroFree_explicit
+
+
+def test_effective2_constants_parse():
+    c, _ = S.lean_constant("cZetaZFR")
+    KH, _ = S.lean_constant("KHzeta")
+    CM, _ = S.lean_constant("CMzeta")
+    cM, _ = S.lean_constant("cMzeta")
+    assert KH > 1 and CM >= KH and 0 < cM <= c                                 # read from the Lean files
+
+
+def test_effective2_gamma_zeta1():
+    gr, z = S.gamma_ratio_max(21, 20.0, 0.05)
+    assert gr <= S.GAMMA_A and abs(gr - 4.9016668) < 1e-6 and abs(z + 0.25) < 1e-12  # norm_Gamma_upper_strip_explicit
+    ld = S.zeta1_logderiv(np.concatenate([[1.0], 1 + np.logspace(-6, math.log10(2), 10)]))
+    assert ld.min() >= -2 / 3 and abs(ld[0] - float(mp.euler)) < 1e-15 and abs(ld[-1] - 0.3351773178) < 1e-9
+    zmin, w = S.low_strip_min(43, 41, 3.0, 1.0)
+    assert 0.1 <= zmin and 0.9 < zmin < 1                                      # norm_riemannZeta1_ge_box
+    smin, _ = S.strip_zeta_min(1e-10, 41, 41)
+    assert smin > 0.5                                                          # riemannZeta_ne_zero_strip_explicit
+
+
+def test_effective2_H_thin():
+    c, _ = S.lean_constant("cZetaZFR")
+    KH, _ = S.lean_constant("KHzeta")
+    hm, s = S.H_thin_max(float(c), 50.0, 0.02)
+    assert 2.4 < hm < 2.5 and math.log(hm) <= float(mp.log(KH))               # Hzeta_bound_explicit
+    assert abs(abs(complex(S.H_mp(s))) * math.exp(abs(s.imag)) / hm - 1) < 1e-10

@@ -5,7 +5,8 @@ The polynomial bound for 1/Z1 on 1 <= Re w <= 3 (A1), the endpoint Plancherel id
 int_0^oo |M_zeta|^2 dx/x = C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy and Mellin inversion on Re s = 0 (A2), the Majorana
 tower for zeta: Parseval at alpha = 1 and bounded partial sums for alpha in (3/4, 1) (A3), the classical zero-free
 region with |1/zeta| << log t (A4), and the decay |M_zeta(x)| <= C exp(-c' sqrt(log x)) with the truncated-norm bound
-(A5), and the explicit inputs and constants of the effective zero-free region (A6). Numerical evidence, not proof.
+(A5), the explicit inputs and constants of the effective zero-free region (A6), and the explicit Gamma / Z1 / strip
+inputs with the explicit H_zeta bound and M_zeta decay (A7). Numerical evidence, not proof.
 """
 from __future__ import annotations
 
@@ -328,6 +329,76 @@ def check_effective(quick: bool) -> Check:
     return Check("effective", ok, lines)
 
 
+# ------------------------------------------------------------------ A7. more explicit inputs, H_zeta and M_zeta decay
+def check_effective2(quick: bool) -> Check:
+    lines, ok = [], True
+    c = float(S.lean_constant("cZetaZFR")[0])
+    KH, KH_src = S.lean_constant("KHzeta")
+    CM, CM_src = S.lean_constant("CMzeta")
+    cMm, cM_src = S.lean_constant("cMzeta")
+    cM, lgKH, lgCM = float(cMm), float(mp.log10(KH)), float(mp.log10(CM))
+    lines.append(f"constants read from the Lean files: KHzeta = {KH_src} (log10 = {lgKH:.6g}), CMzeta = {CM_src} "
+                 f"(log10 = {lgCM:.6g}), cMzeta = {cM_src} = {cM:.3e}")
+    ok &= KH > 0 and CM > 0 and cM > 0
+    # (a) |Gamma(z)| <= 100 (1 + |y|)^2 e^(-pi|y|/2) on -1/4 <= Re z <= 7/4, |z| >= 1/4
+    ym = 40.0 if quick else 100.0
+    gr, gz = S.gamma_ratio_max(41 if quick else 161, ym, 0.02 if quick else 0.005)
+    with mp.workdps(25):
+        e_a = abs(abs(complex(mp.gamma(mp.mpc(gz)))) * (1 + abs(gz.imag)) ** -2 * math.exp(math.pi * abs(gz.imag) / 2) / gr - 1)
+    lines.append(f"(a) max |Gamma(z)|/((1 + |y|)^2 e^(-pi|y|/2)) on -1/4 <= Re z <= 7/4, |Im z| <= {ym:.0f}, |z| >= 1/4 (and the "
+                 f"arc |z| = 1/4): {gr:.6f} at z = {gz.real:.3f}{gz.imag:+.3f}i (|Gamma(-1/4)| = 4.9017; mp.gamma: rel "
+                 f"{e_a:.1e}); the Lean constant is A = {S.GAMMA_A:.0f} ({S.GAMMA_A / gr:.1f} x the max)")
+    ok &= gr <= S.GAMMA_A and e_a <= 1e-10
+    # (b) Re Z1'/Z1(sigma) >= -2/3 on [1, 3]
+    sig = np.concatenate([[1.0], 1 + np.logspace(-6, math.log10(2), 25 if quick else 80)])
+    ld = S.zeta1_logderiv(sig)
+    with mp.workdps(30):
+        e_b = abs(float(mp.diff(lambda w: (w - 1) * mp.zeta(w), 3) / (2 * mp.zeta(3))) - ld[-1])
+    lines.append(f"(b) Z1'/Z1(sigma) on [1, 3] ({len(sig)} points): range [{ld.min():.6f}, {ld.max():.6f}] (gamma_0 = "
+                 f"{float(mp.euler):.6f} at sigma = 1, decreasing to {ld[-1]:.6f} at 3; mp.diff at 3: |diff| {e_b:.1e}); the "
+                 f"Lean bound is >= -2/3 (margin {ld.min() + 2 / 3:.4f})")
+    ok &= ld.min() >= -2 / 3 and e_b <= 1e-12 and bool(np.all(np.diff(ld) < 0))
+    # (c) |Z1(w)| >= 1/10 on 9/10 <= Re w <= 3, |Im w| <= 1
+    zmin, wmin = S.low_strip_min(*((106, 101) if quick else (421, 401)), 3.0, 1.0)
+    with mp.workdps(25):
+        e_c = abs(abs(complex(Z.Z1_stieltjes(mp.mpc(wmin)))) / zmin - 1)
+    lines.append(f"(c) min |Z1(w)| on the grid of 9/10 <= Re w <= 3, |Im w| <= 1: {zmin:.6f} at w = {wmin.real:.3f}"
+                 f"{wmin.imag:+.3f}i (Stieltjes series: rel {e_c:.1e}); the Lean bound is 1/10 ({zmin * 10:.2f} x)")
+    ok &= zmin >= 0.1 and e_c <= 1e-12
+    # (d) zeta != 0 on |Im w| <= 1, Re w >= 1 - cZetaZFR/2, w != 1
+    smin, sw = S.strip_zeta_min(c, *((101, 101) if quick else (401, 401)))
+    lines.append(f"(d) min |zeta(w)| on the grid of 1 - cZetaZFR/2 <= Re w <= 3, |Im w| <= 1, |w - 1| >= 0.05: {smin:.6f} at "
+                 f"w = {sw.real:.6f}{sw.imag:+.3f}i; near w = 1, |zeta| = |Z1|/|w - 1| >= (c)/0.05; for Re w > 3, |zeta| >= "
+                 f"2 - zeta(3) > 0 (trivial: 1 - cZetaZFR/2 > 9/10, so (c) already excludes zeros)")
+    ok &= smin > 0.5
+    # (e) |H_zeta(s)| e^|Im s| on the thin region vs KHzeta
+    Th = 200.0 if quick else 1000.0
+    hm, hs = S.H_thin_max(c, Th, 0.01 if quick else 0.005)
+    e_e = abs(abs(complex(S.H_mp(hs))) * math.exp(abs(hs.imag)) / hm - 1)
+    lines.append(f"(e) max |H_zeta(s)| e^|Im s| on 0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3), |Im s| <= {Th:.0f}: {hm:.6f} at "
+                 f"s = {hs.real:.1e}{hs.imag:+.3f}i (H_mp: rel {e_e:.1e}); log10 KHzeta = {lgKH:.6g}, i.e. a margin of "
+                 f"10^{lgKH - math.log10(hm):.6g}")
+    ok &= math.log10(hm) <= lgKH and e_e <= 1e-10
+    # (f) |M_zeta(x)| vs CMzeta exp(-cMzeta sqrt(log x)) on [2, 1e11]
+    ze, ser, _ = _setup()
+    prof = F.decade_profile(ze, 0, 11)
+    u = np.concatenate([p[0] for p in prof])
+    a = np.concatenate([p[1] for p in prof])
+    k = u >= math.log(2)
+    u, a = u[k], a[k]
+    lw = np.log10(a) + cM * np.sqrt(u) / math.log(10)
+    i = int(a.argmax())
+    e_f = max(abs(S.M_reference(ze, ser, x) - float(ze(x)[0].real)) for x in (2.0, 5.0, 20.0, 90.0))
+    lines.append(f"(f) |M_zeta(x)| on x in [2, 1e11] ({len(u)} points, zero expansion; vs the power series at x = 2, 5, 20, 90: "
+                 f"{e_f:.1e}): max {a[i]:.6f} at x = {math.exp(u[i]):.4f}; max log10(|M| exp(cMzeta sqrt(log x))) = "
+                 f"{lw.max():.6f} vs log10 CMzeta = {lgCM:.6g}: the bound holds with a margin of 10^{lgCM - lw.max():.6g}")
+    ok &= bool(lw.max() <= lgCM) and e_f <= 1e-10
+    lines.append("The new explicit inputs hold with wide margins: |Gamma| / shape <= ~4.90 (vs 100), Z1'/Z1 >= ~0.335 (vs -2/3),")
+    lines.append("|Z1| >= ~0.943 (vs 1/10) on the box. The H_zeta and M_zeta constants are astronomically large (they come")
+    lines.append("from CZetaInv); the bounds are numerals, not sharp. A finite scan, not a proof.")
+    return Check("effective2", ok, lines)
+
+
 # ------------------------------------------------------------------ 7. verdict
 def check_verdict(quick: bool) -> Check:
     lines = ["statement (Step 3 S3.2, zeta)                                      | status            | where checked",
@@ -343,11 +414,16 @@ def check_verdict(quick: bool) -> Check:
              "Z1(w) != 0 on Re w >= 9/10, |Im w| <= 1/2 (and zeta != 0 there, w != 1) | Lean           | effective (c)",
              "explicit region: Re rho <= 1 - cZetaZFR/log(|Im rho| + 3), |Im rho| >= 1/2 | Lean, no RH  | effective (d), (e)",
              "|1/zeta(w)| <= CZetaInv log(|Im w| + 3) on the region with cZetaZFR/4  | Lean, no RH       | effective (e)",
+             "|Gamma(z)| <= 100 (1 + |y|)^2 e^(-pi|y|/2) on -1/4 <= Re z <= 7/4, |z| >= 1/4 | Lean      | effective2 (a)",
+             "Re Z1'/Z1 >= -2/3 on [1, 3]; |Z1| >= 1/10 on Re w in [9/10, 3], |Im w| <= 1 | Lean       | effective2 (b), (c)",
+             "zeta != 0 on |Im w| <= 1, Re w >= 1 - cZetaZFR/2, w != 1             | Lean              | effective2 (d)",
+             "|H_zeta(s)| <= KHzeta e^(-|Im s|) on 0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3) | Lean, no RH | effective2 (e)",
+             "|M_zeta(x)| <= CMzeta exp(-cMzeta sqrt(log x)), x >= 2               | Lean, no RH       | effective2 (f)",
              "Numerical evidence for the statements, not proof."]
     return Check("verdict", True, lines)
 
 
-ALL = [check_inv_zeta1, check_endpoint, check_tower, check_region, check_decay, check_effective, check_verdict]
+ALL = [check_inv_zeta1, check_endpoint, check_tower, check_region, check_decay, check_effective, check_effective2, check_verdict]
 
 
 def run(quick: bool = False, only=None, out: str | None = None):

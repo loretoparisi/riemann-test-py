@@ -294,7 +294,8 @@ LITERATURE_R = (("Kadiri 2005", 5.69693), ("Mossinghoff-Trudgian 2015", 5.573412
 
 
 _FUNCS = {"exp": mp.exp, "log": mp.log, "sqrt": mp.sqrt}
-_LEAN_FILES = ("ZetaExplicit.lean", "ZetaZFRExplicit.lean", "ZetaInvExplicit.lean")
+_LEAN_FILES = ("ZetaExplicit.lean", "ZetaZFRExplicit.lean", "ZetaInvExplicit.lean", "ZetaHzetaExplicit.lean",
+               "ZetaDecayExplicit.lean")
 
 
 def _eval_num(node, env):
@@ -320,7 +321,7 @@ def _eval_num(node, env):
 
 def lean_constant(name: str, file: str | None = None, dps: int = 30):
     """The value (mpmath mpf: the constants can exceed the float range) and source text of `def <name> : ℝ := <expr>`
-    in lean/RiemannLab/<file> (default: the three effective-region files). <expr> may use numerals, + - * / ^,
+    in lean/RiemannLab/<file> (default: the effective-constant files). <expr> may use numerals, + - * / ^,
     parentheses, Real.exp / Real.log / Real.sqrt applied to a parenthesised argument, and other such constants. The
     constants may change, so they are read from the Lean files, not copied."""
     import ast
@@ -337,6 +338,63 @@ def lean_constant(name: str, file: str | None = None, dps: int = 30):
     expr = re.sub(r"Real\.(exp|log|sqrt)\s*\(", r"\1(", expr)
     with mp.workdps(dps):
         return +_eval_num(ast.parse(expr, mode="eval"), lambda n: lean_constant(n, None, dps)[0]), src
+
+
+GAMMA_A = 100.0   # the constant A of norm_Gamma_upper_strip_explicit
+
+
+def gamma_ratio_max(n_re: int = 81, y_max: float = 60.0, step: float = 0.01, n_circle: int = 2001) -> tuple[float, complex]:
+    """max |Gamma(z)|/((1 + |y|)^2 e^(-pi|y|/2)), z = x + iy, over a grid of -1/4 <= x <= 7/4, 0 <= y <= y_max (the ratio
+    is even in y) with |z| >= 1/4, plus the arc |z| = 1/4 (norm_Gamma_upper_strip_explicit claims <= 100); with its point."""
+    from scipy.special import loggamma
+    X = np.linspace(-0.25, 1.75, n_re)
+    Y = np.arange(0.0, y_max + 1e-9, step)
+    Zg = (X[:, None] + 1j * Y[None, :]).ravel()
+    th = np.linspace(0.0, math.pi, n_circle)
+    Zg = np.concatenate([Zg[np.abs(Zg) >= 0.25], 0.25 * np.exp(1j * th)])
+    y = np.abs(Zg.imag)
+    lr = loggamma(Zg).real - 2 * np.log1p(y) + math.pi * y / 2
+    i = int(lr.argmax())
+    return float(math.exp(lr[i])), complex(Zg[i])
+
+
+def zeta1_logderiv(sigmas, dps: int = 30) -> np.ndarray:
+    """Z1'/Z1(sigma) on real sigma >= 1: 1/(sigma - 1) + zeta'/zeta(sigma) = -vm_gap(sigma) for sigma > 1, the Stieltjes
+    value gamma_0 at sigma = 1 (Z1(w) = 1 + gamma_0 (w - 1) + ...)."""
+    sig = np.asarray(sigmas, dtype=float)
+    out = np.empty(len(sig))
+    one = sig == 1.0
+    out[one] = float(mp.euler)
+    if np.any(~one):
+        out[~one] = -vm_gap(sig[~one], dps)
+    return out
+
+
+def strip_zeta_min(c: float, n_re: int = 201, n_im: int = 201, excl: float = 0.05) -> tuple[float, complex]:
+    """min |zeta(w)| over a grid of 1 - c/2 <= Re w <= 3, |Im w| <= 1, |w - 1| >= excl (riemannZeta_ne_zero_strip_explicit:
+    no zeros there, w != 1), with its point."""
+    R = np.linspace(1 - c / 2, 3.0, n_re)
+    Tm = np.linspace(-1.0, 1.0, n_im)
+    W = (R[:, None] + 1j * Tm[None, :]).ravel()
+    W = W[np.abs(W - 1) >= excl]
+    a = np.abs(zeta1_vec(W)) / np.abs(W - 1)
+    i = int(a.argmin())
+    return float(a[i]), complex(W[i])
+
+
+def H_thin_max(c: float, T: float, step: float, levels=(0.0, 0.5, 1.0)) -> tuple[float, complex]:
+    """max |H_zeta(s)| e^|Im s| over 0 <= Im s <= T (|H_zeta| is even in Im s) on the lines Re s = theta * sigma(t),
+    sigma(t) = (c/16)/log(|t| + 3), theta in levels (Hzeta_bound_explicit claims <= KHzeta); in logs (no underflow)."""
+    from scipy.special import loggamma
+    t = np.arange(0.0, T + 1e-9, step)
+    best = (-math.inf, 0j)
+    for th in levels:
+        s = th * (c / 16) / np.log(t + 3) + 1j * t
+        lh = math.log(2) + loggamma(s + 1).real - np.log(np.abs(zeta1_vec(1 - 2 * s))) + t
+        i = int(lh.argmax())
+        if lh[i] > best[0]:
+            best = (float(lh[i]), complex(s[i]))
+    return math.exp(best[0]), best[1]
 
 
 def vm_gap(sigmas, dps: int = 30) -> np.ndarray:
@@ -383,10 +441,11 @@ def strip_ratio(T: float, step: float, res=None) -> tuple[float, float, float]:
     return best
 
 
-def low_strip_min(n_re: int = 211, n_im: int = 101, re_max: float = 3.0) -> tuple[float, complex]:
-    """min |Z1(w)| over a grid of 9/10 <= Re w <= re_max, |Im w| <= 1/2 (riemannZeta1_ne_zero_low), with its point."""
+def low_strip_min(n_re: int = 211, n_im: int = 101, re_max: float = 3.0, im_max: float = 0.5) -> tuple[float, complex]:
+    """min |Z1(w)| over a grid of 9/10 <= Re w <= re_max, |Im w| <= im_max (riemannZeta1_ne_zero_low with 1/2,
+    norm_riemannZeta1_ge_box with 1), with its point."""
     R = np.linspace(0.9, re_max, n_re)
-    Tm = np.linspace(-0.5, 0.5, n_im)
+    Tm = np.linspace(-im_max, im_max, n_im)
     W = (R[:, None] + 1j * Tm[None, :]).ravel()
     a = np.abs(zeta1_vec(W))
     i = int(a.argmin())

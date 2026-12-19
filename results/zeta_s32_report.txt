@@ -1,7 +1,7 @@
 == riemann-lab: Step 3 S3.2, zeta parity (criteria in docs/zeta_s32_done_criteria.md) ==
    (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
 
-[inv-zeta1] CONSISTENT  (9.1s)
+[inv-zeta1] CONSISTENT  (10.7s)
     vectorised Z1 = (w - 1) zeta(w) vs mpmath at 6 points of 1 <= Re w <= 3: 2.8e-14; Stieltjes branch (|w - 1| < 1/4) vs zeta_u4.Z1_stieltjes: 4.4e-16; both branches on |w - 1| = 0.24: 1.2e-15
     Re w = 1.0 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 1.0000, 0.2174, 0.0232; growth exponent K (dyadic windows) -0.999; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3686
     Re w = 1.05: max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.9718, 0.2014, 0.0219; growth exponent K (dyadic windows) -0.993; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3369
@@ -12,7 +12,7 @@
     C = 1, K = 0 on this range. 1/Z1 = 1/((w - 1) zeta(w)) even decays like log(|t|)/|t| (classical O(log t)
     for 1/zeta on Re w = 1); the proof only needs some polynomial, since Gamma decays like e^(-pi|t|/2).
 
-[endpoint] CONSISTENT  (8.5s)
+[endpoint] CONSISTENT  (9.2s)
     C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy = 0.7878817920220 (tanh-sinh, mp.zeta); Gauss-Legendre + vectorised Z1 0.7878817920220 (rel 1.7e-15); width 1/|y|<=30 vs 0.5/|y|<=40 1.0e-15; cut at |y| = 30 2.5e-42
     H_zeta(0) = -2.000000000000 (Stieltjes form), vectorised H at 0: -2.000000000000; |H(iy)|/|H(-iy)| - 1 0.0e+00
     Mellin inversion on Re s = 0, (1/2pi) int H(iy) x^(-iy) dy vs the power series: max |diff| 3.3e-16; Lean Mzeta = sum mu(n)/n (e^(-x/n^2) - 1) (n <= 2e5) vs series 7.5e-14; x = 0.5: -0.313707199711786, x = 2: -0.589879290783597, x = 10: -0.267645608648598, x = 50: -0.036762979563037
@@ -21,7 +21,7 @@
     int_0^oo |M_zeta|^2 dx/x = C_zeta(1) from the x side two ways: the endpoint Plancherel identity for zeta
     holds to the precision of the quadratures. It reads zeta only on Re w = 1 (no zeros): no RH.
 
-[tower] CONSISTENT  (26.5s)
+[tower] CONSISTENT  (25.0s)
     alpha = 1: FFT 2^16 vs 2^17 1.9e-14, Holo N = 3000 vs 10000 0.0e+00; S_n nondecreasing: True; min_(n<=4096) C(1) - S_n = 1.434e-10 > 0
        S_n at n = 50: 0.7878188343369, 200: 0.7878807231207, 800: 0.7878817746056, 2000: 0.7878817908505, 4000: 0.7878817918715 (C(1) = 0.7878817920220)
        gap C(1) - S_n: 6.2958e-05, 1.0689e-06, 1.7416e-08, 1.1715e-09, 1.5051e-10; gap/tail(2n): 0.97080, 0.99251, 0.99816, 0.99927, 0.99976; log-log slope on [200, 2000] -2.9777 (tail(2n) -2.9804)
@@ -33,7 +33,7 @@
     the tower sums are bounded by the finite norm N(alpha) and converge to it (bounded <=> finite norm; with
     on-line zeros below 80 used for the reference tail, so this tests the identities, not RH).
 
-[region] CONSISTENT  (2.5s)
+[region] CONSISTENT  (2.7s)
     c = 0.05, 1 <= |t| <= 100 (step 0.005): vectorised zeta vs mp.zeta on the boundary curve 5.6e-15
        theta 1.0    min |zeta| = 0.3167; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.9186, 1.1119
        theta 0.5    min |zeta| = 0.3214; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.9133, 1.0957
@@ -47,7 +47,7 @@
     shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the
     zeros found are on Re w = 1/2).
 
-[decay] CONSISTENT  (5.1s)
+[decay] CONSISTENT  (5.5s)
     c1 = 0.025: K = max |H_zeta| e^|Im s| on the thin region = 2.5287; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.2e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9813 (<= 1); B/|M| up to 2.0e+07; right edge needs c >= 0.0617
     c1 = 0.05: K = max |H_zeta| e^|Im s| on the thin region = 2.5680; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.1e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9713 (<= 1); B/|M| up to 1.6e+07; right edge needs c >= 0.1233
     Moebius sum (N = 1e+07, no zeros) vs zero expansion at 8 points of [1e2, 1e11], incl. budget: 4.4e-13
@@ -62,7 +62,7 @@
     and |M| exp(c' sqrt(log x)) is bounded for c' <= 2: the shape of norm_Mzeta_le_zfr. The bound is far from
     sharp: the data decay like x^(-1/4) (RH), which no finite range can tell from exp(-c' sqrt(log x)).
 
-[effective] CONSISTENT  (22.1s)
+[effective] CONSISTENT  (23.1s)
     constants read from the Lean files: cZetaZFR = 1 / 10 ^ 10 = 1.000e-10, CZetaInv = Real.exp (1700 / cZetaZFR) = 1.91e+7383006192355 (log10 = 7.38301e+12)
     (a) -zeta'/zeta(sigma) - 1/(sigma - 1) on sigma in (1, 3] (80 points): range [-0.577215, -0.335177] (-> -gamma = -0.577216 as sigma -> 1+, |diff| at 1 + 1e-6 1.9e-07; increasing True); the Lean bound is <= +1. Direct sieve sum vs mpmath at sigma = 2, 3: 6.9e-10
     (b) max |zeta(s)|/(|Im s| + 3) on 1/4 <= Re s <= 4, 1/4 <= |Im s| <= 1000 (step 0.02): 1.2380 at s = 1.000 + 0.25i (mp.zeta there: rel 2.2e-16); the Lean constant is 11 (8.9 x the max)
@@ -78,6 +78,18 @@
     The explicit inputs hold with large margins: sum Lambda(n) n^(-sigma) - 1/(sigma - 1) stays in [-gamma, -0.335],
     |zeta|/(|t| + 3) <= ~1.24 (vs 11), |Z1| >= ~0.94 on the low strip. A finite scan, not a proof.
 
+[effective2] CONSISTENT  (16.3s)
+    constants read from the Lean files: KHzeta = Real.exp (2000 / cZetaZFR) (log10 = 8.68589e+12), CMzeta = 100 * KHzeta (log10 = 8.68589e+12), cMzeta = cZetaZFR / 100 = 1.000e-12
+    (a) max |Gamma(z)|/((1 + |y|)^2 e^(-pi|y|/2)) on -1/4 <= Re z <= 7/4, |Im z| <= 100, |z| >= 1/4 (and the arc |z| = 1/4): 4.901667 at z = -0.250+0.000i (|Gamma(-1/4)| = 4.9017; mp.gamma: rel 0.0e+00); the Lean constant is A = 100 (20.4 x the max)
+    (b) Z1'/Z1(sigma) on [1, 3] (81 points): range [0.335177, 0.577216] (gamma_0 = 0.577216 at sigma = 1, decreasing to 0.335177 at 3; mp.diff at 3: |diff| 0.0e+00); the Lean bound is >= -2/3 (margin 1.0018)
+    (c) min |Z1(w)| on the grid of 9/10 <= Re w <= 3, |Im w| <= 1: 0.943011 at w = 0.900+0.000i (Stieltjes series: rel 0.0e+00); the Lean bound is 1/10 (9.43 x)
+    (d) min |zeta(w)| on the grid of 1 - cZetaZFR/2 <= Re w <= 3, |Im w| <= 1, |w - 1| >= 0.05: 1.094512 at w = 1.000000-1.000i; near w = 1, |zeta| = |Z1|/|w - 1| >= (c)/0.05; for Re w > 3, |zeta| >= 2 - zeta(3) > 0 (trivial: 1 - cZetaZFR/2 > 9/10, so (c) already excludes zeros)
+    (e) max |H_zeta(s)| e^|Im s| on 0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3), |Im s| <= 1000: 2.491758 at s = 5.0e-12+0.465i (H_mp: rel 2.2e-15); log10 KHzeta = 8.68589e+12, i.e. a margin of 10^8.68589e+12
+    (f) |M_zeta(x)| on x in [2, 1e11] (12325 points, zero expansion; vs the power series at x = 2, 5, 20, 90: 1.4e-14): max 0.592741 at x = 2.2479; max log10(|M| exp(cMzeta sqrt(log x))) = -0.227135 vs log10 CMzeta = 8.68589e+12: the bound holds with a margin of 10^8.68589e+12
+    The new explicit inputs hold with wide margins: |Gamma| / shape <= ~4.90 (vs 100), Z1'/Z1 >= ~0.335 (vs -2/3),
+    |Z1| >= ~0.943 (vs 1/10) on the box. The H_zeta and M_zeta constants are astronomically large (they come
+    from CZetaInv); the bounds are numerals, not sharp. A finite scan, not a proof.
+
 [verdict] CONSISTENT  (0.0s)
     statement (Step 3 S3.2, zeta)                                      | status            | where checked
     |1/Z1(w)| <= C (|Im w| + 2)^K on 1 <= Re w <= 3                     | Lean              | inv-zeta1 (C = 1, K = 0 seen)
@@ -92,6 +104,11 @@
     Z1(w) != 0 on Re w >= 9/10, |Im w| <= 1/2 (and zeta != 0 there, w != 1) | Lean           | effective (c)
     explicit region: Re rho <= 1 - cZetaZFR/log(|Im rho| + 3), |Im rho| >= 1/2 | Lean, no RH  | effective (d), (e)
     |1/zeta(w)| <= CZetaInv log(|Im w| + 3) on the region with cZetaZFR/4  | Lean, no RH       | effective (e)
+    |Gamma(z)| <= 100 (1 + |y|)^2 e^(-pi|y|/2) on -1/4 <= Re z <= 7/4, |z| >= 1/4 | Lean      | effective2 (a)
+    Re Z1'/Z1 >= -2/3 on [1, 3]; |Z1| >= 1/10 on Re w in [9/10, 3], |Im w| <= 1 | Lean       | effective2 (b), (c)
+    zeta != 0 on |Im w| <= 1, Re w >= 1 - cZetaZFR/2, w != 1             | Lean              | effective2 (d)
+    |H_zeta(s)| <= KHzeta e^(-|Im s|) on 0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3) | Lean, no RH | effective2 (e)
+    |M_zeta(x)| <= CMzeta exp(-cMzeta sqrt(log x)), x >= 2               | Lean, no RH       | effective2 (f)
     Numerical evidence for the statements, not proof.
 
-7/7 checks consistent; done in 73.8s
+8/8 checks consistent; done in 92.4s

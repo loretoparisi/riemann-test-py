@@ -100,6 +100,35 @@ private lemma zE_deriv {σ : ℝ} (hσ : 0 < σ) :
     exact Complex.ext (by simp) (by simp [him0])
 
 
+/-- On `[1, 3]`, `ζ₁(σ) = A ≥ 1` and `ζ₁'(σ) = B ≥ -2/3` are real. -/
+theorem riemannZeta₁_real_deriv_explicit {σ : ℝ} (hσ : 1 ≤ σ) (hσ3 : σ ≤ 3) :
+    ∃ A B : ℝ, 1 ≤ A ∧ -(2 / 3) ≤ B ∧ riemannZeta₁ σ = A ∧
+      HasDerivAt riemannZeta₁ (B : ℂ) σ := by
+  have hσ0 : 0 < σ := by linarith
+  obtain ⟨d, hd, hD⟩ := zE_deriv hσ0
+  have hz1 := zE_r_le hσ0
+  have hσσ : 0 ≤ σ * (σ - 1) := mul_nonneg hσ0.le (by linarith)
+  refine ⟨σ - σ * (σ - 1) * zE_r σ, 1 - (2 * σ - 1) * zE_r σ - σ * (σ - 1) * d, ?_, ?_, ?_, ?_⟩
+  · have h := mul_le_mul_of_nonneg_left hz1 hσσ
+    have e : σ * (σ - 1) * (1 / σ) = σ - 1 := by field_simp
+    linarith
+  · have h1 : (2 * σ - 1) * zE_r σ ≤ (2 * σ - 1) * (1 / σ) :=
+      mul_le_mul_of_nonneg_left hz1 (by linarith)
+    have h2 : (2 * σ - 1) * (1 / σ) ≤ 5 / 3 := by
+      rw [mul_one_div, div_le_iff₀ hσ0]; linarith
+    have h3 : σ * (σ - 1) * d ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hσσ hd
+    linarith
+  · rw [riemannZeta₁_eq_zetaFracIntegral (by simpa using hσ0), zE_r_eq]; push_cast; ring
+  · have hev : riemannZeta₁ =ᶠ[𝓝 (σ : ℂ)] fun s => s - s * (s - 1) * zetaFracIntegral s := by
+      filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
+        (show (σ : ℂ) ∈ {b : ℂ | (0:ℝ) < b.re} by simpa using hσ0)] with s hs
+      exact riemannZeta₁_eq_zetaFracIntegral hs
+    have hFd := (hasDerivAt_id (σ : ℂ)).sub
+      (((hasDerivAt_id (σ : ℂ)).mul ((hasDerivAt_id (σ : ℂ)).sub_const 1)).mul hD)
+    have := hFd.congr_of_eventuallyEq hev
+    convert this using 1
+    rw [zE_r_eq]; simp only [id, Pi.mul_apply]; push_cast; ring
+
 theorem vonMangoldt_sum_le_explicit : ∀ σ : ℝ, 1 < σ → σ ≤ 3 →
     ∑' n : ℕ, ArithmeticFunction.vonMangoldt n * (n : ℝ) ^ (-σ) ≤ 1 / (σ - 1) + 1 := by
   intro σ hσ hσ3

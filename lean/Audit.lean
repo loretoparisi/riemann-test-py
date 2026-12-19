@@ -248,6 +248,12 @@ import RiemannLab
 #print axioms RiemannLab.riemannZeta_zeroFree_explicit
 #print axioms RiemannLab.norm_inv_riemannZeta_le_explicit
 #print axioms RiemannLab.riemannZeta_ne_zero_low_explicit
+#print axioms RiemannLab.norm_Gamma_upper_strip_explicit
+#print axioms RiemannLab.logDeriv_riemannZeta₁_ge_explicit
+#print axioms RiemannLab.norm_riemannZeta₁_ge_box
+#print axioms RiemannLab.riemannZeta_ne_zero_strip_explicit
+#print axioms RiemannLab.Hzeta_bound_explicit
+#print axioms RiemannLab.norm_Mzeta_le_explicit
 #print axioms RiemannLab.Hzeta_zero
 #print axioms RiemannLab.Hzeta_eq_of_ne
 #print axioms RiemannLab.differentiableAt_Hzeta

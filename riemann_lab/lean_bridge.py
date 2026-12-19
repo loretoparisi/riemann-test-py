@@ -494,6 +494,19 @@ PROVED = {
         "1 - (cZetaZFR/4)/log(|Im w| + 3) <= Re w <= 3",
     "RiemannLab.riemannZeta_ne_zero_low_explicit":
         "explicit: zeta(w) != 0 for Re w >= 9/10, |Im w| <= 1/2, w != 1",
+    "RiemannLab.norm_Gamma_upper_strip_explicit":
+        "explicit: |Gamma(z)| <= 100 (1 + |Im z|)^2 e^(-pi |Im z|/2) on -1/4 <= Re z <= 7/4, |z| >= 1/4",
+    "RiemannLab.logDeriv_riemannZeta₁_ge_explicit":
+        "explicit: Re riemannZeta_1'/riemannZeta_1(sigma) >= -2/3 for 1 <= sigma <= 3",
+    "RiemannLab.norm_riemannZeta₁_ge_box":
+        "explicit: |riemannZeta_1(w)| >= 1/10 on 9/10 <= Re w <= 3, |Im w| <= 1",
+    "RiemannLab.riemannZeta_ne_zero_strip_explicit":
+        "explicit: zeta(w) != 0 for |Im w| <= 1, Re w >= 1 - cZetaZFR/2, w != 1",
+    "RiemannLab.Hzeta_bound_explicit":
+        "unconditional, explicit: H_zeta holomorphic, |H_zeta(s)| <= KHzeta e^(-|Im s|) on "
+        "0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3) (KHzeta a numeral)",
+    "RiemannLab.norm_Mzeta_le_explicit":
+        "unconditional, explicit: |M_zeta(x)| <= CMzeta exp(-cMzeta sqrt(log x)) for x >= 2 (CMzeta, cMzeta numerals)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

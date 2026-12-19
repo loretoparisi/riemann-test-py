@@ -61,3 +61,6 @@ import RiemannLab.ZetaZFRDecay
 import RiemannLab.ZetaExplicit
 import RiemannLab.ZetaZFRExplicit
 import RiemannLab.ZetaInvExplicit
+import RiemannLab.ZetaExplicitAux
+import RiemannLab.ZetaHzetaExplicit
+import RiemannLab.ZetaDecayExplicit
