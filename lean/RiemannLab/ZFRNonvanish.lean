@@ -139,7 +139,9 @@ private theorem zfrnv_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ T
     _ ≤ Cm * (2 * (g + 3)) * (‖LFunction ψ z₀‖ * ((g + 3) * Real.exp (2 * T))) := by gcongr
     _ = _ := by rw [hexp]; ring
 
-theorem exists_zeroFree_LFunction (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+/-- The zero-free region away from the real axis, for every `χ` (including `χ = 1`: the discs
+used never meet `s = 1`). -/
+theorem exists_zeroFree_LFunction_gen (χ : DirichletCharacter ℂ N) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 / 8 ∧ ∀ ρ : ℂ, LFunction χ ρ = 0 → 1 / 2 ≤ |ρ.im| →
       ρ.re ≤ 1 - c / Real.log (|ρ.im| + 3) := by
   obtain ⟨K, hK, hL⟩ := zfrnv_landau (N := N)
@@ -182,7 +184,10 @@ theorem exists_zeroFree_LFunction (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
   push Not at hcon
   have hβ1 : ρ.re < 1 := by
     by_contra h
-    exact LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) (not_lt.mp h) hρ
+    refine LFunction_ne_zero_of_one_le_re χ (Or.inr ?_) (not_lt.mp h) hρ
+    rintro rfl
+    simp only [one_im, abs_zero] at hg
+    linarith
   have hM : 0 ≤ Real.log Cm + Real.log 2 + ℓ + ℓ + 2 * T := by
     have := Real.log_nonneg (show (1 : ℝ) ≤ 2 by norm_num)
     linarith
@@ -263,5 +268,10 @@ theorem exists_zeroFree_LFunction (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 
     rw [this, le_div_iff₀ (by positivity)] at hfin
     linarith
   linarith
+
+theorem exists_zeroFree_LFunction (χ : DirichletCharacter ℂ N) (_hχ : χ ≠ 1) :
+    ∃ c : ℝ, 0 < c ∧ c ≤ 1 / 8 ∧ ∀ ρ : ℂ, LFunction χ ρ = 0 → 1 / 2 ≤ |ρ.im| →
+      ρ.re ≤ 1 - c / Real.log (|ρ.im| + 3) :=
+  exists_zeroFree_LFunction_gen χ
 
 end RiemannLab

@@ -386,7 +386,8 @@ PROVED = {
         "given ZeroFreeRegion, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
     "RiemannLab.landau_logDeriv":
         "Landau: f analytic on |z - z0| <= R, f(z0) != 0, |f| <= e^M |f(z0)| => on |z - z0| <= R/4, "
-        "|f'/f(z) - sum_{rho, |rho - z0| <= R/2} m_rho/(z - rho)| <= K (M + 1)/R (Jensen count + Borel-Caratheodory + Cauchy)",
+        "|f'/f(z) - sum_{rho, |rho - z0| <= R/2} m_rho/(z - rho)| <= K (M + 1)/R (no zero count: the zeros in the half-radius "
+        "disc are factored out, then maximum modulus, Borel-Caratheodory and Cauchy)",
     "RiemannLab.exists_vonMangoldt_sum_le":
         "sum Lambda(n) n^(-sigma) <= 1/(sigma - 1) + C on 1 < sigma <= 3 (-zeta'/zeta = 1/(sigma-1) - zeta_1'/zeta_1)",
     "RiemannLab.norm_logDeriv_LFunction_le":
@@ -404,6 +405,12 @@ PROVED = {
         "chi != 1: L != 0 and |L'/L(w, chi)| <= K log(|Im w| + 3) on |Im w| >= 1, 1 - c/log(|Im w| + 3) <= Re w <= 3",
     "RiemannLab.zeroFreeRegion_holds":
         "chi != 1, unconditional: ZeroFreeRegion chi c 1 for some c (|1/L| << log t by Gronwall from Re w = 1 + eta/log t)",
+    "RiemannLab.exists_zeroFree_LFunction_gen":
+        "any chi mod N (chi = 1 included): L(rho, chi) = 0, |Im rho| >= 1/2 => Re rho <= 1 - c/log(|Im rho| + 3)",
+    "RiemannLab.exists_norm_logDeriv_LFunction_le_log_gen":
+        "any chi mod N: L != 0 and |L'/L(w, chi)| <= K log(|Im w| + 3) on |Im w| >= 1, 1 - c/log(|Im w| + 3) <= Re w <= 3",
+    "RiemannLab.zeroFreeRegion_holds_gen":
+        "any chi mod N (chi = 1 included): ZeroFreeRegion chi c 1 for some c",
     "RiemannLab.exists_H_bound_uncond":
         "chi != 1, unconditional: H holomorphic, |H(s)| <= K e^(-|Im s|) on 0 <= Re s <= min(sigma_0, c_1/log(|Im s| + 3))",
     "RiemannLab.norm_fM_le_uncond":
@@ -438,6 +445,38 @@ PROVED = {
         "RH => int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1)",
     "RiemannLab.riemannHypothesis_iff_finite_norm_zeta":
         "RiemannHypothesis <=> int_0^oo |M_zeta|^2 x^(1-2alpha) < oo for all alpha in (3/4, 1) (Hardy-Littlewood 1918, L^2 form)",
+    "RiemannLab.invZeta₁LineBound":
+        "unconditional: riemannZeta_1(w) != 0 and |1/riemannZeta_1(w)| <= C (|Im w| + 2)^K on 1 <= Re w <= 3",
+    "RiemannLab.differentiableOn_Hzeta_endpoint":
+        "unconditional: H_zeta is holomorphic on -1/2 <= Re s <= 0",
+    "RiemannLab.norm_Hzeta_le_endpoint":
+        "unconditional: |H_zeta(s)| <= E (1 + Im^2 s)^-1 on -1/2 <= Re s <= 0",
+    "RiemannLab.Mzeta_eq_mellinInv_zero":
+        "unconditional: M_zeta = inverse Mellin transform of H_zeta on Re s = 0",
+    "RiemannLab.integrableOn_Mzeta_endpoint":
+        "unconditional: int_0^oo |M_zeta|^2 x^(-1) dx < oo (the alpha = 1 endpoint for zeta)",
+    "RiemannLab.normMzeta_eq_countertermZeta_one":
+        "unconditional: int_0^oo |M_zeta|^2 x^(-1) dx = C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy",
+    "RiemannLab.towerZeta_bounded_iff_normFiniteZeta":
+        "0 < alpha < 1, no RH: the zeta tower sums sum_(m<n) |c_m^zeta(alpha)|^2 are bounded iff "
+        "int_0^oo |M_zeta|^2 x^(1-2alpha) < oo",
+    "RiemannLab.towerZeta_tendsto_atTop_of_not_normFiniteZeta":
+        "0 < alpha < 1: if the norm of M_zeta at alpha is infinite, the zeta tower sums tend to infinity",
+    "RiemannLab.riemannHypothesis_iff_towerZeta_bounded":
+        "RiemannHypothesis <=> the zeta tower sums are bounded for every alpha in (3/4, 1)",
+    "RiemannLab.towerZeta_hasSum_countertermZeta_one":
+        "unconditional: sum_m |c_m^zeta(1)|^2 = C_zeta(1) (Parseval in Majorana's tower at alpha = 1, zeta)",
+    "RiemannLab.exists_zeroFree_riemannZeta":
+        "unconditional: zeta(rho) = 0, |Im rho| >= 1/2 => Re rho <= 1 - c/log(|Im rho| + 3), some 0 < c <= 1/8 "
+        "(de la Vallee Poussin for zeta)",
+    "RiemannLab.zeroFreeRegion_zeta":
+        "unconditional: zeta(w) != 0 and |1/zeta(w)| <= C log(|Im w| + 3) on |Im w| >= 1, 1 - c/log(|Im w| + 3) <= Re w <= 3",
+    "RiemannLab.exists_Hzeta_bound_zfr":
+        "unconditional: H_zeta holomorphic, |H_zeta(s)| <= K e^(-|Im s|) on 0 <= Re s <= min(sigma_0, c_1/log(|Im s| + 3))",
+    "RiemannLab.norm_Mzeta_le_zfr":
+        "unconditional: |M_zeta(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (constants ineffective)",
+    "RiemannLab.truncNormSqZeta_le_zfr":
+        "unconditional, alpha < 1: int_0^X |M_zeta|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,zeta-s32,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -110,6 +110,12 @@ def main(argv=None):
                         "planted zero threshold; writes results/zeta_u4_report.txt")
     zu.add_argument("--quick", action="store_true")
     zu.add_argument("--only", nargs="*", help="subset, e.g. analytic mellin rh-signature norms planted verdict")
+    zs = sub.add_parser("zeta-s32", help="Step 3 S3.2 zeta parity: |1/Z1| on 1 <= Re w <= 3, endpoint Plancherel "
+                        "int |M_zeta|^2 dx/x = C_zeta(1), tower Parseval at alpha = 1 and bounded tower on (3/4, 1), "
+                        "zero-free region for zeta, exp(-c' sqrt(log x)) decay and truncated norms; "
+                        "writes results/zeta_s32_report.txt")
+    zs.add_argument("--quick", action="store_true")
+    zs.add_argument("--only", nargs="*", help="subset, e.g. inv-zeta1 endpoint tower region decay verdict")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -164,6 +170,9 @@ def main(argv=None):
     elif a.cmd == "zeta-u4":
         from . import zeta_u4_checks
         zeta_u4_checks.run(a.quick, a.only)
+    elif a.cmd == "zeta-s32":
+        from . import zeta_s32_checks
+        zeta_s32_checks.run(a.quick, a.only)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge

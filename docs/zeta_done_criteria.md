@@ -144,3 +144,11 @@ Nothing is left unconverged. Caveats, stated plainly:
   hN = 6.85 B already shows the blow-up; `combined` (critical-blowup) took the line integral down to h = 1.9e-12.
 - S5 is a model with an Euler-factor-type planted zero, not a function with an Euler product and a functional
   equation; it tests the threshold mechanism (finite at α > (1 + β)/2, infinite at α ≤ (1 + β)/2) only.
+
+## Follow-up: ζ parity (Step 3 S3.2)
+
+Lean now also proves for ζ the unconditional results that Step 2 and S3.1 proved for χ ≠ 1: the α = 1 endpoint
+∫₀^∞|M_ζ|²x⁻¹dx = 𝓒_ζ(1) = (1/2π)∫|H_ζ(iy)|²dy with |1/ζ₁| polynomially bounded on 1 ≤ Re w ≤ 3, Majorana's tower for ζ
+(bounded ⇔ finite norm, RH ⇔ bounded for every α ∈ (3/4, 1), Parseval at α = 1), the classical zero-free region with
+|1/ζ| ≪ log t, and |M_ζ(x)| ≤ C exp(−c′√log x) with the matching truncated-norm bound. Their numerical checks and done
+criteria are in [zeta_s32_done_criteria.md](zeta_s32_done_criteria.md) (`python -m riemann_lab zeta-s32`).

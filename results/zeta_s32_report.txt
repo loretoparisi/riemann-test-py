@@ -1,0 +1,77 @@
+== riemann-lab: Step 3 S3.2, zeta parity (criteria in docs/zeta_s32_done_criteria.md) ==
+   (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
+
+[inv-zeta1] CONSISTENT  (9.5s)
+    vectorised Z1 = (w - 1) zeta(w) vs mpmath at 6 points of 1 <= Re w <= 3: 2.8e-14; Stieltjes branch (|w - 1| < 1/4) vs zeta_u4.Z1_stieltjes: 4.4e-16; both branches on |w - 1| = 0.24: 1.2e-15
+    Re w = 1.0 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 1.0000, 0.2174, 0.0232; growth exponent K (dyadic windows) -0.999; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3686
+    Re w = 1.05: max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.9718, 0.2014, 0.0219; growth exponent K (dyadic windows) -0.993; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3369
+    Re w = 1.5 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.7656, 0.1309, 0.0149; growth exponent K (dyadic windows) -0.978; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.1015
+    Re w = 2.0 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.6079, 0.1038, 0.0123; growth exponent K (dyadic windows) -0.974; max (|t| + 1)|1/Z1|/log(|t| + 3) = 0.9166
+    Re w = 3.0 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.4160, 0.0891, 0.0108; growth exponent K (dyadic windows) -0.979; max (|t| + 1)|1/Z1|/log(|t| + 3) = 0.6848
+    |1/Z1(w)| <= 1 on the strip, attained at w = 1 (Z1(1) = 1): the Lean bound C(|Im w| + 2)^K holds with
+    C = 1, K = 0 on this range. 1/Z1 = 1/((w - 1) zeta(w)) even decays like log(|t|)/|t| (classical O(log t)
+    for 1/zeta on Re w = 1); the proof only needs some polynomial, since Gamma decays like e^(-pi|t|/2).
+
+[endpoint] CONSISTENT  (9.0s)
+    C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy = 0.7878817920220 (tanh-sinh, mp.zeta); Gauss-Legendre + vectorised Z1 0.7878817920220 (rel 1.7e-15); width 1/|y|<=30 vs 0.5/|y|<=40 1.0e-15; cut at |y| = 30 2.5e-42
+    H_zeta(0) = -2.000000000000 (Stieltjes form), vectorised H at 0: -2.000000000000; |H(iy)|/|H(-iy)| - 1 0.0e+00
+    Mellin inversion on Re s = 0, (1/2pi) int H(iy) x^(-iy) dy vs the power series: max |diff| 3.3e-16; Lean Mzeta = sum mu(n)/n (e^(-x/n^2) - 1) (n <= 2e5) vs series 7.5e-14; x = 0.5: -0.313707199711786, x = 2: -0.589879290783597, x = 10: -0.267645608648598, x = 50: -0.036762979563037
+    x side: A (series on [1e-8, 50] + zero tail 4.7695e-04) = 0.7878817920220, rel to C(1) 5.6e-16; B (Moebius N = 1e5 on [1e-6, 1e4] + zero tail 9.0782e-11) = 0.7878817920220, rel 4.4e-16; A vs B 1.1e-16; h = 0.1 vs 0.2 6.7e-16
+    M_zeta(0+) = 0 and M_zeta'(0) = -1/zeta(3) = -0.831907372581: |M(1e-6)/1e-6 - M'(0)|/|M'(0)| 5.8e-07
+    int_0^oo |M_zeta|^2 dx/x = C_zeta(1) from the x side two ways: the endpoint Plancherel identity for zeta
+    holds to the precision of the quadratures. It reads zeta only on Re w = 1 (no zeros): no RH.
+
+[tower] CONSISTENT  (24.2s)
+    alpha = 1: FFT 2^16 vs 2^17 1.9e-14, Holo N = 3000 vs 10000 0.0e+00; S_n nondecreasing: True; min_(n<=4096) C(1) - S_n = 1.434e-10 > 0
+       S_n at n = 50: 0.7878188343369, 200: 0.7878807231207, 800: 0.7878817746056, 2000: 0.7878817908505, 4000: 0.7878817918715 (C(1) = 0.7878817920220)
+       gap C(1) - S_n: 6.2958e-05, 1.0689e-06, 1.7416e-08, 1.1715e-09, 1.5051e-10; gap/tail(2n): 0.97080, 0.99251, 0.99816, 0.99927, 0.99976; log-log slope on [200, 2000] -2.9777 (tail(2n) -2.9804)
+    alpha = 0.8: N(alpha) = int |M|^2 x^(1-2alpha) = 1.120531548203; S_n at n = 50: 1.120065503326, 200: 1.120517927436, 800: 1.120531162179, 2000: 1.120531509636, 4000: 1.120531540514; FFT 3.4e-14; nondecreasing True; min N - S_n 7.43e-09; gap/tail(2n) 0.9840, 0.9966, 1.0000, 1.0008, 1.0010
+    alpha = 0.9: N(alpha) = int |M|^2 x^(1-2alpha) = 0.922965334852; S_n at n = 50: 0.922794393911, 200: 0.922961515466, 800: 0.922965252411, 2000: 0.922965328125, 4000: 0.922965333819; FFT 2.5e-14; nondecreasing True; min N - S_n 9.89e-10; gap/tail(2n) 0.9779, 0.9981, 1.0085, 1.0160, 1.0236
+    alpha = 0.95: N(alpha) = int |M|^2 x^(1-2alpha) = 0.848888047056; S_n at n = 50: 0.848784383368, 200: 0.848886023317, 800: 0.848888008849, 2000: 0.848888044197, 4000: 0.848888046650; FFT 2.2e-14; nondecreasing True; min N - S_n 3.88e-10; gap/tail(2n) 0.9742, 0.9975, 1.0123, 1.0274, 1.0470
+    Parseval at alpha = 1: S_n increases to C_zeta(1) from below; the gap is the x-side tail beyond 2n, here
+    ~n^(-3) from the trivial x^(-3/2) term (the zero part, 4B(2n)^(-1/2), is below 1e-10). For alpha in (3/4, 1)
+    the tower sums are bounded by the finite norm N(alpha) and converge to it (bounded <=> finite norm; with
+    on-line zeros below 80 used for the reference tail, so this tests the identities, not RH).
+
+[region] CONSISTENT  (2.5s)
+    c = 0.05, 1 <= |t| <= 100 (step 0.005): vectorised zeta vs mp.zeta on the boundary curve 5.6e-15
+       theta 1.0    min |zeta| = 0.3167; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.9186, 1.1119
+       theta 0.5    min |zeta| = 0.3214; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.9133, 1.0957
+       theta 0.0    min |zeta| = 0.3260; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.9081, 1.0800
+       Re w = 1.5   min |zeta| = 0.5436; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.7763, 0.6483
+       Re w = 2.0   min |zeta| = 0.6894; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.6985, 0.5119
+       Re w = 3.0   min |zeta| = 0.8540; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.6457, 0.4147
+       2-D grid of the region (boundary to Re w = 3): min |zeta| = 0.3167 at w = 0.9824-14.120i
+       the 29 zeros 1/2 + i gamma with gamma <= 100: smallest margin (1 - c/log(gamma + 3)) - 1/2 = 0.4824 > 0
+    zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) with no growth across windows: the
+    shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the
+    zeros found are on Re w = 1/2).
+
+[decay] CONSISTENT  (5.4s)
+    c1 = 0.025: K = max |H_zeta| e^|Im s| on the thin region = 2.5287; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.2e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9813 (<= 1); B/|M| up to 2.0e+07; right edge needs c >= 0.0617
+    c1 = 0.05: K = max |H_zeta| e^|Im s| on the thin region = 2.5680; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.1e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9713 (<= 1); B/|M| up to 1.6e+07; right edge needs c >= 0.1233
+    Moebius sum (N = 1e+07, no zeros) vs zero expansion at 8 points of [1e2, 1e11], incl. budget: 4.4e-13
+       c' = 0.5: decade max of |M| exp(c' sqrt(log x)), x in [1, 1e11): 9.711e-01 5.716e-01 4.018e-02 1.705e-03 7.218e-05 9.361e-06 6.011e-06 3.629e-06 2.375e-06 1.539e-06 9.924e-07
+       c' = 1.0: decade max of |M| exp(c' sqrt(log x)), x in [1, 1e11): 1.700e+00 1.221e+00 1.175e-01 6.345e-03 3.292e-04 5.302e-05 3.856e-05 2.762e-05 2.064e-05 1.515e-05 1.100e-05
+       c' = 2.0: decade max of |M| exp(c' sqrt(log x)), x in [1, 1e11): 6.035e+00 5.566e+00 1.005e+00 8.788e-02 6.859e-03 1.701e-03 1.599e-03 1.600e-03 1.559e-03 1.469e-03 1.352e-03
+       decade maxima on [1e3, 1e11): sqrt-log fit c' = 3.542 (RMS 0.806), power fit p = -0.459 (RMS 1.001)
+       alpha = 0.6: N_alpha(X), X = 10^1.5 ... 10^11: 1.796460 ... 1.8343237043 (nondecreasing True); max N_alpha(X)/(1 + X^(2-2alpha) e^(-c' sqrt(log X))) for c' = 0.5: 0.2475, 1.0: 0.5176, 2.0: 1.2968
+       alpha = 0.8: N_alpha(X), X = 10^1.5 ... 10^11: 1.112587 ... 1.1205315479 (nondecreasing True); max N_alpha(X)/(1 + X^(2-2alpha) e^(-c' sqrt(log X))) for c' = 0.5: 0.4326, 1.0: 0.6865, 2.0: 1.0352
+       alpha = 0.95: N_alpha(X), X = 10^1.5 ... 10^11: 0.846381 ... 0.8488880471 (nondecreasing True); max N_alpha(X)/(1 + X^(2-2alpha) e^(-c' sqrt(log X))) for c' = 0.5: 0.5527, 1.0: 0.7845, 2.0: 0.8484
+    |M_zeta(x)| stays below the Lean majorant K x^(-sigma) + 5K e^(-T/2) (T = sqrt(log x), sigma = c1/log(T + 3))
+    and |M| exp(c' sqrt(log x)) is bounded for c' <= 2: the shape of norm_Mzeta_le_zfr. The bound is far from
+    sharp: the data decay like x^(-1/4) (RH), which no finite range can tell from exp(-c' sqrt(log x)).
+
+[verdict] CONSISTENT  (0.0s)
+    statement (Step 3 S3.2, zeta)                                      | status            | where checked
+    |1/Z1(w)| <= C (|Im w| + 2)^K on 1 <= Re w <= 3                     | Lean              | inv-zeta1 (C = 1, K = 0 seen)
+    M_zeta = inverse Mellin of H_zeta on Re s = 0                       | Lean, no RH       | endpoint
+    int_0^oo |M_zeta|^2 dx/x = C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy  | Lean, no RH       | endpoint
+    sum_m |c_m^zeta(1)|^2 = C_zeta(1) (Parseval, Majorana tower)         | Lean, no RH       | tower
+    tower bounded at alpha <=> finite norm; RH <=> bounded on (3/4, 1)  | Lean (equivalence)| tower (bounded, -> N(alpha))
+    zeta != 0, |1/zeta| <= C log(|t| + 3) on R(c), |t| >= 1              | Lean, no RH       | region (c = 0.05, |t| <= 100)
+    |M_zeta(x)| <= C exp(-c' sqrt(log x)), x >= 2                       | Lean, no RH       | decay
+    int_0^X |M_zeta|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) e^(-c' sqrt(log X))) | Lean, no RH | decay
+    Numerical evidence for the statements, not proof.
+
+6/6 checks consistent; done in 50.5s
