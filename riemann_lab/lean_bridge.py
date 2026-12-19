@@ -522,6 +522,36 @@ PROVED = {
     "RiemannLab.zeroCoef_zero_of_mult_eq_one": "simple zero => zeroCoef_0(rho) = Gamma((1-rho)/2) / (2 L'(rho))",
     "RiemannLab.zeroL2Log_of_deriv_lower":
         "GRH, simple zeros, exp(-theta |Im rho|) <= A |L'(rho)| with theta < pi/4 => ZeroL2Log chi K for all K",
+    "RiemannLab.lag_exp_integral":
+        "int_0^oo e^(-s x) lag_m^a(2x) dx = m!/Gamma(m+a+1) (1/s) sum_{i<=m} bb_i (1 - 2/s)^(m-i) (exact Laplace transform of a level)",
+    "RiemannLab.Dm_sub_eq":
+        "D_m(q) - D_m(1) = sum_{k=1}^m dd_k (-1)^k (q^k - 1) + (-1)^m (q^(m+1) - 1)",
+    "RiemannLab.Dm_eq":
+        "D_m(q) = bb_m + sum_{k=1}^m dd_k (-1)^k q^k + (-1)^m q^(m+1)",
+    "RiemannLab.bb_pos":
+        "bb_i(a) = Gamma(a+i)/(Gamma(a) i!) > 0 for a > 0",
+    "RiemannLab.bb_le_one":
+        "bb_i(a) <= 1 for 0 < a <= 1",
+    "RiemannLab.dd_nonneg":
+        "dd_k = bb_(m-k) - bb_(m-k+1) >= 0 for 0 < a <= 1",
+    "RiemannLab.sum_dd_eq":
+        "sum_{k=1}^m dd_k = 1 - bb_m",
+    "RiemannLab.factorial_div_Gamma_le":
+        "m!/Gamma(m+a+1) <= (m+a)^(-a) for 0 < a <= 1 (log-convexity of Gamma)",
+    "RiemannLab.levelNorm_sq_le":
+        "(N_m m!/Gamma(m+2 alpha))^2 <= 2^(2 alpha) (m + 2 alpha - 1)^(-(2 alpha - 1)) for 1/2 < alpha <= 1",
+    "RiemannLab.abel_alt_bound":
+        "|sum_{k=1}^m d_k (-1)^k v_k| <= 2B(1 + log m) m^(-1/2) for nondecreasing 0 <= d_k <= 1/(m-k+1), |v_k - v_(k+1)| <= B k^(-1/2), v_(m+1) = 0",
+    "RiemannLab.tail_weight_shift":
+        "int_X^oo |f|^2 x^(1-2 alpha) <= X^(2 alpha' - 2 alpha) int_0^oo |f|^2 x^(1-2 alpha') for alpha' <= alpha, X >= 1",
+    "RiemannLab.Gt_summable":
+        "unconditional: the series G(k) = sum_n coef_n (q_n^k - 1) converges absolutely, q_n = (1-b_n)/(1+b_n)",
+    "RiemannLab.norm_Gt_succ_sub_le":
+        "unconditional: |G(k+1) - G(k)| <= C k^(-1/2)",
+    "RiemannLab.norm_Gt_sub_fM_le":
+        "unconditional: |G(k) - fM(2k)| <= C k^(-1/2)",
+    "RiemannLab.norm_fM_sub_le":
+        "unconditional: |fM(x) - fM(y)| <= C (y - x) x^(-1/2) for 1 <= x <= y <= x + 2",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

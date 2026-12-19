@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity and `ZeroL2Log` sufficiency in S3.3): 274 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency and the exact tower-coefficient formula in S3.3): 289 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -976,3 +976,28 @@ violate it.
 Neither the simplicity of the zeros nor the lower bound for |L′(ρ)| is known, even under GRH, so `ZeroL2Log` stays a
 named hypothesis. Numerically (`riemann_lab/s33_zerol2.py`), the empirical exponent θ is about 0.016 for ζ (γ ≤ 600)
 and 0 for χ₋₄ (γ ≤ 120), far below π/4.
+
+## S3.3, Lean: exact tower coefficients and tail-rate ingredients
+
+`lean/RiemannLab/TowerExact.lean`, `TowerAbel.lean` and `TowerG.lean` add 15 audited theorems on standard axioms only
+(`python -m riemann_lab lean`: PASS, 289 proved, 0 open). They are the first half of the route to a GRH rate for the
+tail of the Majorana tower, Σ_{m≥n}|c_m(α)|² ≪ n^{2α′−2α} (plan: Lean step 3).
+
+* `lag_exp_integral`: the exact Laplace transform of a level, ∫₀^∞ e^{−sx} lag_m^a(2x) dx
+  = m!/Γ(m+a+1)·(1/s)·Σ_{i≤m} bb_i(a)(1 − 2/s)^{m−i}, with bb_i(a) = Γ(a+i)/(Γ(a) i!). Proof: termwise Gamma
+  integrals and a Pascal rule bb_{i+1}(x+1) = bb_i(x+1) + bb_{i+1}(x), by induction on m with a generalised.
+  Checked against mpmath to 1e−12 for a ∈ {0.3, 0.8, 1}, s ∈ {0.5, 1.3, 2.7}, m ≤ 7.
+* `Dm_eq`, `Dm_sub_eq`: Abel summation of D_m(q) = (1+q)Σ_i bb_i(−q)^{m−i} into
+  bb_m + Σ_{k=1}^m dd_k(−1)^k q^k + (−1)^m q^{m+1}, with dd_k = bb_{m−k} − bb_{m−k+1}.
+* `bb_pos`, `bb_le_one`, `dd_nonneg`, `sum_dd_eq`: for 0 < a ≤ 1 the weights are positive, at most 1, decreasing in i,
+  and Σ_{k=1}^m dd_k = 1 − bb_m.
+* `factorial_div_Gamma_le`, `levelNorm_sq_le`: m!/Γ(m+a+1) ≤ (m+a)^{−a} for 0 < a ≤ 1 (log-convexity of Γ), hence
+  (N_m m!/Γ(m+2α))² ≤ 2^{2α}(m + 2α − 1)^{−(2α−1)} for 1/2 < α ≤ 1.
+* `abel_alt_bound`: for nondecreasing weights 0 ≤ d_k ≤ 1/(m−k+1) and increments ‖v_k − v_{k+1}‖ ≤ B k^{−1/2} with
+  v_{m+1} = 0, ‖Σ_{k=1}^m d_k(−1)^k v_k‖ ≤ 2B(1 + log m) m^{−1/2}. Random tests (m ≤ 300) give ratios up to 0.94 of the
+  bound B(1 + log m)m^{−1/2}.
+* `tail_weight_shift`: ∫_X^∞‖f‖²x^{1−2α} ≤ X^{2α′−2α}∫₀^∞‖f‖²x^{1−2α′} for α′ ≤ α and X ≥ 1.
+* `Gt_summable`, `norm_Gt_succ_sub_le`, `norm_Gt_sub_fM_le`, `norm_fM_sub_le` (unconditional): with
+  q_n = (1−b_n)/(1+b_n), b_n = n^{−2}, the sequence G(k) = Σ_n coef_n(q_n^k − 1) − C_χ(0^k − 1) is well defined,
+  |G(k+1) − G(k)| ≪ k^{−1/2}, |G(k) − f_χ(2k)| ≪ k^{−1/2}, and |f_χ(x) − f_χ(y)| ≪ (y − x)x^{−1/2} for 1 ≤ x ≤ y.
+  The bounds use q_n ≤ e^{−b_n}, |q_n − e^{−2b_n}| ≤ b_n³ for b_n ≤ 1/4, and s e^{−s²}, s³e^{−s²} ≤ 1.
