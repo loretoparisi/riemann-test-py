@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency and the exact tower-coefficient formula in S3.3): 289 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and the GRH tower tail rate in S3.3): 297 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1001,3 +1001,25 @@ tail of the Majorana tower, Σ_{m≥n}|c_m(α)|² ≪ n^{2α′−2α} (plan: Le
   q_n = (1−b_n)/(1+b_n), b_n = n^{−2}, the sequence G(k) = Σ_n coef_n(q_n^k − 1) − C_χ(0^k − 1) is well defined,
   |G(k+1) − G(k)| ≪ k^{−1/2}, |G(k) − f_χ(2k)| ≪ k^{−1/2}, and |f_χ(x) − f_χ(y)| ≪ (y − x)x^{−1/2} for 1 ≤ x ≤ y.
   The bounds use q_n ≤ e^{−b_n}, |q_n − e^{−2b_n}| ≤ b_n³ for b_n ≤ 1/4, and s e^{−s²}, s³e^{−s²} ≤ 1.
+
+## S3.3, Lean: GRH tail rate of Majorana's tower
+
+`lean/RiemannLab/TowerCoeff.lean`, `TowerSum.lean` and `TowerTail.lean` add 8 audited theorems on standard axioms only
+(`python -m riemann_lab lean`: PASS, 297 proved, 0 open).
+
+* `towerCoeff_eq_tsum_integral`, `towerCoeff_eq_alt` (unconditional): the tsum in f_χ = Σ_n coef_n g(b_n x) − C_χ g(x)
+  is swapped with the level integral (dominated by ‖coef_n‖ b_n x e^{−x}|lag|), each term is evaluated by
+  `lag_exp_integral`, and `Dm_sub_eq` gives c_m(α) = (N_m/2)(Σ_{k=1}^m dd_k(−1)^k G(k) + (−1)^m G(m+1)) exactly.
+* `dd_le_inv`, `dd_mono`: dd_k = bb_{m−k}(1−a)/(m−k+1), so 0 ≤ dd_k ≤ 1/(m−k+1) and dd_k is nondecreasing in k.
+* `towerCoeff_pointwise` (unconditional): ‖c_m‖ ≤ C(m+1)^{−a/2}(‖f_χ(2m+2)‖ + (m+1)^{−1/2}(1 + log(m+1))), from
+  `abel_alt_bound` with v_k = G(k) − G(m+1), the partial-sum bound |Σ dd_k(−1)^k| ≤ 1, `norm_Gt_sub_fM_le` and
+  `levelNorm_sq_le`.
+* `sum_fM_sq_le_integral`: Σ_{m=n}^{M−1}(m+1)^{−a}‖f_χ(2m+2)‖² ≤ C∫_{2n}^∞‖f_χ‖²x^{1−2α} + C n^{−a}, from the Lipschitz
+  bound `norm_fM_sub_le` on the disjoint unit intervals (2m+2, 2m+3].
+* `tower_tail_grh_partial`, `tower_tail_grh`: under GRH, for 3/4 < α′ < α ≤ 1, the tower is square-summable and
+  Σ_{m≥n}|c_m(α)|² ≤ C n^{2α′−2α}, i.e. O(n^{3/2−2α+ε}). GRH enters only through `integrableOn_fM_of_GRH` at α′,
+  moved to the tail by `tail_weight_shift` at X = 2n. This matches the numerical rate n^{−(2α−3/2)} of
+  `riemann_lab/s33_tower.py`.
+
+The Laplace structure of f_χ is essential: f = |x−1|^{−0.45}·1_{[0.5,1.5]} lies in every H_β, yet its coefficients
+satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.

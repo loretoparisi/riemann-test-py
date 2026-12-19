@@ -552,6 +552,22 @@ PROVED = {
         "unconditional: |G(k) - fM(2k)| <= C k^(-1/2)",
     "RiemannLab.norm_fM_sub_le":
         "unconditional: |fM(x) - fM(y)| <= C (y - x) x^(-1/2) for 1 <= x <= y <= x + 2",
+    "RiemannLab.towerCoeff_eq_tsum_integral":
+        "unconditional: c_m = N_m (sum_n coef_n int e^(-x) lag_m(2x)(e^(-b_n x) - 1) - C_chi int e^(-x) lag_m(2x)(e^(-x) - 1)) (tsum and integral swapped)",
+    "RiemannLab.towerCoeff_eq_alt":
+        "unconditional: c_m(alpha) = (N_m/2)(sum_{k=1}^m dd_k (-1)^k G(k) + (-1)^m G(m+1)) (exact tower coefficients of f_chi)",
+    "RiemannLab.sum_fM_sq_le_integral":
+        "sum_{m=n}^{M-1} (m+1)^(-a) |f(2m+2)|^2 <= C int_{2n}^oo |f|^2 x^(1-2 alpha) + C n^(-a), a = 2 alpha - 1",
+    "RiemannLab.dd_le_inv":
+        "dd_k <= 1/(m - k + 1) for 0 < a <= 1",
+    "RiemannLab.dd_mono":
+        "dd_k <= dd_(k+1) for 0 < a <= 1",
+    "RiemannLab.towerCoeff_pointwise":
+        "unconditional: |c_m(alpha)| <= C (m+1)^(-a/2) (|f(2m+2)| + (m+1)^(-1/2)(1 + log(m+1)))",
+    "RiemannLab.tower_tail_grh_partial":
+        "GRH => sum_{m=n}^{M-1} |c_m(alpha)|^2 <= C n^(2 alpha' - 2 alpha) for 3/4 < alpha' < alpha <= 1",
+    "RiemannLab.tower_tail_grh":
+        "GRH => sum_{m>=n} |c_m(alpha)|^2 <= C n^(2 alpha' - 2 alpha) for 3/4 < alpha' < alpha <= 1 (tail rate of Majorana's tower)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

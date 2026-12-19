@@ -292,3 +292,11 @@ import RiemannLab
 #print axioms RiemannLab.norm_Gt_succ_sub_le
 #print axioms RiemannLab.norm_Gt_sub_fM_le
 #print axioms RiemannLab.norm_fM_sub_le
+#print axioms RiemannLab.towerCoeff_eq_tsum_integral
+#print axioms RiemannLab.towerCoeff_eq_alt
+#print axioms RiemannLab.sum_fM_sq_le_integral
+#print axioms RiemannLab.dd_le_inv
+#print axioms RiemannLab.dd_mono
+#print axioms RiemannLab.towerCoeff_pointwise
+#print axioms RiemannLab.tower_tail_grh_partial
+#print axioms RiemannLab.tower_tail_grh
