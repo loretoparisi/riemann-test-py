@@ -25,6 +25,13 @@ For ζ there is no e^{−x} counterterm: f_ζ = M_ζ. H_ζ is analytic at s = 0 
 4. **Decay.** |H_ζ(s)| ≤ K e^{−|Im s|} on the thin region 0 ≤ Re s ≤ min(σ₀, c₁/log(|Im s| + 3)) (`exists_Hzeta_bound_zfr`);
    |M_ζ(x)| ≤ C exp(−c′√log x) for x ≥ 2 (`norm_Mzeta_le_zfr`); for α < 1,
    ∫₀^X|M_ζ|²x^{1−2α} ≤ C(1 + X^{2−2α}exp(−c′√log X)) (`truncNormSqZeta_le_zfr`). Constants are ineffective.
+5. **Effective region.** With explicit inputs Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + 1 on (1, 3] (`vonMangoldt_sum_le_explicit`),
+   |ζ(s)| ≤ 11(|Im s| + 3) on 1/4 ≤ Re s ≤ 4, |Im s| ≥ 1/4 (`norm_riemannZeta_strip_le_explicit`), Landau's lemma with
+   constant 48 (`landau_logDeriv_48`) and ζ₁(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2 (`riemannZeta₁_ne_zero_low`): zeros with
+   |Im ρ| ≥ 1/2 satisfy Re ρ ≤ 1 − c/log(|Im ρ| + 3) with c = `cZetaZFR` = 10⁻¹⁰ (`riemannZeta_zeroFree_explicit`);
+   ζ(w) ≠ 0 and |1/ζ(w)| ≤ C log(|Im w| + 3) with C = `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³) on |Im w| ≥ 1,
+   1 − (c/4)/log(|Im w| + 3) ≤ Re w ≤ 3 (`norm_inv_riemannZeta_le_explicit`); ζ(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2,
+   w ≠ 1 (`riemannZeta_ne_zero_low_explicit`).
 
 The numerics test these statements. They are numerical evidence, not proof. Items that use the zero expansion use the
 zeros of ζ below height 80, which are on the line by computation, so they test the identities, not RH.
@@ -52,6 +59,13 @@ zeros of ζ below height 80, which are on the line by computation, so they test 
    zero of ζ(1 − 2s) is crossed). Its absolute value B(x) bounds |M_ζ(x)| and is itself below the Lean majorant
    K x^{−σ} + 5K e^{−T/2}, K = max|H_ζ|e^{|Im s|} on the thin region. The decade maxima of |M_ζ|exp(c′√log x) are
    bounded for c′ ≤ 2. N_α(X) = ∫₀^X|M_ζ|²x^{1−2α} is nondecreasing and N_α(X)/(1 + X^{2−2α}e^{−c′√log X}) is bounded.
+6. **A6, effective constants.** −ζ′/ζ(σ) − 1/(σ − 1) = Σ Λ(n)n^{−σ} − 1/(σ − 1) → −γ as σ → 1+ and stays negative on
+   (1, 3], so the Lean bound +1 is loose. |ζ(s)|/(|t| + 3) is largest next to the pole (about 1/(|s − 1|·3.25) ≈ 1.2 at
+   s = 1 + i/4), far below 11. ζ₁ is close to 1 + γ(w − 1) on the low strip, so min|ζ₁| ≈ 0.94 at w = 0.9. The zeros
+   below 1000 lie on Re = 1/2, trivially inside the explicit region. The proved constants are many orders of magnitude
+   weaker than the best published c = 1/R (R = 5.69693, Kadiri 2005; 5.573412, Mossinghoff–Trudgian 2015; 5.558691,
+   Mossinghoff–Trudgian–Yang 2022; context only, not used), and `CZetaInv` is far above the observed
+   max |1/ζ|/log(|t| + 3) ≈ 1.1.
 
 ## Numerics
 
@@ -69,13 +83,14 @@ A check is CONSISTENT only if every item holds.
 | 3 | `tower` | α = 1: FFT size and Holo N variation ≤ 1e-12; S_n nondecreasing, 𝓒_ζ(1) − S_n > 0 for all n ≤ nmax; gap decreasing over n = 50, 200, 800, 2000; gap/tail(2n) within 1e-2 of 1 for n ∈ [200, 2000]; log-log slope on [200, 2000] within 0.05 of the tail law and ≤ −2.5. α ∈ {0.8, 0.9, 0.95}: FFT variation ≤ 1e-12; S_n nondecreasing and < N(α); gap/tail(2n) within 0.05 of 1 for n ∈ [200, 2000]; gap(2000) ≤ gap(50)/1000 |
 | 4 | `region` | vectorised ζ vs mp.zeta on the boundary curve ≤ 1e-12; on each curve and line min \|ζ\| ≥ 0.2 and max \|1/ζ\|/log(\|t\| + 3) ≤ 1.5; 2-D grid min \|ζ\| ≥ 0.2; 29 zeros below 100, all with positive margin to the boundary |
 | 5 | `decay` | c₁ ∈ {0.025, 0.05}, x ∈ {2, 10, 10², 10³, 10⁵, 10⁷, 10⁹, 10¹¹}: shifted contour vs M_ζ(x) ≤ 1e-13 absolute; \|M\| ≤ B(x) ≤ K x^{−σ} + 5K e^{−T/2}; the needed region constant ≤ 0.15; Möbius sum vs zero expansion ≤ 1e-12 absolute at 8 points of [10², 10¹¹] (10⁹ in `--quick`); for c′ ∈ {0.5, 1, 2} the decade maxima of \|M\|exp(c′√log x) are ≤ 10 and the last is below the largest; α ∈ {0.6, 0.8, 0.95}: N_α(X) nondecreasing on X = 10^{1.5} … 10¹¹ and N_α(X)/(1 + X^{2−2α}e^{−c′√log X}) ≤ 2 |
-| 6 | `verdict` | prints the statement → check table |
+| 6 | `effective` | `cZetaZFR`, `CZetaInv` parsed from the Lean files, 0 < `cZetaZFR` ≤ 1/8; (a) on σ ∈ 1 + [10⁻⁶, 2] (80 points, 25 in `--quick`): max of −ζ′/ζ(σ) − 1/(σ − 1) ≤ 1, increasing, within 10⁻⁵ of −γ at σ = 1 + 10⁻⁶, sieve sum Σ_{n≤N}Λ(n)n^{−σ} + tail vs mpmath ≤ 10⁻⁵ relative at σ = 2, 3; (b) max \|ζ(s)\|/(\|Im s\| + 3) ≤ 11 over 31 lines (16 in `--quick`) of 1/4 ≤ Re s ≤ 4, 1/4 ≤ Im s ≤ 1000 (300 in `--quick`), step 0.02 (0.05), and vectorised ζ vs mp.zeta at the maximiser ≤ 1e-12; (c) min \|ζ₁\| > 0.5 on a 421 × 201 grid (106 × 51) of 9/10 ≤ Re w ≤ 3, \|Im w\| ≤ 1/2, checked against the Stieltjes series to 1e-12; (d) sign changes of Z on (10, 1000] = N(1000) − N(10) = 649 and all zeros inside the explicit region; (e) max \|1/ζ\|/log(\|t\| + 3) on Re w = 1 − (`cZetaZFR`/4)/log(\|t\| + 3), 1 ≤ \|t\| ≤ 1000 (200) is ≤ `CZetaInv`; prints the ratios to the literature constants |
+| 7 | `verdict` | prints the statement → check table |
 
-Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → rerun until 6/6 in one pass.
+Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → rerun until 7/7 in one pass.
 
 ## Results
 
-`python -m riemann_lab zeta-s32`: 6/6 consistent in 51 s (`--quick`: 6/6 in 25 s); full output in
+`python -m riemann_lab zeta-s32`: 7/7 consistent in 74 s (`--quick`: 7/7 in 33 s); full output in
 `results/zeta_s32_report.txt`. Convergence log: the first `--quick` run was 6/6, but its branch check of Z₁
 compared two neighbouring points across |w − 1| = 1/4, which measures the slope of Z₁, not the branch error. The check
 now evaluates both branches at the same 16 points of |w − 1| = 0.24 (agreement 1.2·10⁻¹⁵); the full run then passed
@@ -92,3 +107,9 @@ now evaluates both branches at the same 16 points of |w − 1| = 0.24 (agreement
 | region c = 0.05, \|t\| ≤ 100 | ζ ≠ 0, \|1/ζ\| ≪ log t | min \|ζ\| = 0.317 (on the boundary at t = −14.12); \|1/ζ\|/log(\|t\| + 3) ≤ 1.11 |
 | decay | \|M\| ≤ B ≤ majorant | contour reproduces M_ζ to 1.2·10⁻¹⁶; \|M\|/B, B/majorant ≤ 0.98; B/\|M\| up to 2·10⁷ (far from sharp) |
 | truncated norm | bounded ratio | max N_α(X)/shape ≤ 1.30 for α = 0.6, 0.8, 0.95, c′ ≤ 2 |
+| (a) Σ Λ(n)n^{−σ} − 1/(σ − 1) on (1, 3] | ≤ 1, → −γ | range [−0.577215, −0.335177], increasing; sieve vs mpmath 6.9·10⁻¹⁰ |
+| (b) \|ζ(s)\|/(\|t\| + 3) on the strip, \|t\| ≤ 1000 | ≤ 11 | max 1.2380 at s = 1 + 0.25i (8.9× below 11) |
+| (c) min\|ζ₁\| on 9/10 ≤ Re w ≤ 3, \|Im w\| ≤ 1/2 | > 0 | 0.943011 at w = 0.9 |
+| (d) zeros below 1000 vs the explicit region | inside | 649 zeros (= N(1000)), all on Re = 1/2, margin ≈ 0.5 |
+| (e) \|1/ζ\|/log(\|t\| + 3) on the `CZetaInv` boundary, \|t\| ≤ 1000 | ≤ `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³) | max 1.0799 (min\|ζ\| 0.312) |
+| (e) `cZetaZFR` = 10⁻¹⁰ vs the literature | far below | 1/R ≈ 0.1755, 0.1794, 0.1799 for R = 5.69693, 5.573412, 5.558691 |

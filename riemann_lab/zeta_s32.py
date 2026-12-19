@@ -18,7 +18,8 @@ analytic at s = 0 with H_zeta(0) = -2. Lean (S3.2) proves for zeta what S3.1 and
 
 This module holds the numerics: a vectorised zeta and Z1 (Euler-Maclaurin; Stieltjes series near w = 1), H_zeta on
 arrays, C_zeta(1) two ways, Mellin inversion on Re s = 0, the region scan, and the contour pieces of the decay proof
-for zeta. The x side, the tower coefficients and the norms reuse `endpoint`, `majorana_counterterm`, `combined` and
+for zeta, and (F) the explicit inputs and constants of the effective zero-free region (`cZetaZFR`, `CZetaInv`
+read from the Lean files). The x side, the tower coefficients and the norms reuse `endpoint`, `majorana_counterterm`, `combined` and
 `zeta_u4` with chi = None. The checks with their done criteria are in `zeta_s32_checks` and
 docs/zeta_s32_done_criteria.md.
 """
@@ -282,3 +283,124 @@ def x_side(ze, X0: float = 50.0, h: float = 0.1) -> dict:
 def x_side_mobius(ze, N: int = 100000) -> dict:
     """The same from the Moebius sum with tails on [1e-6, 1e4] (`endpoint.x_side_mobius` with chi = None)."""
     return E.x_side_mobius(None, ze, N=N)
+
+
+# ------------------------------------------------------------------ F. the effective constants
+LEAN_DIR = __import__("pathlib").Path(__file__).resolve().parent.parent / "lean" / "RiemannLab"
+
+# classical explicit zero-free regions sigma >= 1 - 1/(R log|t|), |t| >= 2 (context only, not used by any proof here)
+LITERATURE_R = (("Kadiri 2005", 5.69693), ("Mossinghoff-Trudgian 2015", 5.573412),
+                ("Mossinghoff-Trudgian-Yang 2022", 5.558691))
+
+
+_FUNCS = {"exp": mp.exp, "log": mp.log, "sqrt": mp.sqrt}
+_LEAN_FILES = ("ZetaExplicit.lean", "ZetaZFRExplicit.lean", "ZetaInvExplicit.lean")
+
+
+def _eval_num(node, env):
+    import ast
+    import operator as op
+    ops = {ast.Add: op.add, ast.Sub: op.sub, ast.Mult: op.mul, ast.Div: op.truediv, ast.Pow: op.pow}
+    if isinstance(node, ast.Expression):
+        return _eval_num(node.body, env)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return mp.mpf(node.value)
+    if isinstance(node, ast.Name):
+        return env(node.id)
+    if isinstance(node, ast.BinOp) and type(node.op) in ops:
+        return ops[type(node.op)](_eval_num(node.left, env), _eval_num(node.right, env))
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        v = _eval_num(node.operand, env)
+        return -v if isinstance(node.op, ast.USub) else v
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCS
+            and len(node.args) == 1 and not node.keywords):
+        return _FUNCS[node.func.id](_eval_num(node.args[0], env))
+    raise ValueError("not a numeral expression")
+
+
+def lean_constant(name: str, file: str | None = None, dps: int = 30):
+    """The value (mpmath mpf: the constants can exceed the float range) and source text of `def <name> : ℝ := <expr>`
+    in lean/RiemannLab/<file> (default: the three effective-region files). <expr> may use numerals, + - * / ^,
+    parentheses, Real.exp / Real.log / Real.sqrt applied to a parenthesised argument, and other such constants. The
+    constants may change, so they are read from the Lean files, not copied."""
+    import ast
+    import re
+    files = (file,) if file else _LEAN_FILES
+    for f in files:
+        m = re.search(rf"def\s+{re.escape(name)}\s*:\s*ℝ\s*:=\s*(.+)", (LEAN_DIR / f).read_text())
+        if m:
+            break
+    else:
+        raise ValueError(f"{name} not found in {files}")
+    src = m.group(1).strip()
+    expr = re.sub(r"\(\s*([0-9.]+)\s*:\s*ℝ\s*\)", r"\1", src).replace("^", "**")
+    expr = re.sub(r"Real\.(exp|log|sqrt)\s*\(", r"\1(", expr)
+    with mp.workdps(dps):
+        return +_eval_num(ast.parse(expr, mode="eval"), lambda n: lean_constant(n, None, dps)[0]), src
+
+
+def vm_gap(sigmas, dps: int = 30) -> np.ndarray:
+    """-zeta'/zeta(sigma) - 1/(sigma - 1) = sum Lambda(n) n^(-sigma) - 1/(sigma - 1) (mpmath); -> -gamma as sigma -> 1+."""
+    with mp.workdps(dps):
+        out = []
+        for s in sigmas:
+            s = mp.mpf(s)
+            out.append(float(-mp.zeta(s, derivative=1) / mp.zeta(s) - 1 / (s - 1)))
+    return np.array(out)
+
+
+def vm_sum_direct(sigma: float, N: int = 10 ** 6) -> float:
+    """sum_(n <= N) Lambda(n) n^(-sigma) from a prime sieve, plus the tail int_N^oo x^(-sigma) dx (PNT, error << the
+    printed digits for sigma >= 2)."""
+    sieve = np.ones(N + 1, dtype=bool)
+    sieve[:2] = False
+    for p in range(2, int(N ** 0.5) + 1):
+        if sieve[p]:
+            sieve[p * p::p] = False
+    tot = 0.0
+    for p in np.nonzero(sieve)[0].astype(float):
+        lp = math.log(p)
+        k = 1
+        pk = p
+        while pk <= N:
+            tot += lp * pk ** (-sigma)
+            k += 1
+            pk *= p
+    return tot + N ** (1 - sigma) / (sigma - 1)
+
+
+def strip_ratio(T: float, step: float, res=None) -> tuple[float, float, float]:
+    """max |zeta(s)|/(|Im s| + 3) over the grid 1/4 <= Re s <= 4 (res), 1/4 <= Im s <= T, step in Im s (the bound is
+    symmetric in Im s by zeta(conj s) = conj zeta(s)); returns (max, Re, Im) of the maximiser."""
+    res = np.linspace(0.25, 4.0, 31) if res is None else np.asarray(res)
+    t = np.arange(0.25, T + 1e-9, step)
+    best = (0.0, 0.0, 0.0)
+    for re in res:
+        v = np.abs(zeta_vec(re + 1j * t)) / (t + 3)
+        i = int(v.argmax())
+        if v[i] > best[0]:
+            best = (float(v[i]), float(re), float(t[i]))
+    return best
+
+
+def low_strip_min(n_re: int = 211, n_im: int = 101, re_max: float = 3.0) -> tuple[float, complex]:
+    """min |Z1(w)| over a grid of 9/10 <= Re w <= re_max, |Im w| <= 1/2 (riemannZeta1_ne_zero_low), with its point."""
+    R = np.linspace(0.9, re_max, n_re)
+    Tm = np.linspace(-0.5, 0.5, n_im)
+    W = (R[:, None] + 1j * Tm[None, :]).ravel()
+    a = np.abs(zeta1_vec(W))
+    i = int(a.argmin())
+    return float(a[i]), complex(W[i])
+
+
+def zeros_upto(T: float):
+    """The zeros 1/2 + i gamma, 0 < gamma <= T: sign changes of Z counted against N(T) (`zeros.verify_window`)."""
+    from . import zeros
+    rep, g = zeros.verify_window(10.0, T)
+    return rep, np.asarray(g)
+
+
+def explicit_margin(c: float, gammas) -> float:
+    """min over the zeros of (1 - c/log(gamma + 3)) - 1/2: the zeros lie left of the explicit boundary iff > 0."""
+    g = np.asarray(gammas, dtype=float)
+    return float(np.min(1 - c / np.log(g + 3) - 0.5))

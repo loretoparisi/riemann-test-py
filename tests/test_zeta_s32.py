@@ -81,3 +81,28 @@ def test_decay_contour(zeta):
         m = S.M_reference(ze, ser, x)
         assert abs(d["signed"] - m) < 1e-13 and abs(m) <= d["B"]
         assert d["B"] <= Kc * x ** (-d["sigma"]) + 5 * Kc * math.exp(-d["T"] / 2)
+
+
+def test_effective_constants_parse():
+    c, _ = S.lean_constant("cZetaZFR")
+    Ci, _ = S.lean_constant("CZetaInv")
+    assert 0 < c <= 0.125 and Ci > 0                                           # read from the Lean files
+
+
+def test_effective_inputs():
+    sig = 1 + np.logspace(-6, math.log10(2), 12)
+    gap = S.vm_gap(sig)
+    assert gap.max() <= 1 and np.all(np.diff(gap) > 0)                         # vonMangoldt_sum_le_explicit
+    assert abs(gap[0] + float(mp.euler)) < 1e-5 and abs(gap[-1] + 0.3351773178) < 1e-9
+    assert abs(S.vm_sum_direct(3.0, 10 ** 5) - (S.vm_gap([3.0])[0] + 0.5)) < 1e-8  # sieve sum = -zeta'/zeta(3)
+    rmax, re, t = S.strip_ratio(50.0, 0.1, (0.25, 0.5, 1.0, 2.0, 4.0))
+    assert rmax <= 11 and 1.2 < rmax < 1.3                                     # norm_riemannZeta_strip_le_explicit
+    zmin, w = S.low_strip_min(43, 21)
+    assert 0.9 < zmin < 1 and abs(w - 0.9) < 1e-12                             # riemannZeta1_ne_zero_low
+
+
+def test_effective_zeros_compatible():
+    c, _ = S.lean_constant("cZetaZFR")
+    rep, g = S.zeros_upto(200.0)
+    assert rep.all_on_line and len(g) == 79
+    assert S.explicit_margin(float(c), g) > 0                                  # riemannZeta_zeroFree_explicit

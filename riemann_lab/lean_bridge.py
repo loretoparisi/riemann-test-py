@@ -477,6 +477,23 @@ PROVED = {
         "unconditional: |M_zeta(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (constants ineffective)",
     "RiemannLab.truncNormSqZeta_le_zfr":
         "unconditional, alpha < 1: int_0^X |M_zeta|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
+    "RiemannLab.vonMangoldt_sum_le_explicit":
+        "explicit: sum_n Lambda(n) n^(-sigma) <= 1/(sigma - 1) + 1 for 1 < sigma <= 3",
+    "RiemannLab.norm_riemannZeta_strip_le_explicit":
+        "explicit: |zeta(s)| <= 11 (|Im s| + 3) on 1/4 <= Re s <= 4, |Im s| >= 1/4",
+    "RiemannLab.landau_logDeriv_48":
+        "explicit Landau lemma: |f'/f(z) - sum_(zeros u, |u - z0| <= R/2) m(u)/(z - u)| <= 48 (M + 1)/R on |z - z0| <= R/4 "
+        "when |f| <= e^M |f(z0)| on |z - z0| <= R",
+    "RiemannLab.riemannZeta₁_ne_zero_low":
+        "explicit: riemannZeta_1(w) = (w - 1) zeta(w) != 0 for Re w >= 9/10, |Im w| <= 1/2",
+    "RiemannLab.riemannZeta_zeroFree_explicit":
+        "unconditional, explicit: zeta(rho) = 0, |Im rho| >= 1/2 => Re rho <= 1 - cZetaZFR/log(|Im rho| + 3) "
+        "(cZetaZFR a numeral)",
+    "RiemannLab.norm_inv_riemannZeta_le_explicit":
+        "unconditional, explicit: zeta(w) != 0 and |1/zeta(w)| <= CZetaInv log(|Im w| + 3) on |Im w| >= 1, "
+        "1 - (cZetaZFR/4)/log(|Im w| + 3) <= Re w <= 3",
+    "RiemannLab.riemannZeta_ne_zero_low_explicit":
+        "explicit: zeta(w) != 0 for Re w >= 9/10, |Im w| <= 1/2, w != 1",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

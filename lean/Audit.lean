@@ -241,6 +241,13 @@ import RiemannLab
 #print axioms RiemannLab.exists_zeroFree_LFunction_gen
 #print axioms RiemannLab.exists_norm_logDeriv_LFunction_le_log_gen
 #print axioms RiemannLab.zeroFreeRegion_holds_gen
+#print axioms RiemannLab.vonMangoldt_sum_le_explicit
+#print axioms RiemannLab.norm_riemannZeta_strip_le_explicit
+#print axioms RiemannLab.landau_logDeriv_48
+#print axioms RiemannLab.riemannZeta₁_ne_zero_low
+#print axioms RiemannLab.riemannZeta_zeroFree_explicit
+#print axioms RiemannLab.norm_inv_riemannZeta_le_explicit
+#print axioms RiemannLab.riemannZeta_ne_zero_low_explicit
 #print axioms RiemannLab.Hzeta_zero
 #print axioms RiemannLab.Hzeta_eq_of_ne
 #print axioms RiemannLab.differentiableAt_Hzeta

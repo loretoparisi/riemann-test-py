@@ -1,7 +1,7 @@
 == riemann-lab: Step 3 S3.2, zeta parity (criteria in docs/zeta_s32_done_criteria.md) ==
    (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
 
-[inv-zeta1] CONSISTENT  (9.5s)
+[inv-zeta1] CONSISTENT  (9.1s)
     vectorised Z1 = (w - 1) zeta(w) vs mpmath at 6 points of 1 <= Re w <= 3: 2.8e-14; Stieltjes branch (|w - 1| < 1/4) vs zeta_u4.Z1_stieltjes: 4.4e-16; both branches on |w - 1| = 0.24: 1.2e-15
     Re w = 1.0 : max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 1.0000, 0.2174, 0.0232; growth exponent K (dyadic windows) -0.999; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3686
     Re w = 1.05: max |1/Z1| over |t| <= 10, [10, 100], [100, 1000]: 0.9718, 0.2014, 0.0219; growth exponent K (dyadic windows) -0.993; max (|t| + 1)|1/Z1|/log(|t| + 3) = 1.3369
@@ -12,7 +12,7 @@
     C = 1, K = 0 on this range. 1/Z1 = 1/((w - 1) zeta(w)) even decays like log(|t|)/|t| (classical O(log t)
     for 1/zeta on Re w = 1); the proof only needs some polynomial, since Gamma decays like e^(-pi|t|/2).
 
-[endpoint] CONSISTENT  (9.0s)
+[endpoint] CONSISTENT  (8.5s)
     C_zeta(1) = (1/2pi) int |H_zeta(iy)|^2 dy = 0.7878817920220 (tanh-sinh, mp.zeta); Gauss-Legendre + vectorised Z1 0.7878817920220 (rel 1.7e-15); width 1/|y|<=30 vs 0.5/|y|<=40 1.0e-15; cut at |y| = 30 2.5e-42
     H_zeta(0) = -2.000000000000 (Stieltjes form), vectorised H at 0: -2.000000000000; |H(iy)|/|H(-iy)| - 1 0.0e+00
     Mellin inversion on Re s = 0, (1/2pi) int H(iy) x^(-iy) dy vs the power series: max |diff| 3.3e-16; Lean Mzeta = sum mu(n)/n (e^(-x/n^2) - 1) (n <= 2e5) vs series 7.5e-14; x = 0.5: -0.313707199711786, x = 2: -0.589879290783597, x = 10: -0.267645608648598, x = 50: -0.036762979563037
@@ -21,7 +21,7 @@
     int_0^oo |M_zeta|^2 dx/x = C_zeta(1) from the x side two ways: the endpoint Plancherel identity for zeta
     holds to the precision of the quadratures. It reads zeta only on Re w = 1 (no zeros): no RH.
 
-[tower] CONSISTENT  (24.2s)
+[tower] CONSISTENT  (26.5s)
     alpha = 1: FFT 2^16 vs 2^17 1.9e-14, Holo N = 3000 vs 10000 0.0e+00; S_n nondecreasing: True; min_(n<=4096) C(1) - S_n = 1.434e-10 > 0
        S_n at n = 50: 0.7878188343369, 200: 0.7878807231207, 800: 0.7878817746056, 2000: 0.7878817908505, 4000: 0.7878817918715 (C(1) = 0.7878817920220)
        gap C(1) - S_n: 6.2958e-05, 1.0689e-06, 1.7416e-08, 1.1715e-09, 1.5051e-10; gap/tail(2n): 0.97080, 0.99251, 0.99816, 0.99927, 0.99976; log-log slope on [200, 2000] -2.9777 (tail(2n) -2.9804)
@@ -47,7 +47,7 @@
     shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the
     zeros found are on Re w = 1/2).
 
-[decay] CONSISTENT  (5.4s)
+[decay] CONSISTENT  (5.1s)
     c1 = 0.025: K = max |H_zeta| e^|Im s| on the thin region = 2.5287; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.2e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9813 (<= 1); B/|M| up to 2.0e+07; right edge needs c >= 0.0617
     c1 = 0.05: K = max |H_zeta| e^|Im s| on the thin region = 2.5680; shifted contour vs M_zeta at 8 x in [2, 1e11]: max |diff| 1.1e-16; max of |M|/B and B/(K x^-sigma + 5K e^-T/2): 0.9713 (<= 1); B/|M| up to 1.6e+07; right edge needs c >= 0.1233
     Moebius sum (N = 1e+07, no zeros) vs zero expansion at 8 points of [1e2, 1e11], incl. budget: 4.4e-13
@@ -62,6 +62,22 @@
     and |M| exp(c' sqrt(log x)) is bounded for c' <= 2: the shape of norm_Mzeta_le_zfr. The bound is far from
     sharp: the data decay like x^(-1/4) (RH), which no finite range can tell from exp(-c' sqrt(log x)).
 
+[effective] CONSISTENT  (22.1s)
+    constants read from the Lean files: cZetaZFR = 1 / 10 ^ 10 = 1.000e-10, CZetaInv = Real.exp (1700 / cZetaZFR) = 1.91e+7383006192355 (log10 = 7.38301e+12)
+    (a) -zeta'/zeta(sigma) - 1/(sigma - 1) on sigma in (1, 3] (80 points): range [-0.577215, -0.335177] (-> -gamma = -0.577216 as sigma -> 1+, |diff| at 1 + 1e-6 1.9e-07; increasing True); the Lean bound is <= +1. Direct sieve sum vs mpmath at sigma = 2, 3: 6.9e-10
+    (b) max |zeta(s)|/(|Im s| + 3) on 1/4 <= Re s <= 4, 1/4 <= |Im s| <= 1000 (step 0.02): 1.2380 at s = 1.000 + 0.25i (mp.zeta there: rel 2.2e-16); the Lean constant is 11 (8.9 x the max)
+    (c) min |Z1(w)| on the grid of 9/10 <= Re w <= 3, |Im w| <= 1/2: 0.943011 at w = 0.900+0.000i (Stieltjes series in mpmath: rel 0.0e+00) > 0; for Re w > 3, |Z1| >= |w - 1|(2 - zeta(3)) > 0: zeta != 0 on the half-strip except at the pole w = 1
+    (d) zeros 0 < gamma <= 1000: 649 sign changes of Z = N(1000) - N(10) = 649 (all on Re = 1/2); smallest margin (1 - cZetaZFR/log(gamma + 3)) - 1/2 = 0.500000 > 0
+    (e) |1/zeta(w)|/log(|Im w| + 3) on the boundary Re w = 1 - (cZetaZFR/4)/log(|Im w| + 3), 1 <= |Im w| <= 1000: max 1.0799 (min |zeta| 0.3120); CZetaInv/that = 10^7.38301e+12
+        Kadiri 2005: no zeros for sigma >= 1 - 1/(5.69693 log|t|), |t| >= 2, i.e. c = 1/5.69693 = 0.17553; (1/R)/cZetaZFR = 1.76e+09
+        Mossinghoff-Trudgian 2015: no zeros for sigma >= 1 - 1/(5.573412 log|t|), |t| >= 2, i.e. c = 1/5.573412 = 0.17942; (1/R)/cZetaZFR = 1.79e+09
+        Mossinghoff-Trudgian-Yang 2022: no zeros for sigma >= 1 - 1/(5.558691 log|t|), |t| >= 2, i.e. c = 1/5.558691 = 0.17990; (1/R)/cZetaZFR = 1.80e+09
+        (for |t| >= 2, 1/(R log|t|) >= 1/(R log(|t| + 3)), so each implies the Lean form with c = 1/R; literature
+        values are context only. RH is verified to height 3e12 (Platt-Trudgian 2021), so below that height the region
+        holds for every c < (1/2) log(14.13 + 3) = 1.42; the small Lean c comes from the explicit Landau / 3-4-1 inputs.)
+    The explicit inputs hold with large margins: sum Lambda(n) n^(-sigma) - 1/(sigma - 1) stays in [-gamma, -0.335],
+    |zeta|/(|t| + 3) <= ~1.24 (vs 11), |Z1| >= ~0.94 on the low strip. A finite scan, not a proof.
+
 [verdict] CONSISTENT  (0.0s)
     statement (Step 3 S3.2, zeta)                                      | status            | where checked
     |1/Z1(w)| <= C (|Im w| + 2)^K on 1 <= Re w <= 3                     | Lean              | inv-zeta1 (C = 1, K = 0 seen)
@@ -72,6 +88,10 @@
     zeta != 0, |1/zeta| <= C log(|t| + 3) on R(c), |t| >= 1              | Lean, no RH       | region (c = 0.05, |t| <= 100)
     |M_zeta(x)| <= C exp(-c' sqrt(log x)), x >= 2                       | Lean, no RH       | decay
     int_0^X |M_zeta|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) e^(-c' sqrt(log X))) | Lean, no RH | decay
+    sum Lambda(n) n^(-sigma) <= 1/(sigma-1) + 1 on (1, 3]; |zeta| <= 11(|t| + 3) on the strip | Lean | effective (a), (b)
+    Z1(w) != 0 on Re w >= 9/10, |Im w| <= 1/2 (and zeta != 0 there, w != 1) | Lean           | effective (c)
+    explicit region: Re rho <= 1 - cZetaZFR/log(|Im rho| + 3), |Im rho| >= 1/2 | Lean, no RH  | effective (d), (e)
+    |1/zeta(w)| <= CZetaInv log(|Im w| + 3) on the region with cZetaZFR/4  | Lean, no RH       | effective (e)
     Numerical evidence for the statements, not proof.
 
-6/6 checks consistent; done in 50.5s
+7/7 checks consistent; done in 73.8s

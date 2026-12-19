@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the ζ parity results, Step 3 S3.2): 251 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region, Step 3 S3.2): 258 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -126,6 +126,8 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `towerZeta_bounded_iff_normFiniteZeta`, `towerZeta_tendsto_atTop_of_not_normFiniteZeta`, `riemannHypothesis_iff_towerZeta_bounded`, `towerZeta_hasSum_countertermZeta_one` | Majorana's tower for ζ (`towerCoeffZeta`): for 0 < α < 1 the sums Σ_{m<n}\|c_m^ζ(α)\|² are bounded iff ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞, and tend to ∞ otherwise; RH ⇔ bounded for every α ∈ (3/4, 1); Σ_m\|c_m^ζ(1)\|² = 𝓒_ζ(1) unconditionally (Parseval at α = 1) |
 | proved | `exists_zeroFree_riemannZeta`, `zeroFreeRegion_zeta` | ζ, unconditional: zeros with \|Im ρ\| ≥ 1/2 have Re ρ ≤ 1 − c/log(\|Im ρ\| + 3) for some 0 < c ≤ 1/8 (de la Vallée Poussin); ζ(w) ≠ 0 and \|1/ζ(w)\| ≤ C log(\|Im w\| + 3) on \|Im w\| ≥ 1, 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3 |
 | proved | `exists_Hzeta_bound_zfr`, `norm_Mzeta_le_zfr`, `truncNormSqZeta_le_zfr` | ζ, unconditional: \|H_ζ(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)); \|M_ζ(x)\| ≤ C exp(−c′√log x) for x ≥ 2; ∫₀^X\|M_ζ\|²x^{1−2α} ≤ C(1 + X^{2−2α}exp(−c′√log X)) for α < 1 (`truncNormSqZeta`); constants ineffective |
+| proved | `vonMangoldt_sum_le_explicit`, `norm_riemannZeta_strip_le_explicit`, `landau_logDeriv_48`, `riemannZeta₁_ne_zero_low` | explicit inputs: Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + 1 on (1, 3]; \|ζ(s)\| ≤ 11(\|Im s\| + 3) on 1/4 ≤ Re s ≤ 4, \|Im s\| ≥ 1/4; Landau's lemma for f′/f minus the zeros of the half-radius disc with constant 48: ≤ 48(M + 1)/R on the quarter-radius disc; ζ₁(w) ≠ 0 on Re w ≥ 9/10, \|Im w\| ≤ 1/2 |
+| proved | `riemannZeta_zeroFree_explicit`, `norm_inv_riemannZeta_le_explicit`, `riemannZeta_ne_zero_low_explicit` | ζ, unconditional, effective: zeros with \|Im ρ\| ≥ 1/2 have Re ρ ≤ 1 − `cZetaZFR`/log(\|Im ρ\| + 3), `cZetaZFR` = 10⁻¹⁰; ζ(w) ≠ 0 and \|1/ζ(w)\| ≤ `CZetaInv` log(\|Im w\| + 3), `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³), on \|Im w\| ≥ 1, 1 − (`cZetaZFR`/4)/log(\|Im w\| + 3) ≤ Re w ≤ 3; ζ(w) ≠ 0 on Re w ≥ 9/10, \|Im w\| ≤ 1/2, w ≠ 1 |
 
 Numerical cross-checks of the Lean statements (all PASS): `mellin_g` to 10^−30 at four points; K(σ) = −Γ(σ) to 10^−17;
 `scale_identity` to 3·10^−16; the Lean M̃_χ (direct sum over n) equals the Python M_χ − 1/L(1, χ) to 8·10^−14 (χ mod 5);
@@ -845,8 +847,8 @@ planted zero at 0.8 makes the norm diverge exactly from α* = 0.9 down (log dive
 
 ## ζ parity (Step 3, S3.2, numerics)
 
-Done criteria: [zeta_s32_done_criteria.md](zeta_s32_done_criteria.md). `python -m riemann_lab zeta-s32`: 6/6 in 51 s
-(`--quick`: 6/6 in 25 s; full output in `results/zeta_s32_report.txt`). On 1 ≤ Re w ≤ 3, \|t\| ≤ 1000, \|1/ζ₁(w)\| is
+Done criteria: [zeta_s32_done_criteria.md](zeta_s32_done_criteria.md). `python -m riemann_lab zeta-s32`: 7/7 in 74 s
+(`--quick`: 7/7 in 33 s; full output in `results/zeta_s32_report.txt`). On 1 ≤ Re w ≤ 3, \|t\| ≤ 1000, \|1/ζ₁(w)\| is
 at most 1, attained at w = 1 (ζ₁(1) = 1), and decays like log\|t\|/\|t\| (dyadic growth exponent −1.00 … −0.97), so the
 polynomial bound of `invZeta₁LineBound` holds with C = 1, K = 0 on this range. 𝓒_ζ(1) = (1/2π)∫\|H_ζ(iy)\|²dy =
 0.7878817920220 (Gauss–Legendre with a vectorised ζ₁ vs tanh-sinh with mp.zeta: 1.7·10⁻¹⁵); the x side ∫₀^∞\|M_ζ\|²dx/x
@@ -859,3 +861,14 @@ M_ζ dominates the zero part (B = 2.1·10⁻¹⁰). At α = 0.8, 0.9, 0.95 the t
 Re s = c₁/log(T + 3), T = √log x, reproduces M_ζ(x) to 1.2·10⁻¹⁶ at x ∈ [2, 10¹¹], and \|M_ζ\| ≤ B(x) ≤ K x^{−σ} + 5K e^{−T/2}
 (K = 2.53 at c₁ = 0.025); the bound is far from sharp (B/\|M\| up to 2·10⁷), since the data decay like x^{−1/4}.
 N_α(X)/(1 + X^{2−2α}exp(−c′√log X)) ≤ 1.30 for α = 0.6, 0.8, 0.95 and c′ ≤ 2.
+
+Effective constants (check `effective`, 7/7 with the six checks above). The explicit inputs hold with wide margins:
+−ζ′/ζ(σ) − 1/(σ − 1) increases from −γ (σ → 1+) to −0.335177 at σ = 3, so the Lean bound +1 is loose by 1.34 (a sieve
+sum of Λ(n)n^{−σ} agrees with mpmath to 7·10⁻¹⁰ at σ = 2, 3); max \|ζ(s)\|/(\|Im s\| + 3) on 1/4 ≤ Re s ≤ 4,
+1/4 ≤ \|Im s\| ≤ 1000 is 1.238, at s = 1 + i/4 next to the pole (Lean: 11); min\|ζ₁\| on 9/10 ≤ Re w ≤ 3,
+\|Im w\| ≤ 1/2 is 0.9430, at w = 0.9. The 649 zeros below height 1000 (sign changes of Z matched against N(T)) lie on
+Re = 1/2, inside 1 − `cZetaZFR`/log(γ + 3) with margin ≈ 1/2. On the boundary of the `CZetaInv` region,
+\|1/ζ\|/log(\|Im w\| + 3) ≤ 1.08 for \|Im w\| ≤ 1000, against `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³). The proved c = 10⁻¹⁰ is
+far below the best published classical constants (no zeros for σ ≥ 1 − 1/(R log\|t\|), \|t\| ≥ 2, with R = 5.69693,
+Kadiri 2005; 5.573412, Mossinghoff–Trudgian 2015; 5.558691, Mossinghoff–Trudgian–Yang 2022), which imply the Lean form
+with c = 1/R ≈ 0.18. The constants are values read from the Lean files at run time.
