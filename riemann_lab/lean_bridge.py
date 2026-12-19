@@ -507,6 +507,14 @@ PROVED = {
         "0 <= Re s <= (cZetaZFR/16)/log(|Im s| + 3) (KHzeta a numeral)",
     "RiemannLab.norm_Mzeta_le_explicit":
         "unconditional, explicit: |M_zeta(x)| <= CMzeta exp(-cMzeta sqrt(log x)) for x >= 2 (CMzeta, cMzeta numerals)",
+    "RiemannLab.landau_logDeriv_center":
+        "Landau's lemma at the centre: |f'/f(z0) - sum m_u/(z0 - u)| <= (32/7)(M + 1)/R",
+    "RiemannLab.rpow_midpoint_weight": "x^(1 - 2(a+b)/2) = x^((1-2a)/2) x^((1-2b)/2) for x > 0",
+    "RiemannLab.counterterm_pick_psd_of_grh":
+        "GRH => sum_{j,k} xi_j xi_k C((a_j + a_k)/2) >= 0 for nodes a_j in (3/4, 1) (Pick matrix PSD)",
+    "RiemannLab.counterterm_midpoint_sq_le_of_grh": "GRH => C((a+b)/2)^2 <= C(a) C(b) on (3/4, 1)",
+    "RiemannLab.not_grh_of_counterterm_pick_neg": "one negative value of the counterterm Pick form => not GRH(chi)",
+    "RiemannLab.not_grh_of_counterterm_midpoint": "C(a) C(b) < C((a+b)/2)^2 for a, b in (3/4, 1) => not GRH(chi)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

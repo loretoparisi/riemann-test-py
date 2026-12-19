@@ -72,7 +72,7 @@ theorem listed as open stops needing it.
 | Suite | Command | Result |
 | --- | --- | --- |
 | Unit tests | `pytest -q` | 173 tests: 172 pass, the Lean audit test skips when lake is absent |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (265 proved, 0 open) |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (270 proved, 0 open) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -152,6 +152,10 @@ and `not_grh_of_cutoff_excess` says that one violation refutes GRH. The Lean val
 true C(α) only when L has no zero on Re w = 2α − 1 (guaranteed under GRH); without that, `1/0 = 0` in Lean can make
 it a different finite number, so a computed C(α) is a refutation target only together with that check. `tower_bessel_le_counterterm` gives the same bound
 for the Majorana tower sums Σ_{m<n}|c_m|² under GRH (Bessel), given a named identification of the D⁺_α vector.
+`CountertermPick.lean` adds a cutoff-free positivity test. Under GRH, every Pick matrix C((a_j + a_k)/2) with nodes
+in (3/4, 1) is positive semidefinite (`counterterm_pick_psd_of_grh`); in particular C((a+b)/2)² ≤ C(a)C(b). A single
+negative form value, or a single pair of nodes with C(a)C(b) < C((a+b)/2)², refutes GRH (`not_grh_of_counterterm_midpoint`).
+The same caveat about the zeros of L on the node lines applies.
 
 Numerically (`python -m riemann_lab majorana-ct`, χ4 and χ3_1, T up to 10⁸):
 
