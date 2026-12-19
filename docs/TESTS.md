@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ and counterterm Pick positivity in S3.3): 270 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity and `ZeroL2Log` sufficiency in S3.3): 274 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -958,3 +958,21 @@ PASS, 270 proved, 0 open).
 Numerics in `riemann_lab/s33_gram.py` (S3.3) cover both sides. For χ₋₄ all 222 node pairs on [0.77, 0.99] satisfy the
 inequality, with minimum defect +9.6·10⁻⁵. In the planted model (β₀ = 0.8), 94 of the 108 pairs straddling α* = 0.9
 violate it.
+
+## S3.3, Lean: sufficient conditions for `ZeroL2Log`
+
+`lean/RiemannLab/ZeroL2LogSuff.lean` and `ZeroL2LogSimple.lean` add 4 audited theorems on standard axioms only
+(`python -m riemann_lab lean`: PASS, 274 proved, 0 open).
+
+* `summable_zeros_exp_mul_log_pow`: under GRH, Σ_ρ e^{−θ|Im ρ|} log(|Im ρ| + 8)^k < ∞ for every θ > 0. Proof:
+  every zero lies in one unit block of heights (`exists_blk`, `blk_disjoint`), each block holds ≪ log(|Im ρ| + 8) zeros
+  (`blk_log_bounds`), and log^{k+1}·e^{−θr} ≪ (1 + (r/2)²)⁻¹, which is summable over the blocks.
+* `zeroL2Log_of_coef_exp`: under GRH, if every multiplicity is ≤ K and ‖zeroCoef χ ρ j‖ ≤ A e^{−θ|Im ρ|} with θ > 0,
+  then `ZeroL2Log χ K`.
+* `zeroCoef_zero_of_mult_eq_one`: at a simple zero, zeroCoef χ ρ 0 = Γ((1−ρ)/2)/(2L′(ρ)).
+* `zeroL2Log_of_deriv_lower`: under GRH, if all zeros are simple and e^{−θ|Im ρ|} ≤ A‖L′(ρ)‖ with θ < π/4, then
+  `ZeroL2Log χ K` for every K. This uses |Γ(1/4 + iy)| ≤ Γ(1/4)√2 e^{−π|y|/2} (`norm_Gamma_le_exp`).
+
+Neither the simplicity of the zeros nor the lower bound for |L′(ρ)| is known, even under GRH, so `ZeroL2Log` stays a
+named hypothesis. Numerically (`riemann_lab/s33_zerol2.py`), the empirical exponent θ is about 0.016 for ζ (γ ≤ 600)
+and 0 for χ₋₄ (γ ≤ 120), far below π/4.

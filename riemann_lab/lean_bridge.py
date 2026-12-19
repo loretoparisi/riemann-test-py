@@ -515,6 +515,13 @@ PROVED = {
     "RiemannLab.counterterm_midpoint_sq_le_of_grh": "GRH => C((a+b)/2)^2 <= C(a) C(b) on (3/4, 1)",
     "RiemannLab.not_grh_of_counterterm_pick_neg": "one negative value of the counterterm Pick form => not GRH(chi)",
     "RiemannLab.not_grh_of_counterterm_midpoint": "C(a) C(b) < C((a+b)/2)^2 for a, b in (3/4, 1) => not GRH(chi)",
+    "RiemannLab.summable_zeros_exp_mul_log_pow":
+        "GRH => sum_rho exp(-theta |Im rho|) log(|Im rho| + 8)^k < oo for theta > 0",
+    "RiemannLab.zeroL2Log_of_coef_exp":
+        "GRH, mult <= K, |zeroCoef_j(rho)| <= A exp(-theta |Im rho|), theta > 0 => ZeroL2Log chi K",
+    "RiemannLab.zeroCoef_zero_of_mult_eq_one": "simple zero => zeroCoef_0(rho) = Gamma((1-rho)/2) / (2 L'(rho))",
+    "RiemannLab.zeroL2Log_of_deriv_lower":
+        "GRH, simple zeros, exp(-theta |Im rho|) <= A |L'(rho)| with theta < pi/4 => ZeroL2Log chi K for all K",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
