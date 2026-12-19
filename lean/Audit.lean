@@ -300,3 +300,9 @@ import RiemannLab
 #print axioms RiemannLab.towerCoeff_pointwise
 #print axioms RiemannLab.tower_tail_grh_partial
 #print axioms RiemannLab.tower_tail_grh
+#print axioms RiemannLab.levelN_lower
+#print axioms RiemannLab.fM_le_towerCoeff
+#print axioms RiemannLab.integral_tail_le_of_tower
+#print axioms RiemannLab.normFinite_of_tower_tail
+#print axioms RiemannLab.grh_of_tower_tail
+#print axioms RiemannLab.grh_iff_tower_tail
