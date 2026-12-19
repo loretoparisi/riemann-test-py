@@ -100,10 +100,11 @@ def main(argv=None):
                         "(no GRH), Parseval in Majorana's tower at alpha = 1, size of 1/L(1 + it)")
     ep.add_argument("--quick", action="store_true")
     ep.add_argument("--only", nargs="*", help="subset, e.g. mellin x_side tower inv_L_bound verdict")
-    zf = sub.add_parser("zfr", help="Step 2 U3 decay from the zero-free region: the hypothesis on R(c), the shifted Mellin "
-                        "contour |f_chi(x)| <= B(x) with T = sqrt(log x), decay shape, N_alpha bound shape for alpha < 1")
+    zf = sub.add_parser("zfr", help="Step 2 U3 decay from the zero-free region: the region R(c), the shifted Mellin "
+                        "contour |f_chi(x)| <= B(x) with T = sqrt(log x), decay shape, N_alpha bound shape for alpha < 1, "
+                        "and the steps of the Lean proof of the region (3-4-1 for -L'/L, 1/L and L'/L << log t)")
     zf.add_argument("--quick", action="store_true")
-    zf.add_argument("--only", nargs="*", help="subset, e.g. region contour shape n_alpha verdict")
+    zf.add_argument("--only", nargs="*", help="subset, e.g. region contour shape n_alpha proof verdict")
     zu = sub.add_parser("zeta-u4", help="Step 2 U4 zeta case: H = Gamma(s)/zeta(1-2s) analytic at 0 (= -2), Mellin identity, "
                         "x^(1/4)|M_zeta| bounded to 1e11, norms on (3/4, 1) = line integrals and the blow-up at 3/4, "
                         "planted zero threshold; writes results/zeta_u4_report.txt")

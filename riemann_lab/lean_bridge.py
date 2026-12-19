@@ -384,6 +384,34 @@ PROVED = {
         "given ZeroFreeRegion: |M_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2",
     "RiemannLab.truncNormSq_le_of_zeroFreeRegion":
         "given ZeroFreeRegion, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
+    "RiemannLab.landau_logDeriv":
+        "Landau: f analytic on |z - z0| <= R, f(z0) != 0, |f| <= e^M |f(z0)| => on |z - z0| <= R/4, "
+        "|f'/f(z) - sum_{rho, |rho - z0| <= R/2} m_rho/(z - rho)| <= K (M + 1)/R (Jensen count + Borel-Caratheodory + Cauchy)",
+    "RiemannLab.exists_vonMangoldt_sum_le":
+        "sum Lambda(n) n^(-sigma) <= 1/(sigma - 1) + C on 1 < sigma <= 3 (-zeta'/zeta = 1/(sigma-1) - zeta_1'/zeta_1)",
+    "RiemannLab.norm_logDeriv_LFunction_le":
+        "Re s > 1, any psi mod N: |L'/L(s, psi)| <= sum Lambda(n) n^(-Re s) (-L'/L = sum psi(n) Lambda(n) n^(-s))",
+    "RiemannLab.logDeriv_341":
+        "sigma > 1: Re(3(-L'/L)(sigma, 1) + 4(-L'/L)(sigma + it, chi) + (-L'/L)(sigma + 2it, chi^2)) >= 0 (3 + 4cos + cos 2 >= 0)",
+    "RiemannLab.norm_inv_LFunction_le_of_one_lt":
+        "Re s > 1, any psi mod N: L(s, psi) != 0 and |1/L(s, psi)| <= 1 + 1/(Re s - 1) (Dirichlet series of mu psi)",
+    "RiemannLab.exists_norm_LFunction_strip_le":
+        "any psi mod N: |L(s, psi)| <= C (|Im s| + 3) on 1/4 <= Re s <= 4, |Im s| >= 1/4 (psi = 1 via zeta and Euler factors)",
+    "RiemannLab.exists_zeroFree_LFunction":
+        "chi != 1: L(rho, chi) = 0, |Im rho| >= 1/2 => Re rho <= 1 - c/log(|Im rho| + 3) (de la Vallee Poussin, via "
+        "landau_logDeriv and logDeriv_341)",
+    "RiemannLab.exists_norm_logDeriv_LFunction_le_log":
+        "chi != 1: L != 0 and |L'/L(w, chi)| <= K log(|Im w| + 3) on |Im w| >= 1, 1 - c/log(|Im w| + 3) <= Re w <= 3",
+    "RiemannLab.zeroFreeRegion_holds":
+        "chi != 1, unconditional: ZeroFreeRegion chi c 1 for some c (|1/L| << log t by Gronwall from Re w = 1 + eta/log t)",
+    "RiemannLab.exists_H_bound_uncond":
+        "chi != 1, unconditional: H holomorphic, |H(s)| <= K e^(-|Im s|) on 0 <= Re s <= min(sigma_0, c_1/log(|Im s| + 3))",
+    "RiemannLab.norm_fM_le_uncond":
+        "chi != 1, unconditional: |f_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (constants ineffective)",
+    "RiemannLab.norm_M_le_uncond":
+        "chi != 1, unconditional: |M_chi(x)| <= C exp(-c' sqrt(log x)) for x >= 2 (constants ineffective)",
+    "RiemannLab.truncNormSq_le_uncond":
+        "chi != 1, unconditional, alpha < 1: int_0^X |M_chi|^2 x^(1-2alpha) <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X)))",
     "RiemannLab.Hzeta_zero":
         "H_zeta(s) = -2 Gamma(s+1)/riemannZeta_1(1-2s) is -2 at s = 0 (poles of Gamma and zeta cancel)",
     "RiemannLab.Hzeta_eq_of_ne":
@@ -439,9 +467,10 @@ NAMED_HYPOTHESES = {
                                 "sum |c_rho| < oo, chi primitive",
     "RiemannLab.MellinPlancherel": "Mellin-Plancherel on Re s = c; now proved (mellin_plancherel) and "
                                    "discharged for M~_chi in combined_norm_identity_unconditional",
-    "RiemannLab.ZeroFreeRegion": "assumed, classical (de la Vallee Poussin / Landau): for |Im w| >= 1 and "
-                                 "1 - c/log(|Im w| + 3) <= Re w <= 3, L(w, chi) != 0 and |1/L(w, chi)| <= C log(|Im w| + 3)^A; "
-                                 "used by norm_M_le_of_zeroFreeRegion and truncNormSq_le_of_zeroFreeRegion",
+    "RiemannLab.ZeroFreeRegion": "for |Im w| >= 1 and 1 - c/log(|Im w| + 3) <= Re w <= 3, L(w, chi) != 0 and "
+                                 "|1/L(w, chi)| <= C log(|Im w| + 3)^A (de la Vallee Poussin / Landau); now proved with A = 1 "
+                                 "for every chi != 1 (zeroFreeRegion_holds) and discharged in norm_M_le_uncond, "
+                                 "norm_fM_le_uncond and truncNormSq_le_uncond",
 }
 
 

@@ -2,19 +2,21 @@
 
 ## The question
 
-Step 2 U3 adds a classical named hypothesis to the Lean development:
+Step 2 U3 added a classical named hypothesis to the Lean development:
 
     ZeroFreeRegion χ c A:  for |Im w| ≥ 1 and 1 − c/log(|Im w| + 3) ≤ Re w ≤ 3,
                            L(w, χ) ≠ 0 and |1/L(w, χ)| ≤ C log(|Im w| + 3)^A
 
-(de la Vallée Poussin / Landau). Under it, Lean shifts the Mellin inversion of f_χ = M_χ − e^{−x}/L(1, χ) from
+(de la Vallée Poussin / Landau). Step 3 S3.1 proves it in Lean with A = 1 for every χ ≠ 1, primitive or not
+(`zeroFreeRegion_holds`; see [Z6](#z6-the-steps-of-the-lean-proof)). Under it, Lean shifts the Mellin inversion of f_χ = M_χ − e^{−x}/L(1, χ) from
 Re s = 0 to Re s = σ ≍ 1/log T on the rectangle |Im s| ≤ T, with T = √log x, and proves
 
 1. |M_χ(x)| ≤ C exp(−c′√log x) for x ≥ 2;
 2. N_α(X) = ∫₀^X |M_χ|² x^{1−2α} dx ≤ C(1 + X^{2−2α} exp(−c′√log X)) for α < 1.
 
 Here M_χ(x) = Σ μ(n)χ(n)/n · e^{−x/n²} and H(s) = Γ(s)(1/L(1 − 2s, χ) − 1/L(1, χ)) is the Mellin transform of f_χ.
-Under GRH the true decay is x^{−1/4}, so the bound is weak, but it is unconditional modulo the classical region.
+Under GRH the true decay is x^{−1/4}, so the bound is weak, but it is unconditional: with the region proved,
+`norm_M_le_uncond` and `truncNormSq_le_uncond` carry no hypothesis beyond χ ≠ 1.
 
 The numerics test (Z1) the hypothesis itself on the characters used, (Z2) the contour inequality that Lean proves,
 pointwise in x, (Z3) the shape of the decay, and (Z4) the shape of the N_α bound. Z3 and Z4 are sanity checks: on
@@ -80,9 +82,35 @@ Numerical evidence, not proof. A check is CONSISTENT only if every item holds.
 | Z2 | `contour` | same characters; x ∈ {2} ∪ {10^{k/3}: k = 1 … 33} (`--quick`: k ≤ 27); c₁ ∈ {0.025, 0.05}: (a) reference f: series vs zero expansion at x ∈ {10, 30, 50} to 1e-12 absolute, Möbius sum (N = 1e6) vs zero expansion at x ∈ {1e3, 1e6, 1e9} to 1e-10 absolute incl. budget; (b) Mellin inversion on Re s = 0, (1/2π)∫ H(iy) x^{−iy} dy = f(x), to 1e-12 absolute for every x; (c) the signed contour sum (right edge + horizontals + tails) = f(x) to 1e-12 absolute for every x and both c₁ (no residue: no zero crossed); (d) quadrature: panel width 0.05 vs 0.025 changes every abs piece by ≤ 1e-10 relative, tail cut \|y\| = 40 vs 60 by ≤ 1e-14 absolute; (e) \|f(x)\| ≤ B(x) at every x and both c₁, with min ratio B/\|f\| reported; (f) the right edge lies in R(c) for c = 0.1 (c₁ = 0.025) and c = 0.2 (c₁ = 0.05), i.e. 2c₁ log(2T+3)/log(T+3) ≤ c at every x; (g) Lean's majorant: K = max \|H(s)\|e^{\|Im s\|} over the thin region 0 ≤ Re s ≤ c₁/log(\|Im s\|+3), \|Im s\| ≤ 40 (grid), and \|f\| ≤ K x^{−σ} + 5K e^{−T/2} ≥ B(x) at every x |
 | Z3 | `shape` | same characters; decades k = 1 … 10 of x (`--quick`: k ≤ 8), grid du = 0.002 from the zero expansion: decade maxima E_k strictly decreasing; √log fit c′ > 0; D_k = max \|M\|e^{c′√log x} satisfies max_k D_k ≤ 3 D_1 and D_last ≤ 1.5 D_1 (bounded, no net growth over the range); P_k = max x^{1/4}\|M\|: max of the last 3 ≤ max of the first 3 (no growth); the residual RMS of both fits reported, no criterion on which is better |
 | Z4 | `n-alpha` | same characters, α ∈ {0.8, 0.9, 0.95}, X = 10^k, k = 0 … 11 (`--quick`: k ≤ 8): (a) ∫₀¹ closed series vs quadrature (series on [1e-12, 1] + \|1/L(1)\|²ε^{2−2α}/(2−2α) below) to 1e-9 relative; (b) N(X) + closed tail(X) = N(∞) to 1e-10 relative at every X ≥ 1e2 (below X₀ = 30 the closed tail would need the expansion where it is truncated); N(X) nondecreasing; (c) Q(X) = N(X)/(1 + X^{2−2α}e^{−c′√log X}) for c′ ∈ {0.5, 1, 2}: max_k Q ≤ N(∞)(1 + 1e-12) (bounded; C = N(∞) works); (N(X_last) − N(X_last/1e3))/N(∞) ≤ 1e-2 (N no longer grows; amended, see log) |
+| Z6 | `proof` | see [Z6](#z6-the-steps-of-the-lean-proof) below (added with Step 3 S3.1) |
 | Z5 | `verdict` | prints the statement → check table |
 
-Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → rerun until 5/5 in one pass. A tolerance
+
+### Z6: the steps of the Lean proof
+
+Added with Step 3 S3.1, where Lean proves `ZeroFreeRegion χ c 1` for every χ ≠ 1 (`zeroFreeRegion_holds`). The proof:
+Landau's lemma bounds f′/f minus the zeros of a disc by K(M + 1)/R (`landau_logDeriv`); for Re s > 1,
+\|L′/L(s, ψ)\| ≤ Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + C (`norm_logDeriv_LFunction_le`, `exists_vonMangoldt_sum_le`), the 3-4-1
+inequality for −L′/L (`logDeriv_341`), \|1/L(s, ψ)\| ≤ 1 + 1/(σ − 1) (`norm_inv_LFunction_le_of_one_lt`) and
+\|L(s, ψ)\| ≤ C(\|t\| + 3) on 1/4 ≤ σ ≤ 4, \|t\| ≥ 1/4 (`exists_norm_LFunction_strip_le`) give de la Vallée Poussin's
+region for zeros with \|Im ρ\| ≥ 1/2 (`exists_zeroFree_LFunction`). Landau's lemma at s₁ = 1 + η/log(\|t\| + 3) + it,
+η = 1/16, then gives \|L′/L(w)\| ≤ K log(\|t\| + 3) in a smaller region (`exists_norm_logDeriv_LFunction_le_log`), and
+Gronwall along [Re w, Re s₁] turns \|1/L(s₁)\| ≤ 1 + log/η into \|1/L(w)\| ≪ log(\|t\| + 3). The check tests each
+intermediate statement on sample points. Characters: χ₋₃ (`chi3_1`), χ₋₄, `chi5_1` (complex, χ² = `chi5_2`),
+`chi5_2` (real, χ² = χ₀) and χ₋₄ induced mod 12 (`chi4@12`, imprimitive, χ ≠ 1); for each, also χ₀ (the trivial
+character mod q, the Lean `1`) and χ². L′ comes from Cauchy's formula (trapezoid rule, 48 nodes, radius
+min(0.05, (σ − 1)/2) near the pole of χ₀). T = 100, region grid step 0.02 (`--quick`: T = 50, step 0.05).
+
+| # | Item | Done when |
+|---|------|-----------|
+| Z6a | reference | L′/L vs mp.dirichlet (derivative 1) at s ∈ {1.001, 1.01 + 3i, 0.98 + 7.3i, 2 + 40i}, for χ, χ₀, χ²: ≤ 1e-9 relative |
+| Z6b | `logDeriv_341` | Re(3(−L′/L)(σ, χ₀) + 4(−L′/L)(σ + it, χ) + (−L′/L)(σ + 2it, χ²)) > 0 for σ ∈ {1.001, 1.01, 1.05, 1.1, 1.3, 1.6, 2, 3}, \|t\| ≤ T (step 0.1; `--quick` 0.25); at σ = 2, 3 and t ∈ {0, 1, 7.3, −20, T} it equals the Dirichlet-series form Σ Λ(n)n^{−σ}(3χ₀(n) + 4 Re χ(n)n^{−it} + Re χ(n)²n^{−2it}) (N = 2·10⁵) within 8× the tail bound |
+| Z6c | `exists_vonMangoldt_sum_le` | g(σ) = −ζ′/ζ(σ) − 1/(σ − 1) at σ − 1 ∈ {1e-6, 1e-4, 1e-3, 1e-2, 0.1, 0.5, 1, 1.5, 2}: sup g ≤ 0 (so C = 0 works), inf g ≥ −1, g(1 + 1e-6) = −γ to 1e-5; the direct sum Σ_{n≤2·10⁵} Λ(n)n^{−σ} = −ζ′/ζ(σ) at σ = 2, 3 within the tail bound |
+| Z6d | `norm_logDeriv_LFunction_le`, `norm_inv_LFunction_le_of_one_lt` | for ψ ∈ {χ, χ₀, χ²}, the σ of Z6b, \|t\| ≤ T (step 0.25): \|L′/L(s, ψ)\| ≤ Σ Λ(n)n^{−σ} and \|1/L(s, ψ)\| ≤ 1 + 1/(σ − 1) (max ratios ≤ 1), L ≠ 0 |
+| Z6e | `exists_norm_LFunction_strip_le` | for ψ ∈ {χ, χ₀, χ²}, Re s ∈ {1/4, 1/2, 1, 2, 4}, 1/4 ≤ \|t\| ≤ T (step 0.05): max \|L\|/(\|t\| + 3) ≤ 5 over 1/4 ≤ \|t\| ≤ 10, and the max over 10 ≤ \|t\| ≤ T is ≤ the first (no growth) |
+| Z6f | region, `zeroFreeRegion_holds`, `exists_norm_logDeriv_LFunction_le_log` | c = 0.05, 1 ≤ \|t\| ≤ T, on Re w = 1 − θc/log(\|t\| + 3), θ ∈ {1, 1/2, 0}, on Re w = 1 + η/log(\|t\| + 3) and on Re w ∈ {1.5, 2, 3}: min \|L\| ≥ 0.2; window maxima of R = \|1/L\|/log(\|t\| + 3) and D = \|L′/L\|/log(\|t\| + 3) over 1–10 and 10–T both ≤ 3, the second ≤ the first |
+
+Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → rerun until every check passes in one pass (5/5, 6/6 with Z6). A tolerance
 is only loosened with a line in the log below.
 
 ## Results and convergence log
@@ -150,7 +178,7 @@ What the numbers say, and what they do not:
 
 - **Z1** is a finite scan: |t| ≤ 1000, three characters. On it, ZeroFreeRegion χ c 1 holds with C = 1.5 for
   c ≤ 0.2. R decreases window by window, so nothing suggests the log power A = 1 is tight. It does not prove the
-  hypothesis for all t; that is the classical theorem Lean assumes.
+  region for all t; that is the classical theorem, now proved in Lean (`zeroFreeRegion_holds`).
 - **Z2** checks the actual inequality, pointwise. The signed contour sum reproduces f(x) to rounding, so no zero of
   L was crossed between Re s = 0 and Re s = σ. B(x) is dominated by the right edge, which decays only like
   x^{−σ} = exp(−c₁ log x/log(√log x + 3)): x^{−σ} = 0.74 at x = 1e11. The bound is far from sharp, by factors up
@@ -162,3 +190,25 @@ What the numbers say, and what they do not:
   line), so any shape ≥ 1 bounds it. The proved C(1 + X^{2−2α}e^{−c′√log X}) is consistent with this, and weaker.
 
 Nothing is left unconverged. All of this is numerical evidence on three characters and a finite range, not proof.
+
+### Z6 results (Step 3 S3.1)
+
+Criteria above written before the check; scouting (one run of the helpers) found the Cauchy derivative at 32 nodes
+off by 2e-10 at σ = 1.001 (geometric error (1/2)^32 from the pole of χ₀), so the check uses 48 nodes; no tolerance was
+changed. First run of `proof`: CONSISTENT, `--quick` in 11 s, full in 45 s (4 workers). Whole suite: `--quick` 6/6 in 57 s, full
+6/6 in 141 s (output in `results/zfr_report.txt`); checks Z1–Z4 reproduce the numbers above.
+
+| Quantity | Predicted | Measured (chi3_1, chi4, chi5_1, chi5_2, chi4@12; full run) |
+|---|---|---|
+| L′/L (Cauchy) vs mp.dirichlet | ≤ 1e-9 | 2.0e-11, 1.8e-10, 3.1e-10, 1.5e-11, 2.2e-10 |
+| min of the 3-4-1 combination at σ = 1.001 / 2 / 3 | > 0 | ≈ 2990 / 0.13–0.44 / 0.0043–0.061 (smallest for chi4@12) |
+| 3-4-1 vs its Dirichlet series at σ = 3 | ≤ tail bound 1.3e-9 | ≤ 5.0e-11 |
+| g(σ) = Σ Λ n^{−σ} − 1/(σ − 1) on (1, 3] | bounded | from −0.5772 (σ → 1, = −γ) up to −0.3352 (σ = 3): C = 0 works |
+| max \|L′/L\| / Σ Λ n^{−σ}; max \|1/L\| / (1 + 1/(σ − 1)) | ≤ 1 | 0.9988–0.9996 (attained by χ₀ at t = 0); 0.67–0.78 |
+| max \|L\|/(\|t\| + 3) on the strip, \|t\| ≤ 10 / 10–100 | bounded, no growth | ≤ 1.015 (χ₀ mod 5) / ≤ 0.354 |
+| region c = 0.05, \|t\| ≤ 100: min \|L\| | ≥ 0.2 | 0.414, 0.462, 0.353, 0.321, 0.546 |
+| max \|1/L\|/log(\|t\| + 3), max \|L′/L\|/log(\|t\| + 3) | ≤ 3, no growth | ≤ 1.27, ≤ 0.82; both decrease from the 1–10 to the 10–100 window |
+
+The intermediate inequalities hold with room except \|L′/L(s, χ₀)\| ≤ Σ Λ(n)n^{−σ} near s = 1, which is nearly an
+equality there (χ₀ differs from 1 only at the primes dividing q), as expected. A finite scan on five characters; the
+proof is the Lean one.

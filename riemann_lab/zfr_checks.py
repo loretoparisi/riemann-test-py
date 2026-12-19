@@ -1,9 +1,10 @@
 """Step 2 U3: checks for the zero-free-region decay, with done criteria fixed before they were built
 (docs/zfr_done_criteria.md). Run with `python -m riemann_lab zfr [--quick]`.
 
-The hypothesis ZeroFreeRegion chi c A on the characters used (Z1), the contour inequality |f(x)| <= B(x) that Lean
+The region ZeroFreeRegion chi c A on the characters used (Z1), the contour inequality |f(x)| <= B(x) that Lean
 proves by shifting the Mellin inversion to Re s = c1/log(T + 3), T = sqrt(log x) (Z2), the shape of the decay (Z3)
-and of the N_alpha bound (Z4). Numerical evidence, not proof.
+and of the N_alpha bound (Z4), and the intermediate statements of the Lean proof of the region, zeroFreeRegion_holds
+(Z6). Numerical evidence, not proof.
 """
 from __future__ import annotations
 
@@ -39,7 +40,7 @@ def _ze(quick: bool, lab: str) -> hlr.ZeroExpansion:
     return _cache[key]
 
 
-# ------------------------------------------------------------------ Z1. the hypothesis in R(c)
+# ------------------------------------------------------------------ Z1. the region R(c)
 def _region_job(args):
     chi, zp, zn, T = args
     edges = (1.0, 10.0, 100.0, T)
@@ -101,7 +102,7 @@ def check_region(quick: bool) -> Check:
         ok &= d["box"] >= 0.2 and d["dist"] >= 0.4
     lines.append("|L| >= 0.29 on R(c) for c <= 0.2, and R = |1/L|/log(|t|+3) <= 1.5 with window maxima decreasing: on the")
     lines.append("scanned range ZeroFreeRegion chi c 1 holds with C = 1.5 (A = 1), for c = 0.05, 0.1 and 0.2. The zeros used")
-    lines.append("(Re = 1/2) are >= 0.4 away from the region. A finite scan, not the hypothesis for all t.")
+    lines.append("(Re = 1/2) are >= 0.4 away from the region. A finite scan; Lean proves the region for all t (zeroFreeRegion_holds).")
     return Check("region", ok, lines)
 
 
@@ -254,22 +255,140 @@ def check_n_alpha(quick: bool) -> Check:
     return Check("n-alpha", ok, lines)
 
 
+# ------------------------------------------------------------------ Z6. the Lean proof of the region (S3.1)
+PROOF_SIGMAS = (1.001, 1.01, 1.05, 1.1, 1.3, 1.6, 2.0, 3.0)
+ZFR_C = 0.05
+
+
+def _proof_chars() -> list:
+    """chi3_1, chi4, chi5_2 (real), chi5_1 (complex, chi^2 = chi5_2) and chi4 induced mod 12 (imprimitive, chi != 1)."""
+    from . import hecke
+    chis = [hecke.primitive_characters(3)[0], hecke.primitive_characters(4)[0]] + hecke.primitive_characters(5)[:2]
+    return chis + [Z.induced(chis[1], 12)]
+
+
+def _proof_job(args):
+    chi, quick = args
+    T = 50.0 if quick else 100.0
+    step = 0.05 if quick else 0.02
+    chi0, chi2 = Z.principal(chi.q), Z.char_sq(chi)
+    lam = Z.vonmangoldt(200000)
+    d = {}
+    # reference: L'/L by Cauchy's formula vs mp.dirichlet, near the pole of chi_0 and off the line
+    pts = (1.001 + 0j, 1.01 + 3j, 0.98 + 7.3j, 2 + 40j)
+    e = 0.0
+    for s in pts:
+        for psi in (chi, chi0, chi2):
+            r = min(0.05, (s.real - 1) / 2) if abs(s.imag) < 0.1 else 0.05
+            _, ld = Z.L_logderiv(psi, np.array([s]), r, 48)
+            e = max(e, abs(ld[0] / Z.mp_logderiv(psi, s) - 1))
+    d["e_ld"] = e
+    # (a) 3-4-1 for the log-derivatives, sigma > 1, |t| <= T; Dirichlet-series form at sigma = 2, 3
+    t = np.arange(-T, T + 1e-9, 0.25 if quick else 0.1)
+    cmb = Z.combo_341(chi, PROOF_SIGMAS, t)
+    d["c341"] = cmb.min(axis=1)
+    ts = np.array([0.0, 1.0, 7.3, -20.0, T])
+    e_ser = []
+    for sg in (2.0, 3.0):
+        a = Z.combo_341(chi, [sg], ts)[0]
+        b, tb = Z.combo_341_series(chi, sg, ts, lam)
+        e_ser.append((float(np.max(np.abs(a - b))), tb))
+    d["c341_ser"] = e_ser
+    # norm_logDeriv_LFunction_le and norm_inv_LFunction_le_of_one_lt for psi in {chi, chi_0, chi^2}, Re s > 1
+    tt = np.arange(-T, T + 1e-9, 0.25)
+    rl, ri, zl = 0.0, 0.0, np.inf
+    for sg in PROOF_SIGMAS:
+        lv = Z.minus_zeta_logderiv(sg)
+        for psi in (chi, chi0, chi2):
+            r = np.where(np.abs(tt) < 0.1, min(0.05, (sg - 1) / 2), 0.05)     # chi_0 (and chi^2 = 1) have a pole at 1
+            L, ld = Z.L_logderiv(psi, sg + 1j * tt, r, 48)
+            rl = max(rl, float(np.max(np.abs(ld)) / lv))
+            ri = max(ri, float(np.max(1 / np.abs(L)) / (1 + 1 / (sg - 1))))
+            zl = min(zl, float(np.min(np.abs(L))))
+    d["r_ld"], d["r_inv"], d["minL1"] = rl, ri, zl
+    # exists_norm_LFunction_strip_le: |L(s, psi)| / (|t| + 3) on 1/4 <= Re s <= 4, 1/4 <= |t| <= T
+    t4 = Z.t_grid(T, 0.05, 0.25)
+    strip = {}
+    for psi in (chi, chi0, chi2):
+        m = [Z.window_max(t4, np.abs(Z.L_on(psi, np.full(len(t4), re), t4)) / (np.abs(t4) + 3), (0.25, 10.0, T))
+             for re in (0.25, 0.5, 1.0, 2.0, 4.0)]
+        strip[psi.label] = [max(w[0] for w in m), max(w[1] for w in m)]
+    d["strip"] = strip
+    # the region: 1 - c/log(|t|+3) <= Re w <= 3, 1 <= |t| <= T
+    d["region"] = Z.region_scan(chi, ZFR_C, T, step)
+    return chi.label, d
+
+
+def _vm_rows():
+    rows = [(sg, Z.minus_zeta_logderiv(sg) - 1 / (sg - 1)) for sg in (1 + 1e-6, 1 + 1e-4, 1.001, 1.01, 1.1, 1.5, 2.0, 2.5, 3.0)]
+    lam = Z.vonmangoldt(200000)
+    n = np.arange(1, len(lam))
+    direct = [(sg, abs(float(np.sum(lam[1:] * n ** -sg)) - Z.minus_zeta_logderiv(sg)),
+               (math.log(len(lam)) + 1 / (sg - 1)) * len(lam) ** (1 - sg) / (sg - 1)) for sg in (2.0, 3.0)]
+    return rows, direct
+
+
+def check_proof(quick: bool) -> Check:
+    chis = _proof_chars()
+    res = dict(_pool(_proof_job, [(chi, quick) for chi in chis]))
+    T = 50 if quick else 100
+    lines, ok = [], True
+    rows, direct = _vm_rows()
+    g = [v for _, v in rows]
+    lines.append("exists_vonMangoldt_sum_le: g(sigma) = sum Lambda(n) n^-sigma - 1/(sigma-1) at sigma - 1 = 1e-6 ... 2: " +
+                 ", ".join(f"{v:.4f}" for v in g) + f"; sup g = {max(g):.4f} (C = 0 works), -> -gamma = {-float(mp.euler):.4f}")
+    lines.append("        direct sum N = 2e5 vs -zeta'/zeta at sigma = 2, 3: " +
+                 ", ".join(f"{e:.1e} (tail bound {tb:.1e})" for _, e, tb in direct))
+    ok &= max(g) <= 0 and min(g) >= -1 and abs(g[0] + float(mp.euler)) <= 1e-5
+    ok &= all(e <= tb for _, e, tb in direct)
+    for chi in chis:
+        d = res[chi.label]
+        lines.append(f"{chi.label:<8} L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: {d['e_ld']:.1e}")
+        lines.append(f"         logDeriv_341: min over |t| <= {T} of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) "
+                     "at sigma = " + "/".join(f"{s:g}" for s in PROOF_SIGMAS) + ": " + " ".join(f"{v:.3g}" for v in d["c341"]))
+        lines.append("         Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: " +
+                     ", ".join(f"{e:.1e} (tail <= {tb:.1e})" for e, tb in d["c341_ser"]))
+        lines.append(f"         sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = {d['r_ld']:.4f} (<= 1); "
+                     f"max |1/L| / (1 + 1/(sigma-1)) = {d['r_inv']:.4f} (<= 1); min |L| = {d['minL1']:.4f}")
+        lines.append("         strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: " +
+                     "; ".join(f"{k} {a:.3f}, {b:.3f}" for k, (a, b) in d["strip"].items()))
+        lines.append(f"         region c = {ZFR_C}, 1 <= |t| <= {T} (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):")
+        lines.append("           " + "; ".join(f"{n}: {m:.3f}, {max(r):.3f}, {max(q):.3f}" for n, m, r, q in d["region"]))
+        ok &= d["e_ld"] <= 1e-9 and d["c341"].min() > 0 and all(e <= tb for e, tb in d["c341_ser"])
+        ok &= d["r_ld"] <= 1 and d["r_inv"] <= 1 and d["minL1"] > 0
+        ok &= all(a <= 5 and b <= a for a, b in d["strip"].values())
+        ok &= all(m >= 0.2 and max(r) <= 3 and max(q) <= 3 and r[1] <= r[0] and q[1] <= q[0] for _, m, r, q in d["region"])
+    reg = [x for chi in chis for x in res[chi.label]["region"]]
+    mL, mR, mD = min(x[1] for x in reg), max(max(x[2]) for x in reg), max(max(x[3]) for x in reg)
+    lines.append("The intermediate statements of the Lean proof hold on every sample: the 3-4-1 combination of log-derivatives")
+    lines.append(f"is positive, sum Lambda n^-sigma - 1/(sigma-1) stays in [{min(g):.3f}, {max(g):.3f}] on (1, 3] (-> -gamma), |L'/L| and")
+    lines.append("|1/L| respect their Dirichlet-series bounds, |L| = O(|t| + 3) on the strip, and on the region (c = 0.05; levels")
+    lines.append("theta = 1, 1/2, 0, the point 1 + 1/(16 log) of the Gronwall step, Re w = 1.5, 2, 3) min |L| = "
+                 f"{mL:.3f}, |1/L| <= {mR:.2f} log(|t|+3)")
+    lines.append(f"and |L'/L| <= {mD:.2f} log(|t|+3), for primitive and imprimitive chi != 1 (A = 1). A finite scan; the proof is")
+    lines.append("the Lean one.")
+    return Check("proof", ok, lines)
+
+
 # ------------------------------------------------------------------ Z5. verdict
 def check_verdict(quick: bool) -> Check:
     lines = ["statement (Step 2 U3)                                         | status                 | where checked",
-             "ZeroFreeRegion chi c A: L != 0, |1/L| <= C log(|t|+3)^A in R(c)  | hypothesis (classical) | region (|t| <= 1000)",
+             "ZeroFreeRegion chi c A: L != 0, |1/L| <= C log(|t|+3)^A in R(c)  | Lean, A = 1, chi != 1  | region (|t| <= 1000), proof",
+             "  3-4-1 for -L'/L, sum Lambda n^-s <= 1/(s-1) + C, |1/L| <= 1 + 1/(s-1) | Lean (zeroFreeRegion_holds) | proof",
+             "  |L'/L| and |1/L| <= K log(|t|+3) in the region (Landau + Gronwall)  | Lean                 | proof (|t| <= 100)",
              "f(x) = right edge + horizontals + tails (no residue)          | Lean (Cauchy)          | contour",
-             "|f(x)| <= B(x) = sum of |pieces|, T = sqrt(log x)              | Lean, under ZFR        | contour",
-             "|f| <= K x^(-sigma) + 5K e^(-T/2) (norm_fM_le_rect)           | Lean, under ZFR        | contour",
-             "|M(x)| <= C exp(-c' sqrt(log x)), x >= 2                       | Lean, under ZFR        | contour, shape",
-             "N_alpha(X) <= C(1 + X^(2-2alpha) e^(-c' sqrt(log X))), alpha < 1  | Lean, under ZFR     | n-alpha",
+             "|f(x)| <= B(x) = sum of |pieces|, T = sqrt(log x)              | Lean, unconditional    | contour",
+             "|f| <= K x^(-sigma) + 5K e^(-T/2) (norm_fM_le_rect)           | Lean                   | contour",
+             "|M(x)| <= C exp(-c' sqrt(log x)), x >= 2 (norm_M_le_uncond)    | Lean, unconditional    | contour, shape",
+             "N_alpha(X) <= C(1 + X^(2-2alpha) e^(-c' sqrt(log X))), alpha < 1  | Lean, unconditional | n-alpha",
              "x^(1/4)|M| bounded, N_alpha(oo) < oo for alpha > 3/4           | GRH                    | shape, n-alpha",
-             "The bound is unconditional modulo the classical region and far from sharp (B/|f| up to 6.5e5 at x = 1e11).",
+             "The region is proved in Lean for every chi != 1, so the bound is unconditional (constants ineffective);",
+             "it is far from sharp (B/|f| up to 6.5e5 at x = 1e11).",
              "Numerical evidence for the statements, not proof."]
     return Check("verdict", True, lines)
 
 
-ALL = [check_region, check_contour, check_shape, check_n_alpha, check_verdict]
+ALL = [check_region, check_contour, check_shape, check_n_alpha, check_proof, check_verdict]
 
 
 def run(quick: bool = False, only=None):

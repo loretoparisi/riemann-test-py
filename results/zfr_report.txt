@@ -1,7 +1,7 @@
 == riemann-lab: Step 2 U3, decay from the zero-free region (criteria in docs/zfr_done_criteria.md) ==
    (numerical evidence, not proof; 'CONSISTENT' = every criterion met)
 
-[region] CONSISTENT  (48.0s)
+[region] CONSISTENT  (47.6s)
     chi4    vectorised L vs mp.dirichlet on the c = 0.1 curve: 1.2e-14; c = 0.1 curve: top-5 R maxima and 5 smallest |L| minima refined: 2.0e-04 (refined min |L| 0.4063)
             boundary c = 0.05: min |L| = 0.4131 (t = -400.70); window max of R = |1/L|/log(|t|+3) over 1-10, 10-100, 100-1000: 0.9861, 0.6727, 0.4467
             boundary c = 0.1: min |L| = 0.4063 (t = -400.70); window max of R = |1/L|/log(|t|+3) over 1-10, 10-100, 100-1000: 1.0213, 0.6902, 0.4556
@@ -22,9 +22,9 @@
             box |Im w| <= 1, 1 - 0.2/log 3 <= Re w <= 1: min |L| = 0.3628; known zeros (80, |gamma| <= 79.8, Re = 1/2) to the c = 0.1 curve: >= 0.4559
     |L| >= 0.29 on R(c) for c <= 0.2, and R = |1/L|/log(|t|+3) <= 1.5 with window maxima decreasing: on the
     scanned range ZeroFreeRegion chi c 1 holds with C = 1.5 (A = 1), for c = 0.05, 0.1 and 0.2. The zeros used
-    (Re = 1/2) are >= 0.4 away from the region. A finite scan, not the hypothesis for all t. 
+    (Re = 1/2) are >= 0.4 away from the region. A finite scan; Lean proves the region for all t (zeroFreeRegion_holds). 
 
-[contour] CONSISTENT  (16.6s)
+[contour] CONSISTENT  (16.3s)
     chi4    reference f: series vs zeros at x = 10, 30, 50: 1.4e-17; Moebius N = 1e6 vs zeros at 1e3, 1e6, 1e9 (incl. budget): 4.3e-14
             c1 = 0.025: Mellin line = f to 1.6e-13; signed contour = f to 6.4e-16; width 0.05 vs 0.025 6.7e-13, cut 40 vs 60 2.8e-17; right edge in R(c) for c >= 0.0617 (<= 0.1); K = 0.7741
               |f| <= B at all 34 x: True; B/|f| min 1.041 (x = 2.15), max 1.53e+05; |f| <= B <= K x^-sigma + 5K e^-T/2: True
@@ -69,7 +69,7 @@
     and stays O(0.1-1) up to x = 1e11, while |f| ~ x^(-1/4): B/|f| reaches 1e3-1e6. The bound is far from sharp
     (it is nearly sharp only at x = 2, where f has not started to oscillate). 
 
-[shape] CONSISTENT  (19.1s)
+[shape] CONSISTENT  (19.2s)
     chi4    decade max |M|, x in [1e1, 1e11]: 8.84e-02 9.83e-03 1.78e-03 1.15e-03 6.96e-04 3.26e-04 1.99e-04 1.19e-04 6.81e-05 3.98e-05 (decreasing: True)
             fit log E = a - c' sqrt(log x): c' = 2.198 (residual RMS 0.266); fit log E = a + p log x: p = -0.330 (residual RMS 0.563)
             D_k = max |M| e^(c' sqrt(log x)): 2.483 1.099 1.015 1.208 1.436 1.560 1.585 1.639 1.614 1.516; max/D_1 1.00, D_last/D_1 0.61
@@ -87,7 +87,7 @@
     The data cannot distinguish exp(-c' sqrt(log x)) (proved under the zero-free region) from x^(-1/4)
     (GRH, the true rate here): the check only says the proved inequality is consistent with M. 
 
-[n-alpha] CONSISTENT  (11.6s)
+[n-alpha] CONSISTENT  (12.4s)
     chi4    alpha = 0.8: int_0^1 = 2.8424342353 (quadrature 8.9e-16); N(X) at X = 1, 1e3, 1e6, 1e11: 2.842434, 3.142165, 3.142367, 3.142506 -> N(oo) = 3.142571 (GRH, zeros used); N + tail = N(oo) to 1.1e-16; nondecreasing: True
             Q = N/(1 + X^(2-2alpha) e^(-c' sqrt(log X))): c' = 0.5: max Q 1.4388 (X = 1e1), Q(1e11) 0.0015; c' = 1.0: max Q 2.0191 (X = 1e1), Q(1e11) 0.0191; c' = 2.0: max Q 2.9024 (X = 1e3), Q(1e11) 1.5195; (N(1e11) - N(1e8))/N(oo) = 2.2e-05
     chi4    alpha = 0.9: int_0^1 = 6.6503428813 (quadrature 2.4e-15); N(X) at X = 1, 1e3, 1e6, 1e11: 6.650343, 6.911553, 6.911581, 6.911585 -> N(oo) = 6.911585 (GRH, zeros used); N + tail = N(oo) to 1.1e-16; nondecreasing: True
@@ -111,16 +111,64 @@
     small X because the shape drops from 2 at X = 1 towards 1, not because N grows. The proved shape
     C(1 + X^(2-2alpha) e^(-c' sqrt(log X))) is consistent with this and much weaker: it allows growth. 
 
+[proof] CONSISTENT  (45.4s)
+    exists_vonMangoldt_sum_le: g(sigma) = sum Lambda(n) n^-sigma - 1/(sigma-1) at sigma - 1 = 1e-6 ... 2: -0.5772, -0.5772, -0.5770, -0.5753, -0.5590, -0.4948, -0.4300, -0.3779, -0.3352; sup g = -0.3352 (C = 0 works), -> -gamma = -0.5772
+            direct sum N = 2e5 vs -zeta'/zeta at sigma = 2, 3: 5.0e-06 (tail bound 6.6e-05), 1.2e-11 (tail bound 1.6e-10)
+    chi3_1   L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: 2.0e-11
+             logDeriv_341: min over |t| <= 100 of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) at sigma = 1.001/1.01/1.05/1.1/1.3/1.6/2/3: 2.99e+03 291 52 22.7 4.68 1.27 0.386 0.0532
+             Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: 2.0e-05 (tail <= 5.3e-04), 5.0e-11 (tail <= 1.3e-09)
+             sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = 0.9995 (<= 1); max |1/L| / (1 + 1/(sigma-1)) = 0.7579 (<= 1); min |L| = 0.4186
+             strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: chi3_1 0.290, 0.247; chi3_0 0.848, 0.158; chi3_1^2 0.848, 0.158
+             region c = 0.05, 1 <= |t| <= 100 (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):
+               theta 1.0: 0.414, 1.052, 0.629; theta 0.5: 0.420, 1.048, 0.611; theta 0.0: 0.427, 1.043, 0.594; 1 + 0.0625/log: 0.442, 1.032, 0.555; Re w = 1.5: 0.631, 0.939, 0.219; Re w = 2.0: 0.754, 0.871, 0.122; Re w = 3.0: 0.881, 0.793, 0.061
+    chi4     L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: 1.8e-10
+             logDeriv_341: min over |t| <= 100 of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) at sigma = 1.001/1.01/1.05/1.1/1.3/1.6/2/3: 2.99e+03 291 51.8 22.5 4.4 0.976 0.215 0.0145
+             Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: 2.0e-05 (tail <= 5.3e-04), 5.0e-11 (tail <= 1.3e-09)
+             sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = 0.9993 (<= 1); max |1/L| / (1 + 1/(sigma-1)) = 0.6985 (<= 1); min |L| = 0.4754
+             strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: chi4 0.304, 0.199; chi4_0 0.637, 0.146; chi4^2 0.637, 0.146
+             region c = 0.05, 1 <= |t| <= 100 (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):
+               theta 1.0: 0.462, 0.986, 0.683; theta 0.5: 0.469, 0.970, 0.662; theta 0.0: 0.477, 0.954, 0.642; 1 + 0.0625/log: 0.496, 0.918, 0.595; Re w = 1.5: 0.722, 0.780, 0.221; Re w = 2.0: 0.851, 0.756, 0.099; Re w = 3.0: 0.955, 0.733, 0.026
+    chi5_1   L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: 3.1e-10
+             logDeriv_341: min over |t| <= 100 of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) at sigma = 1.001/1.01/1.05/1.1/1.3/1.6/2/3: 2.99e+03 291 51.7 22.4 4.36 1.13 0.353 0.0572
+             Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: 1.5e-05 (tail <= 5.3e-04), 3.8e-11 (tail <= 1.3e-09)
+             sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = 0.9996 (<= 1); max |1/L| / (1 + 1/(sigma-1)) = 0.7799 (<= 1); min |L| = 0.3337
+             strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: chi5_1 0.419, 0.354; chi5_0 1.015, 0.215; chi5_1^2 0.389, 0.346
+             region c = 0.05, 1 <= |t| <= 100 (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):
+               theta 1.0: 0.353, 1.267, 0.817; theta 0.5: 0.356, 1.243, 0.790; theta 0.0: 0.358, 1.220, 0.765; 1 + 0.0625/log: 0.366, 1.167, 0.707; Re w = 1.5: 0.568, 0.799, 0.296; Re w = 2.0: 0.707, 0.781, 0.156; Re w = 3.0: 0.855, 0.759, 0.060
+    chi5_2   L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: 1.5e-11
+             logDeriv_341: min over |t| <= 100 of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) at sigma = 1.001/1.01/1.05/1.1/1.3/1.6/2/3: 2.99e+03 291 51.4 22.2 4.55 1.36 0.44 0.061
+             Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: 2.0e-05 (tail <= 5.3e-04), 5.0e-11 (tail <= 1.3e-09)
+             sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = 0.9996 (<= 1); max |1/L| / (1 + 1/(sigma-1)) = 0.7799 (<= 1); min |L| = 0.3337
+             strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: chi5_2 0.389, 0.346; chi5_0 1.015, 0.215; chi5_2^2 1.015, 0.215
+             region c = 0.05, 1 <= |t| <= 100 (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):
+               theta 1.0: 0.321, 1.156, 0.610; theta 0.5: 0.324, 1.150, 0.591; theta 0.0: 0.328, 1.144, 0.572; 1 + 0.0625/log: 0.336, 1.130, 0.529; Re w = 1.5: 0.576, 1.004, 0.295; Re w = 2.0: 0.711, 0.909, 0.193; Re w = 3.0: 0.857, 0.806, 0.085
+    chi4@12  L'/L (Cauchy, 48 nodes) vs mp.dirichlet at 4 points, chi, chi_0, chi^2: 2.2e-10
+             logDeriv_341: min over |t| <= 100 of Re(3(-L'/L)(s,chi_0) + 4(-L'/L)(s+it,chi) + (-L'/L)(s+2it,chi^2)) at sigma = 1.001/1.01/1.05/1.1/1.3/1.6/2/3: 2.99e+03 289 50.1 21 3.6 0.701 0.128 0.00428
+             Dirichlet-series form (termwise 2(1+cos)^2 >= 0) at sigma = 2, 3: 2.0e-05 (tail <= 5.3e-04), 5.0e-11 (tail <= 1.3e-09)
+             sigma > 1, chi, chi_0, chi^2: max |L'/L| / sum Lambda n^-sigma = 0.9988 (<= 1); max |1/L| / (1 + 1/(sigma-1)) = 0.6743 (<= 1); min |L| = 0.5600
+             strip 1/4 <= Re s <= 4, |t| >= 1/4: max |L|/(|t|+3) over |t| <= 10, 10-T: chi4@12 0.326, 0.257; chi12_0 0.437, 0.143; chi4@12^2 0.437, 0.143
+             region c = 0.05, 1 <= |t| <= 100 (min |L|; window max of |1/L|/log, |L'/L|/log over 1-10, 10-T):
+               theta 1.0: 0.546, 0.741, 0.557; theta 0.5: 0.552, 0.731, 0.537; theta 0.0: 0.558, 0.722, 0.518; 1 + 0.0625/log: 0.573, 0.700, 0.474; Re w = 1.5: 0.827, 0.709, 0.141; Re w = 2.0: 0.933, 0.716, 0.050; Re w = 3.0: 0.989, 0.721, 0.008
+    The intermediate statements of the Lean proof hold on every sample: the 3-4-1 combination of log-derivatives
+    is positive, sum Lambda n^-sigma - 1/(sigma-1) stays in [-0.577, -0.335] on (1, 3] (-> -gamma), |L'/L| and
+    |1/L| respect their Dirichlet-series bounds, |L| = O(|t| + 3) on the strip, and on the region (c = 0.05; levels
+    theta = 1, 1/2, 0, the point 1 + 1/(16 log) of the Gronwall step, Re w = 1.5, 2, 3) min |L| = 0.321, |1/L| <= 1.27 log(|t|+3)
+    and |L'/L| <= 0.82 log(|t|+3), for primitive and imprimitive chi != 1 (A = 1). A finite scan; the proof is
+    the Lean one. 
+
 [verdict] CONSISTENT  (0.0s)
     statement (Step 2 U3)                                         | status                 | where checked
-    ZeroFreeRegion chi c A: L != 0, |1/L| <= C log(|t|+3)^A in R(c)  | hypothesis (classical) | region (|t| <= 1000)
+    ZeroFreeRegion chi c A: L != 0, |1/L| <= C log(|t|+3)^A in R(c)  | Lean, A = 1, chi != 1  | region (|t| <= 1000), proof
+      3-4-1 for -L'/L, sum Lambda n^-s <= 1/(s-1) + C, |1/L| <= 1 + 1/(s-1) | Lean (zeroFreeRegion_holds) | proof
+      |L'/L| and |1/L| <= K log(|t|+3) in the region (Landau + Gronwall)  | Lean                 | proof (|t| <= 100)
     f(x) = right edge + horizontals + tails (no residue)          | Lean (Cauchy)          | contour
-    |f(x)| <= B(x) = sum of |pieces|, T = sqrt(log x)              | Lean, under ZFR        | contour
-    |f| <= K x^(-sigma) + 5K e^(-T/2) (norm_fM_le_rect)           | Lean, under ZFR        | contour
-    |M(x)| <= C exp(-c' sqrt(log x)), x >= 2                       | Lean, under ZFR        | contour, shape
-    N_alpha(X) <= C(1 + X^(2-2alpha) e^(-c' sqrt(log X))), alpha < 1  | Lean, under ZFR     | n-alpha
+    |f(x)| <= B(x) = sum of |pieces|, T = sqrt(log x)              | Lean, unconditional    | contour
+    |f| <= K x^(-sigma) + 5K e^(-T/2) (norm_fM_le_rect)           | Lean                   | contour
+    |M(x)| <= C exp(-c' sqrt(log x)), x >= 2 (norm_M_le_uncond)    | Lean, unconditional    | contour, shape
+    N_alpha(X) <= C(1 + X^(2-2alpha) e^(-c' sqrt(log X))), alpha < 1  | Lean, unconditional | n-alpha
     x^(1/4)|M| bounded, N_alpha(oo) < oo for alpha > 3/4           | GRH                    | shape, n-alpha
-    The bound is unconditional modulo the classical region and far from sharp (B/|f| up to 6.5e5 at x = 1e11).
+    The region is proved in Lean for every chi != 1, so the bound is unconditional (constants ineffective);
+    it is far from sharp (B/|f| up to 6.5e5 at x = 1e11).
     Numerical evidence for the statements, not proof. 
 
-5/5 checks consistent; done in 95.3s
+6/6 checks consistent; done in 140.9s

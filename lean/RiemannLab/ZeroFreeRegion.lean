@@ -25,7 +25,8 @@ namespace RiemannLab
 variable {N : ℕ} [NeZero N]
 
 /-- de la Vallée Poussin / Landau zero-free region for `L(s, χ)`, with the `1/L` bound inside it,
-away from the real axis (`|Im w| ≥ 1`). Assumed, classical. -/
+away from the real axis (`|Im w| ≥ 1`). Proved for every `χ ≠ 1` with `A = 1` in
+`ZFRProof.lean` (`zeroFreeRegion_holds`). -/
 def ZeroFreeRegion (χ : DirichletCharacter ℂ N) (c A : ℝ) : Prop :=
   0 < c ∧ ∃ C : ℝ, ∀ w : ℂ, 1 ≤ |w.im| → 1 - c / Real.log (|w.im| + 3) ≤ w.re → w.re ≤ 3 →
     LFunction χ w ≠ 0 ∧ ‖(LFunction χ w)⁻¹‖ ≤ C * Real.log (|w.im| + 3) ^ A

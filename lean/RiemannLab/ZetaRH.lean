@@ -148,7 +148,7 @@ theorem Mzeta_eq_mellinInv (hRH : RiemannHypothesis) {c' : ℝ} (hc'0 : 0 < c') 
       rw [norm_smul, norm_cpow_eq_rpow_re_of_pos hx, neg_re, mul_assoc]
       exact mul_le_mul (rpow_le_of_mem hx h1 h2) (hE s h1 h2) (norm_nonneg _) hX0)
 
-/-- RH ⇒ finite norms (Hardy–Littlewood 1918 for ζ, in L² form). -/
+/-- RH ⇒ finite norms (Hardy–Littlewood 1916 for ζ, in L² form). -/
 theorem finite_norm_zeta_of_RH (hRH : RiemannHypothesis) :
     ∀ α ∈ Ioo (3 / 4 : ℝ) 1, NormFiniteZeta α := by
   intro α hα

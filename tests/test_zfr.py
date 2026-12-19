@@ -94,3 +94,53 @@ def test_n_alpha_converges_below_bound_shape(chi4):
         assert abs((n + na.tail(a, X)) / lim - 1) < 1e-10
     for cp in (0.5, 1.0, 2.0):
         assert np.all(N / Z.bound_shape(Xs, a, cp) <= lim * (1 + 1e-12))
+
+
+# ------------------------------------------------------------------ the Lean proof of the region (zeroFreeRegion_holds)
+def _chars():
+    chis = [hecke.primitive_characters(3)[0], hecke.primitive_characters(4)[0], hecke.primitive_characters(5)[0]]
+    return chis + [Z.induced(chis[1], 12)]
+
+
+def test_logderiv_matches_mpmath():
+    for chi in _chars():
+        for psi in (chi, Z.principal(chi.q), Z.char_sq(chi)):
+            for s, r in ((1.01 + 0j, 0.005), (1.2 + 5j, 0.05), (0.97 + 11.5j, 0.05)):
+                _, d = Z.L_logderiv(psi, np.array([s]), r, 48)
+                assert abs(d[0] / Z.mp_logderiv(psi, s) - 1) < 1e-9
+
+
+def test_logderiv_341_nonnegative():
+    t = np.arange(-30.0, 30.0 + 1e-9, 0.5)
+    lam = Z.vonmangoldt(50000)
+    for chi in _chars():
+        c = Z.combo_341(chi, (1.01, 1.1, 1.5, 3.0), t)
+        assert c.min() > 0
+        a = Z.combo_341(chi, [3.0], t[::10])[0]
+        b, tb = Z.combo_341_series(chi, 3.0, t[::10], lam)
+        assert np.all(b >= 0) and np.max(np.abs(a - b)) <= tb
+
+
+def test_vonmangoldt_sum_minus_pole_bounded():
+    g = [Z.minus_zeta_logderiv(s) - 1 / (s - 1) for s in (1 + 1e-6, 1.01, 1.5, 2.0, 3.0)]
+    assert max(g) <= 0 and min(g) >= -1 and abs(g[0] + float(mp.euler)) < 1e-5
+    lam = Z.vonmangoldt(50000)
+    n = np.arange(1, len(lam))
+    assert abs(np.sum(lam[1:] * n ** -3.0) - Z.minus_zeta_logderiv(3.0)) < 1e-8
+
+
+def test_inv_L_and_logderiv_bounds_right_of_one():
+    t = np.arange(-20.0, 20.0 + 1e-9, 0.5)
+    for chi in _chars():
+        for psi in (chi, Z.principal(chi.q), Z.char_sq(chi)):
+            for sg in (1.01, 1.3, 2.0):
+                r = np.where(np.abs(t) < 0.1, (sg - 1) / 2, 0.05)
+                L, d = Z.L_logderiv(psi, sg + 1j * t, r, 48)
+                assert np.all(1 / np.abs(L) <= 1 + 1 / (sg - 1))
+                assert np.all(np.abs(d) <= Z.minus_zeta_logderiv(sg))
+
+
+def test_region_c005_short_range():
+    for chi in _chars():
+        for name, m, rw, dw in Z.region_scan(chi, 0.05, 20.0, 0.05, thetas=(1.0, 0.0), extra=(2.0,)):
+            assert m > 0.3 and max(rw) < 1.5 and max(dw) < 1.0, name
