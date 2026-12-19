@@ -70,3 +70,6 @@ import RiemannLab.ZeroL2LogSimple
 import RiemannLab.TowerExact
 import RiemannLab.TowerAbel
 import RiemannLab.TowerG
+import RiemannLab.TowerCoeff
+import RiemannLab.TowerSum
+import RiemannLab.TowerTail
