@@ -883,3 +883,28 @@ min\|ζ₁\| on 9/10 ≤ Re w ≤ 3, \|Im w\| ≤ 1 is 0.9430 at w = 0.9 (Lean: 
 \|Im s\| ≤ 1000, max \|H_ζ(s)\|e^{\|Im s\|} = 2.4918 at Im s = 0.465 (`KHzeta` = exp(2000/c) ≈ 10^(8.7·10¹²)). On [2, 10¹¹], max \|M_ζ(x)\| = 0.5927 at
 x = 2.25, and max \|M_ζ\|exp(`cMzeta`√log x) = 10^{−0.227}, against `CMzeta` = 100·K_H (`cMzeta` = c/100 = 10⁻¹²): the bound holds
 with an absurd margin, since `CMzeta` inherits the size of `CZetaInv`.
+
+## Step 3 S3.3: exploratory numerics on the tower, Gram/Pick matrices, ZeroL2Log and the ζ constants
+
+Python only, no Lean changes. Four independent modules, each with a fast test file and a report under `results/`.
+
+* `riemann_lab/s33_tower.py` (`results/s33_tower_report.txt`, `tests/test_s33_tower.py`). The tower generating
+  function is singular on |r| = 1 only at r = ±1, which gives an explicit expansion of c_m(α) (alternating part from
+  large x, c_m ≈ (−1)^m 2^{1−α} m^{1/2−α} f(2m)); it reproduces the FFT tower to 10⁻¹⁰ on m ∈ [1024, 8192). Under GRH
+  (χ₋₄) the tail Σ_{m≥n}|c_m|² decays like n^{−(2α−3/2)} times a bounded ripple (fitted exponents 0.1000–0.5000 for
+  α = 0.8…1). Planted zero β₀: block sums grow like n^{1+β₀−2α} (within 2·10⁻⁴, 9 cases). A Gaussian-window
+  log-slope estimator recovers sup Re ρ at a single α (0.50 ± 0.01 for ζ, χ₃, χ₋₄, χ₅ after subtracting the
+  zero-free part; β₀ to 10⁻³ for the planted model). Not converged: the raw dyadic estimator and moved-zero models.
+* `riemann_lab/s33_gram.py` (`results/s33_gram_report.txt`, `tests/test_s33_gram.py`). All Gram/Hankel matrices of f
+  or of the tower are PSD for both χ₋₄ and the planted model, so none is a criterion. The counterterm C(α) is a
+  Laplace transform of a positive density, so its Pick matrices C((a_j+a_k)/2) are PSD under GRH; for the planted
+  model they are indefinite exactly when the nodes straddle α* = (1+β₀)/2 (94 of 108 straddling pairs negative;
+  LP fallback: no positive measure fits).
+* `riemann_lab/s33_zerol2.py` (`results/s33_zerol2_report.txt`, `tests/test_s33_zerol2.py`). B(K) =
+  Σ|c_ρ|² log(|γ|+8)^{2K+1} for ζ (341 zeros, T ≤ 600) and χ₋₄ (64 zeros, T ≤ 120), K = 0…3, stable to double
+  precision by T ≈ 40; min |L′(ρ)| shows no decay; J₋₁(T) grows linearly. ZeroL2Log follows from simple zeros plus
+  |L′(ρ)|⁻¹ ≪ e^{θ|γ|} with θ < π/4 (threshold checked), which is far weaker than conjectures but not known.
+* `riemann_lab/s33_constants.py` (`results/s33_constants_report.txt`, `tests/test_s33_constants.py`). A model of the
+  explicit ζ zero-free-region proof chain reproduces c = 10⁻¹⁰ as feasible. Best c with the same lemmas: 1.1·10⁻⁸
+  (numerals only), 4.8·10⁻⁶ (private lemmas re-parameterized), 6·10⁻⁵ with a centre-only Landau constant 32/7.
+  Downstream log CZetaInv drops from ~10¹³ to O(log 1/c).

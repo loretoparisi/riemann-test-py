@@ -1,0 +1,80 @@
+S3.3  ZeroL2Log chi K: numerics for B(K,T) = sum_{|gamma|<=T} |c_rho|^2 log(|gamma|+8)^(2K+1)
+c_rho = Gamma((1-rho)/2)/(2 L'(rho)).  Exploratory evidence, not proof.  zeta is an analogue (Lean: chi != 1).
+
+[zeta] zeros 0 < gamma <= 600.0: 341 sign changes, independent count 341 -> all simple and on the line
+[chi4] zeros 0 < gamma <= 120.3: 64 sign changes, independent count 64 -> all simple and on the line
+
+(a) partial sums B(K,T) (two-sided), and the observed tail beyond T
+  zeta K=0: T=15:1.325424294254271e-09  T=20:1.325424294254271e-09  T=25:1.325435812419133e-09  T=30:1.325435826730340e-09  T=40:1.325435826733427e-09  T=50:1.325435826733427e-09  T=75:1.325435826733427e-09  T=100:1.325435826733427e-09
+  zeta K=1: T=15:1.271389868230453e-08  T=20:1.271389868230453e-08  T=25:1.271402934204059e-08  T=30:1.271402951703610e-08  T=40:1.271402951707721e-08  T=50:1.271402951707721e-08  T=75:1.271402951707721e-08  T=100:1.271402951707721e-08
+  zeta K=2: T=15:1.219558298460576e-07  T=20:1.219558298460576e-07  T=25:1.219573120237162e-07  T=30:1.219573141635378e-07  T=40:1.219573141640855e-07  T=50:1.219573141640855e-07  T=75:1.219573141640855e-07  T=100:1.219573141640855e-07
+  zeta K=3: T=15:1.169839779684687e-06  T=20:1.169839779684687e-06  T=25:1.169856593208713e-06  T=30:1.169856619374164e-06  T=40:1.169856619381460e-06  T=50:1.169856619381461e-06  T=75:1.169856619381461e-06  T=100:1.169856619381461e-06
+  zeta K=0: B(K, 600) = 1.325435826733427e-09;  tail beyond 30 = 3.087e-21, beyond 50 = 3.132e-37
+  zeta K=1: B(K, 600) = 1.271402951707721e-08;  tail beyond 30 = 4.112e-20, beyond 50 = 5.292e-36
+  zeta K=2: B(K, 600) = 1.219573141640855e-07;  tail beyond 30 = 5.477e-19, beyond 50 = 8.942e-35
+  zeta K=3: B(K, 600) = 1.169856619381461e-06;  tail beyond 30 = 7.296e-18, beyond 50 = 1.511e-33
+  zeta: conditional tail beyond 600 (|L'|^-1 <= 1.261, count <= 0.21 log(n+8)+1), K=3: <= 0.000e+00
+  zeta: first zero gamma_1=14.1347251417 carries 0.999991 of B(0)
+  chi4 K=0: T=15:2.182892649817960e-04  T=20:2.182892707956885e-04  T=25:2.182892707970077e-04  T=30:2.182892707970086e-04  T=40:2.182892707970086e-04  T=50:2.182892707970086e-04  T=75:2.182892707970086e-04  T=100:2.182892707970086e-04
+  chi4 K=1: T=15:1.522212509177810e-03  T=20:1.522212568531729e-03  T=25:1.522212568546855e-03  T=30:1.522212568546866e-03  T=40:1.522212568546866e-03  T=50:1.522212568546866e-03  T=75:1.522212568546866e-03  T=100:1.522212568546866e-03
+  chi4 K=2: T=15:1.061523050071339e-02  T=20:1.061523110670840e-02  T=25:1.061523110688185e-02  T=30:1.061523110688199e-02  T=40:1.061523110688199e-02  T=50:1.061523110688199e-02  T=75:1.061523110688199e-02  T=100:1.061523110688199e-02
+  chi4 K=3: T=15:7.402819890117147e-02  T=20:7.402820508884828e-02  T=25:7.402820509083725e-02  T=30:7.402820509083899e-02  T=40:7.402820509083899e-02  T=50:7.402820509083897e-02  T=75:7.402820509083897e-02  T=100:7.402820509083897e-02
+  chi4 K=0: B(K, 120.3) = 2.182892707970086e-04;  tail beyond 30 = 2.122e-23, beyond 50 = 2.564e-36
+  chi4 K=1: B(K, 120.3) = 1.522212568546866e-03;  tail beyond 30 = 2.918e-22, beyond 50 = 4.293e-35
+  chi4 K=2: B(K, 120.3) = 1.061523110688199e-02;  tail beyond 30 = 4.011e-21, beyond 50 = 7.186e-34
+  chi4 K=3: B(K, 120.3) = 7.402820509083897e-02;  tail beyond 30 = 5.513e-20, beyond 50 = 1.203e-32
+  chi4: conditional tail beyond 120.3 (|L'|^-1 <= 0.764, count <= 0.22 log(n+8)+1), K=3: <= 1.744e-76
+  chi4: first zero gamma_1=6.0209489047 carries 0.999417 of B(0)
+  precision: max rel. change of |c_rho|^2 dps 15 -> 40 (zeros recomputed): zeta 2.8e-14, chi4 6.1e-15
+
+(b) |L'(rho)| statistics: T, #zeros, min|L'|, J_{-1}(T) = sum_{0<gamma<=T} |L'|^-2, J/T, theta_emp(T)
+  zeta T=   75.00 n=  18 min|L'|=0.7932 J=7.9823 J/T=0.1064 theta_emp=1.64e-02
+  zeta T=  150.00 n=  52 min|L'|=0.7932 J=15.2394 J/T=0.1016 theta_emp=1.64e-02
+  zeta T=  300.00 n= 138 min|L'|=0.7932 J=29.6667 J/T=0.0989 theta_emp=1.64e-02
+  zeta T=  450.00 n= 235 min|L'|=0.7932 J=42.6115 J/T=0.0947 theta_emp=1.64e-02
+  zeta T=  600.00 n= 341 min|L'|=0.7932 J=56.0164 J/T=0.0934 theta_emp=1.64e-02
+  zeta: fit J_{-1}(T) ~ 0.0901 T + 2.116   (Gonek for zeta: 6/pi^3 = 0.1935); running min|L'| ~ T^--0.000
+  zeta: needed theta < pi/4 = 0.7854; observed theta_emp = 1.64e-02 (margin factor 4.8e+01)
+  chi4 T=   15.04 n=   3 min|L'|=1.3093 J=1.1105 J/T=0.0738 theta_emp=0.00e+00
+  chi4 T=   30.07 n=  10 min|L'|=1.3093 J=2.3581 J/T=0.0784 theta_emp=0.00e+00
+  chi4 T=   60.15 n=  25 min|L'|=1.3093 J=4.1737 J/T=0.0694 theta_emp=0.00e+00
+  chi4 T=   90.22 n=  44 min|L'|=1.3093 J=5.9975 J/T=0.0665 theta_emp=0.00e+00
+  chi4 T=  120.30 n=  64 min|L'|=1.3093 J=7.7353 J/T=0.0643 theta_emp=0.00e+00
+  chi4: fit J_{-1}(T) ~ 0.0622 T + 0.451   (Gonek for zeta: 6/pi^3 = 0.1935); running min|L'| ~ T^--0.000
+  chi4: needed theta < pi/4 = 0.7854; observed theta_emp = 0.00e+00 (margin factor 7.9e+299)
+  zeta window (1000, 1060]: 48 zeros (count 48), J_{-1} increment per unit height 0.1119 (Gonek 6/pi^3 = 0.1935), min|zeta'| = 0.8857
+  zeta window (10000, 10060]: 72 zeros (count 72), J_{-1} increment per unit height 0.0761 (Gonek 6/pi^3 = 0.1935), min|zeta'| = 1.5759
+  Lehmer pair (zeta zeros 6709/6710): gamma=7005.0629,7005.1006  |zeta'|=0.4146,0.4270  (typical ~ log(gamma/2pi) = 7.02); log(1/|zeta'|)/gamma = 1.3e-04
+
+(c) sufficient condition: |L'(rho)|^-1 <= A e^{theta|gamma|}, #{gamma in [n,n+1)} <= a log(n+8) + b
+  zeta: max |Gamma(1/4-i g/2)|/(Gamma(1/4) sqrt2 e^(-pi g/4)) = 0.2999 (<= 1 required); count constants a=0.209, b=1; A=1/min|L'|=1.261 (theta=0)
+    K=0: true B=1.325436e-09   bound(A,0)=8.459e+01 (x6.4e+10)   bound(1,theta_emp)=5.551e+01   bound(A,0, n>=floor(gamma_1))=3.852e-08 (x29.1)
+    K=1: true B=1.271403e-08   bound(A,0)=4.196e+02 (x3.3e+10)   bound(1,theta_emp)=2.757e+02   bound(A,0, n>=floor(gamma_1))=3.815e-07 (x30.0)
+    K=2: true B=1.219573e-07   bound(A,0)=2.088e+03 (x1.7e+10)   bound(1,theta_emp)=1.373e+03   bound(A,0, n>=floor(gamma_1))=3.779e-06 (x31.0)
+    K=3: true B=1.169857e-06   bound(A,0)=1.042e+04 (x8.9e+09)   bound(1,theta_emp)=6.866e+03   bound(A,0, n>=floor(gamma_1))=3.744e-05 (x32.0)
+    bound(A=1, theta) as theta -> pi/4 (K=1): 0.500:1.53e+03, 0.700:9.81e+03, 0.750:4.14e+04, 0.780:9.99e+05, 0.785:5.64e+07
+  chi4: max |Gamma(1/4-i g/2)|/(Gamma(1/4) sqrt2 e^(-pi g/4)) = 0.3715 (<= 1 required); count constants a=0.215, b=1; A=1/min|L'|=0.764 (theta=0)
+    K=0: true B=2.182893e-04   bound(A,0)=3.132e+01 (x1.4e+05)   bound(1,theta_emp)=5.369e+01   bound(A,0, n>=floor(gamma_1))=3.346e-03 (x15.3)
+    K=1: true B=1.522213e-03   bound(A,0)=1.553e+02 (x1.0e+05)   bound(1,theta_emp)=2.663e+02   bound(A,0, n>=floor(gamma_1))=2.486e-02 (x16.3)
+    K=2: true B=1.061523e-02   bound(A,0)=7.729e+02 (x7.3e+04)   bound(1,theta_emp)=1.325e+03   bound(A,0, n>=floor(gamma_1))=1.848e-01 (x17.4)
+    K=3: true B=7.402821e-02   bound(A,0)=3.859e+03 (x5.2e+04)   bound(1,theta_emp)=6.616e+03   bound(A,0, n>=floor(gamma_1))=1.375e+00 (x18.6)
+    bound(A=1, theta) as theta -> pi/4 (K=1): 0.500:1.54e+03, 0.700:9.92e+03, 0.750:4.19e+04, 0.780:1.01e+06, 0.785:5.74e+07
+
+    multiplicity cost: first zeta zero split into rho0 +- i delta/2 (model), individual l^2 mass vs merged
+      delta=1e-01: |c+|^2+|c-|^2 = 4.2969e-08   |c+ + c-| = 1.5424e-05
+      delta=1e-02: |c+|^2+|c-|^2 = 4.2797e-06   |c+ + c-| = 1.5420e-05
+      delta=1e-04: |c+|^2+|c-|^2 = 4.2795e-02   |c+ + c-| = 1.5420e-05
+      delta=1e-06: |c+|^2+|c-|^2 = 4.2795e+02   |c+ + c-| = 1.5420e-05
+      delta=1e-08: |c+|^2+|c-|^2 = 4.2795e+06   |c+ + c-| = 1.5420e-05
+      delta=0 (double zero): |zeroCoef_0|^2+|zeroCoef_1|^2 = 2.9128e-10 (finite)
+
+Reading
+  * B(K) converges to all double digits by T ~ 40 (zeta) / 30 (chi4); the first zero carries > 99.9% of it;
+    observed tails beyond T = 50 are < 1e-32. Stable under dps 15 -> 40 and under doubling the zero range.
+  * |c_rho| is controlled by e^{-pi|gamma|/4}/|L'(rho)|; numerically |L'(rho)| >= 0.79 (zeta, gamma <= 600)
+    and >= 1.31 (chi4, gamma <= 120): the needed growth exponent theta < pi/4 is met with theta_emp ~ 0.
+  * Gonek's J_{-1}(T) ~ 6T/pi^3: the measured density (0.06-0.10) is about half of 0.19 and not converging in
+    reach (heavy-tailed: dominated by rare small |L'|). Sub-question discharged: no numerical confirmation.
+  * The individual-coefficient l^2 sum is NOT stable under zero collisions (|c|^2 ~ delta^-2), while the
+    cluster sum c+ + c- and the merged double zero stay finite: ZeroL2Log is a quantitative-simplicity
+    hypothesis (zeros not exponentially close), unprovable with current technology even under GRH.

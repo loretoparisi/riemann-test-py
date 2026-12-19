@@ -1,0 +1,106 @@
+S3.3 sub-problem 1: Majorana tower tails (numerical evidence, not proof)
+
+== (a) GRH-true data, chi_-4 (zeros |gamma| < 60, first gamma1 = 6.020949) ==
+tower: nmax = 8192, FFT K = 65536, Moebius N = 3000. T_n = sum_(n<=m<nmax) |c_m|^2 + (alternating part, zeros
+and trivial zeros, summed from nmax to 1048576, then its integral). 'expansion' = nontrivial-zero part only. LS fits use log T = log A - gamma log n + ripple terms at the
+frequencies 1.372, 2.111, 3.484, 6.021, 8.132, 9.505, 10.244, 11.616, 12.988 in log 2n (|gamma_i +- gamma_j|/2, first 3 zeros).
+alpha = 0.8: singular expansion residual max|c - pred| / max|c| on m in [1024, 8192): 9.5e-11
+   T_n at n = [64, 128, 256, 512, 1024, 2048, 4096]: 5.9522e-04, 5.6932e-04, 4.8109e-04, 4.0603e-04, 3.8746e-04, 3.6414e-04, 3.3657e-04
+   gamma, tower data n in [256, 4096]: plain 0.1081 (rms 1.9e-02), with gamma1 ripple 0.1054 (rms 1.4e-02); predicted 2alpha - 3/2 = 0.1000
+   gamma, expansion n in [2^10, 2^19]: plain 0.10003 (rms 1.2e-02), with ripple 0.10000 (rms 3.5e-05)
+   T_n n^(2alpha-3/2) / A_0, A_0 = 2^(3/2-2alpha) sum|d_rho|^2/(2alpha-3/2) = 7.7128e-04, n = 2^10..2^19: 0.982, 1.003, 1.012, 0.985, 1.005, 1.008, 0.985, 1.009, 1.010, 0.981
+   2alpha - 1 + log2(B_2n/B_n) from raw dyadic blocks (n = 16..2048): -0.55, -3.94, 2.37, 0.37, -1.42, 0.93, 0.84, 0.56  <- does not converge (ripple + trivial-zero term); replaced by the smoothed criterion (c)
+alpha = 0.85: singular expansion residual max|c - pred| / max|c| on m in [1024, 8192): 1.1e-10
+   T_n at n = [64, 128, 256, 512, 1024, 2048, 4096]: 2.0295e-04, 1.8736e-04, 1.3892e-04, 9.9510e-05, 9.0591e-05, 8.0264e-05, 6.8481e-05
+   gamma, tower data n in [256, 4096]: plain 0.2151 (rms 3.7e-02), with gamma1 ripple 0.2095 (rms 2.9e-02); predicted 2alpha - 3/2 = 0.2000
+   gamma, expansion n in [2^10, 2^19]: plain 0.20002 (rms 2.4e-02), with ripple 0.20000 (rms 1.4e-04)
+   T_n n^(2alpha-3/2) / A_0, A_0 = 2^(3/2-2alpha) sum|d_rho|^2/(2alpha-3/2) = 3.5981e-04, n = 2^10..2^19: 0.964, 1.007, 1.023, 0.970, 1.011, 1.016, 0.969, 1.019, 1.020, 0.963
+   2alpha - 1 + log2(B_2n/B_n) from raw dyadic blocks (n = 16..2048): -0.53, -3.93, 2.34, 0.40, -1.44, 0.91, 0.89, 0.53  <- does not converge (ripple + trivial-zero term); replaced by the smoothed criterion (c)
+alpha = 0.9: singular expansion residual max|c - pred| / max|c| on m in [1024, 8192): 1.3e-10
+   T_n at n = [64, 128, 256, 512, 1024, 2048, 4096]: 8.9144e-05, 7.9755e-05, 5.3157e-05, 3.2465e-05, 2.8179e-05, 2.3605e-05, 1.8569e-05
+   gamma, tower data n in [256, 4096]: plain 0.3213 (rms 5.5e-02), with gamma1 ripple 0.3125 (rms 4.2e-02); predicted 2alpha - 3/2 = 0.3000
+   gamma, expansion n in [2^10, 2^19]: plain 0.29996 (rms 3.6e-02), with ripple 0.30001 (rms 3.0e-04)
+   T_n n^(2alpha-3/2) / A_0, A_0 = 2^(3/2-2alpha) sum|d_rho|^2/(2alpha-3/2) = 2.2381e-04, n = 2^10..2^19: 0.946, 1.011, 1.033, 0.956, 1.017, 1.024, 0.953, 1.029, 1.029, 0.944
+   2alpha - 1 + log2(B_2n/B_n) from raw dyadic blocks (n = 16..2048): -0.52, -3.92, 2.30, 0.44, -1.47, 0.89, 0.94, 0.50  <- does not converge (ripple + trivial-zero term); replaced by the smoothed criterion (c)
+alpha = 0.95: singular expansion residual max|c - pred| / max|c| on m in [1024, 8192): 1.5e-10
+   T_n at n = [64, 128, 256, 512, 1024, 2048, 4096]: 4.3031e-05, 3.7376e-05, 2.2768e-05, 1.1901e-05, 9.8411e-06, 7.8146e-06, 5.6616e-06
+   gamma, tower data n in [256, 4096]: plain 0.4267 (rms 7.3e-02), with gamma1 ripple 0.4147 (rms 5.6e-02); predicted 2alpha - 3/2 = 0.4000
+   gamma, expansion n in [2^10, 2^19]: plain 0.39985 (rms 4.7e-02), with ripple 0.40001 (rms 5.4e-04)
+   T_n n^(2alpha-3/2) / A_0, A_0 = 2^(3/2-2alpha) sum|d_rho|^2/(2alpha-3/2) = 1.5662e-04, n = 2^10..2^19: 0.928, 1.015, 1.043, 0.941, 1.025, 1.031, 0.937, 1.040, 1.038, 0.926
+   2alpha - 1 + log2(B_2n/B_n) from raw dyadic blocks (n = 16..2048): -0.51, -3.91, 2.27, 0.47, -1.50, 0.88, 0.99, 0.47  <- does not converge (ripple + trivial-zero term); replaced by the smoothed criterion (c)
+alpha = 1.0: singular expansion residual max|c - pred| / max|c| on m in [1024, 8192): 1.8e-10
+   T_n at n = [64, 128, 256, 512, 1024, 2048, 4096]: 2.1791e-05, 1.8382e-05, 1.0357e-05, 4.6494e-06, 3.6590e-06, 2.7611e-06, 1.8405e-06
+   gamma, tower data n in [256, 4096]: plain 0.5316 (rms 9.1e-02), with gamma1 ripple 0.5162 (rms 6.9e-02); predicted 2alpha - 3/2 = 0.5000
+   gamma, expansion n in [2^10, 2^19]: plain 0.49970 (rms 5.9e-02), with ripple 0.50002 (rms 8.4e-04)
+   T_n n^(2alpha-3/2) / A_0, A_0 = 2^(3/2-2alpha) sum|d_rho|^2/(2alpha-3/2) = 1.1690e-04, n = 2^10..2^19: 0.910, 1.020, 1.052, 0.926, 1.032, 1.037, 0.921, 1.051, 1.047, 0.908
+   2alpha - 1 + log2(B_2n/B_n) from raw dyadic blocks (n = 16..2048): -0.49, -3.90, 2.23, 0.51, -1.53, 0.86, 1.04, 0.44  <- does not converge (ripple + trivial-zero term); replaced by the smoothed criterion (c)
+   [grh: 149.2s]
+
+-- zero-free cross-check: T_n = C(alpha) - S_n, C from the Mellin side (`counterterm`) --
+alpha = 0.85: C = 0.098606058859; (C - S_n)/T_n(expansion) - 1 at n = (256, 1024, 4096): -4.4e-08, -6.7e-08, -8.9e-08
+alpha = 1.0: C = 0.074778527807; (C - S_n)/T_n(expansion) - 1 at n = (256, 1024, 4096): -9.5e-09, -2.7e-08, -5.4e-08
+   [mellin: 58.6s]
+
+-- convergence at alpha = 0.9 (block sums B_n, n = 256..2048) --
+nmax 4096, K 32768, N 3000: B_n = 2.0691873375e-05, 4.2862297772e-06, 4.5742813983e-06
+nmax 8192, K 65536, N 3000: B_n = 2.0691873375e-05, 4.2862297772e-06, 4.5742813983e-06, 5.0362401631e-06
+nmax 8192, K 131072, N 3000: B_n = 2.0691873375e-05, 4.2862297771e-06, 4.5742813983e-06, 5.0362401631e-06
+nmax 8192, K 65536, N 6000: B_n = 2.0691873375e-05, 4.2862297772e-06, 4.5742813983e-06, 5.0362401631e-06
+max rel. change: K 2^16 -> 2^17 3.2e-12; N 3000 -> 6000 6.7e-13; (nmax 4096, K 2^15) vs base 6.7e-13
+   [conv: 20.8s]
+
+== (c) criterion on GRH-true data: Theta_hat_n(alpha) = 2alpha - 1 + dlog W_n/dlog n, W_n = Gaussian-window
+   mass of |c_m|^2 around m = n (sigma = 0.6 in log m), n = [128, 256, 512, 1024], nmax = 32768, K = 262144.
+   raw: the tower itself; clean: minus its unconditional part (trivial-zero residues + small-x Taylor data).
+chi4 (gamma1 = 6.021, |d_rho1| = 6.43e-03, trivial s = 1, |d| = 8.57e-01), alpha = 0.8: raw +0.063, -0.118, -0.228 (span -0.0945); clean 0.5200, 0.5392, 0.4984 (span 0.5192)
+chi4 (gamma1 = 6.021, |d_rho1| = 6.43e-03, trivial s = 1, |d| = 8.57e-01), alpha = 0.9: raw -0.044, -0.035, -0.306 (span -0.1286); clean 0.5151, 0.5417, 0.5063 (span 0.5210)
+chi4 (gamma1 = 6.021, |d_rho1| = 6.43e-03, trivial s = 1, |d| = 8.57e-01), alpha = 1.0: raw -0.170, +0.046, -0.363 (span -0.1623); clean 0.5107, 0.5441, 0.5139 (span 0.5229)
+chi3_1 (gamma1 = 8.040, |d_rho1| = 1.37e-03, trivial s = 1, |d| = 1.55e+00), alpha = 0.8: raw -0.975, -0.911, -1.005 (span -0.9637); clean 0.5141, 0.4199, 0.4131 (span 0.4491)
+chi3_1 (gamma1 = 8.040, |d_rho1| = 1.37e-03, trivial s = 1, |d| = 1.55e+00), alpha = 1.0: raw -0.972, -0.900, -1.008 (span -0.9598); clean 0.5407, 0.4373, 0.4055 (span 0.4612)
+chi5_2 (gamma1 = 6.648, |d_rho1| = 3.07e-03, trivial s = 0.5, |d| = 1.84e+00), alpha = 0.8: raw +0.009, -0.000, +0.017 (span +0.0088); clean 0.4336, 0.3629, 0.4438 (span 0.4134)
+chi5_2 (gamma1 = 6.648, |d_rho1| = 3.07e-03, trivial s = 0.5, |d| = 1.84e+00), alpha = 1.0: raw +0.023, +0.000, +0.018 (span +0.0139); clean 0.4631, 0.3709, 0.4136 (span 0.4159)
+zeta (gamma1 = 14.135, |d_rho1| = 1.46e-05, trivial s = 1.5, |d| = 1.46e+01), alpha = 0.8: raw -1.865, -1.929, -1.964 (span -1.9193); clean 0.5006, 0.5017, 0.5028 (span 0.5017)
+zeta (gamma1 = 14.135, |d_rho1| = 1.46e-05, trivial s = 1.5, |d| = 1.46e+01), alpha = 1.0: raw -1.828, -1.909, -1.953 (span -1.8968); clean 0.5040, 0.5033, 0.5044 (span 0.5039)
+   Height of the lowest zero: |d_rho1| = |Gamma(1/4 + i gamma1/2)|/(2|L'(rho1)|) ~ e^(-pi gamma1/4) sets the amplitude;
+   the raw tower shows Theta only after the trivial-zero term d_t x^(-s_t) (Theta_t = 1 - 2 s_t) is outgrown,
+   n > (|d_t|/|d_rho1|)^(1/(s_t - 1/4)) up to constants (chi4 ~ 7e2, chi3_1 ~ 1e4, zeta ~ 6e4, even chi5_2 ~ 1e11).
+   [crit: 141.0s]
+
+== (b) planted off-line zeros: D = L(chi_-4)(1 - 2^beta0 2^-w) (`converse`), nmax = 32768, K = 262144 ==
+prediction: c_m ~ (-1)^m 2^(1-alpha) m^(1/2-alpha) c (2m)^(-(1-beta0)/2), |c_m|^2 ~ m^(delta-1),
+delta = 1 + beta0 - 2alpha: S_n ~ n^delta/delta (delta > 0), log n (delta = 0), convergent (delta < 0);
+Theta_hat -> beta0 at every alpha. delta_S = slope of log(S_2n - S_n) for n = 1024..8192 (planted ripple ~1e-4)
+beta0 = 0.6, alpha = 0.8: delta pred +0.000, delta_S +0.0000; Theta_hat raw 0.6074, 0.6025, 0.6022; clean 0.6063, 0.6017, 0.6017 (span 0.6032)
+beta0 = 0.6, alpha = 0.9: delta pred -0.200, delta_S -0.1999; Theta_hat raw 0.6101, 0.6038, 0.6026; clean 0.6090, 0.6029, 0.6021 (span 0.6047)
+beta0 = 0.6, alpha = 1.0: delta pred -0.400, delta_S -0.3999; Theta_hat raw 0.6133, 0.6054, 0.6032; clean 0.6124, 0.6045, 0.6026 (span 0.6065)
+beta0 = 0.7, alpha = 0.8: delta pred +0.100, delta_S +0.1001; Theta_hat raw 0.7057, 0.7022, 0.7016; clean 0.7052, 0.7018, 0.7014 (span 0.7028)
+beta0 = 0.7, alpha = 0.9: delta pred -0.100, delta_S -0.0999; Theta_hat raw 0.7081, 0.7034, 0.7021; clean 0.7076, 0.7029, 0.7018 (span 0.7041)
+beta0 = 0.7, alpha = 1.0: delta pred -0.300, delta_S -0.2998; Theta_hat raw 0.7110, 0.7048, 0.7027; clean 0.7107, 0.7044, 0.7024 (span 0.7058)
+beta0 = 0.8, alpha = 0.8: delta pred +0.200, delta_S +0.2001; Theta_hat raw 0.8045, 0.8019, 0.8012; clean 0.8043, 0.8018, 0.8011 (span 0.8024)
+beta0 = 0.8, alpha = 0.9: delta pred +0.000, delta_S +0.0001; Theta_hat raw 0.8066, 0.8030, 0.8017; clean 0.8065, 0.8028, 0.8016 (span 0.8036)
+beta0 = 0.8, alpha = 1.0: delta pred -0.200, delta_S -0.1998; Theta_hat raw 0.8092, 0.8043, 0.8023; clean 0.8093, 0.8041, 0.8022 (span 0.8052)
+   [planted: 113.0s]
+
+== moved first zero pair to beta = 0.75 (and 1 - beta), `majorana_reg.model_terms` ==
+chi4, alpha = 0.8: Theta_hat clean 0.6819, 0.7080, 0.6871 (span 0.6923); raw +0.365, +0.069, +0.263
+chi4, alpha = 1.0: Theta_hat clean 0.6730, 0.7076, 0.6976 (span 0.6927); raw +0.174, +0.200, +0.100
+chi3_1, alpha = 0.8: Theta_hat clean 0.6730, 0.6126, 0.6206 (span 0.6354); raw -0.961, -0.884, -0.925
+chi3_1, alpha = 1.0: Theta_hat clean 0.6922, 0.6233, 0.6127 (span 0.6427); raw -0.966, -0.868, -0.962
+chi5_2, alpha = 0.8: Theta_hat clean 0.6198, 0.5809, 0.6488 (span 0.6165); raw +0.006, +0.001, +0.022
+chi5_2, alpha = 1.0: Theta_hat clean 0.6403, 0.5843, 0.6270 (span 0.6172); raw +0.021, -0.001, +0.025
+   [moved: 107.1s]
+
+== criterion pushed to n = 2^15 on the residue expansion (validated against the tower to ~1e-10), alpha = 0.9 ==
+   local Theta_hat on octaves n = 2^7..2^15, and LS slope over [2^7, 2^15] (fallback)
+GRH chi4: local 0.515, 0.542, 0.506, 0.462, 0.487, 0.539, 0.520, 0.464; LS 0.5047 (rms 1.4e-02)
+GRH chi3_1: local 0.527, 0.428, 0.409, 0.499, 0.592, 0.579, 0.484, 0.405; LS 0.5015 (rms 4.5e-02)
+GRH chi5_2: local 0.448, 0.366, 0.428, 0.601, 0.650, 0.526, 0.388, 0.372; LS 0.5022 (rms 6.6e-02)
+GRH zeta: local 0.513, 0.504, 0.504, 0.499, 0.501, 0.501, 0.499, 0.502; LS 0.5016 (rms 1.9e-03)
+moved beta = 0.75 chi4: local 0.677, 0.708, 0.692, 0.675, 0.694, 0.731, 0.732, 0.704; LS 0.7022 (rms 1.4e-02)
+moved beta = 0.75 chi3_1: local 0.682, 0.617, 0.616, 0.688, 0.755, 0.755, 0.707, 0.672; LS 0.6926 (rms 4.1e-02)
+moved beta = 0.75 chi5_2: local 0.629, 0.582, 0.638, 0.757, 0.796, 0.730, 0.662, 0.662; LS 0.7001 (rms 4.9e-02)
+   With several terms of comparable size the local estimate carries a log-periodic error at the beat frequencies
+   |gamma_i - gamma_j|/2 (barely damped by the window) and a drift n^(-(Theta - 1/2)/2) from the partner terms:
+   it does not settle to 3 digits at reachable n; the LS slope is the closest consistent exponent.
+   [ext: 86.4s]
+
