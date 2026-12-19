@@ -1,11 +1,12 @@
 """Step 2 U3: numerics for the zero-free-region decay of M_chi (numerical evidence, not proof).
 
-Lean takes the classical hypothesis
+Lean states the classical region as a named predicate
 
     ZeroFreeRegion chi c A:  for |Im w| >= 1 and 1 - c/log(|Im w| + 3) <= Re w <= 3,
                              L(w, chi) != 0 and |1/L(w, chi)| <= C log(|Im w| + 3)^A
 
-and shifts the Mellin inversion of f_chi = M_chi - e^(-x)/L(1, chi), whose transform is
+and proves it with A = 1 for every chi != 1 (zeroFreeRegion_holds: Landau's lemma, the 3-4-1 inequality for -L'/L,
+de la Vallee Poussin's argument, 1/L << log t by Gronwall). Under it, Lean shifts the Mellin inversion of f_chi = M_chi - e^(-x)/L(1, chi), whose transform is
 H(s) = Gamma(s) (1/L(1 - 2s, chi) - 1/L(1, chi)), from Re s = 0 to Re s = sigma = c1/log(T + 3) on |Im s| <= T,
 T = sqrt(log x). With w = 1 - 2s:
 
@@ -16,8 +17,8 @@ T = sqrt(log x). With w = 1 - 2s:
 and |f(x)| <= B(x), the same three pieces with absolute values. That gives |M| <= C exp(-c' sqrt(log x)) and
 N_alpha(X) = int_0^X |M|^2 x^(1-2alpha) dx <= C (1 + X^(2-2alpha) exp(-c' sqrt(log X))) for alpha < 1.
 
-This module holds the numerics: the region scan (L and 1/L off the line), the contour pieces, the decay profile and
-N_alpha. The checks with their done criteria are in `zfr_checks` and docs/zfr_done_criteria.md.
+This module holds the numerics: the region scan (L and 1/L off the line), the contour pieces, the decay profile,
+N_alpha, and the intermediate statements of the Lean proof of the region (Z6). The checks with their done criteria are in `zfr_checks` and docs/zfr_done_criteria.md.
 """
 from __future__ import annotations
 
@@ -26,7 +27,8 @@ import math
 import mpmath as mp
 import numpy as np
 
-from . import endpoint as E, hlr, uncond as U
+from . import endpoint as E, hecke, hlr, uncond as U
+from .primes import sieve
 
 _XG, _WG = np.polynomial.legendre.leggauss(20)
 
@@ -67,7 +69,7 @@ def c_needed(T: float, c1: float) -> float:
     return 2 * c1 * math.log(2 * T + 3) / math.log(T + 3)
 
 
-# ------------------------------------------------------------------ Z1. the hypothesis: L and 1/L in R(c)
+# ------------------------------------------------------------------ Z1. the region: L and 1/L in R(c)
 def re_curve(t, c: float, theta: float = 1.0) -> np.ndarray:
     """Re w = 1 - theta c/log(|t| + 3): theta = 1 is the boundary of R(c), theta = 0 the line Re w = 1."""
     return 1 - theta * c / np.log(np.abs(np.asarray(t, dtype=float)) + 3)
@@ -110,7 +112,7 @@ def window_max(t: np.ndarray, r: np.ndarray, edges) -> list:
 
 
 def box_min(chi, c: float, h: float = 0.01) -> float:
-    """min |L| on |Im w| <= 1, 1 - c/log 3 <= Re w <= 1 (grid h x h): the part of the contour the hypothesis skips."""
+    """min |L| on |Im w| <= 1, 1 - c/log 3 <= Re w <= 1 (grid h x h): the part of the contour the region skips."""
     re = np.arange(1 - c / math.log(3), 1 + 1e-12, h)
     im = np.arange(-1, 1 + 1e-12, h)
     R, I = np.meshgrid(re, im)
@@ -271,3 +273,125 @@ def bound_shape(X, alpha: float, cp: float) -> np.ndarray:
     """1 + X^(2-2alpha) exp(-c' sqrt(log X)) (the shape Lean proves for N_alpha, constant left out)."""
     X = np.asarray(X, dtype=float)
     return 1 + np.exp((2 - 2 * alpha) * np.log(X) - cp * np.sqrt(np.log(X)))
+
+
+# ------------------------------------------------------------------ Z6. the Lean proof of the region (S3.1)
+# Lean now proves ZeroFreeRegion chi c 1 for every chi != 1 (zeroFreeRegion_holds). These helpers check the
+# intermediate statements numerically: the log-derivative 3-4-1 inequality (logDeriv_341), the von Mangoldt sum
+# against 1/(sigma - 1) (exists_vonMangoldt_sum_le), |L'/L| <= sum Lambda(n) n^(-sigma) (norm_logDeriv_LFunction_le),
+# |1/L| <= 1 + 1/(sigma - 1) (norm_inv_LFunction_le_of_one_lt), |L| <= C(|t| + 3) on the strip
+# (exists_norm_LFunction_strip_le) and, in the region, L != 0 with |1/L| and |L'/L| both O(log(|t| + 3))
+# (exists_norm_logDeriv_LFunction_le_log, zeroFreeRegion_holds).
+def principal(q: int) -> hecke.Character:
+    """The trivial character mod q (the Lean `1 : DirichletCharacter C q`), 0 at n with gcd(n, q) > 1."""
+    return hecke.Character(q, f"chi{q}_0", tuple(complex(1 if math.gcd(n, q) == 1 else 0) for n in range(q)))
+
+
+def char_sq(chi) -> hecke.Character:
+    """chi^2 (exact on the roots of unity used by `hecke`)."""
+    return hecke.Character(chi.q, chi.label + "^2", tuple(complex(v) * complex(v) for v in chi.values))
+
+
+def induced(chi, q: int) -> hecke.Character:
+    """chi induced to modulus q (a multiple of chi.q): an imprimitive character != 1."""
+    assert q % chi.q == 0
+    return hecke.Character(q, f"{chi.label}@{q}",
+                           tuple(complex(chi.values[n % chi.q]) if math.gcd(n, q) == 1 else 0j for n in range(q)))
+
+
+def L_logderiv(chi, s, r=0.05, n: int = 16) -> tuple[np.ndarray, np.ndarray]:
+    """(L(s), L'(s)/L(s)) for an array s, L' by the trapezoid rule for Cauchy's formula on circles of radius r (an
+    array: keep r below half the distance to s = 1 for the trivial character); the error is geometric in n."""
+    s = np.atleast_1d(np.asarray(s, dtype=complex))
+    r = np.broadcast_to(np.asarray(r, dtype=float), s.shape)
+    th = np.exp(2j * math.pi * np.arange(n) / n)
+    pts = s[:, None] + r[:, None] * th[None, :]
+    Lc = E.L_vec(chi, pts.ravel()).reshape(pts.shape)
+    d = (Lc / th[None, :]).mean(axis=1) / r
+    L0 = E.L_vec(chi, s)
+    return L0, d / L0
+
+
+def vonmangoldt(N: int) -> np.ndarray:
+    """Lambda(n), n = 0 .. N."""
+    lam = np.zeros(N + 1)
+    for p in sieve(N):
+        pk = int(p)
+        while pk <= N:
+            lam[pk] = math.log(p)
+            pk *= p
+    return lam
+
+
+def minus_zeta_logderiv(sigma) -> float:
+    """sum Lambda(n) n^(-sigma) = -zeta'/zeta(sigma), sigma > 1 (mpmath)."""
+    with mp.workdps(30):
+        s = mp.mpf(sigma)
+        return float(-mp.zeta(s, 1, 1) / mp.zeta(s))
+
+
+def dirichlet_logderiv(chi, s: complex, lam: np.ndarray) -> tuple[complex, float]:
+    """(-L'/L(s, chi) by its Dirichlet series sum_{n<=N} chi(n) Lambda(n) n^(-s), the tail bound
+    sum_{n>N} log n n^(-sigma) <= (log N + 1/(sigma-1)) N^(1-sigma)/(sigma-1)), for Re s > 1."""
+    N = len(lam) - 1
+    n = np.arange(1, N + 1)
+    cv = E.char_values(chi)[n % chi.q]
+    v = complex(np.sum(cv * lam[1:] * np.exp(-s * np.log(n))))
+    sg = s.real
+    return v, (math.log(N) + 1 / (sg - 1)) * N ** (1 - sg) / (sg - 1)
+
+
+def mp_logderiv(chi, s: complex) -> complex:
+    """L'/L(s, chi) by mp.dirichlet (reference)."""
+    with mp.workdps(25):
+        vals = [mp.mpc(complex(v)) for v in chi.values]
+        ss = mp.mpc(s)
+        return complex(mp.dirichlet(ss, vals, 1) / mp.dirichlet(ss, vals))
+
+
+def combo_341(chi, sigmas, t) -> np.ndarray:
+    """Re(3(-L'/L)(sigma, chi_0) + 4(-L'/L)(sigma + it, chi) + (-L'/L)(sigma + 2it, chi^2)) on the grid sigmas x t
+    (chi_0 the trivial character mod q: the Lean `logDeriv_341`); shape (len(sigmas), len(t))."""
+    t = np.asarray(t, dtype=float)
+    chi0, chi2 = principal(chi.q), char_sq(chi)
+    out = []
+    for sg in sigmas:
+        r = min(0.05, (sg - 1) / 2)
+        n = 16 if r == 0.05 else 48
+        _, d0 = L_logderiv(chi0, np.array([sg + 0j]), r, n)
+        _, d1 = L_logderiv(chi, sg + 1j * t, r, n)
+        r2 = np.where(np.abs(2 * t) < 0.1, r, 0.05)       # chi^2 may be trivial: keep the pole at 1 outside the circle
+        _, d2 = L_logderiv(chi2, sg + 2j * t, r2, 48)
+        out.append(-(3 * d0[0] + 4 * d1 + d2).real)
+    return np.array(out)
+
+
+def combo_341_series(chi, sigma: float, t, lam: np.ndarray) -> tuple[np.ndarray, float]:
+    """The same combination from the Dirichlet series: sum_n Lambda(n) n^(-sigma) (3 chi_0(n) + 4 Re(chi(n) n^(-it))
+    + Re(chi(n)^2 n^(-2it))), termwise >= 0 since 3 + 4 cos a + cos 2a = 2(1 + cos a)^2; and the tail bound (x 8)."""
+    N = len(lam) - 1
+    n = np.arange(1, N + 1)
+    cv = E.char_values(chi)[n % chi.q]
+    w = lam[1:] * n ** (-sigma)
+    ph = np.exp(-1j * np.outer(np.asarray(t, dtype=float), np.log(n)))
+    terms = (3 * np.abs(cv) ** 2 + 4 * (cv * ph).real + (cv ** 2 * ph ** 2).real)
+    tail = (math.log(N) + 1 / (sigma - 1)) * N ** (1 - sigma) / (sigma - 1)
+    return terms @ w, 8 * tail
+
+
+def region_scan(chi, c: float, T: float, step: float, thetas=(1.0, 0.5, 0.0), extra=(1.5, 2.0, 3.0), eta=1 / 16):
+    """On 1 <= |t| <= T: for each level Re w = 1 - theta c/log(|t|+3), Re w = 1 + eta/log(|t|+3) (the point s_1 of the
+    Lean proof) and the fixed lines in extra: (name, min |L|, window maxima of R = |1/L|/log(|t|+3) and of
+    D = |L'/L|/log(|t|+3) over 1-10 and 10-T)."""
+    t = t_grid(T, step)
+    lg = np.log(np.abs(t) + 3)
+    levels = [(f"theta {th}", re_curve(t, c, th)) for th in thetas]
+    levels.append((f"1 + {eta:g}/log", 1 + eta / lg))
+    levels += [(f"Re w = {re}", np.full(len(t), re)) for re in extra]
+    edges = (1.0, 10.0, T)
+    out = []
+    for name, re in levels:
+        L, d = L_logderiv(chi, re + 1j * t)
+        out.append((name, float(np.abs(L).min()), window_max(t, 1 / np.abs(L) / lg, edges),
+                    window_max(t, np.abs(d) / lg, edges)))
+    return out

@@ -4,7 +4,8 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the ζ case, Step 2 U4): 220 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state (after the proof of the zero-free region, Step 3 S3.1): 233 theorems proved on the standard
+axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -109,9 +110,14 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `invLLineBound` | χ ≠ 1, unconditional: \|1/L(w, χ)\| ≤ C(\|Im w\| + 2)⁴ on 1 ≤ Re w ≤ 3. Proof: the 3-4-1 inequality (`norm_LFunction_product_ge_one`) with \|L(1 + x, χ₀)\| ≤ D/x and \|L(1 + x + 2iy, χ²)\| ≤ D(\|y\| + 2) (`norm_riemannZeta_le`: \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s, for χ² = 1) gives \|L(1 + x + iy)\|⁴ ≥ c x³/T; a mean value step with \|L′\| ≤ BT (Cauchy, `exists_norm_deriv_LFunction_le`) at x₀ = c/(16B⁴T⁵) reaches Re w = 1; the Dirichlet series of 1/L for Re w ≥ 3/2 and compactness for \|Im w\| ≤ 1 |
 | proved | `norm_H_le_endpoint`, `fM_eq_mellinInv_zero` | given the 1/L bound: \|H(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0, and f_χ is the inverse Mellin transform of H on Re s = 0 (contour shift from Re s = −1/2; L ≠ 0 on Re w ≥ 1) |
 | proved | `integrableOn_fM_endpoint'`, `normF_eq_counterterm_one'`, `tower_hasSum_counterterm_one'` | χ ≠ 1, unconditional, the α = 1 endpoint: ∫₀^∞\|f_χ\|²x⁻¹dx < ∞ and equals C(1) = (1/2π)∫\|H(iy)\|²dy (Plancherel on Re s = 0), and Σ_m\|c_m(1)\|² = C(1) (Parseval in Majorana's level basis) |
-| hypothesis | `ZeroFreeRegion χ c A` | assumed, classical (de la Vallée Poussin / Landau): for \|Im w\| ≥ 1 and 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|1/L(w, χ)\| ≤ C log(\|Im w\| + 3)^A. The non-vanishing is stated explicitly, since the bound alone does not exclude zeros when (0)⁻¹ = 0 |
+| named hypothesis (now discharged) | `ZeroFreeRegion χ c A` | for \|Im w\| ≥ 1 and 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|1/L(w, χ)\| ≤ C log(\|Im w\| + 3)^A (de la Vallée Poussin / Landau). The non-vanishing is stated explicitly, since the bound alone does not exclude zeros when (0)⁻¹ = 0. Kept as a definition; proved with A = 1 for every χ ≠ 1 by `zeroFreeRegion_holds` (below) |
 | proved | `exists_H_bound_of_zeroFreeRegion`, `norm_fM_le_rect` | given the region: H is holomorphic with \|H(s)\| ≤ K e^{−\|Im s\|} on 0 ≤ Re s ≤ min(σ₀, c₁/log(\|Im s\| + 3)) (low zeros \|Im w\| ≤ 1 excluded by the ineffective θ < 1 of U1); a rectangle contour shift from Re s = 0 to Re s = σ on \|Im s\| ≤ T gives \|f_χ(x)\| ≤ K x^{−σ} + 5K e^{−T/2} |
 | proved | `norm_M_le_of_zeroFreeRegion`, `norm_fM_le_of_zeroFreeRegion`, `truncNormSq_le_of_zeroFreeRegion` | given the region: \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2 (T = √log x, σ ≍ 1/log T), and for α < 1, ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)); constants ineffective (Siegel) |
+| proved | `landau_logDeriv` | Landau's lemma: f analytic on \|z − z₀\| ≤ R, f(z₀) ≠ 0, \|f\| ≤ e^M\|f(z₀)\| there ⇒ for \|z − z₀\| ≤ R/4 with f(z) ≠ 0, \|f′/f(z) − Σ_ρ m_ρ/(z − ρ)\| ≤ K(M + 1)/R, the sum over the zeros in \|ρ − z₀\| ≤ R/2 with multiplicity (Jensen zero count, division by the zero polynomial, Borel–Carathéodory for the logarithm of the quotient, Cauchy estimate) |
+| proved | `exists_vonMangoldt_sum_le`, `norm_logDeriv_LFunction_le`, `logDeriv_341`, `norm_inv_LFunction_le_of_one_lt`, `exists_norm_LFunction_strip_le` | Dirichlet inputs, any ψ mod N on Re s > 1: Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + C on (1, 3] (ζ = ζ₁/(s − 1) with ζ₁ zero-free on [1, 3]); \|L′/L(s, ψ)\| ≤ Σ Λ(n)n^{−Re s}; the 3-4-1 inequality for log-derivatives, Re(3(−L′/L)(σ, 1) + 4(−L′/L)(σ + it, χ) + (−L′/L)(σ + 2it, χ²)) ≥ 0 (termwise 3 + 4 cos θ + cos 2θ = 2(1 + cos θ)² ≥ 0); L(s, ψ) ≠ 0 and \|1/L(s, ψ)\| ≤ 1 + 1/(Re s − 1); \|L(s, ψ)\| ≤ C(\|Im s\| + 3) on 1/4 ≤ Re s ≤ 4, \|Im s\| ≥ 1/4 (ψ = 1 through ζ and the Euler factors at p \| N) |
+| proved | `exists_zeroFree_LFunction` | χ ≠ 1 (not necessarily primitive): every zero ρ with \|Im ρ\| ≥ 1/2 has Re ρ ≤ 1 − c/log(\|Im ρ\| + 3) (de la Vallée Poussin). Landau's lemma at σ + iγ and σ + 2iγ, σ = 1 + δ/log(\|γ\| + 3), with the strip growth bound for M = O(log(\|γ\| + 3)), and the 3-4-1 inequality: 4/(σ − β) ≤ 3 log/δ + O_δ(log), so 1 − β ≫ δ/log for small δ |
+| proved | `exists_norm_logDeriv_LFunction_le_log`, `zeroFreeRegion_holds` | χ ≠ 1, unconditional: on \|Im w\| ≥ 1, 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|L′/L(w, χ)\| ≤ K log(\|Im w\| + 3) (Landau's lemma at s₁ = 1 + η/log + it, with the zeros of the disc kept at distance ≫ 1/log by `exists_zeroFree_LFunction`); then Gronwall along x ↦ L(x + it) from Re w to Re s₁ gives \|1/L(w)\| ≤ e^{O(1)}(1 + log/η) ≪ log(\|Im w\| + 3): `ZeroFreeRegion χ c 1` |
+| proved | `exists_H_bound_uncond`, `norm_fM_le_uncond`, `norm_M_le_uncond`, `truncNormSq_le_uncond` | χ ≠ 1, unconditional (the region discharged): \|H(s)\| ≤ K e^{−\|Im s\|} on the thin region, \|f_χ(x)\|, \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2, and ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)) for α < 1; constants ineffective (Siegel) |
 | proved | `Hzeta_zero`, `Hzeta_eq_of_ne`, `differentiableAt_Hzeta`, `mellin_Mzeta`, `Mzeta_eq_mellinInv_left` | ζ case: M_ζ(x) = Σμ(n)/n·e^{−x/n²} (`Mt` for the trivial character mod 1, no constant term: Mathlib's ζ(1) is a junk value); its Mellin transform on −1 < Re s < 0 is Γ(s)/ζ(1 − 2s) = H_ζ(s) = −2Γ(s+1)/ζ₁(1 − 2s), ζ₁(w) = (w − 1)ζ(w), analytic at s = 0 with H_ζ(0) = −2 (the poles of Γ and ζ cancel; no counterterm); inversion on Re s = −1/4 unconditionally |
 | proved | `norm_riemannZeta_le_of_re_pos`, `norm_inv_riemannZeta_le` | \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s on Re s > 0 (Abel summation for ζ₁ continued by the identity theorem); under RH, \|1/ζ(w)\| ≤ C(\|Im w\| + 8)^K on 1/2 + d ≤ Re w ≤ 3, \|Im w\| ≥ 8 (holomorphic log + Borel–Carathéodory on discs avoiding the pole) |
 | proved | `riemannZeta_ne_zero_of_normFiniteZeta`, `riemannHypothesis_iff_finite_norm_zeta` | Step 1 threshold for ζ: a finite norm of M_ζ at α < 1 excludes zeros with Re w > 2α − 1; and RH (Mathlib's `RiemannHypothesis`) ⇔ ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞ for every α ∈ (3/4, 1), the L² form of Hardy–Littlewood 1918 |
@@ -805,12 +811,22 @@ the proved (\|t\| + 2)⁴ bound is far from sharp, as expected (classically O(lo
 
 ## Zero-free-region bounds (Step 2, U3, numerics)
 
-Done criteria: [zfr_done_criteria.md](zfr_done_criteria.md). `python -m riemann_lab zfr`: 5/5 in 96 s (full output in
-`results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.30 on the curves Re w = 1 − c/log(\|t\| + 3),
+Done criteria: [zfr_done_criteria.md](zfr_done_criteria.md). `python -m riemann_lab zfr`: 5/5 in 96 s; with the proof check Z6
+below, 6/6 in 141 s (full output in `results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.30 on the curves Re w = 1 − c/log(\|t\| + 3),
 c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.32 with no growth across windows (a finite scan, not a proof of the
 region). The shifted contour reproduces f_χ(x) to 3.5·10^−15 (no residue crossed), and \|f_χ\| ≤ the Lean majorant
 K x^{−σ} + 5K e^{−T/2} at all 34 test points x ∈ [2, 10^11]. The bound is far from sharp (ratio up to 6.5·10^5); a √log
 fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays flat, as GRH predicts.
+
+**The proof of the region (Step 3 S3.1, Lean).** `ZeroFreeRegion χ c 1` is now proved for every χ ≠ 1
+(`zeroFreeRegion_holds`), so the decay bounds above are unconditional (`norm_M_le_uncond`, `truncNormSq_le_uncond`).
+The proof follows the classical route: Landau's lemma for f′/f on a disc minus its zeros (`landau_logDeriv`), the 3-4-1
+inequality for −L′/L, the von Mangoldt sum Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + C and \|L\| ≪ \|t\| + 3 on the strip give
+de la Vallée Poussin's region for \|Im ρ\| ≥ 1/2 (`exists_zeroFree_LFunction`); Landau's lemma again gives
+\|L′/L\| ≪ log(\|t\| + 3) inside a slightly smaller region, and Gronwall along the horizontal segment to
+Re w = 1 + η/log(\|t\| + 3), where \|1/L\| ≤ 1 + log/η, gives \|1/L\| ≪ log(\|t\| + 3). The new check Z6 (`proof`,
+`python -m riemann_lab zfr --only proof`) tests these intermediate statements numerically on χ₋₃, χ₋₄, χ5_1, χ5_2 and
+χ₋₄ induced mod 12 (imprimitive): see [zfr_done_criteria.md](zfr_done_criteria.md#z6-the-steps-of-the-lean-proof).
 
 ## The ζ case (Step 2, U4, numerics)
 
