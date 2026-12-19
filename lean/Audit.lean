@@ -273,3 +273,7 @@ import RiemannLab
 #print axioms RiemannLab.counterterm_midpoint_sq_le_of_grh
 #print axioms RiemannLab.not_grh_of_counterterm_pick_neg
 #print axioms RiemannLab.not_grh_of_counterterm_midpoint
+#print axioms RiemannLab.summable_zeros_exp_mul_log_pow
+#print axioms RiemannLab.zeroL2Log_of_coef_exp
+#print axioms RiemannLab.zeroCoef_zero_of_mult_eq_one
+#print axioms RiemannLab.zeroL2Log_of_deriv_lower
