@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage{xcolor}
 \usepackage{fancyvrb}
 \usepackage{url}
@@ -70,10 +71,20 @@ finite, and tend to $+\infty$ otherwise. Under GRH and simplicity of zeros the n
 constant $B_\chi=\frac18\sum_\rho|\Gamma(\frac{1-\rho}2)/L'(\rho,\chi)|^2$ when this sum converges absolutely; we extend
 this to zeros of any multiplicity $K$ (with the rate $(\alpha-\frac34)^{2K-1}$), show that GRH alone gives a lower bound,
 and obtain the limit under a \emph{named hypothesis} on the zero coefficients, \texttt{ZeroL2Log}, which we do not prove.
-All of this is a Lean theorem: 182 audited declarations in 42 modules and about 18\,400 lines depend only on Lean's
-standard axioms, and the unproved named hypotheses are listed in Table~\ref{tab:hyp}. We report numerical
+With no hypothesis on the zeros we also prove the following for $\chi\ne1$ (Section~\ref{sec:uncond}).
+Along heights $\tau_1(k)\to-\infty$, $\tau_2(k)\to+\infty$ that do not depend on $x$, the sum of the zero terms over the
+nontrivial zeros with $\tau_1(k)<\Im\rho<\tau_2(k)$, each with its multiplicity, converges to $f_\chi(x)$ minus an explicit
+remainder, for primitive $\chi$ and $x>1$ (a bracketed expansion in the sense of Dixit, Roy and Zaharescu). The norm is finite at
+some exponent if and only if $\Theta_\chi<1$, and $M_\chi(x)\to0$. The $3$-$4$-$1$ inequality gives a polynomial bound for $1/L$ on
+$\Re w=1$, so that at the endpoint $\alpha=1$ the norm of $f_\chi$ is finite and equals the counterterm, with Parseval in the tower.
+If the classical zero-free region is assumed, as the named hypothesis \texttt{ZeroFreeRegion}, then $M_\chi(x)=O(\exp(-c'\sqrt{\log x}))$,
+with ineffective constants. For $\zeta$ itself, the Riemann hypothesis is equivalent to finite norms of $M_\zeta$ on $(3/4,1)$,
+with no named hypothesis.
+All of this is checked in Lean: 220 audited declarations in 55 modules and about 22\,000 lines depend only on Lean's
+standard axioms (a statement that takes a named hypothesis as an argument is labelled as such), and the named hypotheses are listed in
+Table~\ref{tab:hyp}. We report numerical
 evidence for the identity, the blow-up constant and the zero expansion, and a visibility estimate showing why such
-evidence says nothing about high zeros. Nothing in this paper proves GRH.
+evidence says nothing about high zeros. Nothing in this paper proves GRH or the Riemann hypothesis.
 \end{abstract}
 
 \maketitle
@@ -133,6 +144,13 @@ tower (Theorem~\ref{thm:tower}), and the counterterm calculus under GRH (Section
 corollary}, proved in Lean under its hypotheses, with its extension to zeros of any multiplicity, a GRH-only lower bound, and
 the limit under the \emph{named hypothesis} \lean{ZeroL2Log} (Section~\ref{sec:multiplicity}). We have not found the constant
 stated in \cite{HL,Dixit,GM,DRZ}; it is elementary and may be known elsewhere.
+\item The unconditional results of Step~2 (Section~\ref{sec:uncond}): a bracketed expansion of $f_\chi$ over the zeros, with multiplicity,
+for primitive $\chi$ and no GRH (Theorem~\ref{thm:bracket}); the equivalence of a finite norm at some exponent with quasi-GRH
+(Theorem~\ref{thm:quasi}); the finite norm of $f_\chi$ at the endpoint $\alpha=1$ and Parseval for the tower there (Theorem~\ref{thm:alpha1});
+the decay $\exp(-c'\sqrt{\log x})$ from the classical zero-free region, taken as the named hypothesis \lean{ZeroFreeRegion} (Theorem~\ref{thm:zfr});
+and RH $\Leftrightarrow$ finite norms of $M_\zeta$ with no named hypothesis (Theorem~\ref{thm:zeta}). The first, second, third and last are
+unconditional Lean theorems. The inputs are classical (the functional equation, the $3$-$4$-$1$ inequality, the zero-free region) and the arguments
+adapt the Hardy--Littlewood--Garg--Maji method. We have not found these statements in \cite{HL,Dixit,GM,DRZ}; they may be known elsewhere.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
 
@@ -555,9 +573,144 @@ $|\sum\mu\chi(n)/n|$ by $4\delta$ once $X$ is large. So $T(X)\to0$, and $L(1,\ch
 So the Lean definition $M_\chi=\Mt+1/L(1,\chi)$ is the sum of the Ramanujan--Hardy--Littlewood series, proved, not
 assumed, and every statement about $M_\chi$ in this paper is about that series.
 
+\section{Unconditional results (Step 2)}\label{sec:uncond}
+
+Sections~\ref{sec:counterterm} and~\ref{sec:multiplicity} prove the positive direction under GRH or under a named hypothesis. This section collects what can be
+proved with no hypothesis on the zeros. It has four parts, called U1 to U4 in the repository: a bracketed expansion with multiplicity, together with what is known
+unconditionally about $\Theta_\chi$ and the size of $M_\chi$ (U1); the endpoint $\alpha=1$ (U2); the decay obtained from the classical zero-free region (U3);
+and the case $\chi=1$, which is $\zeta$ itself (U4). The notation is that of Section~\ref{sec:counterterm}: $C_\chi=1/L(1,\chi)$, $f_\chi=M_\chi-C_\chi e^{-x}$ and
+$H(s)=\Gamma(s)\bigl(1/L(1-2s,\chi)-1/L(1,\chi)\bigr)$. Unless said otherwise $\chi\ne1$. \textquotedblleft Unconditional\textquotedblright{} means that the Lean statement takes
+no GRH, no bound on multiplicities and no named hypothesis as an argument. The only part that takes one is U3, which takes \lean{ZeroFreeRegion}.
+
+\subsection*{U1. A bracketed expansion with multiplicity}
+
+For $\rho\in\C$ the zero term $\mathrm{zeroTerm}_\rho(x)=x^{-(1-\rho)/2}\sum_{j<m_\rho}a_j(\rho)(\log x)^j$ of Section~\ref{sec:multiplicity} is a sum over $j<m_\rho$, so it is empty when
+$L(\rho,\chi)\ne0$. For $\rho=0$ it is the residue at $s=1/2$ coming from the trivial zero $w=0$ of $L(w,\chi)$, which is present only for even $\chi$; for odd primitive $\chi$ it is zero (\lean{zeroTerm_zero_eq_zero_of_odd}).
+
+\begin{theorem}[Bracketed expansion without GRH]\label{thm:bracket}\status{Lean: \lean{fM_eq_bracketed_zeroSum}; inputs \lean{fM_eq_mellinInv_left}, \lean{inv_LFunction_left}, \lean{integrable_H_right_line}, \lean{norm_H_right_line_le}}
+Let $\chi\ne1$ be primitive. There are sequences $\tau_1(k)\to-\infty$ and $\tau_2(k)\to+\infty$, depending only on $\chi$, such that for every $x>1$
+\[\sum_{\substack{\rho\ \text{nontrivial zero}\\ \tau_1(k)<\Im\rho<\tau_2(k)}}\mathrm{zeroTerm}_\rho(x)\;\longrightarrow\;f_\chi(x)-R_\chi(x)\qquad(k\to\infty),\]
+where each zero is counted once, with its full multiplicity carried by $\mathrm{zeroTerm}_\rho$, and
+\[R_\chi(x)=\frac1{2\pi}\int_\R x^{-(3/4+iy)}H\bigl(\tfrac34+iy\bigr)\,dy+\mathrm{zeroTerm}_0(x).\]
+The integral converges absolutely, because $H(\frac34+iy)=O((1+y^2)^{-1})$.
+\end{theorem}
+
+\noindent The statement needs no GRH, no bound on the multiplicities and no summability of the zero terms. It is a limit of finite sums. It does not say that the series over the zeros
+converges, absolutely or in $L^2$, and it does not bound $R_\chi$ beyond what the definition shows: the integral is $O(x^{-3/4})$, and $\mathrm{zeroTerm}_0$ is $x^{-1/2}$ times a polynomial in $\log x$.
+In particular it does not give the blow-up constant, which needs the $L^2$ remainder of Section~\ref{sec:multiplicity}. The brackets are the device of Dixit, Roy and Zaharescu \cite[Theorem~1.2]{DRZ}, where the zero sum is
+bracketed and a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$. The heights are good heights, at which $1/L$ is bounded by a fixed function of the height on the horizontal segment (\lean{exists_good_height}).
+
+\begin{proof}[Proof sketch]
+The proof under GRH (Section~\ref{sec:multiplicity}) uses GRH in three places: Mellin inversion on the line $\Re s=1/8$, integrability of $H$ on $\Re s=3/8$, and the summation of the zero terms. Here
+(1) Mellin inversion is done on $\Re s=-1/4$, where $\Re(1-2s)=3/2$ and the Euler product bounds $1/L$ (\lean{fM_eq_mellinInv_left}).
+(2) The right line is $\Re s=3/4$, where $w=1-2s$ has $\Re w=-1/2$. The functional equation and $L(s,\chi^{-1})=\overline{L(\bar s,\chi)}$ give, for $-1/2\le\Re w\le1/4$ and $|w|\ge1/2$,
+$|1/L(w,\chi)|\le C(1+|\Im w|)^3\,|1/L(1-\bar w,\chi)|$ with $\Re(1-\bar w)\in[3/4,3/2]$ (\lean{inv_LFunction_left}). This is polynomial growth, which $\Gamma(s+1)$ absorbs.
+(3) In the rectangle $[-1/4,3/4]\times[\tau_1,\tau_2]$ the function $x^{-s}H(s)$ has poles only at $(1-\rho)/2$ for the nontrivial zeros $\rho$, and at $s=1/2$ when $L(0,\chi)=0$ (for $-1/2\le\Re w\le0$ the only possible zero of $L(w,\chi)$ is $w=0$, by Mathlib).
+The principal parts are those of Section~\ref{sec:multiplicity}, which need only $\Re\rho<1$. Each zero has finite multiplicity, so no bound $K$ is needed.
+(4) The horizontal sides are controlled at good heights, where $|1/L(\sigma+i\tau)|$ is bounded for $\sigma\in[1/4,3]$; the functional-equation bound carries this to $\sigma\in[-1/2,1/4]$ at the cost of a factor $(1+|\tau|)^3$, absorbed by $\Gamma$.
+The residue theorem on the rectangle then gives the finite sum.
+\end{proof}
+
+\begin{theorem}[Quasi-GRH and the size of $M_\chi$]\label{thm:quasi}\status{Lean: \lean{normFinite_nonempty_iff}, \lean{exists_Theta_lowHeight_lt_one}, \lean{exists_max_real_zero_lt_one},
+\lean{tendsto_M_atTop}, \lean{exists_bound_M_Ici}, \lean{integrableOn_M_tail_of_one_lt}}
+Let $\chi\ne1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The norm of $M_\chi$ is finite at some $\alpha$ if and only if $\Theta_\chi<1$ (quasi-GRH).
+\item For every $T$ there is $\theta<1$ such that $\Re\rho\le\theta$ for every nontrivial zero $\rho$ with $|\Im\rho|\le T$.
+\item There is $\theta<1$ such that $\Re\rho\le\theta$ for every real nontrivial zero $\rho$.
+\item $M_\chi(x)\to0$ as $x\to\infty$, $M_\chi$ is bounded on $[1,\infty)$, and $\int_1^\infty|M_\chi(x)|^2x^{1-2\alpha}dx<\infty$ for every $\alpha>1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Item (i) is the statement that no exponent has a finite norm if and only if $\Theta_\chi=1$ (\lean{normFinite_eq_empty_iff}, Section~\ref{sec:converse}). For (ii), a horizontal band contains finitely many zeros and each has $\Re\rho<1$; the maximum of finitely many numbers $<1$
+is $<1$. Item (iii) is (ii) with $T=0$: the real zeros lie in $(0,1)$. For (iv), summation by parts against Theorem~\ref{thm:musum}, using that the weights $e^{-x/n^2}$ increase in $n$, gives $M_\chi(x)\to0$; boundedness on $[1,\infty)$ follows, and the tail integral converges because $\int_1^\infty x^{1-2\alpha}dx<\infty$ for $\alpha>1$.
+\end{proof}
+
+\noindent By (i), a finite-norm statement at an exponent $\alpha<1$ cannot be an unconditional theorem unless one proves $\Theta_\chi<1$, that is, that the zeros stay a fixed distance from $\Re s=1$. That is not known: the classical zero-free region of U3
+only gives $\Re\rho<1-c/\log(|\Im\rho|+3)$. The values $\theta$ in (ii) and (iii) are \emph{ineffective}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
+
+\subsection*{U2. The endpoint $\alpha=1$}
+
+\begin{theorem}[The endpoint $\alpha=1$]\label{thm:alpha1}\status{Lean: \lean{invLLineBound}, \lean{norm_H_le_endpoint}, \lean{fM_eq_mellinInv_zero}, \lean{integrableOn_fM_endpoint'}, \lean{normF_eq_counterterm_one'}, \lean{tower_hasSum_counterterm_one'}}
+Let $\chi\ne1$; primitivity is not needed.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item There are $C,K\ge0$ with $|1/L(w,\chi)|\le C(|\Im w|+2)^K$ for $1\le\Re w\le3$.
+\item $|H(s)|\le E(1+(\Im s)^2)^{-1}$ on $-1/2\le\Re s\le0$, and $f_\chi(x)=\frac1{2\pi}\int_\R x^{-iy}H(iy)\,dy$ for every $x>0$.
+\item $\int_0^\infty|f_\chi(x)|^2x^{-1}dx<\infty$, and it equals $C(1)=\frac1{2\pi}\int_\R|H(iy)|^2dy$.
+\item $\sum_m|c_m(1)|^2=C(1)$: Parseval in Majorana's level basis at $\alpha=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For (i): if $\Re w\ge3/2$ the Dirichlet series of $\mu\chi$ bounds $1/L$; if $|\Im w|\le1$, compactness and the non-vanishing of $L$ on $\Re w\ge1$ (Mathlib) do. For $|\Im w|\ge1$ and $1\le\Re w\le2$ we use the classical $3$-$4$-$1$ argument.
+Mathlib's \lean{norm_LFunction_product_ge_one} gives $|L(1+x,\chi_0)|^3|L(1+x+iy,\chi)|^4|L(1+x+2iy,\chi^2)|\ge1$ for $x>0$, with $\chi_0$ the trivial character modulo the same $N$. With
+$|L(1+x,\chi_0)|\le D/x$ and $|L(1+x+2iy,\chi^2)|\le D(|y|+2)$ for $0<x\le1$, $|y|\ge1$ (\lean{exists_norm_LFunction_sq_le}; for $\chi^2=1$ this is the Abel-summation bound $|\zeta(s)|\le|s|/|s-1|+|s|/\Re s$, \lean{norm_riemannZeta_le})
+this gives $|L(1+x+iy,\chi)|^4\ge c\,x^3/(|y|+2)$ (\lean{exists_lower_341}). A mean-value step along a short horizontal segment, with $|L'(z,\chi)|\le B(|\Im z|+2)$ on $1\le\Re z\le2$ (Cauchy's estimate, \lean{exists_norm_deriv_LFunction_le}),
+carries the bound from $\Re w=1+x$ to $\Re w=1$ and yields $|1/L(w,\chi)|\le A(|\Im w|+2)^4$ there (\lean{inv_LFunction_le_of_one_le_abs_im}).
+For (ii): $\Re(1-2s)\ge1$ when $-1/2\le\Re s\le0$, so $L(1-2s,\chi)\ne0$ and $H$ is holomorphic on this strip (\lean{differentiableOn_H_endpoint}); the polynomial bound (i) against the decay of $\Gamma(s+1)$ gives the stated decay, and Mellin inversion on $\Re s=-1/2$ followed by a contour shift to $\Re s=0$ gives the inversion formula.
+Item (iii) is Mellin--Plancherel on $\Re s=0$, the case $c=1-\alpha=0$ of the counterterm line, and (iv) is Parseval in the complete orthonormal system of Section~\ref{sec:counterterm}.
+\end{proof}
+
+\noindent The statement is about $f_\chi$ and not about $M_\chi$: the norm of $M_\chi$ is infinite at every $\alpha\ge1$ (Theorem~\ref{thm:single}), because $M_\chi(0^+)=1/L(1,\chi)\ne0$, and the counterterm absorbs that constant. The counterterm line for the exponent $\alpha$ is $\Re w=2\alpha-1$. For $\alpha<1$ it
+lies inside the critical strip, where the zeros are, and this is where GRH enters. For $\alpha=1$ it is $\Re w=1$, where $L$ has no zeros (Mathlib), so the endpoint is unconditional. This does not bear on the open range $(3/4,1)$.
+
+\subsection*{U3. Decay from the classical zero-free region}
+
+\begin{hypothesis}[\texttt{ZeroFreeRegion}]\label{hyp:zfr}\status{named hypothesis; classical, assumed}
+For a character $\chi$ and reals $c>0$ and $A$ there is $C$ such that every $w\in\C$ with $|\Im w|\ge1$ and $1-c/\log(|\Im w|+3)\le\Re w\le3$ satisfies $L(w,\chi)\ne0$ and $|1/L(w,\chi)|\le C\,(\log(|\Im w|+3))^A$.
+(\lean{ZeroFreeRegion}$\;\chi\,c\,A$.)
+\end{hypothesis}
+
+\noindent This is the zero-free region of de la Vall\'ee Poussin \cite{dlVP} and Landau \cite{Landau}, together with the classical bound for $1/L$ by a power of $\log$ inside it. We assume it: it is neither formalised in Lean nor proved here. The non-vanishing is part of the
+statement because Lean's $0^{-1}=0$ would make the bound vacuous at a zero. The region excludes $|\Im w|<1$, where the exceptional real zero of a real character would lie; that part is handled by Theorem~\ref{thm:quasi}(ii).
+
+\begin{theorem}[Decay under \texttt{ZeroFreeRegion}]\label{thm:zfr}\status{Lean, given \lean{ZeroFreeRegion}: \lean{exists_H_bound_of_zeroFreeRegion}, \lean{norm_fM_le_rect}, \lean{norm_fM_le_of_zeroFreeRegion}, \lean{norm_M_le_of_zeroFreeRegion}, \lean{truncNormSq_le_of_zeroFreeRegion}}
+Let $\chi\ne1$ and assume \lean{ZeroFreeRegion}$\;\chi\,c\,A$ for some $c>0$ and $A$. Then there are $C$ and $c'>0$ such that for all $x\ge2$
+\[|f_\chi(x)|\le C\exp\bigl(-c'\sqrt{\log x}\bigr),\qquad|M_\chi(x)|\le C\exp\bigl(-c'\sqrt{\log x}\bigr),\]
+and for every $\alpha<1$ there are $C,c'>0$ such that $\int_0^X|M_\chi(x)|^2x^{1-2\alpha}dx\le C\bigl(1+X^{2-2\alpha}\exp(-c'\sqrt{\log X})\bigr)$ for all $X\ge2$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Inside the region $H$ is holomorphic and $|H(s)|\le Ke^{-|\Im s|}$ on $0\le\Re s\le\min(\sigma_0,c_1/\log(|\Im s|+3))$ (\lean{exists_H_bound_of_zeroFreeRegion}): $\Gamma(s+1)$ decays like $e^{-\pi|\Im s|/2}$, which beats the logarithmic-power growth of $1/L$ and leaves $e^{-|\Im s|}$ since $\pi/2>1$.
+The zeros of height at most $1$ are excluded by the number $\theta<1$ of Theorem~\ref{thm:quasi}(ii). Shifting the inversion integral of Theorem~\ref{thm:alpha1}(ii) from $\Re s=0$ to $\Re s=\sigma$ over $|\Im s|\le T$ gives
+$|f_\chi(x)|\le Kx^{-\sigma}+5Ke^{-T/2}$ for $x\ge1$ (\lean{norm_fM_le_rect}). Take $T=\sqrt{\log x}$, so that $e^{-T/2}=\exp(-\frac12\sqrt{\log x})$, and $\sigma\asymp1/\log T$, for which $x^{-\sigma}$ is smaller still.
+Finally $M_\chi=f_\chi+C_\chi e^{-x}$ and $e^{-x}$ is negligible. The bound for the truncated norm follows by integrating.
+\end{proof}
+
+\noindent The constants $C$ and $c'$ are \emph{ineffective}, and the Lean statements are existential. There are two reasons. First, the zeros of height at most $1$ are controlled only through the number $\theta$ of Theorem~\ref{thm:quasi}(ii),
+a maximum over finitely many zeros that is not given by any formula. Second, for real characters these include the possible exceptional real zero near $s=1$. By Siegel's theorem \cite{Siegel} a real zero $\beta$ of $L(s,\chi_d)$ satisfies $\beta<1-c(\varepsilon)d^{-\varepsilon}$ with $c(\varepsilon)$ ineffective,
+and no effective bound is known in general. The rate $\exp(-c'\sqrt{\log x})$ is slower than any power $x^{-\delta}$, so the theorem does not give a finite norm at any $\alpha<1$, in line with Theorem~\ref{thm:quasi}(i): that would need $\Theta_\chi<1$.
+
+\subsection*{U4. The case of $\zeta$}
+
+For $\chi=1$ the series $\sum\mu(n)/n$ equals $0$ and not $1/L(1,\chi)$, and $\zeta$ has a pole at $1$. Lean therefore defines \lean{Mzeta} as \lean{Mt} for the trivial character modulo~$1$, that is
+$M_\zeta(x)=\sum_n\frac{\mu(n)}n\bigl(e^{-x/n^2}-1\bigr)$, with no constant term. This is the series $\sum\mu(n)n^{-1}e^{-x/n^2}$ of Hardy and Littlewood \cite{HL} because $\sum\mu(n)/n=0$ (classical, see Landau \cite{Landau}); that identification is not part of the Lean development.
+By Lemma~\ref{lem:euler} and the argument of Proposition~\ref{prop:mellin}, its Mellin transform on $-1<\Re s<0$ is
+\[H_\zeta(s)=\frac{\Gamma(s)}{\zeta(1-2s)}=\frac{-2\,\Gamma(s+1)}{\zeta_1(1-2s)},\qquad\zeta_1(w)=(w-1)\zeta(w)\ \text{entire}\]
+(\lean{mellin_Mzeta}, \lean{Hzeta}). The pole of $\Gamma$ at $0$ cancels the pole of $\zeta$ at $1$, so $H_\zeta$ is analytic at $s=0$ with $H_\zeta(0)=-2$ (\lean{Hzeta_zero}), and no counterterm is needed.
+Write $\mathrm{NormFiniteZeta}(\alpha)$ for the finiteness of $\int_0^\infty|M_\zeta(x)|^2x^{1-2\alpha}dx$ (\lean{NormFiniteZeta}).
+
+\begin{theorem}[RH $\Leftrightarrow$ finite norms of $M_\zeta$]\label{thm:zeta}\status{Lean: \lean{riemannHypothesis_iff_finite_norm_zeta}, \lean{finite_norm_zeta_of_RH}, \lean{riemannHypothesis_of_finite_norm_zeta}, \lean{riemannZeta_ne_zero_of_normFiniteZeta}}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $\mathrm{NormFiniteZeta}(\alpha)$ holds for some $\alpha<1$, then $\zeta(w)\ne0$ for every $w\ne1$ with $\Re w>2\alpha-1$.
+\item The Riemann hypothesis (Mathlib's \lean{RiemannHypothesis}) holds if and only if $\mathrm{NormFiniteZeta}(\alpha)$ holds for every $\alpha\in(3/4,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(i) is the argument of Theorem~\ref{thm:single}: finiteness makes $F(s)=\mathcal M M_\zeta(s)$ holomorphic on $-1<\Re s<1-\alpha$, where $F(s)\,\zeta_1(1-2s)=-2\Gamma(s+1)$ by the identity theorem, and $\Gamma(s+1)\ne0$ there. Applied for all $\alpha\in(3/4,1)$ it excludes every zero with $\Re w>1/2$, $w\ne1$; the functional equation reflects this to $\Re w<1/2$, which is the direction from finite norms to RH (\lean{riemannHypothesis_of_finite_norm_zeta}).
+For the converse (\lean{finite_norm_zeta_of_RH}), $|\zeta(s)|\le|s|/|s-1|+|s|/\Re s$ for $\Re s>0$, $s\ne1$ (\lean{norm_riemannZeta_le_of_re_pos}: Abel summation, continued by the identity theorem), the lower bound $|\zeta(4+it)|\ge1/\zeta(4)$ from the Euler product, and RH give, through a holomorphic logarithm and Borel--Carath\'eodory on discs that avoid the pole,
+$|1/\zeta(w)|\le C(|\Im w|+8)^K$ for $1/2+d\le\Re w\le3$ and $|\Im w|$ large (\lean{norm_inv_riemannZeta_le}). Hence $H_\zeta$ is holomorphic on $-1<\Re s<1/4$ and $O((1+(\Im s)^2)^{-1})$ on $-1/4\le\Re s\le c'$ (\lean{norm_Hzeta_le}).
+Mellin inversion on $\Re s=-1/4$ is unconditional (\lean{Mzeta_eq_mellinInv_left}); a contour shift gives it on $\Re s=c'$ (\lean{Mzeta_eq_mellinInv}), and Mellin--Plancherel gives the norm at $\alpha=1-c'$.
+\end{proof}
+
+\noindent This is the Hilbert-scale form of the Hardy--Littlewood criterion for $\zeta$ \cite{HL}. It is not an instance of Theorem~\ref{thm:single} or of \lean{grh_iff_finite_norm}, which need $\chi\ne1$ and a constant $1/L(1,\chi)$; for $\zeta$ the pole is cancelled in $H_\zeta$ instead. Both sides of the equivalence are open, and nothing here proves RH.
+
+
 \section{Formal verification in Lean 4}\label{sec:lean}
 
-The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. It consists of 42 modules in \path{RiemannLab/} and the root file
+The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. It consists of 55 modules in \path{RiemannLab/} and the root file
 \path{RiemannLab.lean}. The first modules, in the order of the paper: \path{RiemannLab/CombinedNorm.lean} contains the Mellin identity, \path{RiemannLab/Plancherel.lean} the two
 Plancherel theorems, \path{RiemannLab/MtBounds.lean} the bounds on $\Mt$,
 \path{RiemannLab/CombinedNormFull.lean} the hypothesis-free norm identity and
@@ -582,6 +735,12 @@ The later modules are as follows.
 \path{RiemannLab/ZeroMult.lean}, \path{RiemannLab/ContourShiftMult.lean}, \path{RiemannLab/BlowupMult.lean}, \path{RiemannLab/CutoffLawMult.lean} and \path{RiemannLab/TowerBlowupMult.lean} for zeros of any multiplicity.
 \emph{GRH alone and the named hypotheses} (Section~\ref{sec:multiplicity}): \path{RiemannLab/BlowupLower.lean} (the lower bound), \path{RiemannLab/GRHOnlyTail.lean} (\lean{ZeroTailSmall}),
 \path{RiemannLab/ZeroTailConverse.lean} (the equivalence at $X=1$) and \path{RiemannLab/ZeroL2Log.lean} (the blow-up from \lean{ZeroL2Log}).
+\emph{Step~2, the unconditional results} (Section~\ref{sec:uncond}): \path{RiemannLab/UncondExpansion.lean} (the bracketed expansion, Mellin inversion on $\Re s=-1/4$ and the bound for $1/L$ to the left of the strip),
+\path{RiemannLab/UncondM.lean} ($M_\chi\to0$), \path{RiemannLab/Unconditional.lean} (quasi-GRH and the zeros of bounded height),
+\path{RiemannLab/LBounds.lean} and \path{RiemannLab/InvLLine.lean} (the elementary bounds and the bound for $1/L$ on $\Re w\ge1$),
+\path{RiemannLab/Endpoint.lean} ($\alpha=1$), \path{RiemannLab/ZeroFreeRegion.lean}, \path{RiemannLab/ZFRDecay.lean} and \path{RiemannLab/ZFRTrunc.lean}
+(the decay and the truncated norm under \lean{ZeroFreeRegion}), and \path{RiemannLab/ZetaBasics.lean}, \path{RiemannLab/ZetaInvBound.lean},
+\path{RiemannLab/ZetaConverse.lean} and \path{RiemannLab/ZetaRH.lean} (the case of $\zeta$).
 The main statements of the first part, verbatim:
 
 \begin{Verbatim}
@@ -673,6 +832,48 @@ The main statements of the later parts that the paper relies on, verbatim:
       (nhds (blowupConst $\chi$ K))
 \end{Verbatim}
 
+The main statements of Step~2, verbatim up to notation (the filter notation \texttt{nhds} is written out):
+
+\begin{Verbatim}
+\kw{def} ZeroFreeRegion ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (c A : $\mathbb{R}$) : \kw{Prop} :=
+  0 < c $\wedge$ $\exists$ C : $\mathbb{R}$, $\forall$ w : $\mathbb{C}$, 1 $\le$ |w.im| $\to$ 1 - c / Real.log (|w.im| + 3) $\le$ w.re $\to$ w.re $\le$ 3 $\to$
+    LFunction $\chi$ w $\ne$ 0 $\wedge$ $\Vert$(LFunction $\chi$ w)$\sp{-1}\Vert$ $\le$ C * Real.log (|w.im| + 3) ^ A
+
+\kw{theorem} fM_eq_bracketed_zeroSum ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) :
+    $\exists$ $\tau_1$ $\tau_2$ : $\mathbb{N}$ $\to$ $\mathbb{R}$, Tendsto $\tau_1$ atTop atBot $\wedge$ Tendsto $\tau_2$ atTop atTop $\wedge$
+      $\forall$ x : $\mathbb{R}$, 1 < x $\to$ Tendsto (\kw{fun} k => $\sum$ $\rho$ $\in$ zeroBox $\chi$ h$\chi$ ($\tau_1$ k) ($\tau_2$ k), zeroTerm $\chi$ $\rho$ x) atTop
+        (nhds (fM $\chi$ x - uncondRem $\chi$ x))
+
+\kw{def} QuasiGRH ($\chi$ : DirichletCharacter $\mathbb{C}$ N) : \kw{Prop} := Theta $\chi$ < 1
+
+\kw{theorem} normFinite_nonempty_iff ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) :
+    ($\exists$ $\alpha$, NormFinite $\chi$ $\alpha$) $\leftrightarrow$ QuasiGRH $\chi$
+
+\kw{def} InvLLineBound ($\chi$ : DirichletCharacter $\mathbb{C}$ N) : \kw{Prop} :=
+  $\exists$ C K : $\mathbb{R}$, 0 $\le$ C $\wedge$ 0 $\le$ K $\wedge$ $\forall$ w : $\mathbb{C}$, 1 $\le$ w.re $\to$ w.re $\le$ 3 $\to$
+    $\Vert$(LFunction $\chi$ w)$\sp{-1}\Vert$ $\le$ C * (|w.im| + 2) ^ K
+
+\kw{theorem} invLLineBound ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) : InvLLineBound $\chi$
+
+\kw{theorem} normF_eq_counterterm_one' ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) :
+    $\int$ x in Ioi (0:$\mathbb{R}$), $\Vert$fM $\chi$ x$\Vert$ ^ 2 * x ^ (-1 : $\mathbb{R}$) = counterterm $\chi$ 1
+
+\kw{theorem} tower_hasSum_counterterm_one' ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) :
+    HasSum (\kw{fun} m => $\Vert$towerCoeff $\chi$ 1 m$\Vert$ ^ 2) (counterterm $\chi$ 1)
+
+\kw{theorem} norm_M_le_of_zeroFreeRegion ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (h$\chi$ : $\chi$ $\ne$ 1) \textbraceleft{}c A : $\mathbb{R}$\textbraceright{}
+    (hZ : ZeroFreeRegion $\chi$ c A) :
+    $\exists$ C c' : $\mathbb{R}$, 0 < c' $\wedge$ $\forall$ x : $\mathbb{R}$, 2 $\le$ x $\to$ $\Vert$M $\chi$ x$\Vert$ $\le$ C * Real.exp (-c' * Real.sqrt (Real.log x))
+
+\kw{def} Mzeta (x : $\mathbb{R}$) : $\mathbb{C}$ := Mt (1 : DirichletCharacter $\mathbb{C}$ 1) x
+
+\kw{def} NormFiniteZeta ($\alpha$ : $\mathbb{R}$) : \kw{Prop} :=
+  IntegrableOn (\kw{fun} x : $\mathbb{R}$ => $\Vert$Mzeta x$\Vert$ ^ 2 * x ^ (1 - 2 * $\alpha$)) (Ioi 0)
+
+\kw{theorem} riemannHypothesis_iff_finite_norm_zeta :
+    RiemannHypothesis $\leftrightarrow$ $\forall$ $\alpha$ $\in$ Ioo (3 / 4 : $\mathbb{R}$) 1, NormFiniteZeta $\alpha$
+\end{Verbatim}
+
 The proof of \lean{mellin_g} uses Mathlib's integration by parts on $(0,\infty)$
 (\lean{integral_Ioi_mul_deriv_eq_deriv_mul}) and $\Gamma(s+1)=s\Gamma(s)$; \lean{mellin_Mt} uses
 \lean{integral_tsum_of_summable_integral_norm} (Fubini--Tonelli), \lean{mellin_comp_mul_left} (scaling) and
@@ -684,7 +885,7 @@ and \lean{IsPrimitive.completedLFunction_one_sub}. \lean{finiteNorms_of_GRH} use
 \lean{Complex.borelCaratheodory}, \lean{integral_boundary_rect_eq_zero_of_differentiableOn},
 \lean{mellinInv_mellin_eq} and \lean{differentiableOn_dslope}. \lean{zeroExpansion_of_GRH} uses Mathlib's Jensen formula
 (\lean{AnalyticOnNhd.sum_divisor_le}), \lean{Complex.GammaSeq_tendsto_Gamma} and
-\lean{Complex.Gamma_mul_Gamma_one_sub}. The 42 modules of \path{RiemannLab/} and the root file \path{RiemannLab.lean} contain 18\,422 lines in total.
+\lean{Complex.Gamma_mul_Gamma_one_sub}. The 55 modules of \path{RiemannLab/} and the root file \path{RiemannLab.lean} contain 22\,035 lines in total.
 The proofs of the later parts use Mathlib's Bessel inequality for orthonormal families (\lean{Orthonormal.sum_inner_products_le}), the residue
 theorem for rectangles proved in \path{RiemannLab/RectResidue.lean} (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto}, vendored from mathlib4\,\#47038) together with a
 principal-part version (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart}), and dominated convergence for double series in the mean-value lemmas.
@@ -760,8 +961,29 @@ Declaration & Status & \#print axioms \\
 \bottomrule
 \end{tabular}
 \end{center}
-The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \texttt{Audit.lean} prints \texttt{\#print axioms} for 182
-declarations, which include all those named in the three tables, and every one of them depends only on the standard three.
+\Needspace{36\baselineskip}
+\noindent Part 4: the unconditional results (Step~2).
+\begin{center}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Declaration & Status & \#print axioms \\
+\midrule
+\lean{fM_eq_mellinInv_left}, \lean{inv_LFunction_left}, \lean{integrable_H_right_line} & proved & standard three \\
+\lean{fM_eq_bracketed_zeroSum} & proved & standard three \\
+\lean{normFinite_nonempty_iff}, \lean{exists_Theta_lowHeight_lt_one}, \lean{exists_max_real_zero_lt_one} & proved & standard three \\
+\lean{tendsto_M_atTop}, \lean{exists_bound_M_Ici}, \lean{integrableOn_M_tail_of_one_lt} & proved & standard three \\
+\lean{norm_riemannZeta_le}, \lean{exists_norm_LFunction_sq_le}, \lean{exists_norm_deriv_LFunction_le}, \lean{invLLineBound} & proved & standard three \\
+\lean{norm_H_le_endpoint}, \lean{fM_eq_mellinInv_zero} & proved & standard three \\
+\lean{integrableOn_fM_endpoint'}, \lean{normF_eq_counterterm_one'}, \lean{tower_hasSum_counterterm_one'} & proved & standard three \\
+\lean{exists_H_bound_of_zeroFreeRegion}, \lean{norm_fM_le_rect}, \lean{norm_fM_le_of_zeroFreeRegion}, \lean{norm_M_le_of_zeroFreeRegion}, \lean{truncNormSq_le_of_zeroFreeRegion} & proved, given the region & standard three \\
+\lean{Hzeta_zero}, \lean{mellin_Mzeta}, \lean{Mzeta_eq_mellinInv_left}, \lean{norm_riemannZeta_le_of_re_pos} & proved & standard three \\
+\lean{norm_inv_riemannZeta_le}, \lean{norm_Hzeta_le}, \lean{Mzeta_eq_mellinInv}, \lean{finite_norm_zeta_of_RH} & proved, RH as an argument & standard three \\
+\lean{riemannZeta_ne_zero_of_normFiniteZeta}, \lean{riemannHypothesis_of_finite_norm_zeta}, \lean{riemannHypothesis_iff_finite_norm_zeta} & proved & standard three \\
+\bottomrule
+\end{tabular}
+\end{center}
+The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \texttt{Audit.lean} prints \texttt{\#print axioms} for 220
+declarations, which include all those named in the four tables, and every one of them depends only on the standard three.
 No declaration depends on \texttt{sorryAx}, and none is left open. The Python launcher
 \texttt{python -m riemann\_lab lean} runs \texttt{lake build}, parses the \texttt{\#print axioms} output of
 \texttt{Audit.lean}, and fails if a theorem listed as proved depends on \texttt{sorryAx} or on any other axiom, or if a
@@ -776,12 +998,13 @@ Name & Content & Status \\
 \lean{ZeroL2Log} & weighted $\ell^2$ bound on the zero coefficients (Hypothesis~\ref{hyp:l2log}) & \textbf{unproved hypothesis}; gives the blow-up limit (\lean{blowup_limit_of_L2Log}) \\
 \lean{ZeroTailSmall} & the zeros of large height carry little tail mass, uniformly in $X\ge1$ (Hypothesis~\ref{hyp:tail}) & \textbf{unproved hypothesis}; implied by absolute summability (\lean{zeroTailSmall_of_summable}); implies $B_{\chi,K}<\infty$ \\
 \lean{ZeroTailSmallOn} & the same with $X$ restricted to a set $S$ & \textbf{unproved hypothesis}; for $S=\{1\}$ equivalent to the blow-up law at $X=1$ (\lean{tendsto_iff_zeroTailSmallOne}) and implied by \lean{ZeroL2Log} \\
+\lean{ZeroFreeRegion} & the classical zero-free region with a $\log$-power bound for $1/L$ inside it (Hypothesis~\ref{hyp:zfr}) & \textbf{assumed, classical}; not formalised; gives the decay $\exp(-c'\sqrt{\log x})$ (\lean{norm_M_le_of_zeroFreeRegion}) \\
 \lean{ZeroExpansion}, \lean{ZeroExpansionMult} & expansion of $M_\chi$ over the zeros with $L^2$ remainder & discharged: \lean{zeroExpansion_of_GRH}, \lean{zeroExpansionMult_of_GRH} (GRH, primitive $\chi$, summability) \\
 \lean{TowerTailComparison}, \lean{TowerTailComparisonMult} & Laguerre tail against the $x$-tail & discharged: \lean{towerTailComparison_of_GRH}, \lean{towerTailComparisonMult_of_GRH} \\
 \lean{MellinPlancherel} & Mellin--Plancherel on a line & discharged: \lean{mellin_plancherel}, \lean{combined_norm_identity_unconditional} \\
 \bottomrule
 \end{tabular}
-\caption{Named hypotheses of the Lean development. Only the first three are assumptions that remain unproved; the others were hypotheses in earlier versions and are now theorems.}\label{tab:hyp}
+\caption{The nine named hypotheses of the Lean development. The first three are unproved statements about the zeros whose truth is open. \texttt{ZeroFreeRegion} is a classical theorem that is assumed rather than formalised. The others were hypotheses in earlier versions and are now theorems.}\label{tab:hyp}
 \end{table}
 
 
@@ -794,15 +1017,20 @@ would be $0$; \lean{tendsto_M_partial} proves that this $M_\chi$ is the limit of
 assumed. Third, \lean{grh_iff_finite_norm} is an equivalence between two open
 statements: it proves neither GRH nor the finiteness of any norm on $(3/4,1)$.
 Fourth, a result marked \status{Lean, given H} takes a named hypothesis $H$ as an argument and proves nothing without it; the unproved ones are \lean{ZeroL2Log},
-\lean{ZeroTailSmall} and \lean{ZeroTailSmallOn} (Table~\ref{tab:hyp}), all concerning the tail of the zero expansion. Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
+\lean{ZeroTailSmall} and \lean{ZeroTailSmallOn} (Table~\ref{tab:hyp}), all concerning the tail of the zero expansion, and \lean{ZeroFreeRegion}
+is assumed (a classical theorem, not formalised). Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
 over a nonempty set, and \lean{isGLB_normFinite} assumes that a nontrivial zero exists: this is classical but not in Mathlib. Sixth, the numerical checks in Section~\ref{sec:numerics} cover the identity, the blow-up
-constant and the zero expansion; the results of Sections~\ref{sec:converse}--\ref{sec:multiplicity} are Lean theorems and are not tested numerically in this note.
+constant, the zero expansion and, for Step~2, the quantities that can be computed (the endpoint counterterm, the M\"obius sums, a finite scan of the zero-free region and $H_\zeta$);
+the results of Sections~\ref{sec:converse}--\ref{sec:multiplicity} are Lean theorems and are not tested numerically in this note.
+Seventh, \lean{fM_eq_bracketed_zeroSum} is a limit of finite sums along special heights; it asserts neither convergence of the zero series nor any bound on $R_\chi$ beyond its definition.
+Eighth, \lean{Mzeta} is \lean{Mt} for the trivial character modulo~$1$, because Mathlib's value of \lean{riemannZeta} at $1$ is a junk value; its identification with the series
+$\sum\mu(n)n^{-1}e^{-x/n^2}$ uses $\sum\mu(n)/n=0$, which is classical and is not part of the Lean development. Ninth, the constants in Theorem~\ref{thm:zfr} are existential and ineffective.
 
 
 \section{Numerical evidence}\label{sec:numerics}
 
 All computations use mpmath with exact roots of unity for character values; details and convergence logs are in
-\texttt{docs/TESTS.md} of the repository. Each item is \status{numerical}.
+\texttt{docs/TESTS.md} of the repository. Each item is \status{numerical}. The Step~2 rows test identities and sizes, using zeros on the line below height about $80$ where zeros enter; they do not test RH.
 
 \begin{center}
 \small\begin{tabular}{@{}p{0.46\textwidth}p{0.44\textwidth}@{}}
@@ -818,6 +1046,16 @@ Theorem~\ref{thm:combined}(ii), Paley--Wiener ($\zeta,\chi_4,\chi_{5,2}$) & $\le
 Proposition~\ref{prop:blowup}: extrapolated $(\alpha-\frac34)\|M\|^2$ vs.\ $B_\chi$; $\zeta$: $B=2.139767\cdot10^{-10}$ & rel.\ $\le1.4\cdot10^{-9}$ ($\zeta$: $1.1\cdot10^{-15}$) \\
 Off-line control: first $\zeta$ pair moved to $\beta=0.6$ & divergence moves to $\alpha=0.8$, residue matches; coarse norms finite \\
 $M_\chi$ by M\"obius sums to $N=10^7$ vs.\ zero expansion, $10^2\le x\le10^{11}$, 33 functions & differences $\sim10^{-13}$ (budget $2.5\cdot10^{-10}x^{-1/4}$) \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Step~2}} \\
+Theorem~\ref{thm:quasi}(iv): $|M|$ by decade, $10^2\le x\le10^{11}$; $\zeta$, $\chi_{-4}$, two characters mod 5 & decreasing in every case; M\"obius sums vs.\ zero expansion $\le2.5\cdot10^{-10}$ \\
+Theorem~\ref{thm:alpha1}(iii): $C(1)=\frac1{2\pi}\int|H(iy)|^2dy$ vs.\ $\int_0^\infty|f_\chi|^2dx/x$ (series plus zero tail; M\"obius sum plus zero tail); $\chi_{-4}$, two characters mod 5 & rel.\ $\le6.7\cdot10^{-16}$ (series), $\le1.7\cdot10^{-15}$ (M\"obius) \\
+Theorem~\ref{thm:alpha1}(iv): $S_n=\sum_{m<n}|c_m(1)|^2$, $n\le4096$, same three characters & nondecreasing and below $C(1)$ (smallest gap $1.8\cdot10^{-6}$) \\
+Hypothesis~\ref{hyp:zfr}: $\chi_{-4}$, $\chi_{5,1}$, $\chi_{5,2}$ on $|\Im w|\le1000$, curves $\Re w=1-c/\log(|\Im w|+3)$, $c=0.05,0.1,0.2$ & $|L|\ge0.29$ and $|1/L|/\log(|\Im w|+3)\le1.5$ on the scanned range (a finite scan, not the hypothesis) \\
+Theorem~\ref{thm:zfr}, $\chi_{-4}$: $|f_\chi(x)|\le Kx^{-\sigma}+5Ke^{-T/2}$ at 34 points $2\le x\le10^{11}$ & holds at every point \\
+Theorem~\ref{thm:zeta}: $\Mel M_\zeta(s)=H_\zeta(s)$ at 10 points $-0.9\le\Re s\le0.2$, four of them with $\Re s\ge0$ (where convergence of the integral is not a theorem) & rel.\ $\le1.1\cdot10^{-16}$; $H_\zeta(0)=-2$ \\
+Theorem~\ref{thm:zeta}: $\|M_\zeta\|_\alpha^2$ vs.\ $\frac1{2\pi}\int|H_\zeta|^2$ on $\Re s=1-\alpha$, $\alpha=0.8,0.9,0.95$ & rel.\ $\le2.2\cdot10^{-16}$ \\
+Threshold (Theorem~\ref{thm:zeta}(i)): $D(w)=\zeta(w)(1-2^{\beta-w})$, $\beta=0.8$ & norm finite at $\alpha=0.95$; infinite for $\alpha\le0.9=(1+\beta)/2$, with growth exponent $0.100012$ vs.\ $1+\beta-2\alpha=0.1$ at $\alpha=0.85$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -836,12 +1074,17 @@ Both sides of that equivalence remain open. The converse also holds at a single 
 $\Re\rho<2\alpha-1$ for every nontrivial zero, the exponents with finite norm are those above $(1+\Theta_\chi)/2$ (the endpoint
 being excluded when $\Theta_\chi$ is attained by a zero), and for $0<\alpha<1$ the partial sums of Majorana's tower are bounded exactly when the norm is finite,
 with no assumption on the zeros. Under GRH, simple zeros and absolute convergence the blow-up constant $B_\chi$ is a Lean theorem too; it extends to zeros of any multiplicity,
-a lower bound holds under GRH alone, and the full limit follows from the named hypothesis \texttt{ZeroL2Log}, which we do not prove. The Lean development has 182 audited
+a lower bound holds under GRH alone, and the full limit follows from the named hypothesis \texttt{ZeroL2Log}, which we do not prove. Step~2 removes the hypotheses wherever the classical theory allows. For primitive $\chi$ the zero terms, with
+multiplicity, sum along good heights to $f_\chi$ minus an explicit remainder; a finite norm at some exponent is equivalent to quasi-GRH;
+at the endpoint $\alpha=1$ the norm of $f_\chi$ is finite and equal to the counterterm; the classical zero-free region, assumed as the named
+hypothesis \texttt{ZeroFreeRegion}, gives $M_\chi(x)=O(\exp(-c'\sqrt{\log x}))$ with ineffective constants; and for $\zeta$ the Riemann hypothesis is equivalent to finite norms of
+$M_\zeta$ on $(3/4,1)$ with no named hypothesis. What remains unproved is the same as before: the unproved hypotheses \texttt{ZeroL2Log}, \texttt{ZeroTailSmall} and \texttt{ZeroTailSmallOn}
+(about the tail of the zero expansion), GRH and RH themselves, and quasi-GRH. The Lean development has 220 audited
 declarations, all depending only on the standard axioms, with no \texttt{sorry}.
 
 The coarse/fine analysis shows where our criterion carries its content: finiteness at a coarse exponent only excludes zeros with real part above $2\alpha-1$, and the
 equivalence with GRH is the fine end $\alpha\downarrow3/4$. We do not claim that this refutes Masullo's trace formula on Hardy--Sobolev completions, whose test functions and strip of
-admissible zeros differ from the setting here, and the comparison with Connes' trace formula is an analogy rather than a theorem. Nothing in this paper proves GRH.
+admissible zeros differ from the setting here, and the comparison with Connes' trace formula is an analogy rather than a theorem. Nothing in this paper proves GRH or the Riemann hypothesis.
 
 \begin{thebibliography}{99}
 \bibitem{Riesz} M.~Riesz, \emph{Sur l'hypoth\`ese de Riemann}, Acta Math. \textbf{40} (1916), 185--190.
@@ -855,6 +1098,10 @@ J. Number Theory \textbf{160} (2016), 385--408.
 hypothesis}, Monatsh. Math. \textbf{201} (2023), 771--788. arXiv:2208.07596.
 \bibitem{BD} L.~B\'aez-Duarte, \emph{A strengthening of the Nyman--Beurling criterion for the Riemann hypothesis},
 Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl. (9) \textbf{14} (2003), 5--11. arXiv:math/0202141.
+\bibitem{dlVP} Ch.-J. de la Vall\'ee Poussin, \emph{Sur la fonction $\zeta(s)$ de Riemann et le nombre des nombres premiers inf\'erieurs \`a une limite donn\'ee},
+M\'em. couronn\'es et autres m\'em. publi\'es par l'Acad. Roy. Belg. \textbf{59} (1899--1900), 1--74.
+\bibitem{Landau} E.~Landau, \emph{Handbuch der Lehre von der Verteilung der Primzahlen}, 2 vols., Teubner, Leipzig--Berlin, 1909.
+\bibitem{Siegel} C.~L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper}, Acta Arith. \textbf{1} (1935), 83--86.
 \bibitem{Connes} A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function},
 Selecta Math. \textbf{5} (1999), 29--106.
 \bibitem{Masullo} A.~M. Masullo, \emph{The Music of the Primes}, manuscript, 2026.
