@@ -100,7 +100,7 @@ moved beta = 0.75 chi4: local 0.677, 0.708, 0.692, 0.675, 0.694, 0.731, 0.732, 0
 moved beta = 0.75 chi3_1: local 0.682, 0.617, 0.616, 0.688, 0.755, 0.755, 0.707, 0.672; LS 0.6926 (rms 4.1e-02)
 moved beta = 0.75 chi5_2: local 0.629, 0.582, 0.638, 0.757, 0.796, 0.730, 0.662, 0.662; LS 0.7001 (rms 4.9e-02)
    With several terms of comparable size the local estimate carries a log-periodic error at the beat frequencies
-   |gamma_i - gamma_j|/2 (barely damped by the window) and a drift n^(-(Theta - 1/2)/2) from the partner terms:
+   |gamma_i - gamma_j|/2 (barely damped by the window) and a second power n^(-(Theta - 1/2)) in the mass from the beta/(1-beta) cross term (two-power fit in s33b_semigroup gives 0.747):
    it does not settle to 3 digits at reachable n; the LS slope is the closest consistent exponent.
    [ext: 86.4s]
 

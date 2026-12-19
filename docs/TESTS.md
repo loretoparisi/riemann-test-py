@@ -908,3 +908,17 @@ Python only, no Lean changes. Four independent modules, each with a fast test fi
   explicit ζ zero-free-region proof chain reproduces c = 10⁻¹⁰ as feasible. Best c with the same lemmas: 1.1·10⁻⁸
   (numerals only), 4.8·10⁻⁶ (private lemmas re-parameterized), 6·10⁻⁵ with a centre-only Landau constant 32/7.
   Downstream log CZetaInv drops from ~10¹³ to O(log 1/c).
+
+## S3.3b: Laguerre diffusion semigroup (Abel norm), tail isolation, ridge solvers
+
+Python only, no Lean changes. Two modules, each with a fast test file and a report under `results/`.
+
+* `riemann_lab/s33b_semigroup.py` (`results/s33b_semigroup_report.txt`, `tests/test_s33b_semigroup.py`).
+  - **Generator.** L_α = −(x/2)∂² + (α−1)∂ + (x/2 − α) has ψ_n as eigenfunctions with eigenvalue n, to 4·10⁻³⁹ at 40 digits. The Hille–Hardy kernel of e^{−tL_α} matches the series.
+  - **Abel norm.** A(t) = Σ e^{−2nt}|c_n|² satisfies e^{−2(N−1)t}S_N ≤ A(t) ≤ S_N + e^{−2Nt}·tail, with 0 violations in 320 checks. It also satisfies the exact identity A(t) = (1−e^{−2t})Σ e^{−2nt}S_{n+1}, to 4·10⁻¹⁶.
+  - **Abelian asymptotics.** |c_n|² ~ C n^{δ−1} gives A(t) ~ CΓ(δ)(2t)^{−δ}, verified with an O(t^δ) correction.
+  - **Detection horizon.** An off-line zero at height γ, real part β, dominates the tower only beyond n* ≈ ½(Σ′|d_ρ|²/|d_β|²)^{1/(β−1/2)}, independent of α. Measured crossings agree to 1–2%. For χ₋₄ a moved first zero shows at n ≈ 120–345, a moved second zero only beyond about 10⁹.
+* `riemann_lab/s33b_ridge.py` (`results/s33b_ridge_report.txt`, `tests/test_s33b_ridge.py`).
+  - **Ridge monotonicity.** For Nyman–Beurling G_N (N ≤ 200, κ ≈ 3.8N²), J_N(λ) = 1 − bᵀ(G+λ)⁻¹b is strictly increasing in λ with derivative ‖w_λ‖², and R_N is increasing. Also 0 ≤ J − d_N² ≤ λbᵀG⁻²b, tight.
+  - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
+  - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
