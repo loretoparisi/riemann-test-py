@@ -909,6 +909,23 @@ Python only, no Lean changes. Four independent modules, each with a fast test fi
   (numerals only), 4.8·10⁻⁶ (private lemmas re-parameterized), 6·10⁻⁵ with a centre-only Landau constant 32/7.
   Downstream log CZetaInv drops from ~10¹³ to O(log 1/c).
 
+## S3.4: Majorana tower decay campaign
+
+Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s34_decay.py` (harness, zero cache to height
+1000, Laplace values cached once per character), `s34_crossval.py`, `s34_falsify.py`, `s34_edges.py`,
+`s34_constants.py`, `s34_report.py`; results in `results/s34/<wave>/*.json`, report
+[`results/s34_tower_decay_report.txt`](../results/s34_tower_decay_report.txt), plot `docs/plots/s34_tower_decay.png`,
+criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests: `tests/test_s34_*.py` (36 tests).
+
+* Grid: 12 primitive characters (ζ, χ₋₄, χ₃, χ₅ ×2, χ₇ ×2, χ₈ ×2, χ₁₁, χ₁₃ ×2; 4 complex) × α ∈ {0.80, …, 1.00}, tower to
+  n = 2^18 (FFT K = 2^21). The tail exponent of the nontrivial-zero part matches 2α − 3/2 within 2·10⁻³ in 55 of 60
+  cells (chi7_3 up to 0.011, ripple not resolved), and T_n n^{2α−3/2}/A₀ stays within 1 ± 0.03 on average.
+* Exact `towerCoeff_eq_alt` at 60 digits against the FFT route: ≤ 1e-8 relative to the local scale of c_m in all 12
+  jobs, up to m = 32768.
+* Planted off-line zeros, near-3/4 edges, α = 1 Parseval (9·10⁻¹¹), counterterm certificate scan, empirical
+  constants and the Lean target list: see the report.
+* `combined.Holo`'s 40-digit tails fail on FFT circles with K ≥ 2^19; `s34_decay.holo` uses 140 digits.
+
 ## S3.3b: Laguerre diffusion semigroup (Abel norm), tail isolation, ridge solvers
 
 Python only, no Lean changes. Two modules, each with a fast test file and a report under `results/`.
