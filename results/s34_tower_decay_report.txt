@@ -1,0 +1,200 @@
+S3.4 Majorana tower decay campaign (numerical evidence, not proof: asymptotic tail statements cannot be proved
+by finite computation). Every number below is read from results/s34/<wave>/*.json.
+
+== Wave 0: harness regression against s33_tower at its own parameters (nmax 8192, K 2^16) ==
+max relative deviation of the tower: 6.2e-13; of T_n (n = 64, 1024, 4096): 2.1e-08 (the tails differ only through the zero list: both signs of the
+ordinates and a finer zero search; the S3.3 report values are reproduced, e.g. chi4 alpha 0.8 T_64 = 5.9522e-04).
+zero cache to height T = 1000 (positive / negative ordinates, Riemann-von Mangoldt main term):
+   chi11_5 1030/1030 (1029.4); chi13_1 1056/1056 (1056.0); chi13_6 1056/1056 (1056.0); chi3_1 823/823 (822.6); chi4 868/868 (868.4); chi5_1 904/904 (903.9); chi5_2 904/904 (903.9); chi7_2 957/957 (957.4); chi7_3 958/958 (957.4); chi8a 979/979 (978.7); chi8b 979/979 (978.7); zeta 649/649 (648.6)
+Precision fix: combined.Holo stores the tails T_(2j+1)(N) = 1/L(2j+1) - sum_(n<=N) mu chi(n) n^-(2j+1) at 40 digits;
+they enter multiplied by |w|^-j, and near r = -1 on circles with K >= 2^19 the j = 8 term loses all accuracy
+(zeta at K = 2^21: tower wrong by a factor 3 from m = 64 on). s34_decay.holo recomputes them at 140 digits.
+S3.3 used K <= 2^18 and read its criterion at n <= nmax/32, below the octaves where the loss shows at that K.
+
+== Wave 1: main grid, 12 primitive characters x 5 alpha (tower nmax = 2^18, FFT K = 2^21, Moebius N = 3000,
+   zeros |gamma| <= 60 for the expansion; T_n = tower to nmax + singular expansion beyond) ==
+gamma_fit: LS slope of log T_n (cleaned tower) on n in [2^10, 2^17] with ripple terms; exp: same fit on the
+nontrivial-zero expansion over [2^10, 2^19]; prediction 2alpha - 3/2. Theta_hat: smoothed criterion (LS over
+[2^7, 2^13]) on the cleaned tower, GRH value 1/2. A0 ratio: geometric mean of T_n n^(2alpha-3/2)/A_0 on [2^10, 2^17].
+resid: max over octaves of |cleaned tower - nontrivial-zero expansion| / |expansion| on [2^8, 2^18].
+label    type       gamma1 alpha  pred gamma_fit      exp  Theta A0 ratio        A0 range    resid     s
+zeta     real even  14.135  0.80  0.10   0.10000  0.10000 0.5011   1.0000 [0.993, 1.007]  3.9e-06    71
+zeta     real even  14.135  0.85  0.20   0.19999  0.19999 0.5014   0.9999 [0.986, 1.014]  4.2e-06    68
+zeta     real even  14.135  0.90  0.30   0.29998  0.29999 0.5016   0.9998 [0.978, 1.022]  4.5e-06    47
+zeta     real even  14.135  0.95  0.40   0.39997  0.39998 0.5020   0.9997 [0.971, 1.029]  4.8e-06    74
+zeta     real even  14.135  1.00  0.50   0.49996  0.49997 0.5023   0.9996 [0.964, 1.036]  5.2e-06    60
+chi4     real odd    6.021  0.80  0.10   0.10000  0.10000 0.5018   1.0004 [0.981, 1.019]  8.0e-09   133
+chi4     real odd    6.021  0.85  0.20   0.19999  0.20000 0.5021   1.0007 [0.963, 1.037]  9.3e-09   125
+chi4     real odd    6.021  0.90  0.30   0.29998  0.30000 0.5025   1.0007 [0.944, 1.055]  1.1e-08   133
+chi4     real odd    6.021  0.95  0.40   0.39997  0.40001 0.5029   1.0005 [0.926, 1.074]  3.4e-08    99
+chi4     real odd    6.021  1.00  0.50   0.49996  0.50001 0.5033   1.0002 [0.908, 1.092]  1.0e-07    89
+chi3_1   real odd    8.040  0.80  0.10   0.10000  0.10000 0.4910   1.0004 [0.981, 1.018]  1.3e-07   130
+chi3_1   real odd    8.040  0.85  0.20   0.19999  0.20000 0.4901   1.0005 [0.963, 1.036]  1.4e-07   141
+chi3_1   real odd    8.040  0.90  0.30   0.29999  0.30000 0.4893   1.0004 [0.945, 1.054]  1.5e-07    82
+chi3_1   real odd    8.040  0.95  0.40   0.39999  0.40000 0.4885   1.0001 [0.928, 1.073]  2.5e-07    96
+chi3_1   real odd    8.040  1.00  0.50   0.50000  0.50001 0.4879   0.9996 [0.911, 1.092]  7.6e-07    97
+chi5_2   real even   6.648  0.80  0.10   0.10020  0.09996 0.5113   1.0010 [0.977, 1.025]  7.6e-08   146
+chi5_2   real even   6.648  0.85  0.20   0.20040  0.19992 0.5098   1.0017 [0.954, 1.049]  8.4e-08   103
+chi5_2   real even   6.648  0.90  0.30   0.30059  0.29988 0.5083   1.0021 [0.931, 1.072]  9.1e-08    98
+chi5_2   real even   6.648  0.95  0.40   0.40078  0.39983 0.5068   1.0022 [0.909, 1.095]  1.5e-07   136
+chi5_2   real even   6.648  1.00  0.50   0.50094  0.49979 0.5053   1.0020 [0.887, 1.117]  4.6e-07   152
+chi5_1   cplx odd    4.133  0.80  0.10   0.09981  0.09989 0.5018   0.9999 [0.992, 1.007]  6.1e-09    91
+chi5_1   cplx odd    4.133  0.85  0.20   0.19965  0.19978 0.5022   0.9999 [0.985, 1.014]  6.8e-09   112
+chi5_1   cplx odd    4.133  0.90  0.30   0.29953  0.29967 0.5026   0.9997 [0.977, 1.022]  7.6e-09    90
+chi5_1   cplx odd    4.133  0.95  0.40   0.39945  0.39958 0.5030   0.9996 [0.970, 1.028]  8.5e-09   104
+chi5_1   cplx odd    4.133  1.00  0.50   0.49941  0.49949 0.5036   0.9995 [0.962, 1.035]  9.3e-09    90
+chi7_2   cplx even   4.356  0.80  0.10   0.10163  0.10112 0.5138   1.0006 [0.988, 1.014]  1.1e-08   124
+chi7_2   cplx even   4.356  0.85  0.20   0.20310  0.20228 0.5140   1.0014 [0.976, 1.027]  1.2e-08   146
+chi7_2   cplx even   4.356  0.90  0.30   0.30431  0.30340 0.5142   1.0024 [0.964, 1.041]  1.2e-08   102
+chi7_2   cplx even   4.356  0.95  0.40   0.40521  0.40441 0.5144   1.0034 [0.954, 1.055]  1.3e-08   117
+chi7_2   cplx even   4.356  1.00  0.50   0.50580  0.50527 0.5147   1.0044 [0.944, 1.069]  1.3e-08   145
+chi7_3   real odd    4.476  0.80  0.10   0.09230  0.09836 0.4658   1.0003 [0.963, 1.035]  2.1e-09   105
+chi7_3   real odd    4.476  0.85  0.20   0.18455  0.19631 0.4690   1.0002 [0.927, 1.072]  2.1e-09   135
+chi7_3   real odd    4.476  0.90  0.30   0.27705  0.29396 0.4721   0.9996 [0.893, 1.109]  2.5e-09   112
+chi7_3   real odd    4.476  0.95  0.40   0.37005  0.39143 0.4753   0.9986 [0.861, 1.147]  6.9e-09   163
+chi7_3   real odd    4.476  1.00  0.50   0.46372  0.48883 0.4785   0.9972 [0.830, 1.184]  2.0e-08   123
+chi8a    real even   4.900  0.80  0.10   0.09999  0.10001 0.4570   0.9998 [0.969, 1.032]  6.4e-09   112
+chi8a    real even   4.900  0.85  0.20   0.19985  0.19999 0.4557   0.9991 [0.938, 1.065]  7.6e-09   120
+chi8a    real even   4.900  0.90  0.30   0.29960  0.29995 0.4546   0.9982 [0.909, 1.097]  8.9e-09   128
+chi8a    real even   4.900  0.95  0.40   0.39921  0.39990 0.4537   0.9969 [0.881, 1.128]  2.4e-08   185
+chi8a    real even   4.900  1.00  0.50   0.49871  0.49982 0.4529   0.9954 [0.854, 1.160]  7.2e-08   117
+chi8b    real odd    3.576  0.80  0.10   0.09997  0.09994 0.4991   0.9994 [0.971, 1.031]  2.7e-09   108
+chi8b    real odd    3.576  0.85  0.20   0.19993  0.19987 0.4999   0.9984 [0.942, 1.062]  3.1e-09   137
+chi8b    real odd    3.576  0.90  0.30   0.29987  0.29978 0.5006   0.9971 [0.914, 1.092]  3.4e-09   157
+chi8b    real odd    3.576  0.95  0.40   0.39980  0.39968 0.5014   0.9955 [0.886, 1.123]  8.1e-09   118
+chi8b    real odd    3.576  1.00  0.50   0.49971  0.49956 0.5023   0.9937 [0.858, 1.153]  2.4e-08   163
+chi11_5  real odd    2.477  0.80  0.10   0.09995  0.10012 0.5658   1.0012 [0.960, 1.042]  1.0e-09   189
+chi11_5  real odd    2.477  0.85  0.20   0.19989  0.20025 0.5658   1.0015 [0.920, 1.083]  1.1e-09   138
+chi11_5  real odd    2.477  0.90  0.30   0.29981  0.30039 0.5654   1.0010 [0.880, 1.125]  1.2e-09   215
+chi11_5  real odd    2.477  0.95  0.40   0.39972  0.40051 0.5644   0.9996 [0.841, 1.165]  1.8e-09   146
+chi11_5  real odd    2.477  1.00  0.50   0.49960  0.50062 0.5631   0.9975 [0.802, 1.205]  5.3e-09   164
+chi13_1  cplx odd    2.345  0.80  0.10   0.09912  0.09987 0.5245   1.0043 [0.990, 1.022]  2.7e-09   150
+chi13_1  cplx odd    2.345  0.85  0.20   0.19792  0.19935 0.5249   1.0081 [0.979, 1.044]  3.0e-09   183
+chi13_1  cplx odd    2.345  0.90  0.30   0.29656  0.29854 0.5251   1.0113 [0.968, 1.067]  3.2e-09   195
+chi13_1  cplx odd    2.345  0.95  0.40   0.39519  0.39759 0.5254   1.0138 [0.957, 1.088]  3.5e-09   156
+chi13_1  cplx odd    2.345  1.00  0.50   0.49392  0.49659 0.5255   1.0158 [0.944, 1.109]  3.8e-09   132
+chi13_6  real even   3.119  0.80  0.10   0.09992  0.10043 0.4951   0.9965 [0.965, 1.034]  1.5e-09   179
+chi13_6  real even   3.119  0.85  0.20   0.19987  0.20082 0.4917   0.9925 [0.930, 1.069]  1.9e-09   158
+chi13_6  real even   3.119  0.90  0.30   0.29986  0.30117 0.4885   0.9882 [0.895, 1.103]  4.4e-09   147
+chi13_6  real even   3.119  0.95  0.40   0.39989  0.40147 0.4855   0.9834 [0.860, 1.138]  1.2e-08   130
+chi13_6  real even   3.119  1.00  0.50   0.49998  0.50174 0.4827   0.9782 [0.826, 1.172]  3.8e-08   148
+max |gamma_fit - pred| over the 60 cells: 0.0363; on the expansion: 0.0112.
+largest expansion deviations: chi7_3_a1.00 (0.0112), chi7_3_a0.95 (0.0086), chi7_3_a0.90 (0.0060). chi7_3 has a low first zero
+(gamma1 = 4.48) and the largest ripple (r_chi = 0.37, wave 5); its slow ripple frequencies span few periods on
+[2^10, 2^19], and the fit still swings with the range (`expansion_by_range`, fits on [2^10, 2^k]):
+   chi7_3_a1.00: 2^13: 0.5017, 2^14: 0.5017, 2^15: 0.4683, 2^16: 0.4641, 2^17: 0.4637, 2^18: 0.4718, 2^19: 0.4888
+   chi7_3_a0.95: 2^13: 0.4019, 2^14: 0.3986, 2^15: 0.3720, 2^16: 0.3694, 2^17: 0.3700, 2^18: 0.3774, 2^19: 0.3914
+   chi7_3_a0.90: 2^13: 0.3010, 2^14: 0.2966, 2^15: 0.2770, 2^16: 0.2757, 2^17: 0.2770, 2^18: 0.2833, 2^19: 0.2940
+
+== Wave 2: cross-validation, exact formula `towerCoeff_eq_alt` (fixed point, 60 digits, checked at 120) vs FFT ==
+job                    max rel err   at m vs local scale m <= 1000
+chi11_5_a0.80              7.8e-12  32768        3.9e-12   4.3e-12
+chi13_1_a0.80              9.3e-12  32768        6.3e-12   2.8e-13
+chi13_1_a1.00              1.9e-11  32768        9.2e-12   3.6e-13
+chi3_1_a0.80               1.9e-08   3000        4.2e-10   1.1e-10
+chi4_a0.90                 2.4e-09  32768        5.6e-10   5.5e-10
+chi4_a1.00                 2.3e-08  32768        5.3e-09   4.8e-09
+chi5_2_a1.00               1.5e-09  32768        8.2e-10   1.8e-10
+chi7_2_a0.80               9.1e-12  32768        7.0e-12   2.5e-13
+chi7_2_a0.90               1.2e-11  32768        8.6e-12   2.2e-13
+chi8a_a0.90                3.5e-10  32768        9.7e-11   2.4e-11
+zeta_a0.80                 8.8e-12  16384        4.8e-12   2.5e-13
+zeta_a1.00                 6.0e-11  32768        3.0e-11   6.2e-13
+sampled m = 1 .. 32768; dps doubling changes the exact values by at most 2e-56. Criterion 1e-8: met against the local scale (max |c| over m/2..2m) in all 12 jobs; pointwise it fails in 2 (chi4 alpha 1 at m = 32768, a systematic FFT offset of ~2e-12
+in the Taylor coefficients that does not change with K or N; chi3_1 alpha 0.8 at a near-zero of c_m).
+sensitivity chi13_1_a0.90: K2097152_N6000: c 8.3e-15, T_n 2.2e-16; K1048576_N3000: c 9.1e-11, T_n 1.5e-11; K4194304_N3000: c 1.6e-11, T_n 3.8e-12 (block-normalised)
+sensitivity chi4_a0.90: K2097152_N6000: c 3.1e-13, T_n 6.2e-15; K1048576_N3000: c 2.2e-07, T_n 4.0e-12; K4194304_N3000: c 9.7e-09, T_n 1.9e-12 (block-normalised)
+sensitivity zeta_a0.90: K2097152_N6000: c 8.9e-11, T_n 9.4e-13; K1048576_N3000: c 6.9e-09, T_n 8.1e-11; K4194304_N3000: c 2.2e-10, T_n 1.4e-12 (block-normalised)
+zero cutoff T = 60 / 200 / 1000: no change of c_m (it does not use zeros); residue terms above gamma = 60 are < 1e-21.
+
+== Wave 3: planted off-line zeros, detection power (chi4 base, tower nmax 2^18, statistics read on n in [2^7, 2^13]) ==
+converse: D = L(chi4)(1 - 2^beta0 2^-w), zeros on Re w = beta0 at low height; moved k: k-th zero pair of chi4 moved to
+beta0 (and 1 - beta0). n_detect = smallest n from which the statistic of the cleaned tower stays outside the true-chi4
+spread at the same alpha (Theta_loc: one-octave local Theta_hat; Theta_ls: LS slope over [2^7, n]; growth: log of
+W_n n^(2alpha-3/2) above its running minimum); lead: log2 n from the leading-order closed form; '-' = not detected.
+beta0 family      gamma alpha Theta_hat Theta_loc Theta_ls growth lead Theta lead growth
+ 0.51 converse     0.00  0.90    0.5122         -     2048      -          -        13.4
+ 0.51 moved k=1    6.02  0.90    0.5029         -        -      -          -        59.1
+ 0.51 moved k=2   10.24  0.90         -         -        -      -          -      1164.6
+ 0.51 moved k=5   18.29  0.90         -         -        -      -          -      2755.9
+ 0.51 moved k=10  29.66  0.90    0.5025         -        -      -          -      5350.9
+ 0.51 moved k=20  49.72  0.90    0.5025         -        -      -          -     10082.5
+ 0.52 converse     0.00  0.90    0.5222         -     1448   1024          -        10.2
+ 0.52 moved k=1    6.02  0.90    0.5041         -      512      -          -        29.1
+ 0.52 moved k=2   10.24  0.90         -         -        -      -          -       575.1
+ 0.52 moved k=5   18.29  0.90         -         -        -      -          -      1366.5
+ 0.52 moved k=10  29.66  0.90    0.5025         -        -      -          -      2695.9
+ 0.52 moved k=20  49.72  0.90    0.5025         -        -      -          -      5049.5
+ 0.55 converse     0.00  0.90    0.5521       128      431    362        7.0         8.4
+ 0.55 moved k=1    6.02  0.90    0.5121         -      431      -      200.4        12.5
+ 0.55 moved k=2   10.24  0.90         -         -        -      -      583.2       230.8
+ 0.55 moved k=5   18.29  0.90         -         -        -      -      729.6       553.7
+ 0.55 moved k=10  29.66  0.90    0.5025         -        -      -     1241.5      1066.5
+ 0.55 moved k=20  49.72  0.90    0.5025         -        -      -     2121.1      1993.6
+ 0.60 converse     0.00  0.90    0.6020       128      431    215        7.0         7.8
+ 0.60 moved k=1    6.02  0.90    0.5398         -      431    362       24.4         8.5
+ 0.60 moved k=2   10.24  0.90         -         -        -      -      226.0       114.8
+ 0.60 moved k=5   18.29  0.90         -         -        -      -      325.4       274.5
+ 0.60 moved k=10  29.66  0.90    0.5025         -        -      -      587.9       536.3
+ 0.60 moved k=20  49.72  0.90    0.5025         -        -      -     1060.1      1004.5
+ 0.70 converse     0.00  0.90    0.7018       128      431    181        7.0         7.4
+ 0.70 moved k=1    6.02  0.90    0.6350       128      431    215        7.0         7.8
+ 0.70 moved k=2   10.24  0.90         -         -        -      -       97.2        54.8
+ 0.70 moved k=5   18.29  0.90         -         -        -      -      153.8       136.8
+ 0.70 moved k=10  29.66  0.90    0.5025         -        -      -      286.9       265.9
+ 0.70 moved k=20  49.72  0.90    0.5025         -        -      -      522.5       502.0
+ 0.80 converse     0.00  0.90    0.8016       128      431    152        7.0         7.2
+ 0.80 moved k=1    6.02  0.90    0.7547       128      431    181        7.0         7.4
+ 0.80 moved k=2   10.24  0.90         -         -        -      -       58.6        37.4
+ 0.80 moved k=5   18.29  0.90         -         -        -      -      101.5        89.8
+ 0.80 moved k=10  29.66  0.90    0.5025         -        -      -      187.9       176.0
+ 0.80 moved k=20  49.72  0.90    0.5025         -        -      -      346.9       334.6
+(alpha = 0.9 shown; 0.8 and 1.0 in the JSON files.) The amplitude of a zero at height gamma is ~ e^(-pi gamma/4): the
+10th and 20th moved zeros leave the tower statistics identical to GRH data at reachable n; in the closed form their
+detection level grows like (pi/2)(gamma_k - gamma_1)/(beta - 1/2) in log n. The local Theta_hat has a GRH spread
+(log-periodic ripple) that does not shrink with n, so it cannot see beta - 1/2 below ~0.045; slope and growth fits can.
+control chi3_1, first zero pair moved to beta: beta 0.6, alpha 0.8: Theta_hat 0.527 (true data 0.491); beta 0.6, alpha 1.0: Theta_hat 0.523 (true data 0.488); beta 0.75, alpha 0.8: Theta_hat 0.677 (true data 0.491); beta 0.75, alpha 1.0: Theta_hat 0.673 (true data 0.488)
+control chi5_2, first zero pair moved to beta: beta 0.6, alpha 0.8: Theta_hat 0.547 (true data 0.511); beta 0.6, alpha 1.0: Theta_hat 0.541 (true data 0.505); beta 0.75, alpha 0.8: Theta_hat 0.695 (true data 0.511); beta 0.75, alpha 1.0: Theta_hat 0.689 (true data 0.505)
+counterterm certificate (`not_grh_of_counterterm_midpoint`), true chi4, 41-point grid in (3/4, 1): 0 violations in 400 pairs, min margin log C(a) + log C(b) - 2 log C(mid) = 1.4e-04;
+   Pick matrix min scaled eigenvalue -1.6e-14 (rounding); mpmath vs fast quadrature 3e-14.
+off-line models (C has a pole at alpha* = (1 + beta)/2; violations come only from pairs straddling alpha*):
+   moved0.7  alpha* 0.850: 56 violations / 200 straddling pairs, min margin -0.320, same-side violations 0
+   moved0.55 alpha* 0.775: 12 violations / 74 straddling pairs, min margin -0.069, same-side violations 0
+   conv0.51  alpha* 0.755: 1 violations / 20 straddling pairs, min margin -0.156, same-side violations 0
+   conv0.55  alpha* 0.775: 25 violations / 74 straddling pairs, min margin -4.650, same-side violations 0
+   conv0.6   alpha* 0.800: 87 violations / 132 straddling pairs, min margin -6.679, same-side violations 0
+   conv0.7   alpha* 0.850: 165 violations / 200 straddling pairs, min margin -10.367, same-side violations 0
+   conv0.8   alpha* 0.900: 165 violations / 200 straddling pairs, min margin -10.369, same-side violations 0
+   (the Lean certificate is stated for Dirichlet characters; on these models it only shows that the test separates).
+
+== Wave 4: edges (alpha near 3/4; alpha = 1 at nmax 2^19 / 2^20) ==
+chi3_1_a0.77         pred 0.0400, gamma_fit 0.040002, A0 ratio 1.00019 [0.9924, 1.0073], Theta_hat 0.4916
+chi4_a0.76           pred 0.0200, gamma_fit 0.019996, A0 ratio 1.00010 [0.9962, 1.0037], Theta_hat 0.5016
+chi4_a0.77           pred 0.0400, gamma_fit 0.039989, A0 ratio 1.00020 [0.9925, 1.0075], Theta_hat 0.5017
+chi4_a0.78           pred 0.0600, gamma_fit 0.059977, A0 ratio 1.00028 [0.9887, 1.0112], Theta_hat 0.5017
+chi4_a1.00_n2^20     pred 0.5000, gamma_fit 0.500021, A0 ratio 0.99758 [0.9076, 1.0917], Theta_hat 0.5055; Parseval sum|c_m(1)|^2 vs C(1): -8.6e-11
+zeta_a0.77           pred 0.0400, gamma_fit 0.039998, A0 ratio 0.99999 [0.9971, 1.0029], Theta_hat 0.5010
+zeta_a1.00_n2^19     pred 0.5000, gamma_fit 0.499970, A0 ratio 0.99881 [0.9639, 1.0360], Theta_hat 0.5019; Parseval sum|c_m(1)|^2 vs C(1): -1.6e-15
+Near 3/4 the rate 2alpha - 3/2 is tiny and the ripple is small (relative R = r_chi (2alpha - 3/2)); fits that span many
+ripple periods recover the rate to ~1e-5 absolute, octave-local slopes do not converge (dyadic sampling is nearly
+aliased with gamma1 = 6.02 for chi4).
+
+== Wave 5: empirical constants C_emp(alpha, alpha') = sup_n T_n n^(2alpha - 2alpha') ==
+label    T_0=C(0.9) C_raw(0.9)   A0(0.9)       kappa  r_chi
+zeta         0.9230     0.4361  1.16e-09  1.01-1.11  0.072
+chi4         0.0890     0.0454  2.24e-04  0.92-1.04  0.187
+chi3_1       0.3272     0.1445  1.02e-05  0.91-1.00  0.185
+chi5_2       2.7342     1.7204  5.13e-05  1.01-1.04  0.240
+chi5_1       0.0404     0.0197  3.72e-03  0.98-1.00  0.076
+chi7_2       1.1907     0.7609  1.26e-03  0.95-0.99  0.137
+chi7_3       0.0088     0.0080  3.46e-03  1.00-1.01  0.367
+chi8a        0.7783     0.5200  8.40e-04  0.99-1.03  0.322
+chi8b        0.0132     0.0106  1.11e-02  0.86-1.05  0.308
+chi11_5      0.0703     0.0670  7.91e-02  1.02-1.14  0.414
+chi13_1      0.1042     0.0527  5.74e-02  0.95-1.02  0.221
+chi13_6      0.3714     0.2501  1.35e-02  1.01-1.05  0.351
+raw: the sup sits at n = 1 in most cells, so C_raw = T_1 ~ C(alpha), the counterterm, independent of alpha'.
+cleaned: C_clean ~ kappa A0 16^(3/2 - 2alpha') (16 = cleaning cut). The decay constant intrinsic to the data is
+A0 (1 + r_chi (2alpha - 3/2)), A0 = 2^(3/2-2alpha) sum_rho |d_rho|^2 / (2alpha - 3/2). The constant built by the Lean proof
+of `tower_tail_grh` is 10^5.7 - 10^7.9 times C_raw. Lean targets: results/s34/wave5/lean_targets.md.
+
