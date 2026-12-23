@@ -323,3 +323,10 @@ import RiemannLab
 #print axioms RiemannLab.towerCoeffZeta_pointwise
 #print axioms RiemannLab.towerZeta_tail_le_integral_tail
 #print axioms RiemannLab.integral_tail_le_towerZeta_tail
+#print axioms RiemannLab.LaplaceMix.coeff_tail_rate_of_mean_square
+#print axioms RiemannLab.LaplaceMix.coeff_tail_lower_of_mean_square
+#print axioms RiemannLab.LaplaceMix.coeff_tail_two_sided
+#print axioms RiemannLab.dyadicMix_upper
+#print axioms RiemannLab.dyadicMix_lower
+#print axioms RiemannLab.dyadicMix_tower_tail
+#print axioms RiemannLab.dyadicMix_tower_tail_of_zero_model

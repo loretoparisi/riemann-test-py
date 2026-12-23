@@ -614,6 +614,20 @@ PROVED = {
         "zeta, unconditional: zeta tower tail <= K1 int_{2n}^oo |M_zeta|^2 x^(1-2 alpha) + K2 n^(5/4 - 2 alpha)",
     "RiemannLab.integral_tail_le_towerZeta_tail":
         "zeta, unconditional: zeta tower square-summable => int_{2n}^oo |M_zeta|^2 x^(1-2 alpha) <= K3 sum_{m>=n} |c_m^zeta|^2 + K3 n^(-a/2)",
+    "RiemannLab.LaplaceMix.coeff_tail_rate_of_mean_square":
+        "any Laplace mixture: int_X^2X |f|^2 <= B X^(1-2 sigma), 1 - alpha < sigma <= 3/8 => tower square-summable and sum_{m>=n} |c_m|^2 <= C n^(2 - 2 alpha - 2 sigma)",
+    "RiemannLab.LaplaceMix.coeff_tail_lower_of_mean_square":
+        "any Laplace mixture: tower square-summable, int_X^2X |f|^2 >= c X^(1-2 sigma) for X >= X0, 1 - alpha <= sigma < 3/4 - alpha/2 => sum_{m>=n} |c_m|^2 >= c' n^(2 - 2 alpha - 2 sigma)",
+    "RiemannLab.LaplaceMix.coeff_tail_two_sided":
+        "any Laplace mixture with two-sided mean-square decay X^(1-2 sigma): sum_{m>=n} |c_m|^2 is between c n^p and C n^p, p = 2 - 2 alpha - 2 sigma",
+    "RiemannLab.dyadicMix_upper":
+        "dyadic bump mixture f = sum_j 2^(-j sigma)(e^(-x 2^-j) - e^(-x 2^(1-j))): |f(x)| <= C x^(-sigma) for x >= 1, 0 < sigma < 1/2",
+    "RiemannLab.dyadicMix_lower":
+        "dyadic bump mixture: |f(x)| >= c x^(-sigma) for x >= 1, c > 0",
+    "RiemannLab.dyadicMix_tower_tail":
+        "model term: the dyadic mixture with x^(-sigma) decay has c n^(2-2alpha-2sigma) <= sum_{m>=n} |c_m(alpha)|^2 <= C n^(2-2alpha-2sigma) (1 - alpha < sigma <= 3/8, sigma < 3/4 - alpha/2)",
+    "RiemannLab.dyadicMix_tower_tail_of_zero_model":
+        "model of one zero, sigma = (1 - beta)/2, 1/2 < beta < 1, (1+beta)/2 < alpha <= 1: sum_{m>=n} |c_m(alpha)|^2 is between c n^(1+beta-2alpha) and C n^(1+beta-2alpha)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

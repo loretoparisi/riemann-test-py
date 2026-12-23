@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery of S3.4 Phase B): 320 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rate of S3.4 Phase B): 327 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -950,6 +950,12 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   `towerCoeff χ`) and `mixZeta` (M_ζ), which gives ζ the pointwise bound and both transfer directions
   (`towerCoeffZeta_pointwise`, `towerZeta_tail_le_integral_tail`, `integral_tail_le_towerZeta_tail`). Continuous mixtures
   (needed for the model terms of T1) are not covered.
+* T1c (`MixRate.lean`, `MixDyadic.lean`, `MixModel.lean`, unconditional): `LaplaceMix.coeff_tail_two_sided`, two-sided
+  mean-square decay ∫_X^{2X}|f|² ≍ X^{1−2σ} gives c n^{2−2α−2σ} ≤ Σ_{m≥n}|c_m(α)|² ≤ C n^{2−2α−2σ} for 1 − α < σ ≤ 3/8 and
+  σ < 3/4 − α/2. The explicit dyadic bump mixture `dyadicMix σ` has c x^{−σ} ≤ |f(x)| ≤ C x^{−σ} on x ≥ 1
+  (`dyadicMix_upper`, `dyadicMix_lower`), so for the model of one zero, σ = (1 − β)/2 with 1/2 < β < 1 and
+  (1 + β)/2 < α ≤ 1, the tower tail is ≍ n^{1+β−2α} (`dyadicMix_tower_tail_of_zero_model`), the wave 3 exponent. The
+  continuous model x^{−s}(1 − e^{−x})^K of the plan is replaced by this discrete model with the same decay.
 
 ## S3.3b: Laguerre diffusion semigroup (Abel norm), tail isolation, ridge solvers
 
@@ -1069,7 +1075,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 320 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 327 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In
