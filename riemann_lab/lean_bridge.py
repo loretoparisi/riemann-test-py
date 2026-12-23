@@ -596,6 +596,24 @@ PROVED = {
         "towerConst chi alpha I = 2 (3 + 7 pi^2/2 + 3 |C_chi|)^2 ((6 + (pi^2/6 + |C_chi|)^2/(2 alpha - 1)) (I + 1) + 81/(2 alpha - 5/4))",
     "RiemannLab.tower_tail_grh_explicit":
         "GRH => sum_{m>=n} |c_m(alpha)|^2 <= towerConst chi alpha (counterterm chi alpha') n^(2 alpha' - 2 alpha), 3/4 < alpha' < alpha <= 1 (explicit constant)",
+    "RiemannLab.LaplaceMix.coeff_eq_alt":
+        "any Laplace mixture f = sum w_n (e^(-beta_n x) - 1), beta_n in [0,1], sum |w_n| sqrt(beta_n) < oo: exact tower coefficients c_m = (N_m/2)(sum_k d_k (-1)^k G(k) + (-1)^m G(m+1))",
+    "RiemannLab.LaplaceMix.coeff_pointwise":
+        "any Laplace mixture: |c_m(alpha)| <= (3 + 24 S)(m+1)^(-a/2)(|f(2m+2)| + (m+1)^(-1/2)(1 + log(m+1))), S = half-moment",
+    "RiemannLab.LaplaceMix.coeff_tail_le_integral_tail":
+        "any Laplace mixture, unconditional, explicit: sum_{m=n}^{M-1} |c_m|^2 <= K1(S, alpha) int_{2n}^oo |f|^2 x^(1-2 alpha) + K2(S, alpha) n^(5/4 - 2 alpha)",
+    "RiemannLab.LaplaceMix.f_le_coeff":
+        "any Laplace mixture: |f(2m+2)| <= C (m+1)^(a/2) |c_m| + C (m+1)^(-1/2)(1 + log(m+1)) (lower pointwise bound)",
+    "RiemannLab.LaplaceMix.integral_tail_le_coeff_tail":
+        "any Laplace mixture: tower square-summable => int_{2n}^oo |f|^2 x^(1-2 alpha) <= K3 sum_{m>=n} |c_m|^2 + K3 n^(-a/2)",
+    "RiemannLab.mixChi_coeff":
+        "f_chi = fM chi is the Laplace mixture mixChi chi (atom -C_chi at beta = 1, coef chi n at 1/n^2); its tower coefficients are towerCoeff chi",
+    "RiemannLab.towerCoeffZeta_pointwise":
+        "zeta: |c_m^zeta(alpha)| <= (3 + 24 S_zeta)(m+1)^(-a/2)(|M_zeta(2m+2)| + (m+1)^(-1/2)(1 + log(m+1))) (via mixZeta)",
+    "RiemannLab.towerZeta_tail_le_integral_tail":
+        "zeta, unconditional: zeta tower tail <= K1 int_{2n}^oo |M_zeta|^2 x^(1-2 alpha) + K2 n^(5/4 - 2 alpha)",
+    "RiemannLab.integral_tail_le_towerZeta_tail":
+        "zeta, unconditional: zeta tower square-summable => int_{2n}^oo |M_zeta|^2 x^(1-2 alpha) <= K3 sum_{m>=n} |c_m^zeta|^2 + K3 n^(-a/2)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

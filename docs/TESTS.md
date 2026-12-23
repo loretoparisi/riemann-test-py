@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant of S3.4 Phase B): 311 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery of S3.4 Phase B): 320 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -941,6 +941,15 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   `python -m riemann_lab.s34_explicit` checks the constant on the data
   (`results/s34/wave5/explicit_constant.json`, `tests/test_s34_explicit.py`): it holds on all 275 cells (11 characters
   × 5 α × 5 α′, I(α′) from T₀ or the counterterm fit) with log₁₀(towerConst/C_emp) between 5.71 and 7.90.
+* T0 (`LaplaceMix.lean`, `MixExact.lean`, `MixG.lean`, `MixPointwise.lean`, `MixLower.lean`, `MixZeta.lean`,
+  unconditional): the tower machinery for any discrete Laplace mixture f(x) = Σ_n w_n (e^{−β_n x} − 1) with β_n ∈ [0, 1]
+  and half-moment S = Σ_n ‖w_n‖ √β_n < ∞: exact coefficients (`LaplaceMix.coeff_eq_alt`), G bounds 2S, 4S and the
+  Lipschitz bound S (`MixG.lean`), the pointwise bound with constant 3 + 24S (`LaplaceMix.coeff_pointwise`), the lower
+  bound (`LaplaceMix.f_le_coeff`) and both transfer directions (`LaplaceMix.coeff_tail_le_integral_tail`, explicit
+  constants; `LaplaceMix.integral_tail_le_coeff_tail`). Instances: `mixChi χ` (`mixChi_coeff`: its coefficients are
+  `towerCoeff χ`) and `mixZeta` (M_ζ), which gives ζ the pointwise bound and both transfer directions
+  (`towerCoeffZeta_pointwise`, `towerZeta_tail_le_integral_tail`, `integral_tail_le_towerZeta_tail`). Continuous mixtures
+  (needed for the model terms of T1) are not covered.
 
 ## S3.3b: Laguerre diffusion semigroup (Abel norm), tail isolation, ridge solvers
 
@@ -1060,7 +1069,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 311 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 320 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In
