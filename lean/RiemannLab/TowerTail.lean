@@ -193,18 +193,18 @@ lemma abs_levelN_le {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1) {m : ℕ} (h
 
 
 /-- **Pointwise bound (unconditional).** -/
-theorem towerCoeff_pointwise (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1) :
-    ∃ C, ∀ m : ℕ, 1 ≤ m →
-      ‖towerCoeff χ α m‖ ≤ C * ((m : ℝ) + 1) ^ (-(2 * α - 1) / 2) *
+theorem towerCoeff_pointwise_of (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1)
+    {C1 C2 : ℝ} (hC1 : ∀ k : ℕ, 1 ≤ k → ‖Gt χ (k + 1) - Gt χ k‖ ≤ C1 * (k : ℝ) ^ (-1 / 2 : ℝ))
+    (hC2 : ∀ k : ℕ, 1 ≤ k → ‖Gt χ k - fM χ (2 * k)‖ ≤ C2 * (k : ℝ) ^ (-1 / 2 : ℝ)) :
+    ∀ m : ℕ, 1 ≤ m →
+      ‖towerCoeff χ α m‖ ≤ 3 / 2 * (2 + 4 * |C1| + 2 * |C2|) * ((m : ℝ) + 1) ^ (-(2 * α - 1) / 2) *
         (‖fM χ (2 * m + 2)‖ + ((m : ℝ) + 1) ^ (-1 / 2 : ℝ) * (1 + Real.log ((m : ℝ) + 1))) := by
-  obtain ⟨C1, hC1⟩ := norm_Gt_succ_sub_le χ
-  obtain ⟨C2, hC2⟩ := norm_Gt_sub_fM_le χ
   set B1 := |C1|
   set B2 := |C2|
   have hB1 : 0 ≤ B1 := abs_nonneg _
   have hB2 : 0 ≤ B2 := abs_nonneg _
   set K := 2 + 4 * B1 + 2 * B2 with hK
-  refine ⟨3 / 2 * K, fun m hm => ?_⟩
+  intro m hm
   have ha : 0 < 2 * α - 1 := by linarith
   have ha1 : 2 * α - 1 ≤ 1 := by linarith
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
@@ -287,6 +287,15 @@ theorem towerCoeff_pointwise (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1
         mul_le_mul (div_le_div_of_nonneg_right hN (by norm_num)) hS (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
+/-- Pointwise bound (existential form of `towerCoeff_pointwise_of`). -/
+theorem towerCoeff_pointwise (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1) :
+    ∃ C, ∀ m : ℕ, 1 ≤ m →
+      ‖towerCoeff χ α m‖ ≤ C * ((m : ℝ) + 1) ^ (-(2 * α - 1) / 2) *
+        (‖fM χ (2 * m + 2)‖ + ((m : ℝ) + 1) ^ (-1 / 2 : ℝ) * (1 + Real.log ((m : ℝ) + 1))) := by
+  obtain ⟨C1, hC1⟩ := norm_Gt_succ_sub_le χ
+  obtain ⟨C2, hC2⟩ := norm_Gt_sub_fM_le χ
+  exact ⟨_, towerCoeff_pointwise_of χ hα hα1 hC1 hC2⟩
+
 /-- `(1 + log y)² ≤ 81 y^{1/4}` for `y ≥ 1`. -/
 lemma one_add_log_sq_le {y : ℝ} (hy : 1 ≤ y) : (1 + Real.log y) ^ 2 ≤ 81 * y ^ (1 / 4 : ℝ) := by
   have hy0 : 0 < y := by linarith
@@ -315,24 +324,40 @@ lemma sq_pointwise_split {C z F y L u δ : ℝ} (hz2 : z ^ 2 = u) (hu : 0 ≤ u)
     _ = 2 * C ^ 2 * (u * F ^ 2 + u * (y ^ 2 * L ^ 2)) := by ring
     _ ≤ 2 * C ^ 2 * (u * F ^ 2 + 81 * δ) := by gcongr
 
-/-- **Tail rate of Majorana's tower under GRH**, partial sums. -/
-theorem tower_tail_grh_partial (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α α' : ℝ}
-    (hα : α ∈ Ioc (3 / 4 : ℝ) 1) (hα' : α' ∈ Ioo (3 / 4 : ℝ) α) :
-    ∃ C, ∀ n : ℕ, 1 ≤ n → ∀ M : ℕ,
-      ∑ m ∈ Ico n M, ‖towerCoeff χ α m‖ ^ 2 ≤ C * (n : ℝ) ^ (2 * α' - 2 * α) := by
+/-- The explicit constant of `tower_tail_grh_partial_explicit`: with `S = Σ' b = ζ(2)`,
+`C_p = 3/2 (2 + 4|2S| + 2|3S + ‖C_χ‖|)` and `C₃ = 6 + |S + ‖C_χ‖|²/(2α - 1)`,
+`towerConst χ α I = 2 C_p² (|C₃| I + |C₃| + 81/(2α - 5/4))`; see `towerConst_eq` for the closed form. -/
+noncomputable def towerConst (χ : DirichletCharacter ℂ N) (α I : ℝ) : ℝ :=
+  2 * (3 / 2 * (2 + 4 * |2 * ∑' n, b n| + 2 * |3 * ∑' n, b n + ‖Cχ χ‖|)) ^ 2 *
+    (|6 + |∑' n, b n + ‖Cχ χ‖| ^ 2 / (2 * α - 1)| * I + |6 + |∑' n, b n + ‖Cχ χ‖| ^ 2 / (2 * α - 1)| +
+      81 * (2 * α - 5 / 4)⁻¹)
+
+/-- **Tail rate of Majorana's tower under GRH**, partial sums, explicit constant
+`towerConst χ α I'` with `I' = ∫_0^∞ |f_χ|² x^{1-2α'}`. -/
+theorem tower_tail_grh_partial_explicit (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ)
+    {α α' : ℝ} (hα : α ∈ Ioc (3 / 4 : ℝ) 1) (hα' : α' ∈ Ioo (3 / 4 : ℝ) α) :
+    ∀ n : ℕ, 1 ≤ n → ∀ M : ℕ,
+      ∑ m ∈ Ico n M, ‖towerCoeff χ α m‖ ^ 2 ≤
+        towerConst χ α (∫ x in Ioi (0 : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α')) *
+          (n : ℝ) ^ (2 * α' - 2 * α) := by
   obtain ⟨hα0, hα1⟩ := hα
   obtain ⟨hα'0, hα'α⟩ := hα'
-  obtain ⟨C, hC⟩ := towerCoeff_pointwise χ (α := α) (by linarith) hα1
+  have hC := towerCoeff_pointwise_of χ (α := α) (by linarith) hα1 (norm_Gt_succ_sub_le_explicit χ)
+    (norm_Gt_sub_fM_le_explicit χ)
+  set C := 3 / 2 * (2 + 4 * |2 * ∑' n, b n| + 2 * |3 * ∑' n, b n + ‖Cχ χ‖|) with hCdef
   have hf' := integrableOn_fM_of_GRH χ hχ hGRH (α := α') ⟨hα'0, by linarith⟩
   have hint : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1) :=
     (tail_weight_shift (f := fM χ) hα'α.le le_rfl hf').1
-  obtain ⟨C3, hC3⟩ := sum_fM_sq_le_integral χ (α := α) (by linarith) hα1 hint
+  have hC3 := sum_fM_sq_le_integral_of χ (α := α) (by linarith) hα1 hint (norm_fM_sub_le_explicit χ)
+  set C3 := 6 + |∑' n, b n + ‖Cχ χ‖| ^ 2 / (2 * α - 1) with hC3def
   set I' := ∫ x in Ioi (0 : ℝ), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α') with hI'
   have hI'0 : 0 ≤ I' := setIntegral_nonneg measurableSet_Ioi fun x (hx : 0 < x) => by positivity
   set δ := 2 * α - 5 / 4 with hδ
   have hδ0 : 0 < δ := by linarith
   set p := 2 * α' - 2 * α with hp
-  refine ⟨2 * C ^ 2 * (|C3| * I' + |C3| + 81 * δ⁻¹), fun n hn M => ?_⟩
+  have hconst : towerConst χ α I' = 2 * C ^ 2 * (|C3| * I' + |C3| + 81 * δ⁻¹) := rfl
+  rw [hconst]
+  intro n hn M
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hn0 : (0 : ℝ) < n := by linarith
   have hnp : 0 ≤ (n : ℝ) ^ p := by positivity
@@ -397,6 +422,13 @@ theorem tower_tail_grh_partial (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) 
         refine mul_le_mul_of_nonneg_left (add_le_add (hA.trans (add_le_add hint1 hint2)) ?_) hC2
         exact mul_le_mul_of_nonneg_left (hB.trans hint3) (by norm_num)
     _ = _ := by ring
+
+/-- **Tail rate of Majorana's tower under GRH**, partial sums. -/
+theorem tower_tail_grh_partial (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α α' : ℝ}
+    (hα : α ∈ Ioc (3 / 4 : ℝ) 1) (hα' : α' ∈ Ioo (3 / 4 : ℝ) α) :
+    ∃ C, ∀ n : ℕ, 1 ≤ n → ∀ M : ℕ,
+      ∑ m ∈ Ico n M, ‖towerCoeff χ α m‖ ^ 2 ≤ C * (n : ℝ) ^ (2 * α' - 2 * α) :=
+  ⟨_, tower_tail_grh_partial_explicit χ hχ hGRH hα hα'⟩
 
 /-- **Tail rate of Majorana's tower under GRH**: `Σ_{m≥n} |c_m(α)|² ≪ n^{2α'-2α}` for `3/4 < α' < α ≤ 1`. -/
 theorem tower_tail_grh (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α α' : ℝ}

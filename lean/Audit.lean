@@ -308,3 +308,9 @@ import RiemannLab
 #print axioms RiemannLab.grh_iff_tower_tail
 #print axioms RiemannLab.re_le_of_tower_tail
 #print axioms RiemannLab.not_tower_tail_of_zero
+#print axioms RiemannLab.tower_tail_le_integral_tail
+#print axioms RiemannLab.integral_tail_le_tower_tail
+#print axioms RiemannLab.tower_tail_rate_of_mean_square
+#print axioms RiemannLab.tower_tail_grh_partial_explicit
+#print axioms RiemannLab.towerConst_eq
+#print axioms RiemannLab.tower_tail_grh_explicit

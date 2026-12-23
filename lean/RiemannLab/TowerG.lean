@@ -242,9 +242,9 @@ lemma norm_Gt_incr_term_le (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤
   rw [b_eq_inv_sq]; ring
 
 /-- **(ii)** `‖G(k+1) - G(k)‖ ≤ C k^{-1/2}` for `k ≥ 1`. -/
-theorem norm_Gt_succ_sub_le (χ : DirichletCharacter ℂ N) :
-    ∃ C, ∀ k : ℕ, 1 ≤ k → ‖Gt χ (k + 1) - Gt χ k‖ ≤ C * (k : ℝ) ^ (-1 / 2 : ℝ) := by
-  refine ⟨2 * ∑' n, b n, fun k hk => ?_⟩
+theorem norm_Gt_succ_sub_le_explicit (χ : DirichletCharacter ℂ N) :
+    ∀ k : ℕ, 1 ≤ k → ‖Gt χ (k + 1) - Gt χ k‖ ≤ (2 * ∑' n, b n) * (k : ℝ) ^ (-1 / 2 : ℝ) := by
+  intro k hk
   have hk0 : k ≠ 0 := by omega
   have hsum : ∀ j, Summable fun n => coef χ n * ((qOf (b n) : ℂ) ^ j - 1) :=
     fun j => (Gt_summable χ j).of_norm
@@ -259,6 +259,11 @@ theorem norm_Gt_succ_sub_le (χ : DirichletCharacter ℂ N) :
   calc _ ≤ (2 * (Real.sqrt k)⁻¹) * ∑' n, b n :=
         norm_tsum_le_mul summable_b (norm_Gt_incr_term_le χ hk)
     _ = _ := by ring
+
+/-- Existential form of `norm_Gt_succ_sub_le_explicit`. -/
+theorem norm_Gt_succ_sub_le (χ : DirichletCharacter ℂ N) :
+    ∃ C, ∀ k : ℕ, 1 ≤ k → ‖Gt χ (k + 1) - Gt χ k‖ ≤ C * (k : ℝ) ^ (-1 / 2 : ℝ) :=
+  ⟨_, norm_Gt_succ_sub_le_explicit χ⟩
 
 /-! ### (iii) `G(k)` against `f_χ(2k)` -/
 
@@ -344,9 +349,9 @@ lemma norm_Gt_fM_term_le (χ : DirichletCharacter ℂ N) {k : ℕ} (hk : 1 ≤ k
     nlinarith
 
 /-- **(iii)** `‖G(k) - f_χ(2k)‖ ≤ C k^{-1/2}` for `k ≥ 1`. -/
-theorem norm_Gt_sub_fM_le (χ : DirichletCharacter ℂ N) :
-    ∃ C, ∀ k : ℕ, 1 ≤ k → ‖Gt χ k - fM χ (2 * k)‖ ≤ C * (k : ℝ) ^ (-1 / 2 : ℝ) := by
-  refine ⟨3 * ∑' n, b n + ‖Cχ χ‖, fun k hk => ?_⟩
+theorem norm_Gt_sub_fM_le_explicit (χ : DirichletCharacter ℂ N) :
+    ∀ k : ℕ, 1 ≤ k → ‖Gt χ k - fM χ (2 * k)‖ ≤ (3 * ∑' n, b n + ‖Cχ χ‖) * (k : ℝ) ^ (-1 / 2 : ℝ) := by
+  intro k hk
   have hk0 : k ≠ 0 := by omega
   have hkpos : (0:ℝ) < 2 * k := by
     have : (1:ℝ) ≤ k := by exact_mod_cast hk
@@ -374,6 +379,11 @@ theorem norm_Gt_sub_fM_le (χ : DirichletCharacter ℂ N) :
     _ ≤ 3 * (Real.sqrt k)⁻¹ * ∑' n, b n + ‖Cχ χ‖ * (Real.sqrt k)⁻¹ := add_le_add h1 h2
     _ = _ := by ring
 
+/-- Existential form of `norm_Gt_sub_fM_le_explicit`. -/
+theorem norm_Gt_sub_fM_le (χ : DirichletCharacter ℂ N) :
+    ∃ C, ∀ k : ℕ, 1 ≤ k → ‖Gt χ k - fM χ (2 * k)‖ ≤ C * (k : ℝ) ^ (-1 / 2 : ℝ) :=
+  ⟨_, norm_Gt_sub_fM_le_explicit χ⟩
+
 /-! ### (iv) Lipschitz bound for `f_χ` -/
 
 omit [NeZero N] in
@@ -400,10 +410,10 @@ lemma norm_fM_lip_term_le (χ : DirichletCharacter ℂ N) {x y : ℝ} (hx : 0 < 
   rw [b_eq_inv_sq]; ring
 
 /-- **(iv)** `‖f_χ(x) - f_χ(y)‖ ≤ C (y - x) x^{-1/2}` for `1 ≤ x ≤ y ≤ x + 2`. -/
-theorem norm_fM_sub_le (χ : DirichletCharacter ℂ N) :
-    ∃ C, ∀ x y : ℝ, 1 ≤ x → x ≤ y → y ≤ x + 2 →
-      ‖fM χ x - fM χ y‖ ≤ C * (y - x) * x ^ (-1 / 2 : ℝ) := by
-  refine ⟨∑' n, b n + ‖Cχ χ‖, fun x y hx hxy _ => ?_⟩
+theorem norm_fM_sub_le_explicit (χ : DirichletCharacter ℂ N) :
+    ∀ x y : ℝ, 1 ≤ x → x ≤ y → y ≤ x + 2 →
+      ‖fM χ x - fM χ y‖ ≤ (∑' n, b n + ‖Cχ χ‖) * (y - x) * x ^ (-1 / 2 : ℝ) := by
+  intro x y hx hxy _
   have hx0 : 0 < x := by linarith
   have hy0 : 0 < y := by linarith
   have hr : 0 < Real.sqrt x := Real.sqrt_pos.mpr hx0
@@ -431,5 +441,11 @@ theorem norm_fM_sub_le (χ : DirichletCharacter ℂ N) :
     _ ≤ (y - x) * (Real.sqrt x)⁻¹ * ∑' n, b n + ‖Cχ χ‖ * ((y - x) * (Real.sqrt x)⁻¹) :=
         add_le_add h1 h2
     _ = _ := by ring
+
+/-- Existential form of `norm_fM_sub_le_explicit`. -/
+theorem norm_fM_sub_le (χ : DirichletCharacter ℂ N) :
+    ∃ C, ∀ x y : ℝ, 1 ≤ x → x ≤ y → y ≤ x + 2 →
+      ‖fM χ x - fM χ y‖ ≤ C * (y - x) * x ^ (-1 / 2 : ℝ) :=
+  ⟨_, norm_fM_sub_le_explicit χ⟩
 
 end RiemannLab

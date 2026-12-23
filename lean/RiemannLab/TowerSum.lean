@@ -156,13 +156,14 @@ lemma rpow_le_setIntegral_Ioc {s : ℝ} (hs : s < -1) {m : ℕ} (hm : 1 ≤ m) :
 /-- **Sum to integral.** Unconditional, given integrability of the weighted square on `(1, ∞)`.
 The integral is parenthesized: without the parentheses the binder would absorb `+ C * n^{-a}` into
 the integrand, which is then not integrable on `(2n, ∞)`, so the integral would be `0`. -/
-theorem sum_fM_sq_le_integral (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1)
-    (hint : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1)) :
-    ∃ C, ∀ n M : ℕ, 1 ≤ n →
+theorem sum_fM_sq_le_integral_of (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1)
+    (hint : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1)) {C0 : ℝ}
+    (hC0 : ∀ x y : ℝ, 1 ≤ x → x ≤ y → y ≤ x + 2 →
+      ‖fM χ x - fM χ y‖ ≤ C0 * (y - x) * x ^ (-1 / 2 : ℝ)) :
+    ∀ n M : ℕ, 1 ≤ n →
       ∑ m ∈ Ico n M, ((m : ℝ) + 1) ^ (-(2 * α - 1)) * ‖fM χ (2 * m + 2)‖ ^ 2
-        ≤ C * (∫ x in Ioi (2 * (n : ℝ)), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
-          + C * (n : ℝ) ^ (-(2 * α - 1)) := by
-  obtain ⟨C0, hC0⟩ := norm_fM_sub_le χ
+        ≤ (6 + |C0| ^ 2 / (2 * α - 1)) * (∫ x in Ioi (2 * (n : ℝ)), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
+          + (6 + |C0| ^ 2 / (2 * α - 1)) * (n : ℝ) ^ (-(2 * α - 1)) := by
   set K := |C0| with hKdef
   have hK0 : 0 ≤ K := abs_nonneg C0
   have hK : ∀ x y : ℝ, 1 ≤ x → x ≤ y → y ≤ x + 2 →
@@ -174,7 +175,7 @@ theorem sum_fM_sq_le_integral (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 
       mul_nonneg (by linarith) (Real.rpow_nonneg (by linarith) _)
     nlinarith
   have ha : 0 < 2 * α - 1 := by linarith
-  refine ⟨6 + K ^ 2 / (2 * α - 1), fun n M hn => ?_⟩
+  intro n M hn
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   set F : ℝ → ℝ := fun x => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α) with hF
   have hFnn : ∀ x ∈ Ioi (2 * (n : ℝ)), 0 ≤ F x := fun x hx =>
@@ -239,5 +240,15 @@ theorem sum_fM_sq_le_integral (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 
             = K ^ 2 / (2 * α - 1) * (n : ℝ) ^ (-(2 * α - 1)) := by ring
         rw [this]
         nlinarith [mul_nonneg hKa hFpos]
+
+/-- **Sum to integral** (existential form of `sum_fM_sq_le_integral_of`). -/
+theorem sum_fM_sq_le_integral (χ : DirichletCharacter ℂ N) {α : ℝ} (hα : 1 / 2 < α) (hα1 : α ≤ 1)
+    (hint : IntegrableOn (fun x : ℝ => ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α)) (Ioi 1)) :
+    ∃ C, ∀ n M : ℕ, 1 ≤ n →
+      ∑ m ∈ Ico n M, ((m : ℝ) + 1) ^ (-(2 * α - 1)) * ‖fM χ (2 * m + 2)‖ ^ 2
+        ≤ C * (∫ x in Ioi (2 * (n : ℝ)), ‖fM χ x‖ ^ 2 * x ^ (1 - 2 * α))
+          + C * (n : ℝ) ^ (-(2 * α - 1)) := by
+  obtain ⟨C0, hC0⟩ := norm_fM_sub_le χ
+  exact ⟨_, sum_fM_sq_le_integral_of χ hα hα1 hint hC0⟩
 
 end RiemannLab

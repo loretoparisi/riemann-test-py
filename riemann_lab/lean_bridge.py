@@ -584,6 +584,18 @@ PROVED = {
         "unconditional: tower tail <= C n^(2 alpha' - 2 alpha) at one alpha in (3/4, 1], alpha' in (3/4, alpha) => Re rho <= 2 alpha' - 1 for every nontrivial zero",
     "RiemannLab.not_tower_tail_of_zero":
         "unconditional detection: a zero rho rules out sum_{m>=n} |c_m(alpha)|^2 <= C n^(-eta) for 2 alpha - 1 - Re rho < eta < 2 alpha - 3/2",
+    "RiemannLab.tower_tail_le_integral_tail":
+        "unconditional transfer: int_1^oo |f|^2 x^(1-2 alpha) < oo => sum_{m=n}^{M-1} |c_m|^2 <= K1 int_{2n}^oo |f|^2 x^(1-2 alpha) + K2 n^(5/4 - 2 alpha), alpha in (3/4, 1]",
+    "RiemannLab.integral_tail_le_tower_tail":
+        "unconditional transfer: tower square-summable => int_{2n}^oo |f|^2 x^(1-2 alpha) <= K3 sum_{m>=n} |c_m|^2 + K3 n^(-(2 alpha - 1)/2)",
+    "RiemannLab.tower_tail_rate_of_mean_square":
+        "unconditional: int_X^2X |f|^2 <= B X^(1-2 sigma) with 1 - alpha < sigma <= 3/8 => sum_{m=n}^{M-1} |c_m|^2 <= C n^(2 - 2 alpha - 2 sigma)",
+    "RiemannLab.tower_tail_grh_partial_explicit":
+        "GRH => sum_{m=n}^{M-1} |c_m(alpha)|^2 <= towerConst chi alpha (int_0^oo |f|^2 x^(1-2 alpha')) n^(2 alpha' - 2 alpha)",
+    "RiemannLab.towerConst_eq":
+        "towerConst chi alpha I = 2 (3 + 7 pi^2/2 + 3 |C_chi|)^2 ((6 + (pi^2/6 + |C_chi|)^2/(2 alpha - 1)) (I + 1) + 81/(2 alpha - 5/4))",
+    "RiemannLab.tower_tail_grh_explicit":
+        "GRH => sum_{m>=n} |c_m(alpha)|^2 <= towerConst chi alpha (counterterm chi alpha') n^(2 alpha' - 2 alpha), 3/4 < alpha' < alpha <= 1 (explicit constant)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
