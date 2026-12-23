@@ -75,3 +75,4 @@ import RiemannLab.TowerSum
 import RiemannLab.TowerTail
 import RiemannLab.TowerLower
 import RiemannLab.TowerConverse
+import RiemannLab.TowerDetect
