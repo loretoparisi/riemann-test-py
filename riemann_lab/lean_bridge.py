@@ -580,6 +580,10 @@ PROVED = {
         "chi primitive: the tower tail rate at ONE alpha in (3/4, 1] => GRH(chi)",
     "RiemannLab.grh_iff_tower_tail":
         "chi primitive: GRH(chi) <=> sum_{m>=n} |c_m(alpha)|^2 << n^(2 alpha' - 2 alpha) for all alpha' in (3/4, alpha), at any single alpha in (3/4, 1]",
+    "RiemannLab.re_le_of_tower_tail":
+        "unconditional: tower tail <= C n^(2 alpha' - 2 alpha) at one alpha in (3/4, 1], alpha' in (3/4, alpha) => Re rho <= 2 alpha' - 1 for every nontrivial zero",
+    "RiemannLab.not_tower_tail_of_zero":
+        "unconditional detection: a zero rho rules out sum_{m>=n} |c_m(alpha)|^2 <= C n^(-eta) for 2 alpha - 1 - Re rho < eta < 2 alpha - 3/2",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

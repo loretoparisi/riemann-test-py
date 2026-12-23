@@ -306,3 +306,5 @@ import RiemannLab
 #print axioms RiemannLab.normFinite_of_tower_tail
 #print axioms RiemannLab.grh_of_tower_tail
 #print axioms RiemannLab.grh_iff_tower_tail
+#print axioms RiemannLab.re_le_of_tower_tail
+#print axioms RiemannLab.not_tower_tail_of_zero
