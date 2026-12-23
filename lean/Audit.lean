@@ -314,3 +314,12 @@ import RiemannLab
 #print axioms RiemannLab.tower_tail_grh_partial_explicit
 #print axioms RiemannLab.towerConst_eq
 #print axioms RiemannLab.tower_tail_grh_explicit
+#print axioms RiemannLab.LaplaceMix.coeff_eq_alt
+#print axioms RiemannLab.LaplaceMix.coeff_pointwise
+#print axioms RiemannLab.LaplaceMix.coeff_tail_le_integral_tail
+#print axioms RiemannLab.LaplaceMix.f_le_coeff
+#print axioms RiemannLab.LaplaceMix.integral_tail_le_coeff_tail
+#print axioms RiemannLab.mixChi_coeff
+#print axioms RiemannLab.towerCoeffZeta_pointwise
+#print axioms RiemannLab.towerZeta_tail_le_integral_tail
+#print axioms RiemannLab.integral_tail_le_towerZeta_tail
