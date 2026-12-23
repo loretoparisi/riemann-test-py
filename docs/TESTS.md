@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, and the tower-tail detection lemma of S3.4): 305 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant of S3.4 Phase B): 311 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -926,6 +926,22 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   constants and the Lean target list: see the report.
 * `combined.Holo`'s 40-digit tails fail on FFT circles with K ≥ 2^19; `s34_decay.holo` uses 140 digits.
 
+### S3.4 Phase B, Lean
+
+* T4a (`TowerDetect.lean`, unconditional): `not_tower_tail_of_zero`, a zero ρ rules out the tail rate
+  Σ_{m≥n}|c_m(α)|² ≤ C n^{−η} for 2α − 1 − Re ρ < η < 2α − 3/2 (detection exponent n^{1+β−2α}); `re_le_of_tower_tail`.
+* T2 (`TowerTransfer.lean`, unconditional): `tower_tail_le_integral_tail` (tower tail ≤ K₁ ∫_{2n}^∞ |f_χ|² x^{1−2α} +
+  K₂ n^{5/4−2α}, given the weighted integral is finite), `integral_tail_le_tower_tail` (the reverse, given the tower is
+  square-summable), `tower_tail_rate_of_mean_square` (∫_X^{2X}|f_χ|² ≤ B X^{1−2σ} with 1 − α < σ ≤ 3/8 ⇒ tower tail
+  ≪ n^{2−2α−2σ}).
+* T3a (`TowerExplicit.lean`, under GRH): `tower_tail_grh_explicit`, Σ_{m≥n}|c_m(α)|² ≤ towerConst χ α 𝓒(α') n^{2α'−2α},
+  with `towerConst_eq`: towerConst χ α I = 2(3 + 7π²/2 + 3‖C_χ‖)²((6 + (π²/6 + ‖C_χ‖)²/(2α−1))(I + 1) + 81/(2α − 5/4)).
+  The witnesses are exposed in `norm_Gt_succ_sub_le_explicit`, `norm_Gt_sub_fM_le_explicit`, `norm_fM_sub_le_explicit`,
+  `sum_fM_sq_le_integral_of`, `towerCoeff_pointwise_of`, `tower_tail_grh_partial_explicit`.
+  `python -m riemann_lab.s34_explicit` checks the constant on the data
+  (`results/s34/wave5/explicit_constant.json`, `tests/test_s34_explicit.py`): it holds on all 275 cells (11 characters
+  × 5 α × 5 α′, I(α′) from T₀ or the counterterm fit) with log₁₀(towerConst/C_emp) between 5.71 and 7.90.
+
 ## S3.3b: Laguerre diffusion semigroup (Abel norm), tail isolation, ridge solvers
 
 Python only, no Lean changes. Two modules, each with a fast test file and a report under `results/`.
@@ -1044,7 +1060,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 305 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 311 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In
