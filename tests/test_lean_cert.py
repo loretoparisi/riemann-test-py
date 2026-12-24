@@ -205,3 +205,81 @@ def test_generated_m2_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M3 = N(30), N(15) (PR 6)
+
+
+@pytest.fixture(scope="module")
+def m3_rects():
+    return {(kind, w): C.m2_rect(kind, w, C.ZETA_M3_CFG if kind == "zeta" else C.CHI4_M3_CFG)
+            for kind in ("zeta", "chi4") for w in ("big2", "thin2", "big3", "thin3")}
+
+
+def _gammas(kind):
+    mp.mp.prec = 80
+    if kind == "zeta":
+        return [mp.im(mp.zetazero(n)) for n in (1, 2, 3, 4)]
+    return [mp.im(mp.findroot(C.lchi4_mp, mp.mpc(0.5, g))) for g in (6.0209, 10.2437, 12.9881, 16.3426)]
+
+
+@pytest.mark.parametrize("kind", ["zeta", "chi4"])
+def test_m3_certificates(m3_rects, kind):
+    mp.mp.prec = 80
+    f = C.zeta1_mp if kind == "zeta" else C.lchi4_mp
+    g = _gammas(kind)
+    T0, T = (20, 30) if kind == "zeta" else (8, 15)
+    win = C.M3_WINDOWS[kind]
+    b2, t2, b3, t3 = (m3_rects[(kind, w)] for w in ("big2", "thin2", "big3", "thin3"))
+    # the thin rectangles sit in their windows and contain γ₂, γ₃
+    assert win["thin2"][0] <= t2["Y0"] / D < g[1] < t2["Y1"] / D <= win["thin2"][1]
+    assert win["thin3"][0] <= t3["Y0"] / D < g[2] < t3["Y1"] / D <= win["thin3"][1]
+    # the big rectangles: start below T0, overlap, end above T and below γ₄
+    assert b2["Y0"] <= T0 * D and b3["Y0"] < b2["Y1"] and T * D < b3["Y1"] < g[3] * D
+    assert b2["Y0"] / D > g[0] and b2["Y1"] / D < g[2] and b3["Y0"] / D > g[1]
+    for big, thin in ((b2, t2), (b3, t3)):
+        assert big["Y0"] <= thin["Y0"] and thin["Y1"] <= big["Y1"]
+    for rc in (b2, t2, b3, t3):
+        assert rc["X0"] == 0 and rc["X1"] == D
+        assert C.cyclic_step_sum(rc["labels"]) == 8
+        tour = C.itour(rc)
+        assert len(rc["labels"]) == len(rc["trees"]) == len(tour)
+        pts = []
+        for k in range(len(tour)):
+            a, b = tour[k], tour[(k + 1) % len(tour)]
+            assert C.piece_box(a, b) is not None
+            v = complex(f(complex(a[0] / D, a[1] / D)))
+            j = rc["labels"][k]
+            assert C.DIR_RE[j] * v.real + C.DIR_IM[j] * v.imag > 0
+            pts += [complex((a[0] + (b[0] - a[0]) * i / 16) / D, (a[1] + (b[1] - a[1]) * i / 16) / D)
+                    for i in range(16)]
+        vals = [complex(f(p)) for p in pts] + [complex(f(pts[0]))]
+        wind = sum(mp.arg(vals[i + 1] / vals[i]) for i in range(len(vals) - 1)) / (2 * mp.pi)
+        assert abs(wind - 1) < 1e-6
+
+
+@pytest.mark.parametrize("kind", ["zeta", "chi4"])
+def test_m3_models_match_mpmath(kind):
+    mp.mp.prec = 80
+    for s in (0.0 + 30.2j, 0.7 + 23.0j, 1.0 + 19.0j) if kind == "zeta" else (0.0 + 15.5j, 1.0 + 11.0j, 0.5 + 7.5j):
+        c = (int(round(s.real * D)), int(round(s.imag * D)))
+        sc = complex(c[0] / D, c[1] / D)
+        if kind == "zeta":
+            cfg = C.ZETA_M3_CFG
+            cert, _ = C.zeta_m2_hp(cfg)
+            T = C.zeta_t(dict(m=cfg["m"], k=cfg["k"], K=cfg["K"]), cert, 1, c)
+            exact = C.zeta1_mp(sc)
+        else:
+            cfg = C.CHI4_M3_CFG
+            (cert, L4), _ = C.chi4_m2_hp(cfg)
+            T = C.lchi4_t(dict(m=cfg["m"], k=cfg["k"], K=cfg["K"], mphi=cfg["mphi"]), cert, L4, 1, c)
+            exact = C.lchi4_mp(sc)
+        r = mp.mpf(T[2]) / D
+        assert T[3] and abs(C.gval(T[0]) - exact) <= r * 1.001 and r < 1e-3
+
+
+def test_generated_m3_files_are_current():
+    for name, fn in C.M3_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"

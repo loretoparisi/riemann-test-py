@@ -153,3 +153,14 @@ import RiemannLab.Cert.M2Chi4Data
 import RiemannLab.Cert.M2Chi4Thin
 import RiemannLab.Cert.M2Chi4Big
 import RiemannLab.Cert.M2
+import RiemannLab.Cert.M3ZetaData
+import RiemannLab.Cert.M3ZetaBig2
+import RiemannLab.Cert.M3ZetaThin2
+import RiemannLab.Cert.M3ZetaBig3
+import RiemannLab.Cert.M3ZetaThin3
+import RiemannLab.Cert.M3Chi4Data
+import RiemannLab.Cert.M3Chi4Big2
+import RiemannLab.Cert.M3Chi4Thin2
+import RiemannLab.Cert.M3Chi4Big3
+import RiemannLab.Cert.M3Chi4Thin3
+import RiemannLab.Cert.M3
