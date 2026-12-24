@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle and M2): 425 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2 and N(30) = 3, N(15) = 3): 430 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1061,6 +1061,17 @@ inside it (resp. [0,1]×[6, 8.5] and [0,1]×[6.0208988, 6.0209999]); each gives 
 coincide. Boundary pieces are discharged by Taylor-model segment covers (`pieceOK_of_chk`, half-plane test
 `inHalfPlane_of_hp`). About 3 min of kernel time in total; generator `python -m riemann_lab.lean_cert`, tests in
 `tests/test_lean_cert.py`.
+
+**Step 4, Track 2, PR 6: N(30) = 3 for ζ, N(15) = 3 for L(s, χ₋₄)** (`Cert/M3*`, `Cert/M3`).
+`riemannZeta_zeros_im_le_30`: {s | ζ(s) = 0, 0 < Im s ≤ 30} = {1/2 + iγ₁, 1/2 + iγ₂, 1/2 + iγ₃} with
+14.134 < γ₁ < 14.135, 21.022 < γ₂ < 21.023, 25.010 < γ₃ < 25.011, all three simple; `LFunction_chi4_zeros_im_le_15`: the same
+for L(s, χ₋₄) with 0 < Im s ≤ 15 and 6.020 < γ₁ < 6.021, 10.243 < γ₂ < 10.244, 12.988 < γ₃ < 12.989; `Set.ncard` corollaries
+(N(30) = 3, N(15) = 3). Route: M2 up to height 20 (resp. 8); above it two overlapping big rectangles, [0,1]×[19, 23.5] and
+[0,1]×[23, 30.2] for (s − 1)ζ(s) (γ₄ ≈ 30.42 lies above), [0,1]×[7.5, 11.5] and [0,1]×[11, 15.5] for L(s, χ₋₄) (γ₄ ≈ 16.34),
+each with a thin rectangle inside the stated window; all eight certificates have label sum 8. `big_thin_zero` locates the
+zero of each big rectangle, `three_assemble` takes the union. Euler–Maclaurin with N = 12 (at N = 5 the model radius is
+≈ 10 at height 30, and the χ₋₄ φ-series needs |log((N + 1/4)/(N + 3/4))|·|1 − s| ≤ 1). 437 leaves; about 8 min of kernel time summed,
+under 3 min of wall time with 4 parallel jobs.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1185,7 +1196,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 425 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 430 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In

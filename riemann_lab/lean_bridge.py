@@ -824,6 +824,16 @@ PROVED = {
         "N(20) = 1 for zeta",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_8_ncard":
         "N(8) = 1 for L(s, chi_-4)",
+    "RiemannLab.Cert.three_assemble":
+        "the zero set up to height T is the union of the zero set up to T0 and of two overlapping big rectangles",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_30":
+        "the zeros of zeta with 0 < Im s <= 30 are exactly 1/2 + i gamma_j, gamma in (14.134, 14.135), (21.022, 21.023), (25.010, 25.011), all simple",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_15":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 15 are exactly 1/2 + i gamma_j, gamma in (6.020, 6.021), (10.243, 10.244), (12.988, 12.989), all simple",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_30_ncard":
+        "N(30) = 3 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_15_ncard":
+        "N(15) = 3 for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
