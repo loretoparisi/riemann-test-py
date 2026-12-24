@@ -125,3 +125,11 @@ import RiemannLab.Interval.Basic
 import RiemannLab.Interval.Exp
 import RiemannLab.Interval.Cpow
 import RiemannLab.Interval.Demo
+import RiemannLab.EM.Bernoulli
+import RiemannLab.EM.Formula
+import RiemannLab.EM.Hurwitz
+import RiemannLab.EM.Bound
+import RiemannLab.EM.Chi4
+import RiemannLab.EM.BoxOps
+import RiemannLab.EM.Eval
+import RiemannLab.EM.Demo

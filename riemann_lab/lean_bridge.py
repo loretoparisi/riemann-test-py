@@ -750,6 +750,28 @@ PROVED = {
         "a tail rate e > 0 at alpha=1 exists iff QuasiGRH chi",
     "RiemannLab.tail_exponent_eq_theta_one'":
         "Track 1 at alpha=1, unconditional: sup of tail exponents capped at 1/2 is 1-Theta_chi",
+    "RiemannLab.EM.em_finite":
+        "finite Euler-Maclaurin formula on [N, M] with periodic Bernoulli remainder (any order p)",
+    "RiemannLab.EM.hurwitzZeta_eq_em":
+        "Euler-Maclaurin for Hurwitz zeta: zeta(s,a) = emMain + emRem on Re s > 1-2K, s != 1 (analytic continuation)",
+    "RiemannLab.EM.riemannZeta_eq_em":
+        "Euler-Maclaurin for riemannZeta on Re s > 1-2K, s != 1",
+    "RiemannLab.EM.norm_emRem_le":
+        "explicit Euler-Maclaurin remainder bound |(s)_2K| |B_2K| |(N+a)^-s| / ((2K)! (Re s+2K-1) (N+a)^(2K-1))",
+    "RiemannLab.EM.chi4_isPrimitive":
+        "chi_-4 (from ZMod.χ₄) is a primitive Dirichlet character mod 4",
+    "RiemannLab.EM.LFunction_chi4_eq":
+        "L(s, chi_-4) = 4^-s (zeta(s,1/4) - zeta(s,3/4)) for all s",
+    "RiemannLab.EM.mem_zetaEMBox":
+        "certified box evaluator for riemannZeta (Euler-Maclaurin + interval arithmetic) is sound",
+    "RiemannLab.EM.mem_lchi4EMBox":
+        "certified box evaluator for L(s, chi_-4) is sound",
+    "RiemannLab.EM.zeta_half_14":
+        "kernel-checked |zeta(1/2+14i) - (0.022241143 - 0.103258123 i)| <= 1e-6",
+    "RiemannLab.EM.zeta_near_first_zero":
+        "kernel-checked |zeta(1/2 + 14.134725 i)| < 1e-5",
+    "RiemannLab.EM.lchi4_near_first_zero":
+        "kernel-checked |L(1/2 + 6.020949 i, chi_-4)| < 1e-5",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

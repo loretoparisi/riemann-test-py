@@ -391,3 +391,14 @@ import RiemannLab
 #print axioms RiemannLab.tailRate_one_zero
 #print axioms RiemannLab.exists_tailRate_one_pos_iff
 #print axioms RiemannLab.tail_exponent_eq_theta_one'
+#print axioms RiemannLab.EM.em_finite
+#print axioms RiemannLab.EM.hurwitzZeta_eq_em
+#print axioms RiemannLab.EM.riemannZeta_eq_em
+#print axioms RiemannLab.EM.norm_emRem_le
+#print axioms RiemannLab.EM.chi4_isPrimitive
+#print axioms RiemannLab.EM.LFunction_chi4_eq
+#print axioms RiemannLab.EM.mem_zetaEMBox
+#print axioms RiemannLab.EM.mem_lchi4EMBox
+#print axioms RiemannLab.EM.zeta_half_14
+#print axioms RiemannLab.EM.zeta_near_first_zero
+#print axioms RiemannLab.EM.lchi4_near_first_zero
