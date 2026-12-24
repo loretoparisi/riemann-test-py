@@ -339,3 +339,6 @@ import RiemannLab
 #print axioms RiemannLab.dsMix_f
 #print axioms RiemannLab.modelCoeff_tail
 #print axioms RiemannLab.modelCoeff_tail_of_zero
+#print axioms RiemannLab.zetaTail_integral_le
+#print axioms RiemannLab.towerZeta_summable_one
+#print axioms RiemannLab.towerZeta_tsum_tail_explicit_one

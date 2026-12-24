@@ -646,6 +646,12 @@ PROVED = {
         "T1c: the model term D_s(x) = x^(-s)(1 - e^(-x)) has c n^(2-2alpha-2Re s) <= sum_{m>=n} |c_m(alpha)|^2 <= C n^(2-2alpha-2Re s) (1 - alpha < Re s <= 3/8, Re s < 3/4 - alpha/2)",
     "RiemannLab.modelCoeff_tail_of_zero":
         "T1c, one zero: s = (1 - rho)/2, 1/2 < Re rho < 1, (1+Re rho)/2 < alpha <= 1: tower tail of D_s is of order n^(1 + Re rho - 2 alpha)",
+    "RiemannLab.zetaTail_integral_le":
+        "unconditional, explicit: int_X^oo |M_zeta|^2 x^(-1) <= CMzeta^2 (sqrt(log X)/cMzeta + 1/(2 cMzeta^2)) exp(-2 cMzeta sqrt(log X)), X >= 2",
+    "RiemannLab.towerZeta_summable_one":
+        "unconditional: the zeta tower at alpha = 1 is square-summable",
+    "RiemannLab.towerZeta_tsum_tail_explicit_one":
+        "T3c, unconditional, explicit: sum_{m>=n} |c_m^zeta(1)|^2 <= KZetaTail (CMzeta^2 (sqrt(log 2n)/cMzeta + 1/(2cMzeta^2)) exp(-2 cMzeta sqrt(log 2n)) + n^(-3/4))",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
