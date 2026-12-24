@@ -378,3 +378,13 @@ import RiemannLab
 #print axioms RiemannLab.le_of_tailRate
 #print axioms RiemannLab.tail_exponent_eq_theta
 #print axioms RiemannLab.tail_exponent_eq_theta_one
+#print axioms RiemannLab.Interval.QI.mem_mul
+#print axioms RiemannLab.Interval.CB.mem_mul
+#print axioms RiemannLab.Interval.CB.mem_round
+#print axioms RiemannLab.Interval.mem_cexpBox
+#print axioms RiemannLab.Interval.log_mem_of_logCheck
+#print axioms RiemannLab.Interval.mem_cpowNegBox
+#print axioms RiemannLab.Interval.log_two_mem
+#print axioms RiemannLab.Interval.log_three_mem
+#print axioms RiemannLab.Interval.exp_one_demo
+#print axioms RiemannLab.Interval.cpow_two_demo
