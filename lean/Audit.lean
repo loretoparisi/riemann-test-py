@@ -388,3 +388,6 @@ import RiemannLab
 #print axioms RiemannLab.Interval.log_three_mem
 #print axioms RiemannLab.Interval.exp_one_demo
 #print axioms RiemannLab.Interval.cpow_two_demo
+#print axioms RiemannLab.tailRate_one_zero
+#print axioms RiemannLab.exists_tailRate_one_pos_iff
+#print axioms RiemannLab.tail_exponent_eq_theta_one'

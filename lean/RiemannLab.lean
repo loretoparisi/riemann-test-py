@@ -120,6 +120,7 @@ import RiemannLab.ModelDsKTriv
 import RiemannLab.TowerTheta
 import RiemannLab.TowerRateZeros
 import RiemannLab.TailExponent
+import RiemannLab.TailExponentOne
 import RiemannLab.Interval.Basic
 import RiemannLab.Interval.Exp
 import RiemannLab.Interval.Cpow

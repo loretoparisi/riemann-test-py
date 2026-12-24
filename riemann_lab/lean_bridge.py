@@ -744,6 +744,12 @@ PROVED = {
         "kernel-checked enclosure of e of width 4.1e-31",
     "RiemannLab.Interval.cpow_two_demo":
         "kernel-checked |2^(-(1/2+14i)) - w| <= 1e-25 for an explicit rational w",
+    "RiemannLab.tailRate_one_zero":
+        "unconditional: at alpha=1 the tower is square-summable, so 0 is a tail rate",
+    "RiemannLab.exists_tailRate_one_pos_iff":
+        "a tail rate e > 0 at alpha=1 exists iff QuasiGRH chi",
+    "RiemannLab.tail_exponent_eq_theta_one'":
+        "Track 1 at alpha=1, unconditional: sup of tail exponents capped at 1/2 is 1-Theta_chi",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
