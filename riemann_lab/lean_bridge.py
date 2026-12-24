@@ -628,6 +628,24 @@ PROVED = {
         "model term: the dyadic mixture with x^(-sigma) decay has c n^(2-2alpha-2sigma) <= sum_{m>=n} |c_m(alpha)|^2 <= C n^(2-2alpha-2sigma) (1 - alpha < sigma <= 3/8, sigma < 3/4 - alpha/2)",
     "RiemannLab.dyadicMix_tower_tail_of_zero_model":
         "model of one zero, sigma = (1 - beta)/2, 1/2 < beta < 1, (1+beta)/2 < alpha <= 1: sum_{m>=n} |c_m(alpha)|^2 is between c n^(1+beta-2alpha) and C n^(1+beta-2alpha)",
+    "RiemannLab.MeasMix.coeff_eq_alt":
+        "continuous Laplace mixture f = int_0^oo w(u)(e^(-ux) - 1) du, int |w| sqrt(u) < oo (unbounded nodes): exact tower coefficients via the discrete twin G (Fubini)",
+    "RiemannLab.MeasMix.norm_G_succ_sub_le":
+        "continuous mixture: |G(k+1) - G(k)| <= 2H k^(-1/2), H = int |w| sqrt(u) (nodes u > 1 included, q(u) < 0)",
+    "RiemannLab.MeasMix.norm_G_sub_f_le":
+        "continuous mixture: |G(k) - f(2k)| <= 4H k^(-1/2)",
+    "RiemannLab.TowerSys.coeff_pointwise":
+        "any tower system (discrete or continuous mixture): |c_m(alpha)| <= (3 + 24 S)(m+1)^(-a/2)(|f(2m+2)| + (m+1)^(-1/2)(1 + log(m+1)))",
+    "RiemannLab.TowerSys.coeff_tail_two_sided":
+        "any tower system with two-sided mean-square decay X^(1-2 sigma): c n^p <= sum_{m>=n} |c_m|^2 <= C n^p, p = 2 - 2 alpha - 2 sigma",
+    "RiemannLab.dsDensity_half_moment":
+        "the density Gamma(s)^-1 (u^(s-1) - 1_(u>1)(u-1)^(s-1)) of x^(-s)(1 - e^(-x)) has finite half-moment for 0 < Re s < 1/2",
+    "RiemannLab.dsMix_f":
+        "x^(-s)(1 - e^(-x)) = int_0^oo rho_s(u)(e^(-ux) - 1) du for x > 0, 0 < Re s < 1/2",
+    "RiemannLab.modelCoeff_tail":
+        "T1c: the model term D_s(x) = x^(-s)(1 - e^(-x)) has c n^(2-2alpha-2Re s) <= sum_{m>=n} |c_m(alpha)|^2 <= C n^(2-2alpha-2Re s) (1 - alpha < Re s <= 3/8, Re s < 3/4 - alpha/2)",
+    "RiemannLab.modelCoeff_tail_of_zero":
+        "T1c, one zero: s = (1 - rho)/2, 1/2 < Re rho < 1, (1+Re rho)/2 < alpha <= 1: tower tail of D_s is of order n^(1 + Re rho - 2 alpha)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

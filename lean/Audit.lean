@@ -330,3 +330,12 @@ import RiemannLab
 #print axioms RiemannLab.dyadicMix_lower
 #print axioms RiemannLab.dyadicMix_tower_tail
 #print axioms RiemannLab.dyadicMix_tower_tail_of_zero_model
+#print axioms RiemannLab.MeasMix.coeff_eq_alt
+#print axioms RiemannLab.MeasMix.norm_G_succ_sub_le
+#print axioms RiemannLab.MeasMix.norm_G_sub_f_le
+#print axioms RiemannLab.TowerSys.coeff_pointwise
+#print axioms RiemannLab.TowerSys.coeff_tail_two_sided
+#print axioms RiemannLab.dsDensity_half_moment
+#print axioms RiemannLab.dsMix_f
+#print axioms RiemannLab.modelCoeff_tail
+#print axioms RiemannLab.modelCoeff_tail_of_zero
