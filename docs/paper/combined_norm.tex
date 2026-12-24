@@ -89,7 +89,8 @@ Pick matrices, so finitely many values that violate this would refute GRH. \text
 lower bound $|L'(\rho,\chi)|\ge A^{-1}e^{-\theta|\Im\rho|}$, $\theta<\pi/4$, neither of which is known. An exact finite formula for the tower
 coefficients gives, for primitive $\chi\ne1$ and any single $\alpha\in(3/4,1]$, that GRH holds if and only if
 $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{2\alpha'-2\alpha})$ for every $\alpha'\in(3/4,\alpha)$: an equivalence, not a proof.
-All of this is checked in Lean: 303 audited declarations in 81 modules and about 29\,400 lines depend only on Lean's
+The tower tail is also quantitative with no hypothesis: for primitive $\chi$ with a nontrivial zero and $3/4<\alpha<1$ the best exponent $e$ with $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{-e})$ is exactly $2\alpha-1-\Theta_\chi$ whenever $\Theta_\chi<2\alpha-1$, so any unconditional improvement of the exponent is a zero-free strip. Finally, with Euler--Maclaurin evaluated in kernel-checked interval arithmetic and the argument principle, we prove in Lean that $\zeta$ has exactly three zeros with $0<\Im s\le30$ and $L(s,\chi_{-4})$ exactly three with $0<\Im s\le15$, all simple, on $\Re s=1/2$ and located to $10^{-3}$.
+All of this is checked in Lean: 430 audited declarations in 170 modules and about 47\,400 lines depend only on Lean's
 standard axioms (a statement that takes a named hypothesis as an argument is labelled as such). Of the nine named hypotheses
 (Table~\ref{tab:hyp}), three are unproved and six, the zero-free region among them, are now theorems. We report numerical
 evidence for the identity, the blow-up constant and the zero expansion, exploratory numerics for the tower tail, the Pick matrices and
@@ -167,6 +168,7 @@ found the other statements in \cite{HL,Dixit,GM,DRZ}; they may be known elsewher
 finite certificates that would refute GRH (Theorem~\ref{thm:pick}); sufficient conditions for \lean{ZeroL2Log} (Theorem~\ref{thm:l2suff}); and an exact
 formula for the tower coefficients, a GRH rate for the tower tail and its converse at a single exponent (Theorems~\ref{thm:towerexact}--\ref{thm:towertailiff}).
 The last is a further \emph{reformulation} of GRH.
+\item Two groups of Lean results of S3.4 and Step~4 (Section~\ref{sec:step4}): an unconditional transfer between the tower tail and the $x$-side, which gives the exact tail exponent $2\alpha-1-\Theta_\chi$ (Theorems~\ref{thm:tailexp} and~\ref{thm:tailexpone}); and certified zeros, which prove $N_\zeta(30)=3$ and $N_{\chi_{-4}}(15)=3$ with every zero simple and on the line (Theorem~\ref{thm:firstzeros}). The first is a further \emph{reformulation}; the second is a formal verification of known numerics.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions, exploratory numerics for Step~3, and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
 
@@ -938,9 +940,111 @@ $f_\chi$ near $x=2m$, which a general element of the weighted $L^2$ space does n
 
 
 
+\section{The tail exponent and certified zeros (S3.4 and Step 4)}\label{sec:step4}
+
+This section reports two further groups of Lean results. The first makes the tower tail of Section~\ref{sec:step3} quantitative in $\Theta_\chi$, using a transfer between the tower and the
+$x$-side that holds with no hypothesis on the zeros. The second certifies the first zeros of $\zeta$ and $L(s,\chi_{-4})$ by kernel-checked interval arithmetic and the argument principle.
+Neither bears on GRH beyond the finitely many zeros it locates.
+
+\subsection*{The transfer and the explicit constant (S3.4)}
+Write $T_n(\alpha)=\sum_{m\ge n}|c_m(\alpha)|^2$ for the tower tail.
+
+\begin{theorem}[Transfer and detection]\label{thm:transfer}\status{Lean: \lean{tower_tail_le_integral_tail}, \lean{integral_tail_le_tower_tail}, \lean{not_tower_tail_of_zero}, \lean{tower_tail_grh_explicit}}
+Let $\chi\ne1$ and $3/4<\alpha\le1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $\int_1^\infty|f_\chi|^2x^{1-2\alpha}dx<\infty$, then $T_n(\alpha)\le K_1\int_{2n}^\infty|f_\chi|^2x^{1-2\alpha}dx+K_2n^{5/4-2\alpha}$ for $n\ge1$. Conversely, if $\frac12<\alpha\le1$ and the tower is square-summable, then $\int_{2n}^\infty|f_\chi|^2x^{1-2\alpha}dx\le K_3T_n(\alpha)+K_3n^{-(2\alpha-1)/2}$.
+\item If $\rho$ is a nontrivial zero and $2\alpha-1-\Re\rho<\eta<2\alpha-3/2$, then $T_n(\alpha)\le Cn^{-\eta}$ fails for every $C$.
+\item Under GRH, $T_n(\alpha)\le\mathrm{towerConst}(\chi,\alpha,I(\alpha'))\,n^{2\alpha'-2\alpha}$ for $3/4<\alpha'<\alpha$, with $I(\alpha')=\int_0^\infty|f_\chi|^2x^{1-2\alpha'}dx$ and the closed form
+$\mathrm{towerConst}(\chi,\alpha,I)=2(3+\frac{7\pi^2}2+3|C_\chi|)^2\bigl((6+\frac{(\pi^2/6+|C_\chi|)^2}{2\alpha-1})(I+1)+\frac{81}{2\alpha-5/4}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent The same machinery is proved for discrete and continuous Laplace mixtures $f(x)=\int(e^{-ux}-1)\,w(du)$ with finite half-moment $\int\sqrt u\,|w|(du)$ (\lean{LaplaceMix}, \lean{MeasMix}, \lean{TowerSys}).
+It gives the two-sided model rate: for the model $x^{-s}(1-e^{-x})^K$ of one zero, $s=(1-\rho)/2$, the tower tail is $\asymp n^{1+\Re\rho-2\alpha}$ (\lean{modelCoeffK_tail_of_zero}), the exponent
+seen numerically in the S3.4 campaign. For a Dirichlet series with planted zeros on $\Re w=\beta_0$ the detection statement holds with no hypothesis on $L(\cdot,\chi)$ (\lean{planted_not_tower_tail}).
+
+\subsection*{\texorpdfstring{Track 1: the tail exponent is $2\alpha-1-\Theta_\chi$}{Track 1: the tail exponent}}
+
+\begin{definition}[\texttt{TailRate}]
+\lean{TailRate}~$\chi\,\alpha\,e$ means that $\sum_m|c_m(\alpha)|^2<\infty$ and $T_n(\alpha)\le Cn^{-e}$ for some $C$ and all $n\ge1$.
+\end{definition}
+
+\begin{theorem}[The tail exponent]\label{thm:tailexp}\status{Lean: \lean{tower_tail_theta_explicit}, \lean{tailRate_of_lt_theta}, \lean{re_le_of_tailRate}, \lean{quasiGRH_of_tailRate}, \lean{grh_of_tailRate}, \lean{tail_exponent_eq_theta}}
+Let $\chi\ne1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $3/4<\alpha'<\alpha\le1$ and $\Theta_\chi<2\alpha'-1$, then $T_n(\alpha)\le\mathrm{towerConst}(\chi,\alpha,I(\alpha'))\,n^{2\alpha'-2\alpha}$. Hence every $e\in[0,2\alpha-1-\Theta_\chi)$ is a rate at $\alpha\in(3/4,1]$.
+\item If $1/2<\alpha\le1$ and $e>0$ is a rate, then $\Re\rho\le2\alpha-1-\min(e,\alpha-\frac12)$ for every nontrivial zero; in particular quasi-GRH holds, and for primitive $\chi$ the rate $e=2\alpha-3/2$ at a single $\alpha\in(3/4,1]$ implies GRH.
+\item For primitive $\chi$ with at least one nontrivial zero, $3/4<\alpha<1$ and $\Theta_\chi<2\alpha-1$, the supremum of the rates at $\alpha$ is exactly $2\alpha-1-\Theta_\chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(i) is Theorem~\ref{thm:transfer}(iii) with GRH replaced by its only use, the finite norm at $\alpha'$, which holds when $\Theta_\chi<2\alpha'-1$ (Section~\ref{sec:converse}, \lean{integrableOn_fM_of_theta}).
+(ii) runs the converse of Theorem~\ref{thm:towertailiff} at one rate: a rate $e$ gives a finite norm at every $\alpha''>\alpha-\min(e,\alpha-\frac12)/2$ (\lean{normFinite_of_tower_rate}), and Theorem~\ref{thm:single} turns this into a bound on $\Re\rho$ (\lean{re_le_of_tower_rate}).
+(iii) combines (i) and (ii).
+\end{proof}
+
+\begin{theorem}[The endpoint $\alpha=1$]\label{thm:tailexpone}\status{Lean: \lean{tailRate_one_zero}, \lean{exists_tailRate_one_pos_iff}, \lean{tail_exponent_eq_theta_one'}}
+Let $\chi\ne1$. Then $0$ is a rate at $\alpha=1$ (Parseval, Theorem~\ref{thm:alpha1}); a positive rate at $\alpha=1$ exists if and only if quasi-GRH holds; and, with no hypothesis, the supremum of $\min(e,\frac12)$ over the rates $e$ at $\alpha=1$ is $1-\Theta_\chi$.
+\end{theorem}
+
+\noindent An unconditional improvement of the exponent at any single $\alpha$ would therefore be a zero-free strip, and the GRH exponent $2\alpha-3/2$ at one $\alpha$ is GRH.
+We do not prove the uncapped statement at $\alpha=1$: the transfer error $n^{-1/2}$ hides rates beyond $1/2$. On the S3.4 data (12 characters, $\alpha\in\{0.80,\dots,1.00\}$,
+tower to $n=2^{18}$) the fitted exponents agree with $2\alpha-1-\Theta$ in 92 of 151 cells within $3\sigma$; the other 59 are pre-asymptotic, and the leading-order closed form reproduces them.
+Neither group is a failure (Section~\ref{sec:numerics}).
+
+\subsection*{Track 2: certified zeros}
+The second group of results evaluates $\zeta$ and $L(s,\chi_{-4})$ inside Lean, by computations that the kernel checks, and counts their zeros with the argument principle. No step uses
+\texttt{native\_decide}: every numerical fact is a \texttt{decide +kernel} computation, so the axioms stay \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{theorem}[Euler--Maclaurin]\label{thm:em}\status{Lean: \lean{em_finite}, \lean{hurwitzZeta_eq_em}, \lean{riemannZeta_eq_em}, \lean{norm_emRem_le}, \lean{LFunction_chi4_eq}}
+For $0<a\le1$, $N\ge0$, $K\ge1$ and $s\ne1$ with $\Re s>1-2K$,
+\[\zeta(s,a)=\sum_{n<N}(n+a)^{-s}+\frac{(N+a)^{1-s}}{s-1}+\frac{(N+a)^{-s}}2+\sum_{j=1}^{K}\frac{B_{2j}}{(2j)!}(s)_{2j-1}(N+a)^{-s-2j+1}+R_K(s),\]
+with an explicit bound for $R_K$ in terms of $|(s)_{2K}|$ and $(N+a)^{-\Re s-2K+1}$. For the primitive character $\chi_{-4}$ modulo $4$, $L(s,\chi_{-4})=4^{-s}(\zeta(s,\frac14)-\zeta(s,\frac34))$.
+\end{theorem}
+
+\noindent The formula is proved for $\Re s>1$ by letting the upper limit of the finite formula tend to infinity, and extended by the identity theorem. On top of it, the evaluator works in integer
+fixed point at scale $2^{-64}$, with first-order Taylor models $f(c+h)\in f_0+f_1h+B(0,r)$ on discs. Exponentials use $2^{-8}$ scaling, Taylor order $12$ and squaring, and logarithms
+are certified from exponential enclosures of untrusted guesses. The soundness lemmas (\lean{zetaHP_sound}, \lean{lchi4HP_sound}) say that a passing leaf test encloses $(s-1)\zeta(s)$,
+respectively $L(s,\chi_{-4})$, on the whole disc. An untrusted Python generator (\path{riemann_lab/lean_cert.py}), which mirrors the Lean evaluator in exact integers, produces subdivision
+trees and boundary certificates; a wrong certificate makes the kernel check fail and cannot make Lean accept a false statement.
+
+\begin{theorem}[Argument principle with direction labels]\label{thm:argprinc}\status{Lean: \lean{winding_eq_count}, \lean{sum_segInt_logDeriv_eq}, \lean{rectBdryInt_logDeriv_of_cert}, \lean{eq_half_and_simple_of_count_eq_one}}
+Let $f$ be analytic near a closed rectangle $R$ and nonzero on $\partial R$. Then $\frac1{2\pi i}\oint_{\partial R}f'/f$ is the number of zeros in the interior, with multiplicity. If $\partial R$ is cut into
+pieces carrying labels $j\in\{0,\dots,7\}$ with $\Re(\overline{\omega^j}f)>0$ on each piece, $\omega=e^{i\pi/4}$, the count is $\frac18$ of the sum of the cyclic label steps. If $R$ is symmetric under
+$s\mapsto1-\bar s$ and $f$ is $\zeta$ or $L(\cdot,\chi_{-4})$, a count of $1$ means one simple zero, and it lies on $\Re s=1/2$.
+\end{theorem}
+
+\noindent The last statement uses the functional equation: zeros in the strip come in pairs $\rho,1-\bar\rho$ with equal order (\lean{analyticOrderAt_riemannZeta_one_sub_conj}, \lean{LFunction_chi4_conj}),
+so an odd count in a symmetric rectangle forces a zero on the line, and a count of $1$ forces it to be simple. This is how a computation can prove that a zero lies \emph{exactly} on the critical line.
+
+\begin{theorem}[The first zeros]\label{thm:firstzeros}\status{Lean: \lean{riemannZeta_ne_zero_of_im_le_14}, \lean{LFunction_chi4_ne_zero_of_im_le_6}, \lean{riemannZeta_zeros_im_le_20}, \lean{LFunction_chi4_zeros_im_le_8}, \lean{riemannZeta_zeros_im_le_30}, \lean{LFunction_chi4_zeros_im_le_15}}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\zeta(s)\ne0$ for $0<\Im s\le14$, and $L(s,\chi_{-4})\ne0$ for $0<\Im s\le6$.
+\item The zeros of $\zeta$ with $0<\Im s\le30$ are exactly $\frac12+i\gamma_j$, $j=1,2,3$, with
+$14.134<\gamma_1<14.135$, $21.022<\gamma_2<21.023$ and $25.010<\gamma_3<25.011$, and all three are simple. In particular $N_\zeta(20)=1$ and $N_\zeta(30)=3$.
+\item The zeros of $L(\cdot,\chi_{-4})$ with $0<\Im s\le15$ are exactly $\frac12+i\gamma_j$, $j=1,2,3$, with $6.020<\gamma_1<6.021$, $10.243<\gamma_2<10.244$ and $12.988<\gamma_3<12.989$, and all three are simple.
+In particular $N_{\chi_{-4}}(8)=1$ and $N_{\chi_{-4}}(15)=3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(i) Outside $0\le\Re s\le1$ nonvanishing is in Mathlib. Inside, kernel-checked subdivision trees of $[0,1]\times[k,k+1]$ cover the strip with Taylor-model leaves that exclude $0$
+(Euler--Maclaurin with $N=3$, $K=6$; 102 leaves for $(s-1)\zeta(s)$ and 63 for $4^sL(s,\chi_{-4})$).
+(ii) and (iii) Above these heights we use symmetric rectangles $[0,1]\times[y_0,y_1]$ with label sum $8$. For $(s-1)\zeta(s)$ these are $[0,1]\times[14,20.5]$, $[19,23.5]$ and $[23,30.2]$; for $L(s,\chi_{-4})$
+they are $[0,1]\times[6,8.5]$, $[7.5,11.5]$ and $[11,15.5]$. Each big rectangle contains a thin one on the grid $2^{-20}$ inside the stated window of width $10^{-3}$. By Theorem~\ref{thm:argprinc},
+each rectangle holds exactly one zero, which is simple and on the line; the zero of the thin rectangle is that of the big one, which locates it. The big rectangles overlap and the last ends
+below the fourth zero ($\gamma_4\approx30.42$, resp.\ $16.34$), so together with (i) and the strip $0<\Re s<1$ they account for every zero up to the stated height (\lean{m2_assemble}, \lean{three_assemble}).
+The boundary certificates use Euler--Maclaurin with $N=5$, $K=8$ up to height $20.5$ (resp.\ $8.5$) and $N=12$, $K=8$ above it.
+\end{proof}
+
+\noindent Theorem~\ref{thm:firstzeros} is a verification of known facts: the first zeros of $\zeta$ have been computed to far greater height and precision, and RH is known up to $3\cdot10^{12}$ \cite{PT}.
+What is new is that the statements, including ``exactly on the line'' and ``simple'', are Lean theorems whose numerics are checked by the kernel, with no trusted floating point.
+They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. Kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
+
 \section{Formal verification in Lean 4}\label{sec:lean}
 
-The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. It consists of 81 modules in \path{RiemannLab/} and the root file
+The project \texttt{lean/} builds against Lean~4.36.0 and Mathlib~v4.36.0 \cite{Mathlib}. It consists of 170 modules in \path{RiemannLab/} and the root file
 \path{RiemannLab.lean}. The first modules, in the order of the paper: \path{RiemannLab/CombinedNorm.lean} contains the Mellin identity, \path{RiemannLab/Plancherel.lean} the two
 Plancherel theorems, \path{RiemannLab/MtBounds.lean} the bounds on $\Mt$,
 \path{RiemannLab/CombinedNormFull.lean} the hypothesis-free norm identity and
@@ -981,6 +1085,8 @@ The later modules are as follows.
 (sufficient conditions for \lean{ZeroL2Log}), \path{RiemannLab/TowerExact.lean}, \path{RiemannLab/TowerAbel.lean}, \path{RiemannLab/TowerG.lean} and \path{RiemannLab/TowerCoeff.lean}
 (the exact tower coefficients and their ingredients), \path{RiemannLab/TowerSum.lean} and \path{RiemannLab/TowerTail.lean} (the tail under GRH), and \path{RiemannLab/TowerLower.lean} and
 \path{RiemannLab/TowerConverse.lean} (the converse at one exponent).
+\emph{S3.4 and Step~4, Track~1} (Section~\ref{sec:step4}): \path{RiemannLab/TowerDetect.lean}, \path{RiemannLab/TowerTransfer.lean} and \path{RiemannLab/TowerExplicit.lean} (detection, the transfer and the explicit constant), the Laplace-mixture modules \path{LaplaceMix*}, \path{Mix*}, \path{MeasMix*}, \path{TowerSys}, \path{Sys*}, \path{ModelDs*}, \path{DirSeq*} and \path{Planted*}, and \path{RiemannLab/TowerTheta.lean}, \path{RiemannLab/TowerRateZeros.lean}, \path{RiemannLab/TailExponent.lean} and \path{RiemannLab/TailExponentOne.lean} (the tail exponent).
+\emph{Step~4, Track~2}: \path{RiemannLab/Interval/} (rational interval arithmetic), \path{RiemannLab/EM/} (Euler--Maclaurin and its evaluators), \path{RiemannLab/Cert/} (fixed-point balls and Taylor models, the zero-free covers, the segment covers and the generated certificates) and \path{RiemannLab/Arg/} (the argument principle, direction labels, symmetry and zero counts).
 The main statements of the first part, verbatim:
 
 \begin{Verbatim}
@@ -1166,7 +1272,7 @@ and \lean{IsPrimitive.completedLFunction_one_sub}. \lean{finiteNorms_of_GRH} use
 \lean{Complex.borelCaratheodory}, \lean{integral_boundary_rect_eq_zero_of_differentiableOn},
 \lean{mellinInv_mellin_eq} and \lean{differentiableOn_dslope}. \lean{zeroExpansion_of_GRH} uses Mathlib's Jensen formula
 (\lean{AnalyticOnNhd.sum_divisor_le}), \lean{Complex.GammaSeq_tendsto_Gamma} and
-\lean{Complex.Gamma_mul_Gamma_one_sub}. The 81 modules of \path{RiemannLab/} and the root file \path{RiemannLab.lean} contain 29\,392 lines in total.
+\lean{Complex.Gamma_mul_Gamma_one_sub}. The 170 modules of \path{RiemannLab/} and the root file \path{RiemannLab.lean} contain 47\,396 lines in total.
 The proofs of the later parts use Mathlib's Bessel inequality for orthonormal families (\lean{Orthonormal.sum_inner_products_le}), the residue
 theorem for rectangles proved in \path{RiemannLab/RectResidue.lean} (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto}, vendored from mathlib4\,\#47038) together with a
 principal-part version (\lean{RectResidue.integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart}), and dominated convergence for double series in the mean-value lemmas.
@@ -1304,8 +1410,28 @@ Declaration & Status & \#print axioms \\
 \bottomrule
 \end{tabular}
 \end{center}
-The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \texttt{Audit.lean} prints \texttt{\#print axioms} for 303
-declarations, which include all those named in the six tables, and every one of them depends only on the standard three.
+\Needspace{20\baselineskip}
+\noindent Part 7: S3.4 and Step~4 (the tail exponent and certified zeros).
+\begin{center}
+\small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
+\toprule
+Declaration & Status & \#print axioms \\
+\midrule
+\lean{not_tower_tail_of_zero}, \lean{tower_tail_le_integral_tail}, \lean{integral_tail_le_tower_tail} & proved & standard three \\
+\lean{tower_tail_grh_explicit}, \lean{towerConst_eq} & proved, GRH as an argument & standard three \\
+\lean{modelCoeffK_tail_of_zero}, \lean{planted_not_tower_tail} & proved & standard three \\
+\lean{tower_tail_theta_explicit}, \lean{tailRate_of_lt_theta}, \lean{re_le_of_tower_rate}, \lean{quasiGRH_of_tailRate}, \lean{grh_of_tailRate} & proved & standard three \\
+\lean{tail_exponent_eq_theta}, \lean{tailRate_one_zero}, \lean{exists_tailRate_one_pos_iff}, \lean{tail_exponent_eq_theta_one'} & proved & standard three \\
+\lean{em_finite}, \lean{hurwitzZeta_eq_em}, \lean{riemannZeta_eq_em}, \lean{norm_emRem_le}, \lean{LFunction_chi4_eq} & proved & standard three \\
+\lean{riemannZeta_ne_zero_of_im_le_14}, \lean{LFunction_chi4_ne_zero_of_im_le_6} & proved, kernel-checked numerics & standard three \\
+\lean{winding_eq_count}, \lean{sum_segInt_logDeriv_eq}, \lean{eq_half_and_simple_of_count_eq_one} & proved & standard three \\
+\lean{riemannZeta_zeros_im_le_20}, \lean{LFunction_chi4_zeros_im_le_8} & proved, kernel-checked numerics & standard three \\
+\lean{riemannZeta_zeros_im_le_30}, \lean{LFunction_chi4_zeros_im_le_15} and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
+\bottomrule
+\end{tabular}
+\end{center}
+The standard three are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. \texttt{Audit.lean} prints \texttt{\#print axioms} for 430
+declarations, which include all those named in the seven tables, and every one of them depends only on the standard three.
 No declaration depends on \texttt{sorryAx}, and none is left open. The Python launcher
 \texttt{python -m riemann\_lab lean} runs \texttt{lake build}, parses the \texttt{\#print axioms} output of
 \texttt{Audit.lean}, and fails if a theorem listed as proved depends on \texttt{sorryAx} or on any other axiom, or if a
@@ -1392,7 +1518,7 @@ Theorem~\ref{thm:zetaeff}(i): the 649 zeros with $0<\gamma\le1000$ & all on $\Re
 \end{tabular}
 \end{center}
 
-\subsection*{Exploratory numerics for Step~3}
+\subsection*{Exploratory numerics for Steps~3 and~4}
 The modules \path{riemann_lab/s33_tower.py}, \path{s33_gram.py}, \path{s33_zerol2.py}, \path{s33_constants.py}, \path{s33b_semigroup.py} and \path{s33b_ridge.py}
 (reports in \path{results/}) explore the statements of Section~\ref{sec:step3} on a few characters with zeros below a fixed height. Every item is \status{numerical}; none
 is used in a Lean proof, and \emph{none bears on GRH beyond the zeros used}. ``Planted'' means the model $L(w,\chi_{-4})(1-2^{\beta_0-w})$, which has
@@ -1413,6 +1539,7 @@ Pick positivity (Theorem~\ref{thm:pick}), two-node defect $1-C(\frac{a+b}2)^2/(C
 Inputs of Theorem~\ref{thm:l2suff}(iv) on the same zeros & all simple; $\min|L'(\rho)|=0.7932$ ($\zeta$), $1.3093$ ($\chi_{-4}$); empirical $\theta=1.64\cdot10^{-2}$ and $0$, against the threshold $\pi/4$ \\
 Model of the explicit $\zeta$ chain (Theorem~\ref{thm:zetaeff}), Landau constant $32/7$, $D=2700$ & feasible with $c=5\cdot10^{-5}$ (raw optimum $5.534\cdot10^{-5}$) \\
 Abel norm $A(t)=\sum_ne^{-2nt}|c_n|^2$ of the tower & bounds by partial sums: $0$ violations in $320$ checks; summation identity to $6.7\cdot10^{-16}$ \\
+Tail exponent (Theorem~\ref{thm:tailexp}) on the S3.4 grid: 12 primitive characters, $\alpha\in\{0.80,\dots,1.00\}$, tower to $n=2^{18}$, fitted exponent vs.\ $2\alpha-1-\Theta$ & 151 cells: 92 agree within $3\sigma$; 59 pre-asymptotic, reproduced by the leading-order closed form; 0 fail \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1440,7 +1567,9 @@ Step~3 adds three statements about GRH that do not prove it: Pick positivity of 
 sufficient conditions for \texttt{ZeroL2Log} (GRH together with simple zeros and a lower bound for $|L'(\rho,\chi)|$, the last two not known even under GRH); and, through an exact formula for the tower
 coefficients, the equivalence of GRH with the rate $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{2\alpha'-2\alpha})$, $\alpha'\in(3/4,\alpha)$, at a single exponent $\alpha\in(3/4,1]$.
 What remains unproved is the same as before: the unproved hypotheses \texttt{ZeroL2Log}, \texttt{ZeroTailSmall} and \texttt{ZeroTailSmallOn}
-(about the tail of the zero expansion), GRH and RH themselves, and quasi-GRH. The Lean development has 303 audited
+(about the tail of the zero expansion), GRH and RH themselves, and quasi-GRH.
+S3.4 and Step~4 make the tower tail quantitative and add the first certified zeros. With no hypothesis, the transfer between the tower and the $x$-side identifies the best tail exponent at $\alpha\in(3/4,1)$ as $2\alpha-1-\Theta_\chi$, so an unconditional improvement at one exponent would be a zero-free strip.
+Kernel-checked Euler--Maclaurin evaluation and the argument principle prove that $\zeta$ has exactly three zeros up to height $30$ and $L(s,\chi_{-4})$ exactly three up to height $15$, all simple and on the critical line: finitely many instances of RH and GRH, which the numerics had long established, now as Lean theorems. The Lean development has 430 audited
 declarations, all depending only on the standard axioms, with no \texttt{sorry}.
 
 The coarse/fine analysis shows where our criterion carries its content: finiteness at a coarse exponent only excludes zeros with real part above $2\alpha-1$, and the
