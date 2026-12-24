@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 of S3.4 Phase B): 360 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B): 366 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -989,6 +989,14 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   Re s < 3/2 (`dsDensityK_half_moment2`, `dsMixK2`), and for Re s < 1 the twin bounds hold (`dsMixK2_G_succ_sub_le`,
   `dsMixK2_G_sub_f_le`): `modelCoeffK_tail_upper_sharp` gives the upper rate n^{2−2α−2Re s} for K ≥ 2 and
   1 − α < Re s < 1. Not covered: the lower bound for Re s ≥ 1/2, Re s ≥ 1, and K = 1 with Re s ≥ 1/2.
+* T1c-trivial (`ModelDsKK`/`SysLog`/`ModelDsKTriv`, unconditional): the K-th backward difference gives
+  |ρ_{s,K}(u)| ≤ C u^{Re s−1−K} for u ≥ 2K (`dsDensityK_norm_le_largeK`), so the half-moment is finite for
+  Re s < K − 1/2 (`dsDensityK_half_momentK`, `dsMixKK`). Keeping the log in the transfer error
+  (`coeff_tail_le_integral_tail_log`, `sum_Ico_rpow_log_sq_le`), a dyadic mean-square bound with σ ≥ 1/2 gives
+  T_n ≤ C n^{1−2α}(1 + log n)² (`coeff_tail_upper_log`), and `modelCoeffK_tail_upper_log`: for 1/2 ≤ Re s < K − 1/2 and
+  1/2 < α ≤ 1 the tower of x^{−s}(1 − e^{−x})^K is square-summable with T_n ≤ C n^{1−2α}(1 + log n)². Named cases:
+  s = 1, K = 2 (trivial zero of odd χ, `modelCoeffK_tail_upper_log_one`) and s = 3/2, K = 3 (ζ,
+  `modelCoeffK_tail_upper_log_three_halves`).
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1113,7 +1121,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 360 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 366 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In

@@ -363,3 +363,9 @@ import RiemannLab
 #print axioms RiemannLab.dsDensityK_half_moment2
 #print axioms RiemannLab.dsMixK2_G_sub_f_le
 #print axioms RiemannLab.modelCoeffK_tail_upper_sharp
+#print axioms RiemannLab.dsDensityK_norm_le_largeK
+#print axioms RiemannLab.dsDensityK_half_momentK
+#print axioms RiemannLab.TowerSys.coeff_tail_upper_log
+#print axioms RiemannLab.modelCoeffK_tail_upper_log
+#print axioms RiemannLab.modelCoeffK_tail_upper_log_one
+#print axioms RiemannLab.modelCoeffK_tail_upper_log_three_halves

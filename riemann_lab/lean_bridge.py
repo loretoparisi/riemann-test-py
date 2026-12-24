@@ -694,6 +694,18 @@ PROVED = {
         "discrete twin of x^(-s)(1-e^(-x))^K, K >= 2, 0 < Re s < 1: |G(k) - f(2k)| <= C/k",
     "RiemannLab.modelCoeffK_tail_upper_sharp":
         "T4b part 2: K >= 2, 1/2 < alpha <= 1, 1-alpha < Re s < 1: tower tail of x^(-s)(1-e^(-x))^K <= C n^(2-2alpha-2Re s)",
+    "RiemannLab.dsDensityK_norm_le_largeK":
+        "K-th order density bound: |rho_{s,K}(u)| <= C u^(Re s - 1 - K) for u >= 2K, K >= 1",
+    "RiemannLab.dsDensityK_half_momentK":
+        "half-moment of the density of x^(-s)(1-e^(-x))^K is finite for 0 < Re s < K - 1/2",
+    "RiemannLab.TowerSys.coeff_tail_upper_log":
+        "unconditional: dyadic mean square X^(1-2sigma), sigma >= 1/2: tower tail <= C n^(1-2alpha)(1+log n)^2",
+    "RiemannLab.modelCoeffK_tail_upper_log":
+        "T1c-trivial: 1/2 <= Re s < K - 1/2, 1/2 < alpha <= 1: tower tail of x^(-s)(1-e^(-x))^K <= C n^(1-2alpha)(1+log n)^2",
+    "RiemannLab.modelCoeffK_tail_upper_log_one":
+        "T1c-trivial, trivial zero of odd chi: s = 1, K = 2",
+    "RiemannLab.modelCoeffK_tail_upper_log_three_halves":
+        "T1c-trivial, zeta small-x part: s = 3/2, K = 3",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
