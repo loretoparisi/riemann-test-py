@@ -790,6 +790,28 @@ PROVED = {
         "M1: riemannZeta s != 0 for 0 < Im s <= 14 (kernel-checked box cover + Mathlib for Re s >= 1, Re s <= 0)",
     "RiemannLab.Cert.LFunction_chi4_ne_zero_of_im_le_6":
         "M1: L(s, chi_-4) != 0 for 0 < Im s <= 6 (kernel-checked box cover + Mathlib, chi_-4 primitive)",
+    "RiemannLab.Arg.rectBdryInt_logDeriv_eq_sum":
+        "argument principle for rectangles: boundary integral of f'/f = 2 pi i * sum of orders of the interior zeros",
+    "RiemannLab.Arg.winding_eq_count":
+        "winding number of f on a rectangle boundary = number of interior zeros with multiplicity",
+    "RiemannLab.Arg.sum_segInt_logDeriv_eq":
+        "direction-label winding lemma: on a closed polygon with half-plane labels, the integral of f'/f = (pi/4) i * sum of label steps",
+    "RiemannLab.Arg.rectBdryInt_logDeriv_of_cert":
+        "rectangle certificate (breakpoints + labels): boundary integral of f'/f = (pi/4) i * cyclic label-step sum",
+    "RiemannLab.Arg.analyticOrderAt_riemannZeta_one_sub_conj":
+        "zeros of zeta in the strip are symmetric under s -> 1 - conj s with equal multiplicity",
+    "RiemannLab.Arg.LFunction_chi4_conj":
+        "L(conj s, chi_-4) = conj L(s, chi_-4)",
+    "RiemannLab.Arg.eq_half_and_simple_of_count_eq_one":
+        "symmetric rectangle (x0 + x1 = 1) with zero count 1: the zero is simple and on Re s = 1/2",
+    "RiemannLab.Arg.rectZeroCount_eq_of_cert":
+        "zero count in a rectangle from a certificate with label sum 8N is N",
+    "RiemannLab.Arg.ne_zero_of_cert_zero":
+        "certificate with label sum 0: the closed rectangle is zero-free",
+    "RiemannLab.Arg.riemannZeta_unique_zero_of_cert":
+        "certificate with label sum 8 on a symmetric rectangle: zeta has exactly one zero there, simple, on Re s = 1/2",
+    "RiemannLab.Arg.LFunction_chi4_unique_zero_of_cert":
+        "same for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -411,3 +411,14 @@ import RiemannLab
 #print axioms RiemannLab.Cert.chi4Leaf_sound
 #print axioms RiemannLab.Cert.riemannZeta_ne_zero_of_im_le_14
 #print axioms RiemannLab.Cert.LFunction_chi4_ne_zero_of_im_le_6
+#print axioms RiemannLab.Arg.rectBdryInt_logDeriv_eq_sum
+#print axioms RiemannLab.Arg.winding_eq_count
+#print axioms RiemannLab.Arg.sum_segInt_logDeriv_eq
+#print axioms RiemannLab.Arg.rectBdryInt_logDeriv_of_cert
+#print axioms RiemannLab.Arg.analyticOrderAt_riemannZeta_one_sub_conj
+#print axioms RiemannLab.Arg.LFunction_chi4_conj
+#print axioms RiemannLab.Arg.eq_half_and_simple_of_count_eq_one
+#print axioms RiemannLab.Arg.rectZeroCount_eq_of_cert
+#print axioms RiemannLab.Arg.ne_zero_of_cert_zero
+#print axioms RiemannLab.Arg.riemannZeta_unique_zero_of_cert
+#print axioms RiemannLab.Arg.LFunction_chi4_unique_zero_of_cert
