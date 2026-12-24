@@ -117,3 +117,6 @@ import RiemannLab.ModelDsKSharp
 import RiemannLab.ModelDsKK
 import RiemannLab.SysLog
 import RiemannLab.ModelDsKTriv
+import RiemannLab.TowerTheta
+import RiemannLab.TowerRateZeros
+import RiemannLab.TailExponent

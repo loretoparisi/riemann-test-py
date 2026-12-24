@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,zeta-s32,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,zeta-s32,s4-track1,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -116,6 +116,9 @@ def main(argv=None):
                         "writes results/zeta_s32_report.txt")
     zs.add_argument("--quick", action="store_true")
     zs.add_argument("--only", nargs="*", help="subset, e.g. inv-zeta1 endpoint tower region decay verdict")
+    s4 = sub.add_parser("s4-track1", help="Step 4 Track 1: stored S3.4 tower tail exponents vs e*(alpha) = 2alpha - 1 - "
+                        "Theta (Theta = 1/2 true L, beta planted); writes results/s4_track1.json")
+    s4.add_argument("--no-lead", action="store_true", help="stored fits only, no closed-form finite-n diagnosis")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -173,6 +176,10 @@ def main(argv=None):
     elif a.cmd == "zeta-s32":
         from . import zeta_s32_checks
         zeta_s32_checks.run(a.quick, a.only)
+    elif a.cmd == "s4-track1":
+        import sys
+        from . import s4_track1
+        sys.exit(0 if s4_track1.run(lead=not a.no_lead)["summary"]["result"] == "PASS" else 1)
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge
