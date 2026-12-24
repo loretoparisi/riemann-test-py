@@ -724,6 +724,26 @@ PROVED = {
         "Track 1: sup of tower tail exponents at alpha in (3/4,1) is exactly 2alpha-1-Theta_chi",
     "RiemannLab.tail_exponent_eq_theta_one":
         "Track 1 at alpha=1: sup of tail exponents capped at 1/2 is 1-Theta_chi (QuasiGRH)",
+    "RiemannLab.Interval.QI.mem_mul":
+        "rational interval arithmetic: sound multiplication (four corners)",
+    "RiemannLab.Interval.CB.mem_mul":
+        "complex box arithmetic: sound multiplication",
+    "RiemannLab.Interval.CB.mem_round":
+        "outward rounding of complex boxes to denominator 2^p is sound",
+    "RiemannLab.Interval.mem_cexpBox":
+        "certified complex exp on a box: scaling by 2^-k, Taylor + Complex.exp_bound remainder, k squarings",
+    "RiemannLab.Interval.log_mem_of_logCheck":
+        "certified log of a positive rational from a kernel-checked exp enclosure",
+    "RiemannLab.Interval.mem_cpowNegBox":
+        "certified n^(-s) = exp(-(log n) s) on a box",
+    "RiemannLab.Interval.log_two_mem":
+        "kernel-checked (decide +kernel) enclosure of log 2 of width 4.1e-31",
+    "RiemannLab.Interval.log_three_mem":
+        "kernel-checked enclosure of log 3 of width 4.1e-31",
+    "RiemannLab.Interval.exp_one_demo":
+        "kernel-checked enclosure of e of width 4.1e-31",
+    "RiemannLab.Interval.cpow_two_demo":
+        "kernel-checked |2^(-(1/2+14i)) - w| <= 1e-25 for an explicit rational w",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
