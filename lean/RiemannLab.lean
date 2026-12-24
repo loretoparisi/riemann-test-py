@@ -109,3 +109,8 @@ import RiemannLab.DirSeqConverse
 import RiemannLab.DirSeqTower
 import RiemannLab.PlantedSeries
 import RiemannLab.PlantedDetect
+import RiemannLab.SysSharp
+import RiemannLab.SysSharpRate
+import RiemannLab.ModelDsK2
+import RiemannLab.ModelDsKG
+import RiemannLab.ModelDsKSharp

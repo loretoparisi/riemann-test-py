@@ -358,3 +358,8 @@ import RiemannLab
 #print axioms RiemannLab.plantedD_eq_zero
 #print axioms RiemannLab.ofChar_M
 #print axioms RiemannLab.planted_not_tower_tail
+#print axioms RiemannLab.TowerSys.coeff_pointwise_sharp
+#print axioms RiemannLab.TowerSys.coeff_tail_rate_sharp
+#print axioms RiemannLab.dsDensityK_half_moment2
+#print axioms RiemannLab.dsMixK2_G_sub_f_le
+#print axioms RiemannLab.modelCoeffK_tail_upper_sharp
