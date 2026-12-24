@@ -350,3 +350,11 @@ import RiemannLab
 #print axioms RiemannLab.modelCoeffK_tail
 #print axioms RiemannLab.modelCoeff_tail_half
 #print axioms RiemannLab.modelCoeffK_tail_of_zero
+#print axioms RiemannLab.DirSeq.mellin_Mt
+#print axioms RiemannLab.DirSeq.D_ne_zero_of_normFinite
+#print axioms RiemannLab.DirSeq.normFinite_of_tower_tail
+#print axioms RiemannLab.DirSeq.not_tower_tail_of_zero
+#print axioms RiemannLab.LSeries_plantedFactor
+#print axioms RiemannLab.plantedD_eq_zero
+#print axioms RiemannLab.ofChar_M
+#print axioms RiemannLab.planted_not_tower_tail

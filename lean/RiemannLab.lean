@@ -103,3 +103,9 @@ import RiemannLab.SysLowerEps
 import RiemannLab.SysRateHalf
 import RiemannLab.ModelDsK
 import RiemannLab.ModelDsKTail
+import RiemannLab.DirSeq
+import RiemannLab.DirSeqMellin
+import RiemannLab.DirSeqConverse
+import RiemannLab.DirSeqTower
+import RiemannLab.PlantedSeries
+import RiemannLab.PlantedDetect

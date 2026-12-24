@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 of S3.4 Phase B): 347 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection of S3.4 Phase B): 355 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -972,6 +972,15 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   equal to the K = 1 density on (0, ∞), `dsDensityK_one`), and `modelCoeffK_tail`: tail ≍ n^{2−2α−2Re s} for
   1 − α < Re s < 1/2; `modelCoeff_tail_half` is the K = 1 case and `modelCoeffK_tail_of_zero` gives ≍ n^{1+Re ρ−2α}
   for 0 < Re ρ and (1 + Re ρ)/2 < α ≤ 1. Not covered: the upper bound for Re s ≥ 1/2 (T4b).
+* T4b (`DirSeq`/`DirSeqMellin`/`DirSeqConverse`/`DirSeqTower`/`PlantedSeries`/`PlantedDetect`, unconditional): the
+  converse chain is generalised from L(·, χ) to any Dirichlet series Σ a(n) n^{−w}, absolutely convergent on Re w > 1,
+  with an entire inverse D (`DirSeq`): 𝓜M̃_A(s) = Γ(s)/D(1 − 2s) on −1 < Re s < 0 (`DirSeq.mellin_Mt`), a finite norm of
+  M_A at α < 1 excludes zeros of D with Re w > 2α − 1 (`DirSeq.D_ne_zero_of_normFinite`), f_A is a Laplace mixture whose
+  tower tail rate n^{−η} gives a finite norm (`DirSeq.normFinite_of_tower_tail`), and a zero ρ of D with Re ρ > α − 1/2
+  rules out every tail rate n^{−η}, η > max(0, 2α − 1 − Re ρ) (`DirSeq.not_tower_tail_of_zero`). For the planted series
+  D_{β₀}(w) = L(w, χ)(1 − 2^{β₀−w}) (zeros at β₀ + 2πik/log 2, `plantedD_eq_zero`; coefficients μχ ⋆ p_{β₀},
+  `LSeries_plantedFactor`) this is `planted_not_tower_tail`, with no hypothesis on the zeros of L(·, χ). `ofChar_M`: the
+  `DirSeq` of L(·, χ) itself has M = M_χ.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1096,7 +1105,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 347 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 355 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In

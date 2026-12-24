@@ -668,6 +668,22 @@ PROVED = {
         "T1c, K = 1 on the full range 1-alpha < Re s < 1/2",
     "RiemannLab.modelCoeffK_tail_of_zero":
         "T1c, one zero, any K >= 1: s = (1-rho)/2, 0 < Re rho, (1+Re rho)/2 < alpha <= 1: tail of order n^(1 + Re rho - 2 alpha)",
+    "RiemannLab.DirSeq.mellin_Mt":
+        "for any DirSeq A (Dirichlet series a, abs. convergent on Re w > 1, entire inverse D): Mellin of Mt_A = Gamma(s)/D(1-2s) on -1 < Re s < 0",
+    "RiemannLab.DirSeq.D_ne_zero_of_normFinite":
+        "single-alpha converse for a DirSeq: finite norm of M_A at alpha < 1 => D(w) != 0 for Re w > 2 alpha - 1",
+    "RiemannLab.DirSeq.normFinite_of_tower_tail":
+        "DirSeq: tower tail sum_{m>=n} |c_m(alpha)|^2 <= C n^(-eta) => finite norm of M_A at every alpha'' < 1 with alpha - min(eta,(2alpha-1)/2)/2 < alpha''",
+    "RiemannLab.DirSeq.not_tower_tail_of_zero":
+        "DirSeq detection: a zero rho of D with alpha - 1/2 < Re rho rules out tower tail rate n^(-eta), eta > max(0, 2alpha-1-Re rho)",
+    "RiemannLab.LSeries_plantedFactor":
+        "planted factor: sum_k 2^(k beta0) 2^(-k w) = 1/(1 - 2^(beta0 - w)), Re w > beta0",
+    "RiemannLab.plantedD_eq_zero":
+        "planted zeros: L(w,chi)(1 - 2^(beta0 - w)) = 0 at w = beta0 + 2 pi i k/log 2",
+    "RiemannLab.ofChar_M":
+        "the DirSeq of L(.,chi) itself has M = M chi",
+    "RiemannLab.planted_not_tower_tail":
+        "T4b, unconditional: planted series L(chi)(1 - 2^(beta0 - w)), 1/2 < beta0 < 1: no tower tail rate n^(-eta) for eta > max(0, 2alpha-1-beta0), 1/2 < alpha <= 1",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
