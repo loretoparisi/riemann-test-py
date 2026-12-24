@@ -13,7 +13,7 @@ labels) and `Arg/Symmetry.lean` (reflection):
   `[x₀, 1 - x₀] × [y₀, y₁]` with `0 ≤ y₀` and label sum `8`, the zero set of `ζ`
   (resp. `L(·, χ₋₄)`) in the open rectangle is a single simple zero on `Re s = 1/2`.
 
-## Target of the next PR (M2, plan PR 5) — not stated here as a theorem
+## M2 (plan PR 5) — proved in `Cert/M2.lean`
 
 ```
 theorem riemannZeta_zeros_im_le_20 :
@@ -22,13 +22,10 @@ theorem riemannZeta_zeros_im_le_20 :
       analyticOrderAt riemannZeta (1 / 2 + γ * I) = 1
 -- and `Set.ncard {s | …} = 1`. Same for `LFunction chi4`, `T = 8`, `6.020 < γ < 6.021`.
 ```
-Route: `f = riemannZeta₁` (entire, `ζ₁ > 0` on the real bottom edge, so no pole issue at
-`s = 1`), certificates for `[-1/4, 5/4] × [0, 14134/1000]` (sum `0`; or M1 below 14 plus a thin
-one), `[-1/4, 5/4] × [14134/1000, 14135/1000]` (sum `8`) and `[-1/4, 5/4] × [14135/1000, 20]`
-(sum `0`), discharged by Cert/TM evaluators on segment covers;
-`riemannZeta_unique_zero_of_cert` on the thin rectangle; all zeros with `0 < Im s ≤ 20` lie in
-`0 < Re s < 1` (`riemannZeta_zero_re_mem`), hence in one of the three open rectangles or on a
-shared horizontal edge (excluded: `ne_zero_on_rectBoundary_of_pieceOK`).
+Route taken there: M1 below `Im = 14` (resp. `6`), plus two label-sum-`8` certificates
+discharged by Taylor-model segment covers (`Cert/Seg.lean`): `[0, 1] × [14, 20.5]` and a thin
+`[0, 1] × [y₀, y₁] ⊆ [0, 1] × [14.134, 14.135]` (resp. `[6, 8.5]`, `[6.020, 6.021]`);
+`riemannZeta_unique_zero_of_cert` on both, and the two zeros coincide.
 
 **Status.** Proved.
 -/

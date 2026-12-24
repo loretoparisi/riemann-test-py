@@ -422,3 +422,9 @@ import RiemannLab
 #print axioms RiemannLab.Arg.ne_zero_of_cert_zero
 #print axioms RiemannLab.Arg.riemannZeta_unique_zero_of_cert
 #print axioms RiemannLab.Arg.LFunction_chi4_unique_zero_of_cert
+#print axioms RiemannLab.Cert.TM.inHalfPlane_of_hp
+#print axioms RiemannLab.Cert.ICert.pieceOK_of_chk
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_20
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_8
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_20_ncard
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_8_ncard
