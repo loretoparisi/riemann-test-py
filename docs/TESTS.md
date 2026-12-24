@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B): 366 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, and Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ): 375 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -997,6 +997,18 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   1/2 < α ≤ 1 the tower of x^{−s}(1 − e^{−x})^K is square-summable with T_n ≤ C n^{1−2α}(1 + log n)². Named cases:
   s = 1, K = 2 (trivial zero of odd χ, `modelCoeffK_tail_upper_log_one`) and s = 3/2, K = 3 (ζ,
   `modelCoeffK_tail_upper_log_three_halves`).
+
+**Step 4, Track 1: tail exponent = 2α − 1 − Θ_χ** (`TowerTheta`, `TowerRateZeros`, `TailExponent`, unconditional).
+`TailRate χ α e`: the tower at α is square-summable with Σ_{m≥n}|c_m(α)|² ≤ C n^{−e}.
+* `tower_tail_theta_explicit`: Θ_χ < 2α' − 1, 3/4 < α' < α ≤ 1 gives the tail bound towerConst χ α I' · n^{2α'−2α}
+  (GRH replaced by Θ_χ in `tower_tail_grh_partial_explicit`), so every e < 2α − 1 − Θ_χ is a rate (`tailRate_of_lt_theta`).
+* `re_le_of_tower_rate`: a rate e > 0 at α ∈ (1/2, 1] gives Re ρ ≤ 2α − 1 − min(e, α − 1/2) for every zero, so an
+  unconditional exponent improvement is a zero-free region; `quasiGRH_of_tailRate`, and `grh_of_tailRate`: the GRH rate
+  e = 2α − 3/2 at a single α ∈ (3/4, 1] implies GRH.
+* `tail_exponent_eq_theta`: for 3/4 < α < 1 (primitive χ, zeros nonempty, Θ_χ < 2α − 1) the supremum of the rates is exactly
+  2α − 1 − Θ_χ; `tail_exponent_eq_theta_one`: at α = 1 the same for rates capped at 1/2.
+* `python -m riemann_lab s4-track1`: S3.4 fitted exponents against 2α − 1 − Θ (151 cells; 92 direct within 3σ, 59
+  pre-asymptotic cells reproduced by the leading-order closed form, 0 fail).
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1121,7 +1133,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 366 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 375 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In

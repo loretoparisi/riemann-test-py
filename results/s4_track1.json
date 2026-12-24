@@ -1,0 +1,5335 @@
+{
+ "method": "Step 4 Track 1: the optimal tower tail exponent e*(alpha) = 2 alpha - 1 - Theta against the stored S3.4 fits\n(numerical evidence, not proof).",
+ "n_sigma": 3.0,
+ "far_K_log2n": 100000.0,
+ "far_tol": 0.001,
+ "lead": true,
+ "summary": {
+  "cells": 151,
+  "PASS": 92,
+  "PRE": 59,
+  "FAIL": 0,
+  "ok": 151,
+  "direct_e_star_checks": 131,
+  "direct_e_star_pass": 76,
+  "divergent_cells": 16,
+  "true_L_cells": 67,
+  "true_L_pass": 59,
+  "max_abs_diff_true_L": 0.03627668987509203,
+  "worst_true_L": [
+   [
+    "wave1/chi7_3_a1.00",
+    -0.036277,
+    0.075306
+   ],
+   [
+    "wave1/chi7_3_a0.95",
+    -0.029955,
+    0.06416
+   ],
+   [
+    "wave1/chi7_3_a0.90",
+    -0.022953,
+    0.050753
+   ],
+   [
+    "wave1/chi7_3_a0.85",
+    -0.015451,
+    0.035289
+   ],
+   [
+    "wave1/chi7_3_a0.80",
+    -0.0077,
+    0.018174
+   ]
+  ],
+  "worst_planted": [
+   [
+    "wave3/planted_b0.8/moved_k10_a1.0",
+    0.298769,
+    0.011126,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.8/moved_k20_a1.0",
+    0.298769,
+    0.011126,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.7/moved_k10_a0.9",
+    0.199541,
+    0.007097,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.7/moved_k20_a0.9",
+    0.199541,
+    0.007097,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.7/moved_k10_a1.0",
+    0.198769,
+    0.011126,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.7/moved_k20_a1.0",
+    0.198769,
+    0.011126,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.6/moved_k10_a0.9",
+    0.099541,
+    0.007097,
+    "PRE"
+   ],
+   [
+    "wave3/planted_b0.6/moved_k20_a0.9",
+    0.099541,
+    0.007097,
+    "PRE"
+   ]
+  ],
+  "result": "PASS",
+  "runtime_s": 30.4,
+  "max_abs_fit_minus_closed_form_window": 0.011036698267277933,
+  "max_abs_fit_minus_closed_form_window_plain": 5.482433847314727e-05,
+  "PRE_cells": [
+   "wave1/chi5_1_a0.90",
+   "wave1/chi5_1_a0.95",
+   "wave1/chi5_1_a1.00",
+   "wave1/chi7_2_a0.80",
+   "wave1/chi7_2_a0.85",
+   "wave1/chi7_2_a0.90",
+   "wave1/chi7_2_a0.95",
+   "wave1/chi7_2_a1.00",
+   "wave3/planted_b0.51/moved_k1_a0.8",
+   "wave3/planted_b0.51/moved_k1_a0.9",
+   "wave3/planted_b0.51/moved_k10_a0.8",
+   "wave3/planted_b0.51/moved_k10_a0.9",
+   "wave3/planted_b0.51/moved_k20_a0.8",
+   "wave3/planted_b0.51/moved_k20_a0.9",
+   "wave3/planted_b0.52/moved_k1_a0.8",
+   "wave3/planted_b0.52/moved_k1_a0.9",
+   "wave3/planted_b0.52/moved_k1_a1.0",
+   "wave3/planted_b0.52/moved_k10_a0.8",
+   "wave3/planted_b0.52/moved_k10_a0.9",
+   "wave3/planted_b0.52/moved_k10_a1.0",
+   "wave3/planted_b0.52/moved_k20_a0.8",
+   "wave3/planted_b0.52/moved_k20_a0.9",
+   "wave3/planted_b0.52/moved_k20_a1.0",
+   "wave3/planted_b0.55/moved_k1_a0.8",
+   "wave3/planted_b0.55/moved_k1_a0.9",
+   "wave3/planted_b0.55/moved_k1_a1.0",
+   "wave3/planted_b0.55/moved_k10_a0.8",
+   "wave3/planted_b0.55/moved_k10_a0.9",
+   "wave3/planted_b0.55/moved_k10_a1.0",
+   "wave3/planted_b0.55/moved_k20_a0.8",
+   "wave3/planted_b0.55/moved_k20_a0.9",
+   "wave3/planted_b0.55/moved_k20_a1.0",
+   "wave3/planted_b0.6/moved_k1_a0.9",
+   "wave3/planted_b0.6/moved_k1_a1.0",
+   "wave3/planted_b0.6/moved_k10_a0.9",
+   "wave3/planted_b0.6/moved_k10_a1.0",
+   "wave3/planted_b0.6/moved_k20_a0.8",
+   "wave3/planted_b0.6/moved_k20_a0.9",
+   "wave3/planted_b0.6/moved_k20_a1.0",
+   "wave3/planted_b0.7/moved_k1_a0.9",
+   "wave3/planted_b0.7/moved_k1_a1.0",
+   "wave3/planted_b0.7/moved_k10_a0.9",
+   "wave3/planted_b0.7/moved_k10_a1.0",
+   "wave3/planted_b0.7/moved_k20_a0.8",
+   "wave3/planted_b0.7/moved_k20_a0.9",
+   "wave3/planted_b0.7/moved_k20_a1.0",
+   "wave3/planted_b0.8/moved_k1_a1.0",
+   "wave3/planted_b0.8/moved_k10_a1.0",
+   "wave3/planted_b0.8/moved_k20_a0.8",
+   "wave3/planted_b0.8/moved_k20_a0.9",
+   "wave3/planted_b0.8/moved_k20_a1.0",
+   "wave3/moved_chi3_1/b0.6_a0.9",
+   "wave3/moved_chi3_1/b0.6_a1.0",
+   "wave3/moved_chi3_1/b0.75_a0.9",
+   "wave3/moved_chi3_1/b0.75_a1.0",
+   "wave3/moved_chi5_2/b0.6_a0.9",
+   "wave3/moved_chi5_2/b0.6_a1.0",
+   "wave3/moved_chi5_2/b0.75_a0.9",
+   "wave3/moved_chi5_2/b0.75_a1.0"
+  ],
+  "max_abs_closed_form_far_minus_e_star": 3.6031565658900533e-06
+ },
+ "cells": [
+  {
+   "source": "wave1/chi11_5_a0.80",
+   "label": "chi11_5",
+   "family": "true L",
+   "model": "chi11_5",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09994650232689802,
+   "e_fit_plain": 0.09761490500771894,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00017694892222022696,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00017694892222022696,
+    "window_half_spread": 8.847446174365531e-05,
+    "slope_se": 3.153756652113982e-05
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -5.349767310207365e-05,
+   "tol": 0.0005308467666606809,
+   "lead": {
+    "e_win": 0.09994940757556557,
+    "e_win_plain": 0.09761722785366114,
+    "e_far": 0.10000052530313307,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi11_5_a0.85",
+   "label": "chi11_5",
+   "family": "true L",
+   "model": "chi11_5",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19988743463686987,
+   "e_fit_plain": 0.19455957406367871,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00036750394291440447,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00036750394291440447,
+    "window_half_spread": 0.00018375197281661482,
+    "slope_se": 6.848212719236425e-05
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.00011256536313009047,
+   "tol": 0.0011025118287432134,
+   "lead": {
+    "e_win": 0.1998942605113892,
+    "e_win_plain": 0.19456508852806206,
+    "e_far": 0.20000092127239064,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi11_5_a0.90",
+   "label": "chi11_5",
+   "family": "true L",
+   "model": "chi11_5",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.2998148562135766,
+   "e_fit_plain": 0.2908473807615467,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0005714419525171821,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0005714419525171821,
+    "window_half_spread": 0.0002857209786019943,
+    "slope_se": 0.00011321628234207277
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.0001851437864234251,
+   "tol": 0.0017143258575515463,
+   "lead": {
+    "e_win": 0.29982665363941324,
+    "e_win_plain": 0.29085702091276405,
+    "e_far": 0.30000119586232815,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi11_5_a0.95",
+   "label": "chi11_5",
+   "family": "true L",
+   "model": "chi11_5",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3997214836282279,
+   "e_fit_plain": 0.3865023960948463,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0007886098773914885,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0007886098773914885,
+    "window_half_spread": 0.0003943049423878464,
+    "slope_se": 0.00016675966457508625
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.0002785163717720085,
+   "tol": 0.0023658296321744654,
+   "lead": {
+    "e_win": 0.3997393511997442,
+    "e_win_plain": 0.38651717730073454,
+    "e_far": 0.40000135879204324,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi11_5_a1.00",
+   "label": "chi11_5",
+   "family": "true L",
+   "model": "chi11_5",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.49960137851855185,
+   "e_fit_plain": 0.4815589355029795,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0010185302443899702,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0010185302443899702,
+    "window_half_spread": 0.0005092651276644156,
+    "slope_se": 0.00022928978891635098
+   },
+   "e_pred": 0.5,
+   "diff": -0.000398621481448147,
+   "tol": 0.0030555907331699106,
+   "lead": {
+    "e_win": 0.4996264735500565,
+    "e_win_plain": 0.4815799687489651,
+    "e_far": 0.500001420908549,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_1_a0.80",
+   "label": "chi13_1",
+   "family": "true L",
+   "model": "chi13_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09912434928633403,
+   "e_fit_plain": 0.09915296751196935,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0007424481594770632,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0007424481594770632,
+    "window_half_spread": 0.00044704107752306654,
+    "slope_se": 4.192966968999067e-05
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -0.0008756507136660624,
+   "tol": 0.0022273444784311897,
+   "lead": {
+    "e_win": 0.09912877945795973,
+    "e_win_plain": 0.09915714345316542,
+    "e_far": 0.10000001169938168,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_1_a0.85",
+   "label": "chi13_1",
+   "family": "true L",
+   "model": "chi13_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19792191763601033,
+   "e_fit_plain": 0.19810491150147336,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0014254035191842984,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0014254035191842984,
+    "window_half_spread": 0.0008748194457524616,
+    "slope_se": 8.024682349575372e-05
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.002078082363989625,
+   "tol": 0.004276210557552895,
+   "lead": {
+    "e_win": 0.1979321414120059,
+    "e_win_plain": 0.19811458204378116,
+    "e_far": 0.19999997157263136,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_1_a0.90",
+   "label": "chi13_1",
+   "family": "true L",
+   "model": "chi13_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.2965603526827662,
+   "e_fit_plain": 0.2970270745896207,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0019818603967965975,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0019818603967965975,
+    "window_half_spread": 0.0012655323100291826,
+    "slope_se": 0.00011524206306181015
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.0034396473172338404,
+   "tol": 0.005945581190389793,
+   "lead": {
+    "e_win": 0.2965777023696007,
+    "e_win_plain": 0.2970435392145861,
+    "e_far": 0.2999998866276615,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_1_a0.95",
+   "label": "chi13_1",
+   "family": "true L",
+   "model": "chi13_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3951934310922894,
+   "e_fit_plain": 0.3960719555933549,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.002392197293913878,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.002392197293913878,
+    "window_half_spread": 0.0016152723348586973,
+    "slope_se": 0.0001480779456312486
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.004806568907710529,
+   "tol": 0.007176591881741634,
+   "lead": {
+    "e_win": 0.39521921304041097,
+    "e_win_plain": 0.39609649729827373,
+    "e_far": 0.39999976536443943,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_1_a1.00",
+   "label": "chi13_1",
+   "family": "true L",
+   "model": "chi13_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4939209798964237,
+   "e_fit_plain": 0.495330560683952,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0026733963234715774,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0026733963234715774,
+    "window_half_spread": 0.001929954863226696,
+    "slope_se": 0.00018007561871466
+   },
+   "e_pred": 0.5,
+   "diff": -0.006079020103576305,
+   "tol": 0.008020188970414732,
+   "lead": {
+    "e_win": 0.4939564780736335,
+    "e_win_plain": 0.4953644467788678,
+    "e_far": 0.49999961661312803,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_6_a0.80",
+   "label": "chi13_6",
+   "family": "true L",
+   "model": "chi13_6",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09992370626480253,
+   "e_fit_plain": 0.09980749176177434,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0005101921242112728,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0005101921242112728,
+    "window_half_spread": 0.0002550960626966914,
+    "slope_se": 0.00011921496401578651
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -7.629373519756066e-05,
+   "tol": 0.0015305763726338184,
+   "lead": {
+    "e_win": 0.09992914866330763,
+    "e_win_plain": 0.09981308594878098,
+    "e_far": 0.100000293113503,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_6_a0.85",
+   "label": "chi13_6",
+   "family": "true L",
+   "model": "chi13_6",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.1998736428248499,
+   "e_fit_plain": 0.199574691705172,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0009501148353304456,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0009501148353304456,
+    "window_half_spread": 0.0004750574200337032,
+    "slope_se": 0.00024391942291363683
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.00012635717515005473,
+   "tol": 0.002850344505991337,
+   "lead": {
+    "e_win": 0.19988650271545189,
+    "e_win_plain": 0.19958790398506115,
+    "e_far": 0.2000005701920442,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_6_a0.90",
+   "label": "chi13_6",
+   "family": "true L",
+   "model": "chi13_6",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29986012179795996,
+   "e_fit_plain": 0.29930959011525166,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.001308977381737464,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.001308977381737464,
+    "window_half_spread": 0.0006544886962778496,
+    "slope_se": 0.0003754233830477824
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.00013987820204008905,
+   "tol": 0.003926932145212392,
+   "lead": {
+    "e_win": 0.2998824269976381,
+    "e_win_plain": 0.2993324966339878,
+    "e_far": 0.30000083161135155,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_6_a0.95",
+   "label": "chi13_6",
+   "family": "true L",
+   "model": "chi13_6",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3998934303105651,
+   "e_fit_plain": 0.3990215681188965,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.001578774629633295,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.001578774629633295,
+    "window_half_spread": 0.0007893873246485605,
+    "slope_se": 0.0005147257958378447
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.00010656968943478784,
+   "tol": 0.004736323888899885,
+   "lead": {
+    "e_win": 0.3999272547873588,
+    "e_win_plain": 0.3990562905762206,
+    "e_far": 0.4000010781156864,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi13_6_a1.00",
+   "label": "chi13_6",
+   "family": "true L",
+   "model": "chi13_6",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4999820652877034,
+   "e_fit_plain": 0.4987196217297477,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0017547129476112033,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0017547129476112033,
+    "window_half_spread": 0.000877356489567882,
+    "slope_se": 0.0006625485180601117
+   },
+   "e_pred": 0.5,
+   "diff": -1.7934712296607813e-05,
+   "tol": 0.00526413884283361,
+   "lead": {
+    "e_win": 0.5000295199945393,
+    "e_win_plain": 0.49876831796564414,
+    "e_far": 0.5000013107176164,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi3_1_a0.80",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09999550133502406,
+   "e_fit_plain": 0.10152454930833729,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.5007470820376243e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 2.5007470820376243e-06,
+    "window_half_spread": 1.2502467194377975e-06,
+    "slope_se": 2.1555696953459897e-06
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -4.498664976024247e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.09999880681813517,
+    "e_win_plain": 0.10152817343420496,
+    "e_far": 0.10000018138951226,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi3_1_a0.85",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19999156691986772,
+   "e_fit_plain": 0.20307357120358538,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 8.15109383528411e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 5.6796903020739364e-06,
+    "window_half_spread": 2.954751515849008e-06,
+    "slope_se": 8.15109383528411e-06
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -8.433080132236315e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.1999992660218269,
+    "e_win_plain": 0.20308200771867133,
+    "e_far": 0.20000038168917883,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi3_1_a0.90",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29999026530608247,
+   "e_fit_plain": 0.3046234763863744,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.796806252093583e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 7.944941094517599e-06,
+    "window_half_spread": 6.32342850384604e-06,
+    "slope_se": 1.796806252093583e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -9.734693917573534e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.30000344183681354,
+    "e_win_plain": 0.30463790651256234,
+    "e_far": 0.3000006076016706,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi3_1_a0.95",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.39999344185087515,
+   "e_fit_plain": 0.4061520908326572,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.1404979220896005e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 7.703330945019182e-06,
+    "window_half_spread": 1.1177847004800734e-05,
+    "slope_se": 3.1404979220896005e-05
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -6.558149124757939e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.40001318135279906,
+    "e_win_plain": 0.40617369512092,
+    "e_far": 0.4000008643793253,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi3_1_a1.00",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.5000025510865445,
+   "e_fit_plain": 0.507640079514893,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 4.8197092105375186e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.5169229080089792e-06,
+    "window_half_spread": 1.7626386606406363e-05,
+    "slope_se": 4.8197092105375186e-05
+   },
+   "e_pred": 0.5,
+   "diff": 2.551086544455572e-06,
+   "tol": 0.00014459127631612556,
+   "lead": {
+    "e_win": 0.5000299445435594,
+    "e_win_plain": 0.5076700420771566,
+    "e_far": 0.5000011555259749,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi4_a0.80",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09999602344026157,
+   "e_fit_plain": 0.09905903958538216,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.257053445823721e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.257053445823721e-06,
+    "window_half_spread": 2.0460664907698267e-06,
+    "slope_se": 1.561921138342537e-06
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -3.9765597385221785e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": 0.10000030495216522,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi4_a0.85",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19999042437507308,
+   "e_fit_plain": 0.19811621862398476,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 9.845369204009025e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 9.845369204009025e-06,
+    "window_half_spread": 8.924957780376275e-06,
+    "slope_se": 5.629714711828187e-06
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -9.575624926871917e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.19999855808929562,
+    "e_win_plain": 0.19812372680263335,
+    "e_far": 0.2000006194943801,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi4_a0.90",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29998326985045887,
+   "e_fit_plain": 0.297175609139041,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.0630623191991715e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 1.9541449644777664e-05,
+    "window_half_spread": 2.0630623191991715e-05,
+    "slope_se": 1.2204706879272793e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -1.6730149541177575e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.3000009435517674,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi4_a0.95",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3999746137255796,
+   "e_fit_plain": 0.39624074751478766,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.7094500296736e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.208537520660304e-05,
+    "window_half_spread": 3.7094500296736e-05,
+    "slope_se": 2.127220042952139e-05
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -2.538627442033592e-05,
+   "tol": 0.000111283500890208,
+   "lead": {
+    "e_win": 0.3999955625597946,
+    "e_win_plain": 0.3962600990868456,
+    "e_far": 0.4000012768174131,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi4_a1.00",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.49996449282384425,
+   "e_fit_plain": 0.4953145429822099,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 5.8193555827174004e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 4.718294421846014e-05,
+    "window_half_spread": 5.8193555827174004e-05,
+    "slope_se": 3.2818594072575716e-05
+   },
+   "e_pred": 0.5,
+   "diff": -3.5507176155746834e-05,
+   "tol": 0.000174580667481522,
+   "lead": {
+    "e_win": 0.49999361341778803,
+    "e_win_plain": 0.4953414530418102,
+    "e_far": 0.5000016187759506,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_1_a0.80",
+   "label": "chi5_1",
+   "family": "true L",
+   "model": "chi5_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09980646465497717,
+   "e_fit_plain": 0.10016257180949889,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 8.117605089758007e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 8.117605089758007e-05,
+    "window_half_spread": 4.058801293611858e-05,
+    "slope_se": 3.190251713378138e-05
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -0.00019353534502292158,
+   "tol": 0.0002435281526927402,
+   "lead": {
+    "e_win": 0.09981045414894568,
+    "e_win_plain": 0.10016668504482402,
+    "e_far": 0.10000019256088673,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_1_a0.85",
+   "label": "chi5_1",
+   "family": "true L",
+   "model": "chi5_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19964722958413497,
+   "e_fit_plain": 0.20034319202344786,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.000128927854122024,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.000128927854122024,
+    "window_half_spread": 6.446390174422167e-05,
+    "slope_se": 6.433314642785934e-05
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.0003527704158649836,
+   "tol": 0.00038678356236607203,
+   "lead": {
+    "e_win": 0.19965654003016323,
+    "e_win_plain": 0.20035278498516837,
+    "e_far": 0.2000003930162689,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_1_a0.90",
+   "label": "chi5_1",
+   "family": "true L",
+   "model": "chi5_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29952754310628765,
+   "e_fit_plain": 0.30054633006979875,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00014324882514016313,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00014324882514016313,
+    "window_half_spread": 8.01647568020869e-05,
+    "slope_se": 9.688191384516794e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.00047245689371239186,
+   "tol": 0.0004297464754204894,
+   "lead": {
+    "e_win": 0.29954350244064026,
+    "e_win_plain": 0.30056276294033557,
+    "e_far": 0.30000060201040846,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi5_1_a0.95",
+   "label": "chi5_1",
+   "family": "true L",
+   "model": "chi5_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3994484607455476,
+   "e_fit_plain": 0.40077276073089596,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0001291136108927145,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0001271411776928022,
+    "window_half_spread": 9.299658580208536e-05,
+    "slope_se": 0.0001291136108927145
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.0005515392544523379,
+   "tol": 0.00038734083267814347,
+   "lead": {
+    "e_win": 0.3994723947432327,
+    "e_win_plain": 0.40079738886324284,
+    "e_far": 0.40000082007980214,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi5_1_a1.00",
+   "label": "chi5_1",
+   "family": "true L",
+   "model": "chi5_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4994073840327615,
+   "e_fit_plain": 0.5010200310224352,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00016064341695866784,
+   "sigma_parts": {
+    "tower_vs_expansion": 8.574560141877408e-05,
+    "window_half_spread": 9.96504067616033e-05,
+    "slope_se": 0.00016064341695866784
+   },
+   "e_pred": 0.5,
+   "diff": -0.0005926159672384745,
+   "tol": 0.00048193025087600355,
+   "lead": {
+    "e_win": 0.4994406168707762,
+    "e_win_plain": 0.5010542056713154,
+    "e_far": 0.5000010475100859,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi5_2_a0.80",
+   "label": "chi5_2",
+   "family": "true L",
+   "model": "chi5_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.10020028358011987,
+   "e_fit_plain": 0.10039442151983712,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00023815913526716026,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00023815913526716026,
+    "window_half_spread": 0.00011907960352933872,
+    "slope_se": 2.43914899036176e-05
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": 0.0002002835801197811,
+   "tol": 0.0007144774058014808,
+   "lead": {
+    "e_win": 0.10020495563446251,
+    "e_win_plain": 0.10039860331144564,
+    "e_far": 0.09999970231936821,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_2_a0.85",
+   "label": "chi5_2",
+   "family": "true L",
+   "model": "chi5_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.20039950596884226,
+   "e_fit_plain": 0.20092658720806802,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00047822082691412193,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00047822082691412193,
+    "window_half_spread": 0.0002391104945490552,
+    "slope_se": 4.966714245371332e-05
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": 0.0003995059688423064,
+   "tol": 0.0014346624807423658,
+   "lead": {
+    "e_win": 0.20041040477324046,
+    "e_win_plain": 0.20093633507634115,
+    "e_far": 0.199999387211188,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_2_a0.90",
+   "label": "chi5_2",
+   "family": "true L",
+   "model": "chi5_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.30059305440341555,
+   "e_fit_plain": 0.30156414460680797,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0007146047904219022,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0007146047904219022,
+    "window_half_spread": 0.0003573025286414677,
+    "slope_se": 7.750559719358794e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": 0.000593054403415505,
+   "tol": 0.0021438143712657065,
+   "lead": {
+    "e_win": 0.3006117433512316,
+    "e_win_plain": 0.30158084399921375,
+    "e_far": 0.29999906734430853,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_2_a0.95",
+   "label": "chi5_2",
+   "family": "true L",
+   "model": "chi5_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.40077603798668204,
+   "e_fit_plain": 0.4022705024157756,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0009418745883640334,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0009418745883640334,
+    "window_half_spread": 0.00047093748568161065,
+    "slope_se": 0.00010918705979053985
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": 0.0007760379866821321,
+   "tol": 0.0028256237650921,
+   "lead": {
+    "e_win": 0.40080410157082985,
+    "e_win_plain": 0.4022955504316873,
+    "e_far": 0.3999987545322962,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi5_2_a1.00",
+   "label": "chi5_2",
+   "family": "true L",
+   "model": "chi5_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.5009438108062285,
+   "e_fit_plain": 0.503008085528703,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0011552423886676544,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0011552423886676544,
+    "window_half_spread": 0.0005776214485729569,
+    "slope_se": 0.00014554755520236772
+   },
+   "e_pred": 0.5,
+   "diff": 0.0009438108062285178,
+   "tol": 0.003465727166002963,
+   "lead": {
+    "e_win": 0.5009828644304372,
+    "e_win_plain": 0.5030428994870683,
+    "e_far": 0.4999984589506206,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi7_2_a0.80",
+   "label": "chi7_2",
+   "family": "true L",
+   "model": "chi7_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.10163251153252034,
+   "e_fit_plain": 0.1022523979338922,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0005162348870809408,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0005162348870809408,
+    "window_half_spread": 0.0002581174546828005,
+    "slope_se": 8.466057189145346e-05
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": 0.0016325115325202533,
+   "tol": 0.0015487046612428224,
+   "lead": {
+    "e_win": 0.10163653738667243,
+    "e_win_plain": 0.1022567306387454,
+    "e_far": 0.09999980325209523,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi7_2_a0.85",
+   "label": "chi7_2",
+   "family": "true L",
+   "model": "chi7_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.20310128274159775,
+   "e_fit_plain": 0.20434685407342593,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008238927785704786,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0008238927785704786,
+    "window_half_spread": 0.0004119464117565558,
+    "slope_se": 0.0001716847795537928
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": 0.003101282741597794,
+   "tol": 0.002471678335711436,
+   "lead": {
+    "e_win": 0.20311063720902345,
+    "e_win_plain": 0.204356912417178,
+    "e_far": 0.19999959328641623,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi7_2_a0.90",
+   "label": "chi7_2",
+   "family": "true L",
+   "model": "chi7_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.3043088523707449,
+   "e_fit_plain": 0.30619124742047676,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0009121157632320798,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0009121157632320798,
+    "window_half_spread": 0.00045605791568675835,
+    "slope_se": 0.0002615562686223965
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": 0.004308852370744853,
+   "tol": 0.0027363472896962393,
+   "lead": {
+    "e_win": 0.30432482473530603,
+    "e_win_plain": 0.30620840736245075,
+    "e_far": 0.29999937141470145,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi7_2_a0.95",
+   "label": "chi7_2",
+   "family": "true L",
+   "model": "chi7_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.4052091523902383,
+   "e_fit_plain": 0.40774145432608727,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008015890951518223,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0008015890951518223,
+    "window_half_spread": 0.00045987919228554497,
+    "slope_se": 0.0003532271422350044
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": 0.005209152390238392,
+   "tol": 0.002404767285455467,
+   "lead": {
+    "e_win": 0.4052330274559787,
+    "e_win_plain": 0.4077670843919578,
+    "e_far": 0.3999991423975521,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi7_2_a1.00",
+   "label": "chi7_2",
+   "family": "true L",
+   "model": "chi7_2",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.5058038398197642,
+   "e_fit_plain": 0.5089980204846849,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0005325158408507891,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0005325158408507891,
+    "window_half_spread": 0.00045668069177556836,
+    "slope_se": 0.00044487941048243534
+   },
+   "e_pred": 0.5,
+   "diff": 0.005803839819764178,
+   "tol": 0.0015975475225523672,
+   "lead": {
+    "e_win": 0.5058369033788497,
+    "e_win_plain": 0.5090334874104526,
+    "e_far": 0.4999989128579506,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave1/chi7_3_a0.80",
+   "label": "chi7_3",
+   "family": "true L",
+   "model": "chi7_3",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09230021103987934,
+   "e_fit_plain": 0.09357739457453601,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.006058153611455147,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.006058153611455147,
+    "window_half_spread": 0.003029076772253246,
+    "slope_se": 0.00024101317239613715
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -0.007699788960120746,
+   "tol": 0.01817446083436544,
+   "lead": {
+    "e_win": 0.09230593319235426,
+    "e_win_plain": 0.09358390861318092,
+    "e_far": 0.10000063355468877,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi7_3_a0.85",
+   "label": "chi7_3",
+   "family": "true L",
+   "model": "chi7_3",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.1845487989901982,
+   "e_fit_plain": 0.18710229315113264,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.01176288393128011,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.01176288393128011,
+    "window_half_spread": 0.005881441899006717,
+    "slope_se": 0.00045363506389352776
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.015451201009801768,
+   "tol": 0.03528865179384033,
+   "lead": {
+    "e_win": 0.1845622489423398,
+    "e_win_plain": 0.1871175772162993,
+    "e_far": 0.2000011211707052,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi7_3_a0.90",
+   "label": "chi7_3",
+   "family": "true L",
+   "model": "chi7_3",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.27704668111842207,
+   "e_fit_plain": 0.2808344201248341,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0169177934425504,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0169177934425504,
+    "window_half_spread": 0.008458896622374479,
+    "slope_se": 0.0006497913836132152
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.022953318881577978,
+   "tol": 0.0507533803276512,
+   "lead": {
+    "e_win": 0.27706986450735355,
+    "e_win_plain": 0.2808607122994693,
+    "e_far": 0.30000146695700375,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi7_3_a0.95",
+   "label": "chi7_3",
+   "family": "true L",
+   "model": "chi7_3",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.37004521632471654,
+   "e_fit_plain": 0.374990049873636,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.021386831909460557,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.021386831909460557,
+    "window_half_spread": 0.010693415825003882,
+    "slope_se": 0.0008419513422284894
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.02995478367528337,
+   "tol": 0.06416049572838167,
+   "lead": {
+    "e_win": 0.370080116375904,
+    "e_win_plain": 0.3750295439113902,
+    "e_far": 0.4000016830262605,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi7_3_a1.00",
+   "label": "chi7_3",
+   "family": "true L",
+   "model": "chi7_3",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.463723310124908,
+   "e_fit_plain": 0.4697217256551114,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.025101906469268243,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.025101906469268243,
+    "window_half_spread": 0.012550953076013088,
+    "slope_se": 0.00103916395277744
+   },
+   "e_pred": 0.5,
+   "diff": -0.03627668987509203,
+   "tol": 0.07530571940780473,
+   "lead": {
+    "e_win": 0.4637718682505492,
+    "e_win_plain": 0.46977654999358454,
+    "e_far": 0.5000017868331569,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8a_a0.80",
+   "label": "chi8a",
+   "family": "true L",
+   "model": "chi8a",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09998851317090093,
+   "e_fit_plain": 0.10112609316668164,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.7837218766206253e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 1.7837218766206253e-05,
+    "window_half_spread": 8.918582747485804e-06,
+    "slope_se": 2.573580002871879e-06
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -1.1486829099155438e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.09999126392306654,
+    "e_win_plain": 0.1011290398245858,
+    "e_far": 0.10000041490043364,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8a_a0.85",
+   "label": "chi8a",
+   "family": "true L",
+   "model": "chi8a",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19985464934162805,
+   "e_fit_plain": 0.20176371834101756,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0001368451989616215,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0001368451989616215,
+    "window_half_spread": 6.842254698120886e-05,
+    "slope_se": 7.668594262046275e-06
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -0.0001453506583719011,
+   "tol": 0.0004105355968848645,
+   "lead": {
+    "e_win": 0.19986122059081216,
+    "e_win_plain": 0.20177065497631388,
+    "e_far": 0.20000081710197684,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8a_a0.90",
+   "label": "chi8a",
+   "family": "true L",
+   "model": "chi8a",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.2995962273827993,
+   "e_fit_plain": 0.30186459941314214,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00035845093140007833,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00035845093140007833,
+    "window_half_spread": 0.00017922538907350072,
+    "slope_se": 1.6537352617519898e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.0004037726172007594,
+   "tol": 0.001075352794200235,
+   "lead": {
+    "e_win": 0.2996077727399676,
+    "e_win_plain": 0.3018766115439492,
+    "e_far": 0.3000012046945175,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8a_a0.95",
+   "label": "chi8a",
+   "family": "true L",
+   "model": "chi8a",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.3992140414862692,
+   "e_fit_plain": 0.4014128147570539,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0006820891501597703,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0006820891501597703,
+    "window_half_spread": 0.00034104447686847394,
+    "slope_se": 2.9802945728129944e-05
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.0007859585137307001,
+   "tol": 0.002046267450479311,
+   "lead": {
+    "e_win": 0.3992318090906818,
+    "e_win_plain": 0.40143104208660757,
+    "e_far": 0.4000015752485792,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8a_a1.00",
+   "label": "chi8a",
+   "family": "true L",
+   "model": "chi8a",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4987123885551971,
+   "e_fit_plain": 0.5004231245156998,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0011045400252560067,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.0011045400252560067,
+    "window_half_spread": 0.0005522698961410444,
+    "slope_se": 4.810683691234382e-05
+   },
+   "e_pred": 0.5,
+   "diff": -0.001287611444802883,
+   "tol": 0.00331362007576802,
+   "lead": {
+    "e_win": 0.49873772585849946,
+    "e_win_plain": 0.5004487674823065,
+    "e_far": 0.5000019259920848,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8b_a0.80",
+   "label": "chi8b",
+   "family": "true L",
+   "model": "chi8b",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.09997067509160283,
+   "e_fit_plain": 0.10316997051648988,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.0784465240726866e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.0784465240726866e-05,
+    "window_half_spread": 2.4942024100416127e-05,
+    "slope_se": 8.947962823360862e-06
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -2.9324908397257432e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.09997571430155287,
+    "e_win_plain": 0.10317509519749042,
+    "e_far": 0.09999945314356304,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8b_a0.85",
+   "label": "chi8b",
+   "family": "true L",
+   "model": "chi8b",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19992919899870618,
+   "e_fit_plain": 0.20634276811370253,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 6.345844325791883e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 6.345844325791883e-05,
+    "window_half_spread": 4.82954648831635e-05,
+    "slope_se": 1.8349320175011713e-05
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -7.080100129377986e-05,
+   "tol": 0.00019037532977375649,
+   "lead": {
+    "e_win": 0.1999409181242885,
+    "e_win_plain": 0.2063546410489102,
+    "e_far": 0.19999881827848381,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8b_a0.90",
+   "label": "chi8b",
+   "family": "true L",
+   "model": "chi8b",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29987345281845446,
+   "e_fit_plain": 0.30950917443795867,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 9.56914421557653e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 9.56914421557653e-05,
+    "window_half_spread": 6.925451516218151e-05,
+    "slope_se": 3.109023108918359e-05
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -0.00012654718154558875,
+   "tol": 0.0002870743264672959,
+   "lead": {
+    "e_win": 0.29989346994338983,
+    "e_win_plain": 0.3095293779657144,
+    "e_far": 0.2999980960307878,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8b_a0.95",
+   "label": "chi8b",
+   "family": "true L",
+   "model": "chi8b",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.39980150016391586,
+   "e_fit_plain": 0.4126596049830002,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00012520151785178069,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00012520151785178069,
+    "window_half_spread": 8.707002206678749e-05,
+    "slope_se": 4.897373213360966e-05
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -0.00019849983608405397,
+   "tol": 0.00037560455355534206,
+   "lead": {
+    "e_win": 0.3998314139842314,
+    "e_win_plain": 0.4126896844128998,
+    "e_far": 0.39999728802532925,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/chi8b_a1.00",
+   "label": "chi8b",
+   "family": "true L",
+   "model": "chi8b",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.49971170489041633,
+   "e_fit_plain": 0.5157842905716598,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00014985626989655332,
+   "sigma_parts": {
+    "tower_vs_expansion": 0.00014985626989655332,
+    "window_half_spread": 0.00010107424581953794,
+    "slope_se": 7.275837052727904e-05
+   },
+   "e_pred": 0.5,
+   "diff": -0.00028829510958366944,
+   "tol": 0.00044956880968965995,
+   "lead": {
+    "e_win": 0.49975309560421344,
+    "e_win_plain": 0.515825756116571,
+    "e_far": 0.4999963968434341,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/zeta_a0.80",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.8,
+   "e_fit": 0.0999957772853163,
+   "e_fit_plain": 0.09973627317397424,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.242546369073505e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 1.242546369073505e-06,
+    "window_half_spread": 6.228717415665552e-07,
+    "slope_se": 6.519747192140105e-07
+   },
+   "e_pred": 0.10000000000000009,
+   "diff": -4.222714683782547e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.0999999307587767,
+    "e_win_plain": 0.09974060601593514,
+    "e_far": 0.09999973188496156,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/zeta_a0.85",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.85,
+   "e_fit": 0.19999000329484,
+   "e_fit_plain": 0.199470838997699,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.8695776815579332e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 2.8695776815579332e-06,
+    "window_half_spread": 1.4374853295751056e-06,
+    "slope_se": 2.3500413751283227e-06
+   },
+   "e_pred": 0.19999999999999996,
+   "diff": -9.996705159942554e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.19999973753856992,
+    "e_win_plain": 0.19948100062487018,
+    "e_far": 0.1999994687366735,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/zeta_a0.90",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.9,
+   "e_fit": 0.29998269644409253,
+   "e_fit_plain": 0.29920381925108347,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 5.152385748798364e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 4.866897193311903e-06,
+    "window_half_spread": 2.436775062730767e-06,
+    "slope_se": 5.152385748798364e-06
+   },
+   "e_pred": 0.30000000000000004,
+   "diff": -1.730355590751076e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.2999994391222555,
+    "e_win_plain": 0.2992213079318528,
+    "e_far": 0.29999921064245905,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/zeta_a0.95",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.95,
+   "e_fit": 0.39997387318130645,
+   "e_fit_plain": 0.3989353264923,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 9.060777977909734e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 7.220809947638962e-06,
+    "window_half_spread": 3.6139223840436774e-06,
+    "slope_se": 9.060777977909734e-06
+   },
+   "e_pred": 0.3999999999999999,
+   "diff": -2.6126818693461562e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.39999905438018235,
+    "e_win_plain": 0.39896164485486857,
+    "e_far": 0.39999895768558036,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave1/zeta_a1.00",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4999635493128112,
+   "e_fit_plain": 0.49866546483819757,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.4074474540804378e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 9.917992644714602e-06,
+    "window_half_spread": 4.9622914326252765e-06,
+    "slope_se": 1.4074474540804378e-05
+   },
+   "e_pred": 0.5,
+   "diff": -3.645068718882705e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.499998602224486,
+    "e_win_plain": 0.4987021205399956,
+    "e_far": 0.4999987099447226,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/chi3_1_a0.77",
+   "label": "chi3_1",
+   "family": "true L",
+   "model": "chi3_1",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.77,
+   "e_fit": 0.04000161478511798,
+   "e_fit_plain": 0.04060536502914988,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.316087702819436e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 2.316087702819436e-06,
+    "window_half_spread": 1.2317920015381123e-06,
+    "slope_se": 3.2990077463352856e-07
+   },
+   "e_pred": 0.040000000000000036,
+   "diff": 1.6147851179468264e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.03999945937466122,
+    "e_win_plain": 0.04060667128295847,
+    "e_far": 0.040000070762134,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/chi4_a0.76",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.76,
+   "e_fit": 0.01999620896358194,
+   "e_fit_plain": 0.019812167028931658,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.31699737210131e-06,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.31699737210131e-06,
+    "window_half_spread": 1.6584694964710822e-06,
+    "slope_se": 4.037659302288515e-08
+   },
+   "e_pred": 0.020000000000000018,
+   "diff": -3.7910364180764045e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.01999994128403343,
+    "e_win_plain": 0.019812723482601144,
+    "e_far": 0.020000060227750815,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/chi4_a0.77",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.77,
+   "e_fit": 0.039988563423665115,
+   "e_fit_plain": 0.03962411828851495,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.0611582330850855e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 1.0611582330850855e-05,
+    "window_half_spread": 5.305732407697578e-06,
+    "slope_se": 1.0563831947558168e-07
+   },
+   "e_pred": 0.040000000000000036,
+   "diff": -1.1436576334920845e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.03999986194068284,
+    "e_win_plain": 0.03962527434832578,
+    "e_far": 0.04000012083531059,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/chi4_a0.78",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.78,
+   "e_fit": 0.059977066077117974,
+   "e_fit_plain": 0.05943589024995234,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.1880112339674185e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 2.1880112339674185e-05,
+    "window_half_spread": 1.0939967476926438e-05,
+    "slope_se": 2.0337031324345344e-07
+   },
+   "e_pred": 0.06000000000000005,
+   "diff": -2.2933922882079072e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.05999976260058264,
+    "e_win_plain": 0.059437689076337764,
+    "e_far": 0.06000018182440543,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/chi4_a1.00_n2^20",
+   "label": "chi4",
+   "family": "true L",
+   "model": "chi4",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.500021309194025,
+   "e_fit_plain": 0.49969714079651173,
+   "n_range": [
+    1024,
+    524288
+   ],
+   "tail_finite": true,
+   "sigma": 0.0006262430193615109,
+   "sigma_parts": {
+    "tower_vs_expansion": 6.071514402350431e-10,
+    "window_half_spread": 0.0006262430193615109,
+    "slope_se": 3.6125282947747755e-05
+   },
+   "e_pred": 0.5,
+   "diff": 2.1309194024987654e-05,
+   "tol": 0.0018787290580845328,
+   "lead": {
+    "e_win": 0.5000317506556913,
+    "e_win_plain": 0.49971649672228685,
+    "e_far": 0.5000016187759506,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/zeta_a0.77",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 0.77,
+   "e_fit": 0.039998498391874214,
+   "e_fit_plain": 0.03989472237259425,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 4.499319091952336e-07,
+   "sigma_parts": {
+    "tower_vs_expansion": 4.499319091952336e-07,
+    "window_half_spread": 2.256677154310882e-07,
+    "slope_se": 1.5305338113908969e-07
+   },
+   "e_pred": 0.040000000000000036,
+   "diff": -1.5016081258215075e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.039999988377984866,
+    "e_win_plain": 0.039896275994623434,
+    "e_far": 0.03999989216371549,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave4/zeta_a1.00_n2^19",
+   "label": "zeta",
+   "family": "true L",
+   "model": "zeta",
+   "beta": null,
+   "theta": 0.5,
+   "alpha": 1.0,
+   "e_fit": 0.4999698472840683,
+   "e_fit_plain": 0.4998100003517322,
+   "n_range": [
+    1024,
+    262144
+   ],
+   "tail_finite": true,
+   "sigma": 1.1563734385954102e-05,
+   "sigma_parts": {
+    "tower_vs_expansion": 3.620021387595873e-06,
+    "window_half_spread": 4.9622914326252765e-06,
+    "slope_se": 1.1563734385954102e-05
+   },
+   "e_pred": 0.5,
+   "diff": -3.0152715931708318e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.4999973652402466,
+    "e_win_plain": 0.4998402758587514,
+    "e_far": 0.4999987099447226,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": 0.09002636977634418,
+   "e_fit_plain": 0.08999153052488496,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.4839251459223286e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 3.4839251459223286e-05,
+    "slope_se": 4.5389016812320586e-06
+   },
+   "off_over_on": 192082.4832423597,
+   "e_pred": 0.09000000000000008,
+   "diff": 2.6369776344098428e-05,
+   "tol": 0.00010451775437766986,
+   "lead": {
+    "e_win": 0.08999255232545737,
+    "e_win_plain": 0.0899956113934711,
+    "e_far": 0.09000000000000007,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": 0.2900677435948231,
+   "e_fit_plain": 0.2899692673420898,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 9.847625273334826e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 9.847625273334826e-05,
+    "slope_se": 1.4525366086585712e-05
+   },
+   "off_over_on": 192082.4832423597,
+   "e_pred": 0.29000000000000004,
+   "diff": 6.774359482308867e-05,
+   "tol": 0.00029542875820004477,
+   "lead": {
+    "e_win": 0.2899775602746154,
+    "e_win_plain": 0.28998683943533166,
+    "e_far": 0.2900000000000001,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.49008415613746065,
+   "e_fit_plain": 0.48994253417987826,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00014162195758238294,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00014162195758238294,
+    "slope_se": 2.4261511891366365e-05
+   },
+   "off_over_on": 192082.4832423597,
+   "e_pred": 0.49,
+   "diff": 8.415613746065587e-05,
+   "tol": 0.0004248658727471488,
+   "lead": {
+    "e_win": 0.48996501440287943,
+    "e_win_plain": 0.48997961138603907,
+    "e_far": 0.48999999999999994,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": 0.09893032810223716,
+   "e_fit_plain": 0.09805509556598106,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008752325362560986,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008752325362560986,
+    "slope_se": 0.0007341320490442654
+   },
+   "off_over_on": 0.12523360418320573,
+   "e_pred": 0.09000000000000008,
+   "diff": 0.008930328102237081,
+   "tol": 0.002625697608768296,
+   "lead": {
+    "e_win": 0.09898480336845766,
+    "e_win_plain": 0.09805828410045982,
+    "e_far": 0.09000028635380133,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.2988633656085196,
+   "e_fit_plain": 0.29650429830637265,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023590673021469666,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023590673021469666,
+    "slope_se": 0.002220460294791204
+   },
+   "off_over_on": 0.12523360418320573,
+   "e_pred": 0.29000000000000004,
+   "diff": 0.00886336560851958,
+   "tol": 0.0070772019064409,
+   "lead": {
+    "e_win": 0.2993166390809741,
+    "e_win_plain": 0.2965171838550435,
+    "e_far": 0.29000092249089043,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.49815698885205195,
+   "e_fit_plain": 0.49470994046360245,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037039256458923603,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003447048388449503,
+    "slope_se": 0.0037039256458923603
+   },
+   "off_over_on": 0.12523360418320573,
+   "e_pred": 0.49,
+   "diff": 0.00815698885205196,
+   "tol": 0.01111177693767708,
+   "lead": {
+    "e_win": 0.4993788830065196,
+    "e_win_plain": 0.4947368671765483,
+    "e_far": 0.4900015582598442,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793935508,
+   "e_fit_plain": 0.09905903529115259,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926482024913,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926482024913,
+    "slope_se": 0.000741484731006207
+   },
+   "off_over_on": 1.3031317193115032e-18,
+   "e_pred": 0.09000000000000008,
+   "diff": 0.009942527939355003,
+   "tol": 0.002650477944607474,
+   "lead": {
+    "e_win": 0.09999950640652747,
+    "e_win_plain": 0.09906225348801642,
+    "e_far": 0.08999994599147886,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102220214,
+   "e_fit_plain": 0.29717558419936974,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.002365526022651665,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.002365526022651665,
+    "slope_se": 0.002225458253268573
+   },
+   "off_over_on": 1.3031317193115032e-18,
+   "e_pred": 0.29000000000000004,
+   "diff": 0.009541110222021365,
+   "tol": 0.007096578067954995,
+   "lead": {
+    "e_win": 0.29999722440128035,
+    "e_win_plain": 0.2971884951160989,
+    "e_far": 0.2899998232934687,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751217074,
+   "e_fit_plain": 0.49531449719964926,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319569723,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034542779220581576,
+    "slope_se": 0.0037085423319569723
+   },
+   "off_over_on": 1.3031317193115032e-18,
+   "e_pred": 0.49,
+   "diff": 0.008768775121707428,
+   "tol": 0.011125626995870917,
+   "lead": {
+    "e_win": 0.49999361342160914,
+    "e_win_plain": 0.49534145305190574,
+    "e_far": 0.4899996969485189,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934186,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481920968,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481920968,
+    "slope_se": 0.000741484731006397
+   },
+   "off_over_on": 8.15463870428914e-33,
+   "e_pred": 0.09000000000000008,
+   "diff": 0.009942527939341778,
+   "tol": 0.0026504779445762905,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": 0.08999993568862909,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102219658,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226104757,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226104757,
+    "slope_se": 0.0022254582532689254
+   },
+   "off_over_on": 8.15463870428914e-33,
+   "e_pred": 0.29000000000000004,
+   "diff": 0.009541110221965743,
+   "tol": 0.007096578067831427,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.2899997923346942,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.51/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.51",
+   "beta": 0.51,
+   "theta": 0.51,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751216248,
+   "e_fit_plain": 0.4953144971996297,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319572043,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277921995097,
+    "slope_se": 0.0037085423319572043
+   },
+   "off_over_on": 8.15463870428914e-33,
+   "e_pred": 0.49,
+   "diff": 0.008768775121624828,
+   "tol": 0.011125626995871614,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.48999964838161447,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.52/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": 0.08002051745953381,
+   "e_fit_plain": 0.07999284577996965,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.7671679564161833e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 2.7671679564161833e-05,
+    "slope_se": 3.7571310569585e-06
+   },
+   "off_over_on": 198984.61610167194,
+   "e_pred": 0.08000000000000007,
+   "diff": 2.0517459533742066e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.07999386605630096,
+    "e_win_plain": 0.07999647154802067,
+    "e_far": 0.08000000000000008,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.52/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": 0.28005584774611414,
+   "e_fit_plain": 0.27997156704800225,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 8.428069811189376e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 8.428069811189376e-05,
+    "slope_se": 1.305646461430522e-05
+   },
+   "off_over_on": 198984.61610167194,
+   "e_pred": 0.28,
+   "diff": 5.5847746114112695e-05,
+   "tol": 0.0002528420943356813,
+   "lead": {
+    "e_win": 0.27997991431748437,
+    "e_win_plain": 0.27998853117057676,
+    "e_far": 0.28000000000000014,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.52/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.4800673325674353,
+   "e_fit_plain": 0.4799457305279276,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00012160203950767334,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00012160203950767334,
+    "slope_se": 2.2119461905356147e-05
+   },
+   "off_over_on": 198984.61610167194,
+   "e_pred": 0.48,
+   "diff": 6.733256743529648e-05,
+   "tol": 0.00036480611852302003,
+   "lead": {
+    "e_win": 0.4799682404053567,
+    "e_win_plain": 0.47998204985616566,
+    "e_far": 0.48000000000000015,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": 0.09588486327013071,
+   "e_fit_plain": 0.09503444463167257,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008504186384581391,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008504186384581391,
+    "slope_se": 0.0007120510267558241
+   },
+   "off_over_on": 0.12552953655146756,
+   "e_pred": 0.08000000000000007,
+   "diff": 0.01588486327013064,
+   "tol": 0.0025512559153744174,
+   "lead": {
+    "e_win": 0.09593187629628919,
+    "e_win_plain": 0.09503754363606716,
+    "e_far": 0.08000025490658627,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.2968392325628937,
+   "e_fit_plain": 0.2944993782401619,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023398543227317603,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023398543227317603,
+    "slope_se": 0.002205550174206099
+   },
+   "off_over_on": 0.12552953655146756,
+   "e_pred": 0.28,
+   "diff": 0.016839232562893658,
+   "tol": 0.007019562968195281,
+   "lead": {
+    "e_win": 0.2972839705031141,
+    "e_win_plain": 0.2945121878637039,
+    "e_far": 0.280000892017282,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.4963296067494907,
+   "e_fit_plain": 0.49290404283197575,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.003690146782827033,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034255639175149732,
+    "slope_se": 0.003690146782827033
+   },
+   "off_over_on": 0.12552953655146756,
+   "e_pred": 0.48,
+   "diff": 0.016329606749490744,
+   "tol": 0.011070440348481099,
+   "lead": {
+    "e_win": 0.4975425964248062,
+    "e_win_plain": 0.4929308802396044,
+    "e_far": 0.4800015288273998,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793940667,
+   "e_fit_plain": 0.09905903529116605,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926482406136,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926482406136,
+    "slope_se": 0.0007414847310056783
+   },
+   "off_over_on": 1.3058922140264457e-18,
+   "e_pred": 0.08000000000000007,
+   "diff": 0.019942527939406596,
+   "tol": 0.0026504779447218407,
+   "lead": {
+    "e_win": 0.0999995064065316,
+    "e_win_plain": 0.09906225348803002,
+    "e_far": 0.07999995561512663,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102221755,
+   "e_fit_plain": 0.29717558419941026,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.002365526022765241,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.002365526022765241,
+    "slope_se": 0.0022254582532675103
+   },
+   "off_over_on": 1.3058922140264457e-18,
+   "e_pred": 0.28,
+   "diff": 0.019541110222175473,
+   "tol": 0.0070965780682957225,
+   "lead": {
+    "e_win": 0.29999722440129145,
+    "e_win_plain": 0.2971884951161384,
+    "e_far": 0.2799998420035992,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.49876877512197004,
+   "e_fit_plain": 0.4953144971997126,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.003708542331956365,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034542779222574427,
+    "slope_se": 0.003708542331956365
+   },
+   "off_over_on": 1.3058922140264457e-18,
+   "e_pred": 0.48,
+   "diff": 0.01876877512197006,
+   "tol": 0.011125626995869095,
+   "lead": {
+    "e_win": 0.49999361342162774,
+    "e_win_plain": 0.4953414530519703,
+    "e_far": 0.4799997246543271,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934186,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481920968,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481920968,
+    "slope_se": 0.000741484731006397
+   },
+   "off_over_on": 8.172098651709378e-33,
+   "e_pred": 0.08000000000000007,
+   "diff": 0.019942527939341786,
+   "tol": 0.0026504779445762905,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": 0.07999994358548422,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102219658,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226104757,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226104757,
+    "slope_se": 0.0022254582532689254
+   },
+   "off_over_on": 8.172098651709378e-33,
+   "e_pred": 0.28,
+   "diff": 0.019541110221965752,
+   "tol": 0.007096578067831427,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.27999980211373215,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.52/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.52",
+   "beta": 0.52,
+   "theta": 0.52,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751216248,
+   "e_fit_plain": 0.4953144971996297,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319572043,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277921995097,
+    "slope_se": 0.0037085423319572043
+   },
+   "off_over_on": 8.172098651709378e-33,
+   "e_pred": 0.48,
+   "diff": 0.018768775121624837,
+   "tol": 0.011125626995871614,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.4799996600273043,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": 0.05000810120862955,
+   "e_fit_plain": 0.049996111082702514,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.1990125927036077e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 1.1990125927036077e-05,
+    "slope_se": 1.8910003914671931e-06
+   },
+   "off_over_on": 222608.81152660787,
+   "e_pred": 0.050000000000000044,
+   "diff": 8.101208629505974e-06,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.04999695209186074,
+    "e_win_plain": 0.049998373713488364,
+    "e_far": 0.050000000000000024,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.55/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": 0.25002784086286345,
+   "e_fit_plain": 0.24997737391975397,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 5.046694310947841e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 5.046694310947841e-05,
+    "slope_se": 9.378751142895517e-06
+   },
+   "off_over_on": 222608.81152660787,
+   "e_pred": 0.25,
+   "diff": 2.7840862863448557e-05,
+   "tol": 0.00015140082932843524,
+   "lead": {
+    "e_win": 0.24998572994562443,
+    "e_win_plain": 0.24999251456852656,
+    "e_far": 0.25000000000000017,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.55/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.4500266487135527,
+   "e_fit_plain": 0.44995383446399717,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 7.281424955551952e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 7.281424955551952e-05,
+    "slope_se": 1.666684267880856e-05
+   },
+   "off_over_on": 222608.81152660787,
+   "e_pred": 0.44999999999999996,
+   "diff": 2.6648713552734904e-05,
+   "tol": 0.00021844274866655855,
+   "lead": {
+    "e_win": 0.44997633828426375,
+    "e_win_plain": 0.44998788064637335,
+    "e_far": 0.44999999999999996,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": 0.07433256400202423,
+   "e_fit_plain": 0.07365737939395293,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.000675184608071297,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.000675184608071297,
+    "slope_se": 0.0005569365108064555
+   },
+   "off_over_on": 0.126393530698231,
+   "e_pred": 0.050000000000000044,
+   "diff": 0.024332564002024187,
+   "tol": 0.002025553824213891,
+   "lead": {
+    "e_win": 0.0743312832813172,
+    "e_win_plain": 0.07365983120924541,
+    "e_far": 0.0500001596629394,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.2830468815815974,
+   "e_fit_plain": 0.2808350831881308,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.002211798393466635,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.002211798393466635,
+    "slope_se": 0.002104543133840569
+   },
+   "off_over_on": 0.126393530698231,
+   "e_pred": 0.25,
+   "diff": 0.03304688158159741,
+   "tol": 0.006635395180399906,
+   "lead": {
+    "e_win": 0.2834317106606381,
+    "e_win_plain": 0.2808473680086593,
+    "e_far": 0.2500007982744367,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.48386462203087904,
+   "e_fit_plain": 0.4805814399196621,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.003596559521132067,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00328318211121692,
+    "slope_se": 0.003596559521132067
+   },
+   "off_over_on": 0.126393530698231,
+   "e_pred": 0.44999999999999996,
+   "diff": 0.03386462203087909,
+   "tol": 0.0107896785633962,
+   "lead": {
+    "e_win": 0.4850127869298,
+    "e_win_plain": 0.4806075760951526,
+    "e_far": 0.45000143675730325,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793975923,
+   "e_fit_plain": 0.0990590352912586,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926485006278,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926485006278,
+    "slope_se": 0.0007414847310019425
+   },
+   "off_over_on": 1.3126364326492252e-18,
+   "e_pred": 0.050000000000000044,
+   "diff": 0.04994252793975919,
+   "tol": 0.0026504779455018834,
+   "lead": {
+    "e_win": 0.09999950640655678,
+    "e_win_plain": 0.09906225348812271,
+    "e_far": 0.0499999791734271,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102232564,
+   "e_fit_plain": 0.2971755841996853,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.002365526023571096,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.002365526023571096,
+    "slope_se": 0.00222545825326061
+   },
+   "off_over_on": 1.3126364326492252e-18,
+   "e_pred": 0.25,
+   "diff": 0.04954111022325641,
+   "tol": 0.007096578070713289,
+   "lead": {
+    "e_win": 0.29999722440137044,
+    "e_win_plain": 0.2971884951164152,
+    "e_far": 0.2499998933395706,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751238147,
+   "e_fit_plain": 0.49531449720017123,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319520904,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277923643445,
+    "slope_se": 0.0037085423319520904
+   },
+   "off_over_on": 1.3126364326492252e-18,
+   "e_pred": 0.44999999999999996,
+   "diff": 0.04876877512381472,
+   "tol": 0.011125626995856272,
+   "lead": {
+    "e_win": 0.4999936134217616,
+    "e_win_plain": 0.49534145305242827,
+    "e_far": 0.44999980350421387,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934186,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481920968,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481920968,
+    "slope_se": 0.000741484731006397
+   },
+   "off_over_on": 8.215603988953491e-33,
+   "e_pred": 0.050000000000000044,
+   "diff": 0.04994252793934181,
+   "tol": 0.0026504779445762905,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": 0.04999996619328047,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102219658,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226104757,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226104757,
+    "slope_se": 0.0022254582532689254
+   },
+   "off_over_on": 8.215603988953491e-33,
+   "e_pred": 0.25,
+   "diff": 0.04954111022196578,
+   "tol": 0.007096578067831427,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.24999983054799124,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.55/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.55",
+   "beta": 0.55,
+   "theta": 0.55,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751216248,
+   "e_fit_plain": 0.4953144971996297,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319572043,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277921995097,
+    "slope_se": 0.0037085423319572043
+   },
+   "off_over_on": 8.215603988953491e-33,
+   "e_pred": 0.44999999999999996,
+   "diff": 0.04876877512162486,
+   "tol": 0.011125626995871614,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.4499996942405284,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 274745.8461621393,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.10000362061109948,
+    "e_win_plain": 0.10051836645294292,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 13
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.6/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": 0.20000090658273675,
+   "e_fit_plain": 0.19998442140323153,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.6485179505226766e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 1.6485179505226766e-05,
+    "slope_se": 5.165068931568796e-06
+   },
+   "off_over_on": 274745.8461621393,
+   "e_pred": 0.20000000000000007,
+   "diff": 9.065827366872004e-07,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.19999224210508817,
+    "e_win_plain": 0.19999652445934704,
+    "e_far": 0.20000000000000004,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.6/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.399984563680885,
+   "e_fit_plain": 0.39996369602497267,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 2.086765591230444e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 2.086765591230444e-05,
+    "slope_se": 1.0178757389894511e-05
+   },
+   "off_over_on": 274745.8461621393,
+   "e_pred": 0.4,
+   "diff": -1.5436319115047503e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.3999857401801089,
+    "e_win_plain": 0.39999395465655996,
+    "e_far": 0.39999999999999997,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.12775239540053862,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.19888947199049195,
+    "e_win_plain": 0.19546854453262866,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.23878972261836454,
+   "e_fit_plain": 0.23696260430396043,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0018271183144041026,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0018271183144041026,
+    "slope_se": 0.0017843531258141705
+   },
+   "off_over_on": 0.12775239540053862,
+   "e_pred": 0.20000000000000007,
+   "diff": 0.03878972261836447,
+   "tol": 0.005481354943212308,
+   "lead": {
+    "e_win": 0.23897475582970748,
+    "e_win_plain": 0.2369731198403777,
+    "e_far": 0.20000063643085667,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.4435679028470614,
+   "e_fit_plain": 0.4407039350095387,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00329724224456904,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.002863967837522685,
+    "slope_se": 0.00329724224456904
+   },
+   "off_over_on": 0.12775239540053862,
+   "e_pred": 0.4,
+   "diff": 0.04356790284706136,
+   "tol": 0.00989172673370712,
+   "lead": {
+    "e_win": 0.44447116321747404,
+    "e_win_plain": 0.44072673459803197,
+    "e_far": 0.40000127298112076,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1.3186974085530162e-18,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.09999950640597664,
+    "e_win_plain": 0.09906225348642383,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102271231,
+   "e_fit_plain": 0.2971755842006951,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260264279776,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260264279776,
+    "slope_se": 0.0022254582532348663
+   },
+   "off_over_on": 1.3186974085530162e-18,
+   "e_pred": 0.20000000000000007,
+   "diff": 0.09954111022712303,
+   "tol": 0.007096578079283933,
+   "lead": {
+    "e_win": 0.299997224401655,
+    "e_win_plain": 0.2971884951174242,
+    "e_far": 0.19999996173246484,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.49876877513040657,
+   "e_fit_plain": 0.495314497201843,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319357914,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277928563565,
+    "slope_se": 0.0037085423319357914
+   },
+   "off_over_on": 1.3186974085530162e-18,
+   "e_pred": 0.4,
+   "diff": 0.09876877513040655,
+   "tol": 0.011125626995807374,
+   "lead": {
+    "e_win": 0.4999936134222463,
+    "e_win_plain": 0.4953414530540977,
+    "e_far": 0.3999999190644051,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934186,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481920968,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481920968,
+    "slope_se": 0.000741484731006397
+   },
+   "off_over_on": 8.258141793747673e-33,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": 0.09994252793934175,
+   "tol": 0.0026504779445762905,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102219658,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226104757,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226104757,
+    "slope_se": 0.0022254582532689254
+   },
+   "off_over_on": 8.258141793747673e-33,
+   "e_pred": 0.20000000000000007,
+   "diff": 0.09954111022196571,
+   "tol": 0.007096578067831427,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.19999987464365493,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.6/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751216248,
+   "e_fit_plain": 0.4953144971996297,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319572043,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277921995097,
+    "slope_se": 0.0037085423319572043
+   },
+   "off_over_on": 8.258141793747673e-33,
+   "e_pred": 0.4,
+   "diff": 0.0987687751216248,
+   "tol": 0.011125626995871614,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.39999974854314607,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 469606.0767289394,
+   "e_pred": -0.09999999999999987,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.1000036348587404,
+    "e_win_plain": 0.10060255870877977,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 13
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.7/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": 0.09998957243718251,
+   "e_fit_plain": 0.09999343430486478,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 3.8618676822671505e-06,
+   "sigma_parts": {
+    "plain_vs_ripple": 3.8618676822671505e-06,
+    "slope_se": 1.1667699964832323e-06
+   },
+   "off_over_on": 469606.0767289394,
+   "e_pred": 0.10000000000000009,
+   "diff": -1.0427562817577618e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.09999826435353676,
+    "e_win_plain": 0.09999947129847676,
+    "e_far": 0.10000000000000009,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.7/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.2999591030882503,
+   "e_fit_plain": 0.2999760956354616,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.699254721132526e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 1.699254721132526e-05,
+    "slope_se": 3.445393226582436e-06
+   },
+   "off_over_on": 469606.0767289394,
+   "e_pred": 0.30000000000000004,
+   "diff": -4.089691174974375e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.2999952331900811,
+    "e_win_plain": 0.29999877985403633,
+    "e_far": 0.30000000000000004,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.13015353344343225,
+   "e_pred": -0.09999999999999987,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.2905223468037735,
+    "e_win_plain": 0.2834031975823416,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.11628604478083707,
+   "e_fit_plain": 0.11544192124358721,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008815480757709831,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008441235372498579,
+    "slope_se": 0.0008815480757709831
+   },
+   "off_over_on": 0.13015353344343225,
+   "e_pred": 0.10000000000000009,
+   "diff": 0.016286044780836978,
+   "tol": 0.0026446442273129495,
+   "lead": {
+    "e_win": 0.11612163009051174,
+    "e_win_plain": 0.11544703303177074,
+    "e_far": 0.10000030746910096,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.32738506895897623,
+   "e_fit_plain": 0.3255383297689248,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0024337127114700736,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0018467391900514607,
+    "slope_se": 0.0024337127114700736
+   },
+   "off_over_on": 0.13015353344343225,
+   "e_pred": 0.30000000000000004,
+   "diff": 0.02738506895897619,
+   "tol": 0.007301138134410221,
+   "lead": {
+    "e_win": 0.32756302080379257,
+    "e_win_plain": 0.32554439091329895,
+    "e_far": 0.3000009230777909,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1.3114353678778537e-18,
+   "e_pred": -0.09999999999999987,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.09999950640587962,
+    "e_win_plain": 0.09906225348614134,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102425479,
+   "e_fit_plain": 0.29717558420506746,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00236552603748047,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00236552603748047,
+    "slope_se": 0.002225458253116626
+   },
+   "off_over_on": 1.3114353678778537e-18,
+   "e_pred": 0.10000000000000009,
+   "diff": 0.19954111024254784,
+   "tol": 0.00709657811244141,
+   "lead": {
+    "e_win": 0.2999972244028814,
+    "e_win_plain": 0.2971884951217965,
+    "e_far": 0.100000028416524,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751567418,
+   "e_fit_plain": 0.4953144972090797,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423318529293,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034542779476620655,
+    "slope_se": 0.0037085423318529293
+   },
+   "off_over_on": 1.3114353678778537e-18,
+   "e_pred": 0.30000000000000004,
+   "diff": 0.19876877515674174,
+   "tol": 0.011125626995558788,
+   "lead": {
+    "e_win": 0.49999361342433424,
+    "e_win_plain": 0.49534145306133276,
+    "e_far": 0.3000000815340465,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934132,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481915556,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481915556,
+    "slope_se": 0.000741484731006396
+   },
+   "off_over_on": 8.229989756010114e-33,
+   "e_pred": -0.09999999999999987,
+   "diff": 0.1999425279393412,
+   "tol": 0.002650477944574667,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.2995411102219658,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226104757,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226104757,
+    "slope_se": 0.0022254582532689254
+   },
+   "off_over_on": 8.229989756010114e-33,
+   "e_pred": 0.10000000000000009,
+   "diff": 0.1995411102219657,
+   "tol": 0.007096578067831427,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": 0.0999999484929116,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.7/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.7",
+   "beta": 0.7,
+   "theta": 0.7,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751216251,
+   "e_fit_plain": 0.49531449719962983,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319571987,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034542779219952635,
+    "slope_se": 0.0037085423319571987
+   },
+   "off_over_on": 8.229989756010114e-33,
+   "e_pred": 0.30000000000000004,
+   "diff": 0.19876877512162505,
+   "tol": 0.011125626995871597,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.2999998447926072,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.8/converse_a0.8",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": null,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1030310.1979338685,
+   "e_pred": -0.19999999999999996,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.10000367162678164,
+    "e_win_plain": 0.10067794056180765,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 13
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/converse_a0.9",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": null,
+   "alpha": 0.9,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1030310.1979338685,
+   "e_pred": 0.0,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.3000075609251305,
+    "e_win_plain": 0.3020428115265347,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 13
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/converse_a1.0",
+   "label": "chi4",
+   "family": "converse",
+   "model": "chi4:converse:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": null,
+   "alpha": 1.0,
+   "e_fit": 0.19996872018611808,
+   "e_fit_plain": 0.1999847364166805,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 1.6016230562410083e-05,
+   "sigma_parts": {
+    "plain_vs_ripple": 1.6016230562410083e-05,
+    "slope_se": 1.050735205786983e-06
+   },
+   "off_over_on": 1030310.1979338685,
+   "e_pred": 0.19999999999999996,
+   "diff": -3.127981388187373e-05,
+   "tol": 0.0001,
+   "lead": {
+    "e_win": 0.19999869263875567,
+    "e_win_plain": 0.1999998455420684,
+    "e_far": 0.2,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PASS",
+   "reason": "e_fit = e* within tol"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k1_a0.8",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.13211253796002617,
+   "e_pred": -0.19999999999999996,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.35184035143508513,
+    "e_win_plain": 0.33948527251123806,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k1_a0.9",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.13211253796002617,
+   "e_pred": 0.0,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.5749384272681035,
+    "e_win_plain": 0.5550613801242978,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k1_a1.0",
+   "label": "chi4",
+   "family": "moved_k1",
+   "model": "chi4:moved_k1:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.20978134664862952,
+   "e_fit_plain": 0.20884295723601556,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.001545878806952067,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0009383894126139547,
+    "slope_se": 0.001545878806952067
+   },
+   "off_over_on": 0.13211253796002617,
+   "e_pred": 0.19999999999999996,
+   "diff": 0.009781346648629563,
+   "tol": 0.004637636420856201,
+   "lead": {
+    "e_win": 0.2095989674051011,
+    "e_win_plain": 0.20883197202275053,
+    "e_far": 0.20000057242311736,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k10_a0.8",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 10,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1.2795743240265918e-18,
+   "e_pred": -0.19999999999999996,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.09999950640582557,
+    "e_win_plain": 0.09906225348600095,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k10_a0.9",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 10,
+   "alpha": 0.9,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 1.2795743240265918e-18,
+   "e_pred": 0.0,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.29999722439915166,
+    "e_win_plain": 0.29718849511014966,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k10_a1.0",
+   "label": "chi4",
+   "family": "moved_k10",
+   "model": "chi4:moved_k10:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 10,
+   "alpha": 1.0,
+   "e_fit": 0.4987687751992497,
+   "e_fit_plain": 0.495314497223196,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423316439883,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0034542779760537434,
+    "slope_se": 0.0037085423316439883
+   },
+   "off_over_on": 1.2795743240265918e-18,
+   "e_pred": 0.19999999999999996,
+   "diff": 0.29876877519924977,
+   "tol": 0.011125626994931965,
+   "lead": {
+    "e_win": 0.4999936134283427,
+    "e_win_plain": 0.4953414530754469,
+    "e_far": 0.20000014440469638,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k20_a0.8",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 20,
+   "alpha": 0.8,
+   "e_fit": 0.09994252793934132,
+   "e_fit_plain": 0.09905903529114976,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0008834926481915556,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0008834926481915556,
+    "slope_se": 0.000741484731006396
+   },
+   "off_over_on": 8.054934109421787e-33,
+   "e_pred": -0.19999999999999996,
+   "diff": 0.2999425279393413,
+   "tol": 0.002650477944574667,
+   "lead": {
+    "e_win": 0.09999950640577027,
+    "e_win_plain": 0.09906225348591556,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k20_a0.9",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 20,
+   "alpha": 0.9,
+   "e_fit": 0.29954111022196594,
+   "e_fit_plain": 0.2971755841993553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0023655260226106423,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0023655260226106423,
+    "slope_se": 0.002225458253268926
+   },
+   "off_over_on": 8.054934109421787e-33,
+   "e_pred": 0.0,
+   "diff": 0.29954111022196594,
+   "tol": 0.007096578067831927,
+   "lead": {
+    "e_win": 0.2999972243989929,
+    "e_win_plain": 0.29718849510991313,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/planted_b0.8/moved_k20_a1.0",
+   "label": "chi4",
+   "family": "moved_k20",
+   "model": "chi4:moved_k20:b0.8",
+   "beta": 0.8,
+   "theta": 0.8,
+   "k": 20,
+   "alpha": 1.0,
+   "e_fit": 0.49876877512162593,
+   "e_fit_plain": 0.4953144971996297,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0037085423319572056,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003454277921996207,
+    "slope_se": 0.0037085423319572056
+   },
+   "off_over_on": 8.054934109421787e-33,
+   "e_pred": 0.19999999999999996,
+   "diff": 0.298768775121626,
+   "tol": 0.011125626995871617,
+   "lead": {
+    "e_win": 0.49999361341778786,
+    "e_win_plain": 0.4953414530418101,
+    "e_far": 0.19999992100042577,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.6_a0.8",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.12383112022068415,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.19373015320832188,
+    "e_win_plain": 0.20121815194194775,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.6_a0.9",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.24021275030323086,
+   "e_fit_plain": 0.24361136177918827,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.003398611475957408,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.003398611475957408,
+    "slope_se": 0.0013895584226841274
+   },
+   "off_over_on": 0.12383112022068415,
+   "e_pred": 0.20000000000000007,
+   "diff": 0.04021275030323079,
+   "tol": 0.010195834427872225,
+   "lead": {
+    "e_win": 0.24023317378314762,
+    "e_win_plain": 0.24362334216757295,
+    "e_far": 0.20000110587343903,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.6_a1.0",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.4457803854750635,
+   "e_fit_plain": 0.45206934552322503,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00628896004816154,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00628896004816154,
+    "slope_se": 0.0025303543852322943
+   },
+   "off_over_on": 0.12383112022068415,
+   "e_pred": 0.4,
+   "diff": 0.04578038547506347,
+   "tol": 0.01886688014448462,
+   "lead": {
+    "e_win": 0.44582840000753976,
+    "e_win_plain": 0.452094088327153,
+    "e_far": 0.40000224045764626,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.75_a0.8",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.12168137695013478,
+   "e_pred": -0.1499999999999999,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.26636893446127885,
+    "e_win_plain": 0.2848370684328121,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.75_a0.9",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.0568651717675583,
+   "e_fit_plain": 0.05733233568535123,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.00046716391779293154,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.00046716391779293154,
+    "slope_se": 0.00033264317358948787
+   },
+   "off_over_on": 0.12168137695013478,
+   "e_pred": 0.050000000000000044,
+   "diff": 0.006865171767558256,
+   "tol": 0.0014014917533787946,
+   "lead": {
+    "e_win": 0.05681638534671389,
+    "e_win_plain": 0.057335053484521184,
+    "e_far": 0.05000024073475025,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi3_1/b0.75_a1.0",
+   "label": "chi3_1",
+   "family": "moved_k1",
+   "model": "chi3_1:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.2694960942706467,
+   "e_fit_plain": 0.27200970636919436,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0025136120985476684,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0025136120985476684,
+    "slope_se": 0.0015119812507872435
+   },
+   "off_over_on": 0.12168137695013478,
+   "e_pred": 0.25,
+   "diff": 0.01949609427064669,
+   "tol": 0.007540836295643005,
+   "lead": {
+    "e_win": 0.26942149874449695,
+    "e_win_plain": 0.27198974733787273,
+    "e_far": 0.25000123376702654,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.6_a0.8",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.12984164853176508,
+   "e_pred": 1.1102230246251565e-16,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.18751486415461194,
+    "e_win_plain": 0.19117055807434938,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.6_a0.9",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.24151968123623693,
+   "e_fit_plain": 0.24009938723867397,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0018572358980853112,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0014202939975629658,
+    "slope_se": 0.0018572358980853112
+   },
+   "off_over_on": 0.12984164853176508,
+   "e_pred": 0.20000000000000007,
+   "diff": 0.041519681236236866,
+   "tol": 0.0055717076942559335,
+   "lead": {
+    "e_win": 0.23952536427069662,
+    "e_win_plain": 0.24011301909935193,
+    "e_far": 0.20000068664763254,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.6_a1.0",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.6",
+   "beta": 0.6,
+   "theta": 0.6,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.45658509284410487,
+   "e_fit_plain": 0.44698110461571117,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0096039882283937,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0096039882283937,
+    "slope_se": 0.0033743015181367567
+   },
+   "off_over_on": 0.12984164853176508,
+   "e_pred": 0.4,
+   "diff": 0.056585092844104845,
+   "tol": 0.028811964685181102,
+   "lead": {
+    "e_win": 0.44554839457682693,
+    "e_win_plain": 0.4470112009864248,
+    "e_far": 0.40000134507246876,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.75_a0.8",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 0.8,
+   "e_fit": null,
+   "e_fit_plain": null,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": false,
+   "sigma": null,
+   "sigma_parts": {},
+   "off_over_on": 0.1373115445199347,
+   "e_pred": -0.1499999999999999,
+   "diff": null,
+   "tol": null,
+   "lead": {
+    "e_win": 0.2183525841376248,
+    "e_win_plain": 0.2250723279790687,
+    "e_far": null,
+    "lead_diverges": true,
+    "dropped_terms": 2
+   },
+   "verdict": "PASS",
+   "reason": "divergent tail, e* <= 0"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.75_a0.9",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 0.9,
+   "e_fit": 0.055270627603139603,
+   "e_fit_plain": 0.05628237607985553,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0010117484767159235,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0010117484767159235,
+    "slope_se": 0.0004069281154204316
+   },
+   "off_over_on": 0.1373115445199347,
+   "e_pred": 0.050000000000000044,
+   "diff": 0.005270627603139559,
+   "tol": 0.0030352454301477705,
+   "lead": {
+    "e_win": 0.05624986622339893,
+    "e_win_plain": 0.05628529567474629,
+    "e_far": 0.0500001812562331,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  },
+  {
+   "source": "wave3/moved_chi5_2/b0.75_a1.0",
+   "label": "chi5_2",
+   "family": "moved_k1",
+   "model": "chi5_2:moved_k1:b0.75",
+   "beta": 0.75,
+   "theta": 0.75,
+   "k": 1,
+   "alpha": 1.0,
+   "e_fit": 0.26980697111610036,
+   "e_fit_plain": 0.2686366074453422,
+   "n_range": [
+    1024,
+    131072
+   ],
+   "tail_finite": true,
+   "sigma": 0.0018929459431971018,
+   "sigma_parts": {
+    "plain_vs_ripple": 0.0011703636707581788,
+    "slope_se": 0.0018929459431971018
+   },
+   "off_over_on": 0.1373115445199347,
+   "e_pred": 0.25,
+   "diff": 0.019806971116100358,
+   "tol": 0.005678837829591305,
+   "lead": {
+    "e_win": 0.2682962990648962,
+    "e_win_plain": 0.26863737048193315,
+    "e_far": 0.2500009020503001,
+    "lead_diverges": false,
+    "dropped_terms": 0
+   },
+   "verdict": "PRE",
+   "reason": "pre-asymptotic: e_fit = closed-form window fit, closed form -> e* at large n"
+  }
+ ]
+}

@@ -369,3 +369,12 @@ import RiemannLab
 #print axioms RiemannLab.modelCoeffK_tail_upper_log
 #print axioms RiemannLab.modelCoeffK_tail_upper_log_one
 #print axioms RiemannLab.modelCoeffK_tail_upper_log_three_halves
+#print axioms RiemannLab.integrableOn_fM_of_theta
+#print axioms RiemannLab.tower_tail_theta_explicit
+#print axioms RiemannLab.re_le_of_tower_rate
+#print axioms RiemannLab.tailRate_of_lt_theta
+#print axioms RiemannLab.quasiGRH_of_tailRate
+#print axioms RiemannLab.grh_of_tailRate
+#print axioms RiemannLab.le_of_tailRate
+#print axioms RiemannLab.tail_exponent_eq_theta
+#print axioms RiemannLab.tail_exponent_eq_theta_one

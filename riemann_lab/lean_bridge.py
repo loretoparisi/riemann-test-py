@@ -706,6 +706,24 @@ PROVED = {
         "T1c-trivial, trivial zero of odd chi: s = 1, K = 2",
     "RiemannLab.modelCoeffK_tail_upper_log_three_halves":
         "T1c-trivial, zeta small-x part: s = 3/2, K = 3",
+    "RiemannLab.integrableOn_fM_of_theta":
+        "unconditional: Theta_chi < 2alpha-1, 3/4<alpha<1 => int_0^oo |f_chi|^2 x^(1-2alpha) < oo",
+    "RiemannLab.tower_tail_theta_explicit":
+        "unconditional: Theta_chi < 2alpha'-1, 3/4<alpha'<alpha<=1 => tower tail <= towerConst * n^(2alpha'-2alpha)",
+    "RiemannLab.re_le_of_tower_rate":
+        "unconditional: tower tail rate n^(-eta) at alpha in (1/2,1] => every zero has Re rho <= 2alpha-1-min(eta, alpha-1/2)",
+    "RiemannLab.tailRate_of_lt_theta":
+        "every e < 2alpha-1-Theta_chi is a tower tail rate (alpha in (3/4,1])",
+    "RiemannLab.quasiGRH_of_tailRate":
+        "any tail rate e > 0 implies Theta_chi < 1",
+    "RiemannLab.grh_of_tailRate":
+        "the GRH rate e = 2alpha-3/2 at one alpha in (3/4,1] implies GRH (primitive chi)",
+    "RiemannLab.le_of_tailRate":
+        "every tail rate e at alpha in (1/2,1) satisfies e <= 2alpha-1-Theta_chi (primitive chi, zeros nonempty)",
+    "RiemannLab.tail_exponent_eq_theta":
+        "Track 1: sup of tower tail exponents at alpha in (3/4,1) is exactly 2alpha-1-Theta_chi",
+    "RiemannLab.tail_exponent_eq_theta_one":
+        "Track 1 at alpha=1: sup of tail exponents capped at 1/2 is 1-Theta_chi (QuasiGRH)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
