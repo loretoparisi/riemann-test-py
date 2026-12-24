@@ -342,3 +342,11 @@ import RiemannLab
 #print axioms RiemannLab.zetaTail_integral_le
 #print axioms RiemannLab.towerZeta_summable_one
 #print axioms RiemannLab.towerZeta_tsum_tail_explicit_one
+#print axioms RiemannLab.TowerSys.coeff_tail_le_integral_tail_eps
+#print axioms RiemannLab.TowerSys.integral_tail_le_coeff_tail_eps
+#print axioms RiemannLab.TowerSys.coeff_tail_two_sided_half
+#print axioms RiemannLab.dsDensityK_half_moment
+#print axioms RiemannLab.dsMixK_f
+#print axioms RiemannLab.modelCoeffK_tail
+#print axioms RiemannLab.modelCoeff_tail_half
+#print axioms RiemannLab.modelCoeffK_tail_of_zero

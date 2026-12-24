@@ -652,6 +652,22 @@ PROVED = {
         "unconditional: the zeta tower at alpha = 1 is square-summable",
     "RiemannLab.towerZeta_tsum_tail_explicit_one":
         "T3c, unconditional, explicit: sum_{m>=n} |c_m^zeta(1)|^2 <= KZetaTail (CMzeta^2 (sqrt(log 2n)/cMzeta + 1/(2cMzeta^2)) exp(-2 cMzeta sqrt(log 2n)) + n^(-3/4))",
+    "RiemannLab.TowerSys.coeff_tail_le_integral_tail_eps":
+        "unconditional: sum_{n<=m<M} |c_m|^2 <= K1 int_{2n}^oo |f|^2 x^(1-2alpha) + K2 n^(1+eps-2alpha), 0 < eps < 2alpha-1, any tower system",
+    "RiemannLab.TowerSys.integral_tail_le_coeff_tail_eps":
+        "unconditional: int_{2n}^oo |f|^2 x^(1-2alpha) <= K3 sum_{m>=n} |c_m|^2 + K3 n^(-(2alpha-1)+eps), any tower system",
+    "RiemannLab.TowerSys.coeff_tail_two_sided_half":
+        "unconditional: two-sided tail rate n^(2-2alpha-2sigma) for 1/2 < alpha <= 1, 1-alpha < sigma < 1/2, from two-sided dyadic mean-square bounds",
+    "RiemannLab.dsDensityK_half_moment":
+        "half-moment of the density of x^(-s)(1-e^(-x))^K is finite, K >= 1, 0 < Re s < 1/2",
+    "RiemannLab.dsMixK_f":
+        "x^(-s)(1-e^(-x))^K is a continuous Laplace mixture, K >= 1, 0 < Re s < 1/2",
+    "RiemannLab.modelCoeffK_tail":
+        "T1c, general K >= 1: tower tail of x^(-s)(1-e^(-x))^K is of order n^(2-2alpha-2Re s) for 1/2 < alpha <= 1, 1-alpha < Re s < 1/2",
+    "RiemannLab.modelCoeff_tail_half":
+        "T1c, K = 1 on the full range 1-alpha < Re s < 1/2",
+    "RiemannLab.modelCoeffK_tail_of_zero":
+        "T1c, one zero, any K >= 1: s = (1-rho)/2, 0 < Re rho, (1+Re rho)/2 < alpha <= 1: tail of order n^(1 + Re rho - 2 alpha)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
