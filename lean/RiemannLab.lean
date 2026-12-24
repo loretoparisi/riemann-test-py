@@ -133,3 +133,9 @@ import RiemannLab.EM.Chi4
 import RiemannLab.EM.BoxOps
 import RiemannLab.EM.Eval
 import RiemannLab.EM.Demo
+import RiemannLab.Cert.Ball
+import RiemannLab.Cert.TM
+import RiemannLab.Cert.EM
+import RiemannLab.Cert.ZetaCover
+import RiemannLab.Cert.LChi4Cover
+import RiemannLab.Cert.M1

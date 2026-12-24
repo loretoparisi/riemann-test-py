@@ -772,6 +772,24 @@ PROVED = {
         "kernel-checked |zeta(1/2 + 14.134725 i)| < 1e-5",
     "RiemannLab.EM.lchi4_near_first_zero":
         "kernel-checked |L(1/2 + 6.020949 i, chi_-4)| < 1e-5",
+    "RiemannLab.Cert.Bl.mem_bexp":
+        "fixed-point (2^-64) complex ball exponential is sound (Taylor + exp_bound + squaring)",
+    "RiemannLab.Cert.Bl.mem_log_of_logOK":
+        "kernel log check of a positive rational with the ball exponential is sound",
+    "RiemannLab.Cert.TM.mem_mul":
+        "first-order Taylor-model multiplication on a disc is sound",
+    "RiemannLab.Cert.TM.ne_zero_of_nz":
+        "a Taylor model with |a| > |b| rho + e does not vanish on the disc",
+    "RiemannLab.Cert.covOK_sound":
+        "binary subdivision cover: all leaves pass the test => property on the root rectangle",
+    "RiemannLab.Cert.zetaLeaf_sound":
+        "leaf test (Taylor-model Euler-Maclaurin for (s-1) zeta) => zeta(s) != 0 on the leaf, s != 1",
+    "RiemannLab.Cert.chi4Leaf_sound":
+        "leaf test (Taylor-model Euler-Maclaurin for zeta(s,1/4)-zeta(s,3/4)) => L(s, chi_-4) != 0 on the leaf",
+    "RiemannLab.Cert.riemannZeta_ne_zero_of_im_le_14":
+        "M1: riemannZeta s != 0 for 0 < Im s <= 14 (kernel-checked box cover + Mathlib for Re s >= 1, Re s <= 0)",
+    "RiemannLab.Cert.LFunction_chi4_ne_zero_of_im_le_6":
+        "M1: L(s, chi_-4) != 0 for 0 < Im s <= 6 (kernel-checked box cover + Mathlib, chi_-4 primitive)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
