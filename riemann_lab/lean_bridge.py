@@ -684,6 +684,16 @@ PROVED = {
         "the DirSeq of L(.,chi) itself has M = M chi",
     "RiemannLab.planted_not_tower_tail":
         "T4b, unconditional: planted series L(chi)(1 - 2^(beta0 - w)), 1/2 < beta0 < 1: no tower tail rate n^(-eta) for eta > max(0, 2alpha-1-beta0), 1/2 < alpha <= 1",
+    "RiemannLab.TowerSys.coeff_pointwise_sharp":
+        "unconditional: O(1/k) bounds on G give |c_m| <= C (m+1)^(-(2alpha-1)/2) (|f(2m+2)| + (m+1)^(-1)(1+log(m+1)))",
+    "RiemannLab.TowerSys.coeff_tail_rate_sharp":
+        "unconditional: O(1/k) G bounds + x^(-1) Lipschitz bound + dyadic mean square X^(1-2sigma): tail <= C n^(2-2alpha-2sigma) for 1-alpha < sigma < 1",
+    "RiemannLab.dsDensityK_half_moment2":
+        "half-moment of the density of x^(-s)(1-e^(-x))^K is finite for K >= 2, 0 < Re s < 3/2",
+    "RiemannLab.dsMixK2_G_sub_f_le":
+        "discrete twin of x^(-s)(1-e^(-x))^K, K >= 2, 0 < Re s < 1: |G(k) - f(2k)| <= C/k",
+    "RiemannLab.modelCoeffK_tail_upper_sharp":
+        "T4b part 2: K >= 2, 1/2 < alpha <= 1, 1-alpha < Re s < 1: tower tail of x^(-s)(1-e^(-x))^K <= C n^(2-2alpha-2Re s)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
