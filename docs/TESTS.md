@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core): 388 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core and Euler–Maclaurin): 399 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1021,6 +1021,15 @@ Rational intervals and complex boxes with computable operations and soundness le
 Numeric facts are checked by kernel reduction (`decide +kernel`, axioms propext, Classical.choice, Quot.sound; no
 `native_decide`): log 2, log 3 and e to width 4.1·10^−31, and ‖2^(−(1/2+14i)) − w‖ ≤ 10^−25. This is the evaluation
 layer for certified zeros of ζ and L(s, χ₋₄) (Euler–Maclaurin and the argument principle come next).
+
+**Step 4, Track 2, PR 2: Euler–Maclaurin** (`EM/Bernoulli`, `Formula`, `Hurwitz`, `Bound`, `Chi4`, `BoxOps`, `Eval`, `Demo`).
+`em_finite`: the finite Euler–Maclaurin formula of any order with periodic Bernoulli remainder. `hurwitzZeta_eq_em`:
+ζ(s, a) = Σ_{n<N}(n+a)^{−s} + (N+a)^{1−s}/(s−1) + (N+a)^{−s}/2 + Σ_{j≤K} B_{2j}/(2j)! (s)_{2j−1}(N+a)^{−s−2j+1} + R_K
+for 0 < a ≤ 1, Re s > 1 − 2K, s ≠ 1 (Re s > 1 by M → ∞, then the identity theorem), with `riemannZeta_eq_em`, the
+explicit bound `norm_emRem_le`, and for χ₋₄ (from `ZMod.χ₄`, primitive) `LFunction_chi4_eq`: L(s, χ₋₄) =
+4^{−s}(ζ(s,1/4) − ζ(s,3/4)). `mem_zetaEMBox` / `mem_lchi4EMBox`: sound box evaluators. Kernel-checked demos (N = 10,
+K = 6): |ζ(1/2+14i) − (0.022241143 − 0.103258123i)| ≤ 10^−6, |ζ(1/2+14.134725i)| < 10^−5,
+|L(1/2+6.020949i, χ₋₄)| < 10^−5 (`EM/Demo`, about 5 min of kernel time).
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1145,7 +1154,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 388 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 399 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In
