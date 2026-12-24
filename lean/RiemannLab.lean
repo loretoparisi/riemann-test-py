@@ -84,3 +84,6 @@ import RiemannLab.MixG
 import RiemannLab.MixPointwise
 import RiemannLab.MixLower
 import RiemannLab.MixZeta
+import RiemannLab.MixRate
+import RiemannLab.MixDyadic
+import RiemannLab.MixModel
