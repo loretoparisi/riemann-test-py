@@ -139,3 +139,9 @@ import RiemannLab.Cert.EM
 import RiemannLab.Cert.ZetaCover
 import RiemannLab.Cert.LChi4Cover
 import RiemannLab.Cert.M1
+import RiemannLab.Arg.Basic
+import RiemannLab.Arg.Principle
+import RiemannLab.Arg.Winding
+import RiemannLab.Arg.RectPath
+import RiemannLab.Arg.Symmetry
+import RiemannLab.Arg.Count
