@@ -1,4 +1,4 @@
-"""Tests for the untrusted M1 certificate generator (riemann_lab.lean_cert), in floating point.
+"""Tests for the untrusted M1/M2 certificate generator (riemann_lab.lean_cert), in floating point.
 
 The Lean kernel is the only judge of the certificate; these tests check that the generator's exact
 integer transcription of the Lean evaluators agrees with mpmath, that the cover trees tile the
@@ -108,6 +108,100 @@ def test_leaf_fails_on_zero(zcert, ccert):
 
 def test_generated_lean_files_are_current():
     for name, fn in (("ZetaCover", C.emit_zeta), ("LChi4Cover", C.emit_chi4)):
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M2 (segment covers)
+
+
+@pytest.fixture(scope="module")
+def m2_rects():
+    return {(kind, which): C.m2_rect(kind, which) for kind in ("zeta", "chi4")
+            for which in ("thin", "big")}
+
+
+@pytest.mark.parametrize("s", [0.5 + 14.2j, 0.0 + 20j, 1 + 17j, 0.3 + 14.1347j])
+def test_lchi4_and_zeta1_models_match_mpmath(s):
+    mp.mp.prec = 80
+    c = (int(round(s.real * D)), int(round(s.imag * D)))
+    sc = complex(c[0] / D, c[1] / D)
+    zcert, _ = C.zeta_m2_hp()
+    cfg = C.ZETA_M2_CFG
+    T = C.zeta_t(dict(m=cfg["m"], k=cfg["k"], K=cfg["K"]), zcert, 1, c)
+    assert T[3] and abs(C.gval(T[0]) - C.zeta1_mp(sc)) <= mp.mpf(T[2]) / D * 1.001
+    (ccert, L4), _ = C.chi4_m2_hp()
+    cfg = C.CHI4_M2_CFG
+    s4 = complex(s.real, s.imag * 8 / 20)
+    c4 = (int(round(s4.real * D)), int(round(s4.imag * D)))
+    T = C.lchi4_t(dict(m=cfg["m"], k=cfg["k"], K=cfg["K"], mphi=cfg["mphi"]), ccert, L4, 1, c4)
+    exact = C.lchi4_mp(complex(c4[0] / D, c4[1] / D))
+    assert T[3] and abs(C.gval(T[0]) - exact) <= mp.mpf(T[2]) / D * 1.001
+
+
+def test_tm_hp_sound_on_samples():
+    """Whenever the half-plane test passes on a leaf, mpmath's value at sample points agrees."""
+    mp.mp.prec = 60
+    _, hp = C.zeta_m2_hp()
+    g = 2 ** 58
+    for (x, y) in [(0.1, 15.0), (0.5, 14.13), (0.9, 19.5), (0.0, 16.3)]:
+        X, Y = int(x * D), int(y * D)
+        for j in range(8):
+            if hp(j, X, Y, g, 0):
+                for t in (0, 0.5, 1):
+                    v = complex(C.zeta1_mp(complex((X + t * g) / D, Y / D)))
+                    assert C.DIR_RE[j] * v.real + C.DIR_IM[j] * v.imag > 0
+
+
+def test_cyclic_step_sum():
+    assert C.cyclic_step_sum([0, 1, 2, 3, 4, 5, 6, 7]) == 8
+    assert C.cyclic_step_sum([0, 2, 5, 0]) == 8
+    assert C.cyclic_step_sum([3, 1, 3]) == 0
+
+
+@pytest.mark.parametrize("kind", ["zeta", "chi4"])
+def test_m2_certificates(m2_rects, kind):
+    mp.mp.prec = 80
+    f = C.zeta1_mp if kind == "zeta" else C.lchi4_mp
+    gamma = mp.im(mp.zetazero(1)) if kind == "zeta" else mp.im(
+        mp.findroot(C.lchi4_mp, mp.mpc(0.5, 6.0209)))
+    lo, hi = (14.134, 14.135) if kind == "zeta" else (6.020, 6.021)
+    T0, T = (14, 20) if kind == "zeta" else (6, 8)
+    thin, big = m2_rects[(kind, "thin")], m2_rects[(kind, "big")]
+    assert lo <= thin["Y0"] / D < gamma < thin["Y1"] / D <= hi
+    assert big["Y0"] == T0 * D and big["Y1"] > T * D and big["X0"] == 0 and big["X1"] == D
+    assert thin["X0"] == 0 and thin["X1"] == D
+    for rc in (thin, big):
+        assert C.cyclic_step_sum(rc["labels"]) == 8
+        tour = C.itour(rc)
+        assert len(rc["labels"]) == len(rc["trees"]) == len(tour)
+        for k in range(len(tour)):
+            assert C.piece_box(tour[k], tour[(k + 1) % len(tour)]) is not None
+            # the label holds at the start vertex in floating point as well
+            v = complex(f(complex(tour[k][0] / D, tour[k][1] / D)))
+            j = rc["labels"][k]
+            assert C.DIR_RE[j] * v.real + C.DIR_IM[j] * v.imag > 0
+        # mpmath winding along the polygon (fine sampling) = 1
+        pts = []
+        for k in range(len(tour)):
+            a, b = tour[k], tour[(k + 1) % len(tour)]
+            pts += [complex((a[0] + (b[0] - a[0]) * i / 16) / D, (a[1] + (b[1] - a[1]) * i / 16) / D)
+                    for i in range(16)]
+        vals = [complex(f(p)) for p in pts] + [complex(f(pts[0]))]
+        wind = sum(mp.arg(vals[i + 1] / vals[i]) for i in range(len(vals) - 1)) / (2 * mp.pi)
+        assert abs(wind - 1) < 1e-6
+
+
+@pytest.mark.parametrize("which", ["thin", "big"])
+def test_m2_pieces_pass_zeta(m2_rects, which):
+    rc = m2_rects[("zeta", which)]
+    _, hp = C.zeta_m2_hp()
+    assert all(C.piece_chk(hp, rc, k) for k in range(len(rc["labels"])))
+
+
+def test_generated_m2_files_are_current():
+    for name, fn in C.M2_FILES:
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"

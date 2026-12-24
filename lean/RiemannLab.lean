@@ -145,3 +145,11 @@ import RiemannLab.Arg.Winding
 import RiemannLab.Arg.RectPath
 import RiemannLab.Arg.Symmetry
 import RiemannLab.Arg.Count
+import RiemannLab.Cert.Seg
+import RiemannLab.Cert.M2ZetaData
+import RiemannLab.Cert.M2ZetaThin
+import RiemannLab.Cert.M2ZetaBig
+import RiemannLab.Cert.M2Chi4Data
+import RiemannLab.Cert.M2Chi4Thin
+import RiemannLab.Cert.M2Chi4Big
+import RiemannLab.Cert.M2

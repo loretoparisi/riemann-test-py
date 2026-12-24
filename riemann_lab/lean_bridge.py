@@ -812,6 +812,18 @@ PROVED = {
         "certificate with label sum 8 on a symmetric rectangle: zeta has exactly one zero there, simple, on Re s = 1/2",
     "RiemannLab.Arg.LFunction_chi4_unique_zero_of_cert":
         "same for L(s, chi_-4)",
+    "RiemannLab.Cert.TM.inHalfPlane_of_hp":
+        "Taylor-model half-plane test (Cauchy-Schwarz) is sound",
+    "RiemannLab.Cert.ICert.pieceOK_of_chk":
+        "kernel-checked segment covers discharge the half-plane label condition on every boundary piece",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_20":
+        "M2: the only zero of zeta with 0 < Im s <= 20 is 1/2 + i gamma, 14.134 < gamma < 14.135, and it is simple",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_8":
+        "M2: the only zero of L(s, chi_-4) with 0 < Im s <= 8 is 1/2 + i gamma, 6.020 < gamma < 6.021, simple",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_20_ncard":
+        "N(20) = 1 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_8_ncard":
+        "N(8) = 1 for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
