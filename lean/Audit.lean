@@ -402,3 +402,12 @@ import RiemannLab
 #print axioms RiemannLab.EM.zeta_half_14
 #print axioms RiemannLab.EM.zeta_near_first_zero
 #print axioms RiemannLab.EM.lchi4_near_first_zero
+#print axioms RiemannLab.Cert.Bl.mem_bexp
+#print axioms RiemannLab.Cert.Bl.mem_log_of_logOK
+#print axioms RiemannLab.Cert.TM.mem_mul
+#print axioms RiemannLab.Cert.TM.ne_zero_of_nz
+#print axioms RiemannLab.Cert.covOK_sound
+#print axioms RiemannLab.Cert.zetaLeaf_sound
+#print axioms RiemannLab.Cert.chi4Leaf_sound
+#print axioms RiemannLab.Cert.riemannZeta_ne_zero_of_im_le_14
+#print axioms RiemannLab.Cert.LFunction_chi4_ne_zero_of_im_le_6

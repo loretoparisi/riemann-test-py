@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core and Euler–Maclaurin): 399 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin and M1 zero-free certificates): 408 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1030,6 +1030,16 @@ explicit bound `norm_emRem_le`, and for χ₋₄ (from `ZMod.χ₄`, primitive) 
 4^{−s}(ζ(s,1/4) − ζ(s,3/4)). `mem_zetaEMBox` / `mem_lchi4EMBox`: sound box evaluators. Kernel-checked demos (N = 10,
 K = 6): |ζ(1/2+14i) − (0.022241143 − 0.103258123i)| ≤ 10^−6, |ζ(1/2+14.134725i)| < 10^−5,
 |L(1/2+6.020949i, χ₋₄)| < 10^−5 (`EM/Demo`, about 5 min of kernel time).
+
+**Step 4, Track 2, PR 3 = M1: certified zero-free regions** (`Cert/Ball`, `TM`, `EM`, `ZetaCover`, `LChi4Cover`, `M1`).
+`riemannZeta_ne_zero_of_im_le_14`: ζ(s) ≠ 0 for all s with 0 < Im s ≤ 14. `LFunction_chi4_ne_zero_of_im_le_6`:
+L(s, χ₋₄) ≠ 0 for 0 < Im s ≤ 6. Re s ≥ 1 and Re s ≤ 0 come from Mathlib (for χ₋₄ via primitivity); the strip
+0 ≤ Re s ≤ 1 is covered by kernel-checked subdivision trees (102 leaves for (s − 1)ζ(s), 63 for 4^s L(s, χ₋₄)), each leaf a
+first-order Taylor model of the Euler–Maclaurin expression (N = 3, K = 6) in integer fixed point at scale 2^−64 that
+excludes 0. Completeness of the cover holds by construction of the trees. Kernel time about 1 min in total (`decide
++kernel`, axioms propext, Classical.choice, Quot.sound). The untrusted generator `python -m riemann_lab.lean_cert`
+mirrors the Lean evaluator in exact integers; `tests/test_lean_cert.py` checks it against mpmath and against the
+committed certificate files.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1154,7 +1164,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 399 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 408 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In

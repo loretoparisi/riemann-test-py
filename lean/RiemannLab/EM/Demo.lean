@@ -13,9 +13,11 @@ by mpmath (untrusted; `scripts`: see the PR description) and are checked by `log
 * `zeta_near_first_zero`: `‖ζ(1/2 + 14.134725 i)‖ < 10^{-5}` (mpmath: `1.12·10^{-7}`).
 * `lchi4_near_first_zero`: `‖L(1/2 + 6.020949 i, χ₋₄)‖ < 10^{-5}` (mpmath: `1.25·10^{-7}`).
 
-**Status.** The proofs are complete modulo the `sorry`s of the soundness lemmas they use
-(`mem_zetaEMBox`, `mem_lchi4EMBox` and their dependencies); the kernel computations themselves
-are done here.
+**Status.** Proved (no `sorry`; the soundness lemmas `mem_zetaEMBox`, `mem_lchi4EMBox` and their
+dependencies are fully proved). Each theorem needs `maxHeartbeats 0` and minutes of kernel time:
+in `ℚ` box arithmetic one 12-step Taylor block alone takes ~0.3 s in the kernel, against < 10 ms
+for the same block in fixed-point `Int`. The evaluators of `Cert/Ball.lean`, `Cert/TM.lean`,
+`Cert/EM.lean` use fixed point and need ~0.15 s per Euler–Maclaurin evaluation of `ζ`.
 -/
 
 namespace RiemannLab.EM

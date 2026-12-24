@@ -13,7 +13,7 @@ Conventions (Mathlib): `bernoulli 1 = -1/2`, `bernoulli' 1 = 1/2`, `bernoulliFun
 * `bernTab`: an explicit table of `B_0, …, B_16` (fast in the kernel; Mathlib's `bernoulli` does
   reduce under `decide +kernel` but by an exponential recursion) and `bernTab_eq`.
 
-**Status.** Statements only (`sorry`); each proof sketch sits above its `sorry`.
+**Status.** Proved (no `sorry`); the comments above some proofs are the original proof sketches.
 -/
 
 namespace RiemannLab.EM
