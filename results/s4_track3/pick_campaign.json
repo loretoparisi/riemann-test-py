@@ -61062,7 +61062,7 @@
  "report": [
   "== riemann-lab S4 Track 3: counterterm Pick / Gram matrices and complete-monotonicity signs (numerical evidence, not proof) ==",
   "",
-  "[plan] 100138 values (87633 distinct); cache /home/user/rt3a/.s4_track3_cache",
+  "[plan] 100138 values (87633 distinct); cache .s4_track3_cache",
   "",
   "[0] validation",
   "    numpy Euler-Maclaurin L vs mpmath, 4 points with |Im w| <= 37, worst over 12 characters: 2.8e-14",
