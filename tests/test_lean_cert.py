@@ -283,3 +283,49 @@ def test_generated_m3_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M4 = Track 2 bis (higher T)
+
+
+@pytest.mark.parametrize("kind", ["zeta", "chi4"])
+def test_m4_certificates(kind):
+    mp.mp.prec = 80
+    cfg = C.ZETA_M4_CFG if kind == "zeta" else C.CHI4_M4_CFG
+    zs = C.ZETA_M4_ZEROS if kind == "zeta" else C.CHI4_M4_ZEROS
+    f = C.zeta1_mp if kind == "zeta" else C.lchi4_mp
+    if kind == "zeta":
+        g = [mp.im(mp.zetazero(n)) for n in range(1, 12)]
+        prev_T, first = mp.mpf(30), 3
+    else:
+        g = [mp.im(mp.findroot(C.lchi4_mp, mp.mpc(0.5, t)))
+             for t in (6.0209, 10.2437, 12.9881, 16.3426, 18.2920, 21.4506, 23.2784, 25.7288)]
+        prev_T, first = mp.mpf(15), 3
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = 4 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        # window, thin inside big, big covers (prev_T, T_k] and holds only this zero
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        assert big[0] <= prev_T * D and mp.mpf(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T = mp.mpf(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect(kind, which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_T == (50 if kind == "zeta" else 25)
+
+
+def test_generated_m4_files_are_current():
+    for name, fn in C.M4_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
