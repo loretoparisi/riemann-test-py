@@ -433,3 +433,8 @@ import RiemannLab
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_15
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_30_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_15_ncard
+#print axioms RiemannLab.Cert.extend_zero_set
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_50
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_25
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_50_ncard
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_25_ncard
