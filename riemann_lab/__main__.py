@@ -1,4 +1,4 @@
-"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,zeta-s32,s4-track1,lean,plots,verify,turing} ..."""
+"""Command line: python -m riemann_lab {report,extended,ramanujan,majorana,hlr,combined,majorana-hp,majorana-reg,majorana-ct,majorana-cl,converse,uncond,endpoint,zfr,zeta-u4,zeta-s32,s4-track1,s4-track3-pick,lean,plots,verify,turing} ..."""
 from __future__ import annotations
 
 import argparse
@@ -119,6 +119,12 @@ def main(argv=None):
     s4 = sub.add_parser("s4-track1", help="Step 4 Track 1: stored S3.4 tower tail exponents vs e*(alpha) = 2alpha - 1 - "
                         "Theta (Theta = 1/2 true L, beta planted); writes results/s4_track1.json")
     s4.add_argument("--no-lead", action="store_true", help="stored fits only, no closed-form finite-n diagnosis")
+    t3 = sub.add_parser("s4-track3-pick", help="Step 4 Track 3: Pick matrices C((a_j+a_k)/2) of the counterterm on u-grid "
+                        "node sets for the 12 S3.4 characters and planted / moved-pair controls, complete-monotonicity "
+                        "signs, minimal detectable beta0 - 1/2, Gram vs Pick; writes results/s4_track3/pick_campaign.json "
+                        "and results/s4_track3_pick_report.txt")
+    t3.add_argument("--quick", action="store_true", help="small grids (minutes)")
+    t3.add_argument("--procs", type=int, default=None, help="worker processes (default min(4, cpu count))")
     ln = sub.add_parser("lean", help="Lean 4 + Mathlib: build lean/, audit axioms (proved vs sorry), numeric cross-check")
     ln.add_argument("--skip-build", action="store_true")
     ln.add_argument("--skip-numerics", action="store_true")
@@ -180,6 +186,9 @@ def main(argv=None):
         import sys
         from . import s4_track1
         sys.exit(0 if s4_track1.run(lead=not a.no_lead)["summary"]["result"] == "PASS" else 1)
+    elif a.cmd == "s4-track3-pick":
+        from . import s4_track3_pick
+        print("\n".join(s4_track3_pick.run(quick=a.quick, procs=a.procs)["report"]))
     elif a.cmd == "lean":
         import sys
         from . import lean_bridge

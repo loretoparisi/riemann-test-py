@@ -1103,6 +1103,28 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Step 4, Track 3: Pick / Gram numerics of the counterterm and complete-monotonicity signs
+
+Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s4_track3_pick.py`
+(`python -m riemann_lab s4-track3-pick`; results `results/s4_track3/pick_campaign.json`, report
+[`results/s4_track3_pick_report.txt`](../results/s4_track3_pick_report.txt), fast tests `tests/test_s4_track3_pick.py`).
+
+* C(α) = (1/2π)∫|H(1−α+iy)|²dy by graded Gauss–Legendre with a vectorised Euler–Maclaurin L for the 12 S3.4 characters
+  (log n carried as a double-double), every value at two discretisations; the noise floor of λ_min of D^{−1/2}PD^{−1/2}
+  is 3‖A_a − A_b‖_F + 10nε‖A‖, and |λ_min| below it is reported as "~0 (noise)". mpmath at 20 and 30 digits agrees.
+  Node sets are uniform in u = −log(α − 3/4); for planted / moved-pair models no node or midpoint lies within
+  min(2.5·10⁻⁴, 0.05(α* − 3/4)) of α*, where C = +∞.
+* True L: 77 Pick matrices (n ≤ 16), none negative (28 below the floor); complete-monotonicity signs s₁…s₄ > 0 at all 144
+  points (12 characters × linspace(0.76, 0.99, 12)). Hexley's numbers reproduced: planted β₀ = 0.8, 0.6, 0.55 give
+  λ_min = −32.2, −11.5, −3.88; true χ₋₄ gives +6.4527·10⁻¹¹ (mpmath, 30 digits; his +6.2·10⁻¹¹ comes from
+  `s33_gram.pick` rounding the midpoints to 12 digits); CM3 fails at α ≤ 0.8855 (β₀ = 0.8) and only at α = 0.76
+  (β₀ = 0.55). All 56 one-sided node sets are blind.
+* Minimal detectable β₀ − 1/2 (planted) is the next grid value above the geometric bound 2(α_lo − 3/4) for Pick and CM3
+  alike. For the moved-pair control the negative eigenvalue scales like e^{−πγ/2}; with n = 16 on [0.751, 0.99] it is seen
+  up to γ ≈ 16 (k = 4), and above that it is smaller than the positive λ_min ≈ 3·10⁻¹¹ of the true matrix.
+* Gram: P − G equals the residue sum over the poles between the two lines to ≤ 2·10⁻¹⁴ (planted χ₋₄, ζ) and P = G to
+  2·10⁻¹⁴ for the true L.
+
 ## S3.3, Lean: a larger explicit ζ zero-free constant
 
 The zero-free constant `cZetaZFR` goes from 10⁻¹⁰ to 5·10⁻⁵, using the same lemmas as before plus one new form of
