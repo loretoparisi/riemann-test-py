@@ -1,6 +1,6 @@
 # `FinAE` holds unconditionally: proof and Lean plan
 
-Status: written 2026-12-26 (Track 3, Step 4). Labels as in [`g1_report.md`](g1_report.md):
+Status: written 2026-12-26 (Track 3, Step 4). **Formalised 2026-12-26**: `lean/RiemannLab/FinAEUncond.lean` (`finAE_of_ne_one`, `grh_iff_pickHypF`), 0 `sorry`. In Lean, Lemma A carries the extra hypothesis `M ≥ 1` (true for `L`, where `M = 5N(|t₀|+8)`). Labels as in [`g1_report.md`](g1_report.md):
 **[proved]** means a complete argument, not yet formalised. Nothing here touches GRH. It removes the
 second hypothesis of the reduction `GRH ⇔ PickHypF ∧ FinAE` (`CountertermPickF.lean`,
 `grh_iff_pickHypF_finAE`), which leaves `PickHypF` as the only gap.

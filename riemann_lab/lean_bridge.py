@@ -877,8 +877,8 @@ PROVED = {
     "RiemannLab.pickHypF_of_grh": "GRH => PickHypF (two-node Pick inequality for C_E, guarded at a, b and (a+b)/2)",
     "RiemannLab.grh_of_pickHypF_finAE": "chi primitive, != 1: PickHypF chi and FinAE chi => GRH(chi)",
     "RiemannLab.grh_iff_pickHypF_finAE":
-        "chi primitive, != 1: GRH(chi) <=> PickHypF chi /\\ FinAE chi (a reformulation; PickHypF is the named gap, "
-        "FinAE not proved)",
+        "chi primitive, != 1: GRH(chi) <=> PickHypF chi /\\ FinAE chi (a reformulation; PickHypF is the named gap; "
+        "FinAE is proved, finAE_of_ne_one)",
     "RiemannLab.measurable_complex_Gamma": "Complex.Gamma is measurable (pointwise limit of GammaSeq)",
     "RiemannLab.normF_eq_counterterm_of_zeroFree":
         "L(w, chi) != 0 for Re w > theta, 0 <= theta < 1 => int_0^oo |f_chi|^2 x^(1-2alpha) dx = C(alpha) "
@@ -897,6 +897,28 @@ PROVED = {
         "the zeros of L(s, chi_-4) with 0 < Im s <= 45 are exactly seventeen simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_45_ncard":
         "N(45) = 17 for L(s, chi_-4)",
+    "RiemannLab.finAE_of_ne_one":
+        "unconditional: chi != 1 => C_E(alpha) < oo for a.e. alpha in (3/4, 1) (FinAE chi)",
+    "RiemannLab.grh_iff_pickHypF":
+        "chi primitive, != 1: GRH(chi) <=> PickHypF chi (a reformulation with a single named hypothesis; PickHypF is not proved)",
+    "RiemannLab.grh_iff_finPropHypE":
+        "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
+    "RiemannLab.FinAEI.j1":
+        "entire f, f c != 0 => f = prod_(rho in Z) (z - rho)^(D rho) * g, Z = zeros in closedBall c R, g entire and zero-free there",
+    "RiemannLab.FinAEI.j2":
+        "Jensen (product form): f = P * g, zeros of P in closedBall c r, |f| <= M on closedBall c R => |f(c)| <= M (r/R)^(deg P)",
+    "RiemannLab.FinAEI.j3'":
+        "Borel-Caratheodory lower bound: g zero-free, |g| <= K on closedBall c R => |g(z)| >= |g(c)| (|g(c)|/K)^(2r/(R-r)) on closedBall c r",
+    "RiemannLab.FinAEI.localInvBound_of":
+        "local lower bound (Lemma A): |1/f(z)| <= (2M)^A delta^(-m), m <= 38 log(2M), near the zeros of f in a disc",
+    "RiemannLab.FinAEI.lBoundAt_of":
+        "chi != 1: on windows 1/2 <= Re w <= 1, |Im w - t0| <= 1/4: |1/L(w)| <= (|t0|+2)^A delta^(-m), #zeros <= m <= B log(|t0|+2)",
+    "RiemannLab.FinAEI.hBound":
+        "|H(1-alpha+iy)| <= 2 (1-alpha)^(-1) e^(-pi|y|/2) (|1/L(w)| + |1/L(1)|), w = 2 alpha - 1 - 2iy",
+    "RiemannLab.FinAEI.sumLemma":
+        "summability over Z of e^(-pi|n|/4) (poly * (|n|+2)^(3B log(|n|+3)) + c)^2 and of B log(|n|+3)/(|n|+2)^3",
+    "RiemannLab.FinAEI.finAE_of":
+        "HBound, SumLemma and LBoundAt => FinAE (exceptional sets and Borel-Cantelli)",
     "RiemannLab.Cert.riemannZeta_zeros_im_le_120":
         "the zeros of zeta with 0 < Im s <= 120 are exactly thirty-eight simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.riemannZeta_zeros_im_le_120_ncard":
@@ -918,9 +940,9 @@ PROVED = {
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
     "RiemannLab.PickHypF": "for a, b in (3/4, 1) with C_E(a), C_E(b), C_E((a+b)/2) < oo: C_E((a+b)/2)^2 <= C_E(a) C_E(b); "
-                           "with FinAE equivalent to GRH(chi) (grh_iff_pickHypF_finAE); proving it is proving GRH",
-    "RiemannLab.FinAE": "C_E(alpha) < oo for a.e. alpha in (3/4, 1); implied by GRH (finAE_of_grh); believed unconditional, "
-                        "not proved",
+                           "equivalent to GRH(chi) (grh_iff_pickHypF, since FinAE is proved: finAE_of_ne_one); proving it is proving GRH",
+    "RiemannLab.FinAE": "C_E(alpha) < oo for a.e. alpha in (3/4, 1); now proved unconditionally for chi != 1 "
+                        "(finAE_of_ne_one)",
     "RiemannLab.FinPropHypE": "PickHypF guarded only at the endpoints; propagates finiteness, so with FinAE it is "
                               "grh_iff_countertermE_lt_top in disguise (the Pick inequality is idle)",
     "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "
