@@ -852,10 +852,53 @@ PROVED = {
         "N(75) = 18 for zeta",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_35_ncard":
         "N(35) = 12 for L(s, chi_-4)",
+    "RiemannLab.countertermE_eq_ofReal":
+        "C_E(alpha) = ofReal C(alpha) when |H|^2 is integrable on the line Re s = 1 - alpha (C_E in [0, oo])",
+    "RiemannLab.countertermE_eq_top_of_zero":
+        "unconditional: L(rho, chi) = 0, Re rho = 2 alpha - 1, alpha < 1 => C_E(alpha) = oo (the pole)",
+    "RiemannLab.LFunction_ne_zero_of_countertermE_lt_top":
+        "C_E(alpha) < oo, alpha < 1 => L(rho, chi) != 0 on Re rho = 2 alpha - 1",
+    "RiemannLab.grh_of_countertermE_lt_top":
+        "chi primitive, != 1: C_E(alpha) < oo for all alpha in (3/4, 1) => GRH(chi)",
+    "RiemannLab.grh_iff_countertermE_lt_top":
+        "chi primitive, != 1: GRH(chi) <=> C_E(alpha) < oo for all alpha in (3/4, 1)",
+    "RiemannLab.grh_of_finPropHypE_finAE":
+        "endpoint-guarded Pick inequality (FinPropHypE, propagates finiteness) and FinAE => GRH(chi)",
+    "RiemannLab.finPropHypE_of_grh": "GRH => FinPropHypE (endpoint-guarded two-node Pick inequality for C_E)",
+    "RiemannLab.finAE_of_grh": "GRH => FinAE (C_E < oo on all of (3/4, 1))",
+    "RiemannLab.grh_iff_finPropHypE_finAE":
+        "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi /\\ FinAE chi (finiteness-propagation variant)",
+    "RiemannLab.exists_pick_violation":
+        "f : R -> [0, oo] measurable, finite a.e. near a0, f(a) >= c/|a - a0| near a0 => some a, b with f(a), f(b), "
+        "f((a+b)/2) finite and f(a) f(b) < f((a+b)/2)^2 (Steinhaus)",
+    "RiemannLab.countertermE_blowup":
+        "unconditional: L(rho, chi) = 0, Re rho = 2 alpha0 - 1, alpha0 < 1 => C_E(alpha) >= c/|alpha - alpha0| near alpha0",
+    "RiemannLab.measurable_countertermE": "alpha -> C_E(alpha) is measurable",
+    "RiemannLab.pickHypF_of_grh": "GRH => PickHypF (two-node Pick inequality for C_E, guarded at a, b and (a+b)/2)",
+    "RiemannLab.grh_of_pickHypF_finAE": "chi primitive, != 1: PickHypF chi and FinAE chi => GRH(chi)",
+    "RiemannLab.grh_iff_pickHypF_finAE":
+        "chi primitive, != 1: GRH(chi) <=> PickHypF chi /\\ FinAE chi (a reformulation; PickHypF is the named gap, "
+        "FinAE not proved)",
+    "RiemannLab.measurable_complex_Gamma": "Complex.Gamma is measurable (pointwise limit of GammaSeq)",
+    "RiemannLab.normF_eq_counterterm_of_zeroFree":
+        "L(w, chi) != 0 for Re w > theta, 0 <= theta < 1 => int_0^oo |f_chi|^2 x^(1-2alpha) dx = C(alpha) "
+        "for alpha in ((1+theta)/2, 1)",
+    "RiemannLab.counterterm_pick_psd_of_zeroFree'":
+        "L(w, chi) != 0 for Re w > theta, 0 <= theta < 1 => Pick matrix C((a_j + a_k)/2) PSD for nodes in ((1+theta)/2, 1)",
+    "RiemannLab.counterterm_pick_psd_of_zeroFree":
+        "L(w, chi) != 0 for Re w > sigma1, sigma1 in [1/2, 1) => Pick matrix PSD on nodes in ((1+sigma1)/2, 1) cap (3/4, 1)",
+    "RiemannLab.not_zeroFree_of_counterterm_pick_neg":
+        "a negative Pick value on nodes in ((1+theta)/2, 1) => L(w, chi) = 0 for some Re w > theta",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
+    "RiemannLab.PickHypF": "for a, b in (3/4, 1) with C_E(a), C_E(b), C_E((a+b)/2) < oo: C_E((a+b)/2)^2 <= C_E(a) C_E(b); "
+                           "with FinAE equivalent to GRH(chi) (grh_iff_pickHypF_finAE); proving it is proving GRH",
+    "RiemannLab.FinAE": "C_E(alpha) < oo for a.e. alpha in (3/4, 1); implied by GRH (finAE_of_grh); believed unconditional, "
+                        "not proved",
+    "RiemannLab.FinPropHypE": "PickHypF guarded only at the endpoints; propagates finiteness, so with FinAE it is "
+                              "grh_iff_countertermE_lt_top in disguise (the Pick inequality is idle)",
     "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "
                                 "alpha near 3/4, X >= 1; implied under GRH, multiplicities <= K by "
                                 "sum_rho sum_j |zeroCoef| < oo, chi primitive (zeroTailSmall_of_summable), and at X = 1 by "
