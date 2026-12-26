@@ -31,7 +31,7 @@
 %   find lean/RiemannLab -name '*.lean' | wc -l
 %   find lean/RiemannLab lean/RiemannLab.lean -name '*.lean' -print0 | xargs -0 cat | wc -l
 % The names riemannZeta_zeros_im_le_175 and LFunction_chi4_zeros_im_le_60 (two places) go with the heights.
-\newcommand{\LeanDecls}{477}
+\newcommand{\LeanDecls}{498}
 \newcommand{\LeanModules}{370}
 \newcommand{\LeanLines}{68\,113}
 \newcommand{\LeanLinesRounded}{68\,100}
@@ -899,7 +899,7 @@ Assume GRH for $\chi$ in the remaining items.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-(ii) Every zero lies in one unit block of heights, each block holds $\ll\log(|\Im\rho|+8)$ zeros (\lean{exists_blk}, \lean{blk_log_bounds}), and
+(ii) With good heights $t_n\in[n-\frac14,n+\frac14]$, every nontrivial zero lies in one block $t_n<-\Im\rho/2<t_{n+1}$, and each block holds $\ll\log(|\Im\rho|+8)$ zeros (\lean{exists_blk}, \lean{blk_log_bounds}), and
 $\log^{k+1}(r+8)e^{-\theta r}\ll(1+(r/2)^2)^{-1}$ is summable over the blocks. (iii) follows from (ii) with $2\theta$ and $k=2K+1$. (iv) Under GRH $\frac{1-\rho}2=\frac14-\frac{i\Im\rho}2$, and
 $|\Gamma(\frac14+iy)|\le\Gamma(\frac14)\sqrt2\,e^{-\pi|y|/2}$ (\lean{norm_Gamma_le_exp}), so by (i) $|a_0(\rho)|\ll e^{-(\pi/4-\theta)|\Im\rho|}$ and (iii) applies.
 \end{proof}
@@ -1180,10 +1180,10 @@ correct, but it is Theorem~\ref{thm:t3finite} up to a null set, not a converse o
 the inequality is then never evaluated at the pole itself, and the proof has to use its size at finite nodes near the pole.
 \end{remark}
 
-\noindent\emph{Honest reading.} Theorem~\ref{thm:t3pickf} renames the gap; it does not close it. \lean{FinAE} has a paper proof (not refereed) for every $\chi\ne1$
+\noindent\emph{Honest reading.} Theorem~\ref{thm:t3pickf} renames the gap; it does not close it. \lean{FinAE} has a paper proof (checked line by line but not refereed) for every $\chi\ne1$
 (\path{docs/track3/finae_proof_plan.md}), which is not part of the Lean development described here, so it is kept as an explicit hypothesis. In outline, Jensen's inequality and Borel--Carath\'eodory
-bound $1/|L(w,\chi)|$ in the $n$-th window $y\in[n/4,(n+1)/4]$ by a power of $|n|+2$ times $\prod_\rho|w-\rho|^{-1}$ over the $O(\log(|n|+2))$ zeros nearby. By Borel--Cantelli almost every line meets no zero
-and keeps distance at least $(|n|+2)^{-3}$ from those zeros for all but finitely many $n$, so that $1/|L|\le e^{O(\log^2|t|)}$ on it, which the exponential decay of $|\Gamma|^2$ beats.
+bound $1/|L(w,\chi)|$ in the $n$-th window $y\in[n/4,(n+1)/4]$ by a power of $|n|+2$ times $\prod_\rho|w-\rho|^{-1}$ over the $O(\log(|n|+2))$ zeros nearby, repeated with multiplicity. The zeros are countable, so almost every line meets none, and by Borel--Cantelli almost every line
+keeps distance at least $(|n|+2)^{-3}$ from those zeros for all but finitely many $n$, so that $1/|L|\le e^{O(\log^2|t|)}$ on it, which the exponential decay of $|\Gamma|^2$ beats.
 Granted that proof, for primitive $\chi\ne1$ \lean{PickHypF} alone is equivalent to GRH: the whole difficulty sits in a two-node log-convexity statement about $C^{\mathrm E}$ on finite triples.
 
 \subsection*{(C) Conditional results}
@@ -1267,7 +1267,7 @@ expected to find zeros; this is the analogue for $C$ of the visibility estimate 
 \item \lean{PickHypF} (Hypothesis~\ref{hyp:pickf}). For primitive $\chi\ne1$, together with \lean{FinAE} it is equivalent to GRH (Theorem~\ref{thm:t3pickf}), and, granted the paper proof of \lean{FinAE}, it is
 equivalent to GRH alone. Proving it would prove GRH, given \lean{FinAE}, which is a hypothesis in Lean and has only a paper proof; any proof would need arithmetic input that yields positivity for $C$, such as Weil-type positivity of the explicit formula \cite{Weil}. The
 literature review and the transfer assessment (\path{docs/track3/literature_review.md}, \path{docs/track3/transfer_assessment.md}) found no such transfer.
-\item \lean{FinAE} (Hypothesis~\ref{hyp:finae}): an explicit hypothesis of the Lean theorems, not proved in Lean; a paper proof, not refereed, is in \path{docs/track3/finae_proof_plan.md}.
+\item \lean{FinAE} (Hypothesis~\ref{hyp:finae}): an explicit hypothesis of the Lean theorems, not proved in Lean; a paper proof, checked line by line but not refereed, is in \path{docs/track3/finae_proof_plan.md}.
 \item The band version in Remark~\ref{rem:t3blind}, the asymptotic $C=|\mathrm{Res}\,H|^2/(2|\alpha-\alpha^*|)+O(1)$ and the residue identity for the Gram matrix (\path{docs/track3/g1_report.md}, A3) are sketches, not Lean
 theorems. Complete monotonicity of $C$ under GRH is open.
 \end{itemize}

@@ -925,6 +925,49 @@ PROVED = {
         "the zeros of L(s, chi_-4) with 0 < Im s <= 60 are exactly twenty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_60_ncard":
         "N(60) = 25 for L(s, chi_-4)",
+    # cited in docs/paper/combined_norm.tex
+    "RiemannLab.Gamma_local_lower":
+        "if Re s0 > 0, there are m, r > 0 with |Gamma(s)| >= m whenever |s - s0| < r",
+    "RiemannLab.H_line_mem":
+        "assuming GRH(chi), chi != 1, 0 < c < 1/4: y -> H(c + iy) is integrable and in L^2 on the real line",
+    "RiemannLab.LFunction_local_of_zero":
+        "chi != 1, L(rho, chi) = 0: there are K, r > 0 with L(w) != 0 and |L(w)| <= K |w - rho| for 0 < |w - rho| < r",
+    "RiemannLab.Arg.analyticOrderAt_LFunction_chi4_one_sub_conj":
+        "for 0 < Re rho < 1, L(., chi_-4) has the same analytic order at 1 - conj(rho) as at rho",
+    "RiemannLab.blk_log_bounds":
+        "assuming GRH(chi), chi != 1, |t_n - n| <= 1/4: some c > 0 bounds dinv_n and the number of zeros in block n by c log(|Im rho| + 8), for all n and all rho in block n",
+    "RiemannLab.countertermE_eq_ofReal_of_grh":
+        "assuming GRH(chi), chi != 1, 3/4 < alpha < 1: the [0, oo]-valued counterterm C_E(alpha) equals the real counterterm C(alpha)",
+    "RiemannLab.countertermE_lt_top_of_grh":
+        "assuming GRH(chi), chi != 1, 3/4 < alpha < 1: C_E(alpha) < oo",
+    "RiemannLab.differentiableOn_H_endpoint":
+        "chi != 1: H is complex differentiable on the closed strip -1/2 <= Re s <= 0 (no GRH)",
+    "RiemannLab.exists_blk":
+        "assuming GRH(chi), chi != 1, |t_n - n| <= 1/4 and heights t_n separated from the zeros: each nontrivial zero has t_n < -Im(rho)/2 < t_(n+1) for some n",
+    "RiemannLab.exists_lower_341":
+        "any chi mod N: there is 0 < c <= 1 with |L(1+x+iy, chi)|^4 >= c x^3/(|y|+2) for 0 < x <= 1, |y| >= 1",
+    "RiemannLab.exists_zero_right_of_not_grh":
+        "chi primitive, chi != 1, GRH(chi) false: there is a zero rho of L(., chi) with 1/2 < Re rho < 1",
+    "RiemannLab.integrableOn_fM_of_GRH":
+        "assuming GRH(chi), chi != 1, 3/4 < alpha < 1: |f_chi(x)|^2 x^(1-2 alpha) is integrable on (0, oo)",
+    "RiemannLab.inv_LFunction_le_of_one_le_abs_im":
+        "chi != 1: there is A > 0 with |1/L(w, chi)| <= A (|Im w| + 2)^4 for 1 <= Re w <= 2, |Im w| >= 1 (no GRH)",
+    "RiemannLab.Cert.lchi4HP_sound":
+        "if the log certificates check and the leaf test lchi4HP passes with label j, then on the whole leaf L(s, chi_-4) is analytic with values in the open half-plane j",
+    "RiemannLab.Cert.m2_assemble":
+        "unique zeros in a big and a nested thin rectangle, the big one on Re = 1/2, all zeros in 0 < Re < 1, none up to T0: the only zero with 0 < Im <= T is 1/2 + i gamma, a < gamma < b",
+    "RiemannLab.measurable_H":
+        "chi != 1: H is a Borel measurable function on C (no GRH)",
+    "RiemannLab.normFinite_of_tower_rate":
+        "1/2 < alpha <= 1, eta > 0, sum |c_m|^2 < oo, tail <= C n^(-eta) for n >= 1: the norm is finite at alpha'' if alpha - min(eta, alpha-1/2)/2 < alpha'' < 1 (any chi, no GRH)",
+    "RiemannLab.norm_H_right_line_le":
+        "chi primitive, chi != 1: there is B with |H(3/4 + iy)| <= B/(1 + y^2) for all real y (no GRH)",
+    "RiemannLab.re_le_of_tailRate":
+        "chi != 1, 1/2 < alpha <= 1, e > 0, TailRate chi alpha e: every nontrivial zero has Re rho <= 2 alpha - 1 - min(e, alpha - 1/2)",
+    "RiemannLab.zeroTerm_zero_eq_zero_of_odd":
+        "chi primitive and odd: zeroTerm chi 0 x = 0 for every real x (no trivial-zero term at rho = 0)",
+    "RiemannLab.Cert.zetaHP_sound":
+        "if the log certificate checks and the leaf test zetaHP passes with label j, then on the whole leaf (s-1) zeta(s) is analytic with values in the open half-plane j",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -42,7 +42,7 @@ toolbox controls `log|L|` linearly, through Jensen's formula or Littlewood's lem
 `N(σ,T) = #{ρ : β > σ, 0 < γ ≤ T}`. Hence
 
 ```
-J_T''(σ) = 2π Σ_{0<γ≤T} δ_{β}(σ)  ≥ 0     (up to horizontal boundary terms of size O(log qT)).
+J_T''(σ) = 2π Σ_{0<γ≤T} δ_{β}(σ)  ≥ 0     (up to the derivative of the horizontal boundary terms, which has no fixed sign).
 ```
 
 This is the unconditional positivity that Weil's side encodes (`Δ log|L| = 2π Σ δ_ρ ≥ 0`). [proved; Littlewood]
@@ -53,7 +53,9 @@ a **concave** kink in `log G`. Two consequences:
 
 1. The explicit-formula positivity (`Z ≥ 0`) yields *concavity* of `log G` at zeros, which is the opposite of the
    log-convexity that Pick needs. Under GRH there are no kinks in `(1/2,1)`, and `log G` is smooth there.
-   "`log G` convex on `(3/4,1)` for all `T`" is again [equivalent to GRH]. It is a Littlewood-lemma restatement.
+   Even so, `log G` need not be convex: the horizontal term of Littlewood's lemma has no sign. For `χ₋₄`, with
+   `(log G)''` taken in `σ` at `σ = 3/4` (`α = 7/8`), it is `−0.086` at `T = 21` and `−0.046` at `T = 40` [numerical], although
+   all zeros up to height 60 are on the line. (An earlier version called this convexity equivalent to GRH; that was wrong.)
 2. AM–GM (Jensen) gives only `C ≥ c·G`, a *lower* bound on `C`. The two-node inequality `C(m)² ≤ C(a)C(b)` needs an
    *upper* bound at the midpoint. No inequality in the other direction holds in general. [proved]
 
@@ -92,8 +94,8 @@ reproducing kernel of the space of transforms `Φ(a) = ∫_ℝ φ(u) e^{−a u} 
 With `a = iz`, `K` depends only on `z − w̄`, like the Paley–Wiener kernel `sin τ(z−w̄)/π(z−w̄)`. But:
 
 - a de Branges space consists of **entire** functions, and a kernel `k(z − w̄) = ∫ e^{it(z−w̄)} dμ(t)` gives entire
-  functions only when `μ` has compact support (the Paley–Wiener case);
-- here `w(u) > 0` on all of `ℝ` (`f ≢ 0` near `0` and near `∞`, LR §6.5). So `Φ` is analytic only in the strip, and the
+  functions only when `∫ e^{c|t|} dμ(t) < ∞` for every `c` (compact support, the Paley–Wiener case, is an example);
+- here `w ≥ 0` has exponential moments only in a bounded range (LR §6.5). So `Φ` is analytic only in the strip, and the
   space is a weighted strip (Hardy/Paley–Wiener-of-a-strip) space, not `H(E)` for any `E`. [proved, sketch]
 
 Truncating `w` to compact `u`-support does give genuine de Branges/Paley–Wiener structure. That truncation is
@@ -135,7 +137,7 @@ Hamburger all need a **positive** measure. A Laplace transform of a signed measu
 by term (formally):
 
 ```
-C(α) "=" Γ(t) Σ_{m,n} a_m ā_n e^{t λ_{mn}},    t = 2 − 2α ∈ (0, 1/2),    λ_{mn} = log(m²n²/(m²+n²)) ≥ 0.
+C(α) "=" Γ(t) Σ_{m,n} a_m ā_n e^{t λ_{mn}},    t = 2 − 2α ∈ (0, 1/2),    λ_{mn} = log(m²n²/(m²+n²))  (≥ 0 for m, n ≥ 2).
 ```
 
 - *Diagonal* (`m = n`): `D(α) = Γ(t) 2^{−t} Σ_n |a_n|² n^{2t}`. It is positive, and
@@ -146,8 +148,8 @@ C(α) "=" Γ(t) Σ_{m,n} a_m ā_n e^{t λ_{mn}},    t = 2 − 2α ∈ (0, 1/2), 
 - *Off-diagonal* (`m ≠ n`): the coefficients `μχ(m) μχ̄(n)/(mn)` have no sign. The double series is **nowhere
   absolutely convergent**: for fixed `m`, `e^{tλ_{mn}} ≍ m^{2t}` while `Σ_n 1/n` diverges. [proved]
 
-So Pick PSD of `C` is equivalent to positivity of a conditionally convergent, sign-indefinite correction
-`C − D` at the level of exponential convexity. Nothing in the arithmetic of `μχ` gives that positivity except
+So Pick PSD of `C` would follow from exponential convexity of the formal, not absolutely convergent and sign-indefinite,
+correction `C − D` (the converse is not claimed). Nothing in the arithmetic of `μχ` gives that positivity except
 cancellation of size `x^{1/2+ε}` in `Σ_{n≤x} μχ(n)`, which is GRH.
 
 **3.4 Herglotz/Nevanlinna–Pick.** The genuine Nevanlinna–Pick criterion (Lagarias 1999: `Re ξ'/ξ > 0` on
@@ -172,11 +174,11 @@ Let `f_N = Σ_{n≤N} a_n e^{−x/n²}` and `C_N(α) = ∫₀^∞ |f_N|² x^{1�
 3. **[conditional on GRH, sketch]** Under GRH, `Σ_{n≤x} μχ(n) ≪ x^{1/2+ε}`. Partial summation then bounds the tail of
    `Σ μχ(n) n^{−w}` on `Re w = σ > 1/2` by `≪ |w| N^{1/2−σ+ε}`. The factor `|Γ|²` absorbs `|w|²`, so `f_N → f` in
    `L²(x^{1−2α} dx)` and `C_N(α) → C(α) = N(α)`.
-4. **[proved, sketch]** If `L` has a zero with `β_0 > 1/2` (so `α* = (1+β_0)/2 ∈ (3/4,1)`), then for `α < α*` the honest
+4. **[proved, sketch, given `FinAE`]** If `L` has a zero with `β_0 > 1/2` (so `α* = (1+β_0)/2 ∈ (3/4,1)`), then for `α < α*` the honest
    norm is `N(α) = ∞` (LR §6.2). Fatou gives `liminf C_N(α) ≥ N(α) = ∞`, whereas `C(α) < ∞` for a.e. such `α` (FinAE).
    So `C_N → C` **fails** on a set of positive measure.
 
-Hence **`C_N → C` a.e. on `(3/4,1)` is [equivalent to GRH]**. The positivity coming from arithmetic is always that of
+Hence **`C_N → C` a.e. on `(3/4,1)` is [equivalent to GRH, given `FinAE`]**. The positivity coming from arithmetic is always that of
 the *honest* norm `N = lim C_N`. `N` is exponentially convex on its finiteness interval unconditionally, and that
 interval contains `(3/4,1)` iff GRH (`grh_iff_finite_norm`). `C` is the analytic continuation of `N` across line
 integrals. It coincides with `N` to the right of every `α*` and differs from it (by residue terms `R_ρ x^{−s_ρ}`)
@@ -197,7 +199,7 @@ No such object appears in Weil (1952), Bombieri (2000, 2003), de Branges (1968, 
 |---|---|---|---|
 | Weil `W(g*g̃) ≥ 0` | `Z ≥ 0` (positive multiplicities); small-support positivity | a linear identity `C = W(h_α)` (does not exist: weights `1/L'(ρ)`); right sign of the convexity | Weil for all `g` is [equivalent to GRH]; Littlewood gives concave kinks (wrong sign) |
 | de Branges `H(E_h)` | `E_h` Hermite–Biehler for `h ≥ 1/2` (`α ≥ 1`); per-line chains in `L²(μ_α)` | Hermite–Biehler for `h ∈ (0,1/2)`; a de Branges kernel equal to `C((a+b̄)/2)` (none: strip space, not entire) | [equivalent to GRH] / structurally impossible |
-| Bernstein–Widder / Hamburger | `C_N`, `N_T`, diagonal `D` exponentially convex; `N` exponentially convex where finite | `C_N → C` a.e., or positivity of the signed off-diagonal | [equivalent to GRH] |
+| Bernstein–Widder / Hamburger | `C_N`, `N_T`, diagonal `D` exponentially convex; `N` exponentially convex where finite | `C_N → C` a.e., or positivity of the signed off-diagonal | the first is [equivalent to GRH, given `FinAE`]; the second would imply Pick PSD |
 
 ## References (beyond LR §8)
 

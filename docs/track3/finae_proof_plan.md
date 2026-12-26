@@ -1,7 +1,9 @@
 # `FinAE` holds unconditionally: proof and Lean plan
 
 Status: written 2026-12-26 (Track 3, Step 4). Labels as in [`g1_report.md`](g1_report.md):
-**[proved]** means a complete argument, not yet formalised. Nothing here touches GRH. It removes the
+**[proved]** means a complete argument on paper, not part of the Lean development on `main`. The proof was checked line
+by line on 2026-12-26 (every step read twice, independently, both times by Claude); the slips found are corrected below and none affects the
+theorem. It has not been refereed by a person. Nothing here touches GRH. It removes the
 second hypothesis of the reduction `GRH ⇔ PickHypF ∧ FinAE` (`CountertermPickF.lean`,
 `grh_iff_pickHypF_finAE`), which leaves `PickHypF` as the only gap.
 
@@ -30,7 +32,7 @@ and `𝓒ᴱ(α) = (1/2π) ∫⁻_ℝ |H(1−α+iy)|² dy ∈ [0, ∞]`. On the 
 >
 > **Corollary.** For primitive `χ ≠ 1`: `GRH χ ⇔ PickHypF χ` (and likewise `GRH χ ⇔ FinPropHypE χ`).
 
-`E` is explicit: `E = A ∪ limsup_n U_n`. Here `A` is the countable set of the points `α_ρ = (1+Re ρ)/2`
+`E` is explicit: `E = P ∪ limsup_n U_n`. Here `P` is the countable set of the points `α_ρ = (1+Re ρ)/2`
 over the zeros `ρ` of `L` with `Re ρ > 0`, and `U_n` is a union of `O(log n)` intervals of length
 `(|n|+2)^{−3}` around those `α_ρ` (§3, Step 4).
 
@@ -45,7 +47,7 @@ over the zeros `ρ` of `L` with `Re ρ > 0`, and `U_n` is a union of `O(log n)` 
 | I5 | Extracting finitely many zeros: `f = ∏(z−ρ)^{ord}·g`, with `g` analytic and zero-free | — | **Mathlib**: `MeromorphicOn.extract_zeros_poles` (`Analysis/Meromorphic/FactorizedRational.lean`); finiteness on compacts from `divisor` API |
 | I6 | Maximum modulus | — | **Mathlib**: `Complex.norm_le_of_forall_mem_frontier_norm_le` |
 | I7 | Holomorphic logarithm on a disc | — | **repo**: `InvLBound.lean`, `exists_log_on_ball` |
-| I8 | `|Γ(x+iy)| ≤ Γ(x)√2 e^{−π|y|/2}` for `0 < x ≤ 1/2`; `Γ(x) ≤ 1/x` on `(0,1]` | Euler product | **repo**: `GammaBounds.lean`, `norm_Gamma_le_exp`; `Γ(x) = Γ(x+1)/x` in Mathlib |
+| I8 | `|Γ(x+iy)| ≤ Γ(x)√2 e^{−π|y|/2}` for `0 < x ≤ 1/2`; `Γ(x) ≤ 1/x` on `(0,1]` | Euler product | **repo**: `GammaBounds.lean`, `norm_Gamma_le_exp`; `Γ(x) = Γ(x+1)/x` in Mathlib, with `Γ ≤ 1` on `[1,2]` by convexity and `Γ(1) = Γ(2) = 1` |
 | I9 | Borel–Cantelli (first lemma) | — | **Mathlib**: `MeasureTheory.measure_limsup_cofinite_eq_zero` |
 | I10 | `L(1,χ) ≠ 0` | Dirichlet | **Mathlib**: `DirichletCharacter.LFunction_apply_one_ne_zero` |
 
@@ -66,12 +68,12 @@ Fix radii `0 < r < r₁ < R₂` with `r₁ ≥ 1` and `R₂ − r₁ ≤ 1`. Let
 (a) `m ≤ λ / log(R₂/r₁)`;
 
 (b) for every `z ∈ B̄(c, r)` with `f(z) ≠ 0`,
-  `log|f(z)| ≥ Σ_ρ D(ρ) log|z − ρ| − K(λ + |log|f(c)||)`,
+  `log|f(z)| ≥ Σ_ρ D(ρ) log|z − ρ| − K(1 + λ + |log|f(c)||)`,
 with `K` depending only on `r, r₁, R₂`.
 
 *Proof.* (a) is I3 with radii `r₁ < R₂`.
 
-(b) Apply I5 on `U = B̄(c, R₂)`. This gives `f = ∏_{ρ∈U}(z−ρ)^{D₂(ρ)}·g₂` with `g₂` analytic and zero-free
+(b) Apply I5 on `U = B̄(c, R₂)`; every order is finite, because `f(c) ≠ 0` and `U` is connected. This gives `f = ∏_{ρ∈U}(z−ρ)^{D₂(ρ)}·g₂` with `g₂` analytic and zero-free
 on `U`. The equality holds off a discrete set, hence everywhere by continuity. Put
 `Q(z) = ∏_{ρ∈U, |ρ−c|>r₁}(z−ρ)^{D₂(ρ)}`, a polynomial, and `g = g₂·Q`. Then
 `f = P·g` with `P(z) = ∏_{|ρ−c|≤r₁}(z−ρ)^{D(ρ)}`, and `g` is analytic on `U` and zero-free on `B̄(c,r₁)`.
@@ -95,7 +97,8 @@ according to its order.
 Take `c = 4 + it₀`, `R₂ = 19/5`, `r₁ = 37/10`, `r = 18/5`. Then:
 
 * `B̄(c,R₂) ⊂ {Re ≥ 1/5}` and `|z| ≤ |t₀| + 8` there, so I1 gives `|L| ≤ M := 5N(|t₀|+8)`.
-* I2 gives `|L(c)| ≥ 1/ζ(4)`. Hence `λ ≤ ℓ(t₀) := log(6N(|t₀|+8))` and `|log|L(c)|| ≤ 1`.
+* I2 gives `|L(c)| ≥ 1/ζ(4)`. Hence `λ ≤ ℓ(t₀) := log(6N(|t₀|+8))`, and `1 ≤ ℓ(t₀)`. Also
+  `−log ζ(4) ≤ log|L(c)| ≤ log M`, so `|log|L(c)|| ≤ ℓ(t₀)`. The error term of Lemma A(b) is thus at most `3Kℓ(t₀)`.
 * The target set `{σ+it : 1/2 ≤ σ ≤ 1, |t−t₀| ≤ 1/4}` lies in `B̄(c, r)`, because
   `3.5² + 0.25² < 3.6²`.
 
@@ -103,7 +106,7 @@ Lemma A then gives, for every such `w = σ+it` with `L(w) ≠ 0`:
 
   `|1/L(w)| ≤ (6N(|t₀|+8))^{A} · ∏_{ρ ∈ Z(t₀)} |w−ρ|^{−D(ρ)}`,  with `m(t₀) ≤ B·ℓ(t₀)`.   (B)
 
-Here `A` and `B` are absolute constants (`B = 1/log(38/37) < 38`). `Z(t₀)` is the set of zeros of `L` in
+Here `A ≥ 0` and `B` are absolute constants (`B = 1/log(38/37) < 38`). `Z(t₀)` is the set of zeros of `L` in
 `B̄(c, 37/10)`. These zeros all have `Re ρ ∈ [3/10, 77/10]`; the trivial zeros are not in the disc.
 
 ### Step 3 (the `Γ` factor)
@@ -147,13 +150,13 @@ with `b_n < ∞` by I10.
 
 ### Step 6 (Borel–Cantelli and conclusion)
 
-Let `A = {α_ρ : ρ ∈ ⋃_n Z_n}`, a countable union of finite sets, hence null. By I9 (index set `ℤ`,
-filter `cofinite`), `limsup U_n` is null. Set `E = A ∪ limsup U_n`.
+Let `P = {α_ρ : ρ ∈ ⋃_n Z_n}`, a countable union of finite sets, hence null. By I9 (index set `ℤ`,
+filter `cofinite`), `limsup U_n` is null. Set `E = P ∪ limsup U_n`.
 
 Fix `α ∈ (3/4,1) \ E`. Then `α ∉ U_n` for all `|n| > n₀(α)`, so `c_n(α) ≤ (1−α)^{−2} b_n` for those `n`.
 
-For the finitely many `|n| ≤ n₀`, put `δ = min_{ρ∈Z_n} |α − α_ρ|`. This is positive because `Z_n` is
-finite and `α ∉ A`. The Step 4 argument with `δ` in place of `δ_n` gives
+For the finitely many `|n| ≤ n₀`, put `δ = min_{ρ∈Z_n} |α − α_ρ|` (`δ = 1` if `Z_n` is empty). This is positive because `Z_n` is
+finite and `α ∉ P`. The Step 4 argument with `δ` in place of `δ_n` gives
 `c_n(α) ≤ (1−α)^{−2} e^{π/4}[(6N(|n|+9))^{2A} (min(1,2δ))^{−2m_n} + |L(1)|^{−2}] < ∞`.
 
 The `I_n` cover `ℝ`, so `∫⁻_ℝ ≤ Σ_n ∫⁻_{I_n}`. Therefore
@@ -177,14 +180,14 @@ No measurability of `α ↦ 𝓒ᴱ(α)` is needed: `∀ᵐ` only asks that the 
    stronger.
    A global bound `N(T) ≪ T log T`, used as a black box, does **not** suffice. It allows up to
    `≍ T log T` zeros in one unit window. But we never need it: the local count follows from Jensen and
-   the trivial growth bound (Lemma A(a)). For the same reason only `|L| ≤ e^{o(T)}` on `Re ≥ 1/5` is
-   really used.
+   the trivial growth bound (Lemma A(a)). For the same reason `|L| ≤ e^{o(T/log T)}` on `Re ≥ 1/5` would
+   already be enough.
 3. **Is `𝓒ᴱ(α) < ∞` for every `α ∉ {α_k}`?** This is **not** settled by this method, and we do not
    expect it to be provable unconditionally. It is a Diophantine condition on how fast the real parts of
    off-line zeros could accumulate at `σ = 2α−1`. If there were zeros `ρ_j` with
    `|β_j − σ| ≤ exp(−|γ_j|²)`, the window of each `ρ_j` would contribute roughly
    `e^{−π|γ_j|/2}|L'(ρ_j)|^{−2}/|β_j − σ| → ∞`. Then `𝓒ᴱ(α) = ∞` with `α` not equal to any `α_k`
-   [sketch; the lower bound needs `|L'(ρ_j)| ≤ poly(γ_j)` and an isolation argument]. Under GRH, `A` is
+   [sketch; the lower bound needs `|L'(ρ_j)| ≤ poly(γ_j)` and an isolation argument]. Under GRH, `P ∩ (3/4,1)` is
    empty and the issue does not arise. Unconditionally the theorem shows that this bad set is null; with
    `δ_n = e^{−|n|/(Km_n)}` it even has Hausdorff dimension 0. A null set is all that `FinAE` requires.
 4. **No GRH-strength tail bound is needed.** The tail problem the brief worried about (a large `1/L`
