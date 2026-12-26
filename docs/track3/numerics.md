@@ -99,6 +99,6 @@ No candidate is both unconditional and able to detect the plants (details in `re
 ## 5. Lean converse audit (input to the 28–29 Dec Lean reduction)
 
 See [`lean_converse_audit.md`](lean_converse_audit.md).
-- **`PickHypE` is idle:** on the unmerged branch `box/track3-lean-converse`, the proof of `grh_of_pickHypE_finAE` uses only finiteness propagation, never the Pick inequality.
+- **`PickHypE` is idle:** in `grh_of_finPropHypE_finAE` (called `grh_of_pickHypE_finAE` on the audited branch), the proof uses only finiteness propagation, never the Pick inequality.
 - **Recommended replacement:** the named hypothesis `PickHypF`, the two-node Pick inequality restricted to triples whose values are all finite, together with an explicit `FinAE`. Its proof must use the inequality (the blow-up `𝓒ᴱ ≥ c/|α − α*|` plus measurability).
-- **Waiting on G1:** no Lean PR will be opened before G1 is reviewed.
+- **Outcome:** the replacement is in Lean as `grh_iff_pickHypF_finAE`.

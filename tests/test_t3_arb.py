@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
+pytest.importorskip("flint")
 from flint import acb, arb, ctx
 
 from riemann_lab import t3_arb as A

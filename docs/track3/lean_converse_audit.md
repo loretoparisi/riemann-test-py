@@ -1,5 +1,7 @@
 # Audit: `box/track3-lean-converse` (commit d9ca02a), Track 3 Lean reduction
 
+> **Historical.** The recommendation in §3 was carried out; `PickHypE` is now `FinPropHypE`, with its lemmas renamed to match.
+
 Read-only audit, 2026-12-25. Nothing was committed, pushed or opened as a PR. Scope: `git diff --stat origin/main...HEAD`
 shows one new file, `lean/RiemannLab/CountertermConverse.lean` (+337), and its import line in `lean/RiemannLab.lean`.
 

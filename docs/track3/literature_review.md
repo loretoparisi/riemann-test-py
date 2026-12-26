@@ -46,7 +46,7 @@ What Lean has (no `sorry`), in `lean/RiemannLab/`:
 | `counterterm_midpoint_sq_le_of_grh` | `CountertermPick.lean` | GRH ⇒ `C((a+b)/2)² ≤ C(a)C(b)` | [conditional on GRH] |
 | `not_grh_of_counterterm_pick_neg`, `not_grh_of_counterterm_midpoint` | `CountertermPick.lean` | a negative Pick form (or a failed midpoint inequality) ⇒ ¬GRH | [proved] |
 
-The converse "Pick PSD ⇒ GRH" is **not** in Lean. §6 analyses which forms of it are meaningful.
+When this was written the converse "Pick PSD ⇒ GRH" was not in Lean; the guarded form, with `FinAE` as a hypothesis, now is (`grh_iff_pickHypF_finAE`). §6 analyses which forms of it are meaningful.
 
 **Lean caveat.** `counterterm` is a Bochner integral. In Mathlib the Bochner integral of a
 non-integrable function is `0` (`MeasureTheory.integral_undef`). So on a line through a zero,
@@ -201,7 +201,7 @@ Li's criterion is a **linear** positivity condition on a sequence. The Pick form
 
 ### 3.1 Nevanlinna–Pick and Herglotz (the "other" Pick matrix)
 
-- **Pick (1916), Nevanlinna (1919) [proved].** Given `z_1..z_n` in the unit disc `D` and
+- **Pick (1915), Nevanlinna (1920) [proved].** Given `z_1..z_n` in the unit disc `D` and
   `w_1..w_n ∈ D`, there is an analytic `F : D → D̄` with `F(z_j) = w_j` iff the matrix
   `[(1 − w_j w̄_k)/(1 − z_j z̄_k)]` is PSD. Modern treatment: Agler–McCarthy (2002).
 - **Herglotz (1911), Riesz [proved].** `F` analytic on `D` with `Re F ≥ 0` iff
@@ -297,7 +297,8 @@ and norm `∫ |F(t)/E(t)|² dt`. Its reproducing kernel is
   zeros. I do not reproduce the exact formulation of the 1986 Bull. AMS and 1992 J. Funct. Anal.
   conditions, because I am not certain of the details.
 - **Conrey–Li (2000) [proved]: the condition is false.** Conrey and Li showed that de Branges'
-  positivity condition fails for ζ and for Dirichlet L-functions, with explicit counterexamples
+  positivity condition fails for ζ and for L(s, χ₄), with explicit counterexamples (for general χ they
+  only report an argument of Sarnak, for the second condition)
   (`conrey-2000-positivity-conditions-zeta-l-functions.md`, arXiv math/9812166). **Warning:** this is
   the standard example of a natural-looking positivity condition that implies RH but is **false**. Any
   new positivity hypothesis must first be tested against the true `L` (here: χ₋₄ numerics in
@@ -348,7 +349,7 @@ the de Branges `h`-range in disguise. Positivity statements:
 ### 5.2 Riesz, Hardy–Littlewood, and the repo's finite-norm criterion
 
 - **Riesz (1916) [equivalent to RH].** `Σ_{k≥1} (−1)^{k+1} x^k/((k−1)! ζ(2k)) = O(x^{1/4+ε})`.
-- **Hardy–Littlewood (1918) [equivalent to RH].** `Σ μ(n) n^{−1} e^{−x/n²} = O(x^{−1/4+ε})`.
+- **Hardy–Littlewood (1916) [equivalent to RH].** `Σ μ(n) n^{−1} e^{−x/n²} = O(x^{−1/4+ε})`.
   Garg–Maji (2023, arXiv 2208.07596) give the χ-twisted version [equivalent to GRH]. Dixit–Roy–Zaharescu
   (2016) give one-parameter deformations.
 - **Repo [equivalent to GRH, Lean].** `grh_iff_finite_norm`: GRH ⇔ `∫₀^∞ |M_χ|² x^{1−2α} dx < ∞` for all
@@ -399,7 +400,7 @@ the de Branges `h`-range in disguise. Positivity statements:
 | `E_h` Hermite–Biehler | `h ∈ (0,1/2)` | [equivalent to RH]; [proved] for `h ≥ 1/2` | Lagarias 2005/06 |
 | Nyman–Beurling–Báez-Duarte | `d_N → 0` | [equivalent to RH] | Báez-Duarte 2003 |
 | Burnol lower bound | `liminf d_N² log N ≥ Σ m²/|ρ|²` | [proved] | Burnol 2002 |
-| Riesz / Hardy–Littlewood | `O(x^{1/4+ε})`, `O(x^{−1/4+ε})` | [equivalent to RH/GRH] | Riesz 1916, H–L 1918, Garg–Maji 2023 |
+| Riesz / Hardy–Littlewood | `O(x^{1/4+ε})`, `O(x^{−1/4+ε})` | [equivalent to RH/GRH] | Riesz 1916, H–L 1916, Garg–Maji 2023 |
 | `L²` finite norms | `∫|M_χ|² x^{1−2α} < ∞` ∀α | [equivalent to GRH], Lean | `GRHIff.lean` |
 | de Bruijn–Newman | `Λ = 0` | [equivalent to RH]; `0 ≤ Λ ≤ 0.2` [proved] | Rodgers–Tao 2020, Platt–Trudgian 2021 |
 | Balazard–Saias–Yor | `log|ζ|` integral = 0 | [equivalent to RH] | BSY 1999 |
@@ -740,12 +741,12 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
   Theory 160 (2016) 385–408.
 - G. Doetsch, "Über die obere Grenze des absoluten Betrages einer analytischen Funktion auf Geraden",
   Math. Z. 8 (1920) 237–240 *(unverified detail)*.
-- S. Garg, B. Maji, "Hardy–Littlewood–Riesz type equivalent criteria for the Generalized Riemann
+- M. Garg, B. Maji, "Hardy–Littlewood–Riesz type equivalent criteria for the Generalized Riemann
   hypothesis", Monatsh. Math. (2023); arXiv 2208.07596.
 - M. Griffin, K. Ono, L. Rolen, D. Zagier, "Jensen polynomials for the Riemann zeta function and other
   sequences", Proc. Natl. Acad. Sci. USA 116 (2019) 11103–11110.
 - G. H. Hardy, J. E. Littlewood, "Contributions to the theory of the Riemann zeta-function and the
-  theory of the distribution of primes", Acta Math. 41 (1918) 119–196.
+  theory of the distribution of primes", Acta Math. 41 (1916) 119–196.
 - F. Hausdorff, "Summationsmethoden und Momentfolgen I, II", Math. Z. 9 (1921) 74–109, 280–299.
 - G. Herglotz, "Über Potenzreihen mit positivem, reellem Teil im Einheitskreis", Ber. Verh. Sächs.
   Akad. Wiss. Leipzig 63 (1911) 501–511.
@@ -766,12 +767,12 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - K. Maślanka, "Li's criterion for the Riemann hypothesis — numerical approach", Opuscula Math. 24
   (2004) 103–114 *(unverified detail)*.
 - R. Nevanlinna, "Über beschränkte Funktionen, die in gegebenen Punkten vorgeschriebene Werte
-  annehmen", Ann. Acad. Sci. Fenn. Ser. A 13 (1919).
+  annehmen", Ann. Acad. Sci. Fenn. Ser. A 13 (1920).
 - C. M. Newman, "Fourier transforms with only real zeros", Proc. AMS 61 (1976) 245–251.
 - B. Nyman, *On some groups and semigroups of translations*, Thesis, Uppsala, 1950.
 - R. E. A. C. Paley, N. Wiener, *Fourier Transforms in the Complex Domain*, AMS Colloq. Publ. 19, 1934.
 - G. Pick, "Über die Beschränkungen analytischer Funktionen, welche durch vorgegebene Funktionswerte
-  bewirkt werden", Math. Ann. 77 (1916) 7–23.
+  bewirkt werden", Math. Ann. 77 (1915) 7–23.
 - D. Platt, "Numerical computations concerning the GRH", Math. Comp. 85 (2016) 3009–3027; arXiv
   1305.3087.
 - D. Platt, T. Trudgian, "The Riemann hypothesis is true up to 3·10^12", Bull. LMS 53 (2021) 792–797;
@@ -786,11 +787,11 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
   arXiv 1801.05914.
 - R. L. Schilling, R. Song, Z. Vondraček, *Bernstein Functions*, 2nd ed., de Gruyter, 2012.
 - S. K. Sekatskii, S. Beltraminelli, D. Merlini, "On equalities involving integrals of the logarithm of
-  the Riemann ζ-function and equivalent to the Riemann hypothesis", arXiv 0904.1277 (journal version in
-  Ukrainian Math. J., 2012 *(unverified detail)*).
+  the Riemann ζ-function and equivalent to the Riemann hypothesis", Ukrainian Math. J. 64 (2012) 247–261;
+  preprints "A few equalities involving integrals …", arXiv 0806.1596 (I) and 0904.1277 (II).
 - S. K. Sekatskii, "Generalized Bombieri–Lagarias' theorem and generalized Li's criterion with its
   arithmetic interpretation", arXiv 1304.7895 (Ukrainian Math. J., 2014 *(unverified detail)*).
-- W. Sierpiński, "Sur les fonctions convexes mesurables", Fund. Math. 1 (1920) 125–129.
+- W. Sierpiński, "Sur les fonctions convexes mesurables", Fund. Math. 1 (1920) 125–128.
 - J. Sondow, C. Dumitrescu, "A monotonicity property of Riemann's xi function and a reformulation of
   the Riemann hypothesis", Period. Math. Hungar. 60 (2010) 37–40.
 - T. J. Stieltjes, "Recherches sur les fractions continues", Ann. Fac. Sci. Toulouse 8 (1894) J1–J122.

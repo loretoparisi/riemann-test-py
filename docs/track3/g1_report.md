@@ -62,7 +62,7 @@ integrand is integrable; elsewhere `C_E ∈ [0,∞]` denotes the `lintegral` ver
 | 22 | GRH ⇒ complete monotonicity of `C` | [open]; not implied by the Laplace representation | lit. review §6.5 |
 | 23 | K3: number of negative eigenvalues = fixed function of crossed lines | **false** on the planted test bed [num] | [R2] K3 |
 
-Nothing beyond rows 1–8 (and the finiteness half of row 9) is in Lean. The converse of Pick is not in Lean.
+At the time of G1, nothing beyond rows 1–8 (and the finiteness half of row 9) was in Lean. Since then rows 11–13 and 15 and the two-node form of row 18 (`grh_iff_pickHypF_finAE`, with `FinAE` a hypothesis) are in Lean; see `docs/TESTS.md`.
 
 ## 3. Numerical results
 

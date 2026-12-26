@@ -4,8 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), and Track 2 decies, N(160) = 58): 473 theorems proved on the standard
-axioms, 0 open. The counts quoted in
+Current Lean state: 473 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -487,7 +486,7 @@ With F_χ(w) = Σ μ(n)χ(n) n/(1 − i n² w) (the Laplace transform of M_χ) a
 * An off-line zero with real part β leaves the norm finite for α > (1 + β)/2 and infinite below: coarse spaces hide it,
   only the finest exclude it, and membership there is GRH.
 
-1. `line-norm`: x side = Mellin side (no zeros used) to ≤ 5·10^−13 for ζ and all 10 primitive χ mod 3, 4, 5, 7, at
+1. `line-norm`: x side = Mellin side (no zeros used) to ≤ 6·10^−13 for ζ and all 10 primitive χ mod 3, 4, 5, 7, at
    c = −0.6, −0.3 (unconditional) and 0.05, 0.1, 0.15, 0.2 (GRH range).
 2. `majorana-holomorphic`: ∫|F_χ(u+iv)|² du from the n-sum = 2π∫|M_χ|² e^{−2vt} dt to ≤ 4·10^−16 (ζ, χ4, χ5_2; v = 0.05, 0.2, 1).
 3. `critical-blowup`: (1/4 − c)||M||²_c → B_χ linearly (error ratios 10.00 per decade), extrapolated to ≤ 1.4·10^−9 of B
@@ -726,7 +725,7 @@ below level n.
 7. `tail-comparison` (criteria #8): (C − S_n)/(C − N_{2n}) = 1 to 10⁻⁵ for n ≥ 512 at every α. The leak N_{2n} − S_n
    is 10⁻⁹–10⁻¹⁰ absolute from n = 4096. The first n Laguerre levels carry the x-norm up to X = 2n: the factor 2 of
    check 2 is the turning point. This is the comparison that reduces the tower law to the x-side law, which is
-   proved in Lean uniformly in X as α ↓ 3/4 (`xcutoff_law`, separate PR, from a named hypothesis for the comparison).
+   proved in Lean uniformly in X as α ↓ 3/4 (`xcutoff_law`; the comparison is now proved too, `towerTailComparison_of_GRH`).
 8. `verdict`: what is proved in Lean (`grh_iff_tower`, `tower_hasSum_counterterm`, `tower_blowup`,
    `tower_partial_blowup`, `xcutoff_law`) and what is numerical (the law at fixed α, its scale 2n, the comparison, the
    detection levels; the Richardson levels are post hoc).
@@ -1011,8 +1010,8 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   exists iff QuasiGRH χ (`exists_tailRate_one_pos_iff`); the capped supremum is 1 − Θ_χ with no hypothesis
   (`tail_exponent_eq_theta_one'`). Not proved: the uncapped statement at α = 1 (the transfer error n^{−1/2} hides
   rates beyond 1/2).
-* `python -m riemann_lab s4-track1`: S3.4 fitted exponents against 2α − 1 − Θ (151 cells; 92 direct within 3σ, 59
-  pre-asymptotic cells reproduced by the leading-order closed form, 0 fail).
+* `python -m riemann_lab s4-track1`: S3.4 fitted exponents against 2α − 1 − Θ (151 cells, 67 of true L-functions and 84 of planted or
+  moved models; 76 direct within 3σ, 16 divergent as predicted, 59 pre-asymptotic cells reproduced by the leading-order closed form, 0 fail).
 
 **Step 4, Track 2, PR 1: verified interval arithmetic** (`Interval/Basic`, `Interval/Exp`, `Interval/Cpow`, `Interval/Demo`).
 Rational intervals and complex boxes with computable operations and soundness lemmas (outward rounding to 2^−p);
