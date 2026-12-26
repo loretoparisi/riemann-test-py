@@ -13,7 +13,8 @@ nodes in `(3/4, 1)` where `𝓒ᴱ` is finite at both nodes **and at their midpo
 
 This is an equivalence, a reformulation of GRH, not a proof of it. `PickHypF` is the single named
 gap. `FinAE` (finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)`) is believed to hold
-unconditionally but is not proved here.
+unconditionally but is not proved here; `docs/track3/finae_proof_plan.md` gives a paper proof (Jensen
+lower bound for `|L|` in unit windows plus Borel–Cantelli) and a formalisation plan.
 
 Unlike `FinPropHypE` (`CountertermConverse.lean`), whose endpoint-only guard makes the
 inequality propagate finiteness (`∞² ≤ finite` is false), the midpoint guard of `PickHypF` makes

@@ -21,14 +21,17 @@ whenever `|H|²` is integrable on the line (`countertermE_eq_ofReal`).
 * `LFunction_ne_zero_of_countertermE_lt_top`: a finite `𝓒ᴱ(α)` excludes zeros on `Re w = 2α − 1`.
 * `grh_of_countertermE_lt_top`, `grh_iff_countertermE_lt_top`: for primitive nontrivial `χ`,
   GRH ⇔ `𝓒ᴱ(α) < ∞` for every `α ∈ (3/4, 1)`.
-* `grh_of_finPropHypE_finAE`: the two-node Pick inequality on finite nodes (`FinPropHypE`) together with
-  finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)` (`FinAE`) implies GRH.
+* `grh_of_finPropHypE_finAE`: the two-node Pick inequality guarded only at the endpoints
+  (`FinPropHypE`) together with finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)` (`FinAE`)
+  implies GRH.
 * `grh_iff_finPropHypE_finAE`: for primitive nontrivial `χ`, GRH ⇔ `FinPropHypE χ ∧ FinAE χ`.
 
-The content of `grh_of_finPropHypE_finAE` is that `FinAE` alone does not give GRH a priori (a null set
-of infinite values is allowed), and the Pick inequality propagates finiteness from two nodes
-`a, 2α* − a` to their midpoint `α*`, where an off-line zero would put a pole. Neither hypothesis is
-known unconditionally; this is a reduction, not a proof of GRH.
+**`FinPropHypE` is the finiteness-propagation variant, not the named gap.** Because its guard
+covers only `a` and `b`, the inequality `𝓒ᴱ(m)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(b) < ∞` forces `𝓒ᴱ(m) < ∞` at the
+midpoint; with `FinAE` this gives finiteness on every line, i.e. `grh_iff_countertermE_lt_top`.
+The proof never uses the size of the Pick inequality. The named gap is the midpoint-guarded
+`PickHypF` (`CountertermPickF.lean`, `grh_iff_pickHypF_finAE`). Neither is proved; these are
+reductions, not proofs of GRH.
 -/
 
 open Complex MeasureTheory Set Filter Topology DirichletCharacter
@@ -262,8 +265,9 @@ theorem grh_iff_countertermE_lt_top (χ : DirichletCharacter ℂ N) (hprim : χ.
 
 /-! ### The Pick hypothesis and the reduction -/
 
-/-- **The named hypothesis**: the two-node Pick (midpoint log-convexity) inequality for `𝓒ᴱ`,
-on nodes where `𝓒ᴱ` is finite. -/
+/-- The two-node Pick inequality for `𝓒ᴱ`, guarded only at the endpoints `a, b`. This is the
+**finiteness-propagation variant**: it forces `𝓒ᴱ((a+b)/2) < ∞`, so with `FinAE` it amounts to
+`grh_iff_countertermE_lt_top`. The named gap is `PickHypF` (`CountertermPickF.lean`). -/
 def FinPropHypE (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ a b : ℝ, a ∈ Ioo (3 / 4 : ℝ) 1 → b ∈ Ioo (3 / 4 : ℝ) 1 →
     countertermE χ a < ⊤ → countertermE χ b < ⊤ →
@@ -328,7 +332,8 @@ theorem finAE_of_grh (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GR
   (ae_restrict_iff' measurableSet_Ioo).mpr
     (ae_of_all _ fun _ hα => countertermE_lt_top_of_grh χ hχ hGRH hα)
 
-/-- **GRH ⇔ Pick hypothesis + almost-everywhere finiteness** (primitive nontrivial `χ`). -/
+/-- GRH ⇔ `FinPropHypE` + almost-everywhere finiteness (primitive nontrivial `χ`); the
+finiteness-propagation variant of `grh_iff_pickHypF_finAE`. -/
 theorem grh_iff_finPropHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
     (hχ : χ ≠ 1) : GRH χ ↔ FinPropHypE χ ∧ FinAE χ :=
   ⟨fun hG => ⟨finPropHypE_of_grh χ hχ hG, finAE_of_grh χ hχ hG⟩,
