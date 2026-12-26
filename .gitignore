@@ -224,3 +224,5 @@ __marimo__/
 
 # S3.4 Laplace caches
 .s34_cache/
+# S4 Track 3 counterterm value cache
+.s4_track3_cache/

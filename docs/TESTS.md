@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2 and N(30) = 3, N(15) = 3): 430 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, and Track 2 ter, N(75) = 18, N(35) = 12): 439 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1072,6 +1072,32 @@ each with a thin rectangle inside the stated window; all eight certificates have
 zero of each big rectangle, `three_assemble` takes the union. Euler–Maclaurin with N = 12 (at N = 5 the model radius is
 ≈ 10 at height 30, and the χ₋₄ φ-series needs |log((N + 1/4)/(N + 3/4))|·|1 − s| ≤ 1). 437 leaves; about 8 min of kernel time summed,
 under 3 min of wall time with 4 parallel jobs.
+
+**Step 4, Track 2 bis: N(50) = 10 for ζ, N(25) = 7 for L(s, χ₋₄)** (`Cert/M4*`, `Cert/M4`, generated).
+`riemannZeta_zeros_im_le_50`: there is a strictly increasing γ : Fin 10 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin50` = 14.134, 21.022, 25.010, 30.424, 32.935, 37.586, 40.918, 43.327, 48.005, 49.773) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 50} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_25`: the same for
+L(s, χ₋₄) with 0 < Im s ≤ 25 and seven zeros (`chi4Win25` = 6.020, 10.243, 12.988, 16.342, 18.291, 21.450, 23.278);
+`…_ncard`: N(50) = 10, N(25) = 7. Route: N(30) and N(15) as before; above them one big rectangle with label sum 8 per
+further zero (ζ: [29.9, 31.8], [31.6, 35.3], [35.1, 39.3], [39.1, 42.2], [42.0, 45.8], [45.6, 49.0], [48.8, 51.0], with γ₁₁ ≈ 52.97
+above; χ₋₄: [14.8, 17.3], [17.1, 19.9], [19.7, 22.4], [22.2, 25.4], with γ₈ ≈ 25.73 above), each with a thin rectangle in
+its window; `extend_zero_set` adds one zero per rectangle. Euler–Maclaurin N = 20 (ζ) and N = 16 (χ₋₄); 1 113 leaves in 22
+certificates; about 22 min of kernel time summed, 6 min of wall time with 4 parallel jobs.
+
+**Step 4, Track 2 ter: N(75) = 18 for ζ, N(35) = 12 for L(s, χ₋₄)** (`Cert/M5*`, `Cert/M5`, generated).
+`riemannZeta_zeros_im_le_75`: there is a strictly increasing γ : Fin 18 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin75`: the ten windows of `zetaWin50`, then 52.970, 56.446, 59.347, 60.831, 65.112, 67.079, 69.546, 72.067) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 75} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_35`: the same for
+L(s, χ₋₄) with 0 < Im s ≤ 35 and twelve zeros (`chi4Win35`: `chi4Win25`, then 25.728, 28.359, 29.656, 32.592, 34.199);
+`…_ncard`: N(75) = 18, N(35) = 12. These are certified finite zero counts, not evidence for RH or GRH above these heights.
+Route: the M4 theorems, then the same chain (`extend_zero_set`, one big rectangle with label sum 8 and one thin rectangle
+per zero, consecutive big rectangles overlapping by 0.1). ζ: [50, 54.75], [54.65, 57.95], [57.85, 60.15], [60.05, 63.05],
+[62.95, 66.15], [66.05, 68.35], [68.25, 70.85], [70.75, 75.2] (the first starts in the gap 49.77 < y < 52.97, inside the
+last M4 rectangle [48.8, 51.0]; γ₁₉ ≈ 75.70 lies above). χ₋₄: [24.9, 27.45], [27.35, 29.05], [28.95, 31.2], [31, 33.45],
+[33.35, 35.5] (γ₁₃ ≈ 36.14 above). Euler–Maclaurin N = 20 for ζ (the smallest N at which every thin rectangle certifies;
+the big ones pass from N = 12) and N = 18 for χ₋₄ (the φ-series condition |log((N + 1/4)/(N + 3/4))|·|1 − s| ≤ 1 at
+height 35.5 fails for N = 17); 1 265 leaves in 26 certificates; about 32 min of kernel time summed, 10 min of wall time
+with 4 parallel jobs. Tests: `test_m5_certificates`, `test_generated_m5_files_are_current` in `tests/test_lean_cert.py`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1091,6 +1117,28 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Ridge monotonicity.** For Nyman–Beurling G_N (N ≤ 200, κ ≈ 3.8N²), J_N(λ) = 1 − bᵀ(G+λ)⁻¹b is strictly increasing in λ with derivative ‖w_λ‖², and R_N is increasing. Also 0 ≤ J − d_N² ≤ λbᵀG⁻²b, tight.
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
+
+## Step 4, Track 3: Pick / Gram numerics of the counterterm and complete-monotonicity signs
+
+Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s4_track3_pick.py`
+(`python -m riemann_lab s4-track3-pick`; results `results/s4_track3/pick_campaign.json`, report
+[`results/s4_track3_pick_report.txt`](../results/s4_track3_pick_report.txt), fast tests `tests/test_s4_track3_pick.py`).
+
+* C(α) = (1/2π)∫|H(1−α+iy)|²dy by graded Gauss–Legendre with a vectorised Euler–Maclaurin L for the 12 S3.4 characters
+  (log n carried as a double-double), every value at two discretisations; the noise floor of λ_min of D^{−1/2}PD^{−1/2}
+  is 3‖A_a − A_b‖_F + 10nε‖A‖, and |λ_min| below it is reported as "~0 (noise)". mpmath at 20 and 30 digits agrees.
+  Node sets are uniform in u = −log(α − 3/4); for planted / moved-pair models no node or midpoint lies within
+  min(2.5·10⁻⁴, 0.05(α* − 3/4)) of α*, where C = +∞.
+* True L: 77 Pick matrices (n ≤ 16), none negative (28 below the floor); complete-monotonicity signs s₁…s₄ > 0 at all 144
+  points (12 characters × linspace(0.76, 0.99, 12)). Hexley's numbers reproduced: planted β₀ = 0.8, 0.6, 0.55 give
+  λ_min = −32.2, −11.5, −3.88; true χ₋₄ gives +6.4527·10⁻¹¹ (mpmath, 30 digits; his +6.2·10⁻¹¹ comes from
+  `s33_gram.pick` rounding the midpoints to 12 digits); CM3 fails at α ≤ 0.8855 (β₀ = 0.8) and only at α = 0.76
+  (β₀ = 0.55). All 56 one-sided node sets are blind.
+* Minimal detectable β₀ − 1/2 (planted) is the next grid value above the geometric bound 2(α_lo − 3/4) for Pick and CM3
+  alike. For the moved-pair control the negative eigenvalue scales like e^{−πγ/2}; with n = 16 on [0.751, 0.99] it is seen
+  up to γ ≈ 16 (k = 4), and above that it is smaller than the positive λ_min ≈ 3·10⁻¹¹ of the true matrix.
+* Gram: P − G equals the residue sum over the poles between the two lines to ≤ 2·10⁻¹⁴ (planted χ₋₄, ζ) and P = G to
+  2·10⁻¹⁴ for the true L.
 
 ## S3.3, Lean: a larger explicit ζ zero-free constant
 
@@ -1196,7 +1244,7 @@ satisfy |c_m|² ~ m^{−1.05}, so a weight alone gives no tail decay.
 ## S3.3, Lean: GRH ⇔ the tower tail rate at one α
 
 `lean/RiemannLab/TowerLower.lean` and `TowerConverse.lean` add 6 audited theorems on standard axioms only
-(`python -m riemann_lab lean`: PASS, 430 proved, 0 open).
+(`python -m riemann_lab lean`: PASS, 435 proved, 0 open).
 
 * `levelN_lower`: N_m ≥ (m+1)^{−a/2}, from Γ(m+a+1) ≤ m!(m+1)^a (log-convexity of Γ).
 * `fM_le_towerCoeff` (unconditional): ‖f_χ(2m+2)‖ ≤ C(m+1)^{a/2}‖c_m(α)‖ + C(m+1)^{−1/2}(1 + log(m+1)). In
