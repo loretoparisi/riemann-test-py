@@ -122,7 +122,7 @@ over all models [R1 §2, §3].
 
 ### 3.3 One-sided node sets [R1 §1c]
 
-56 node sets lie entirely on one side of `α*`, over 6 planted and moved models. None of them is negative. Example,
+56 node sets lie entirely on one side of `α*`, over 7 planted and moved models. None of them is negative. Example,
 planted `β₀ = 0.8` (`α* = 0.9`): the span `[0.751, 0.990]` gives `−10.4, −21.9, −34.6, −48.7` for `n = 4…16`, while
 right-only `[0.905, 0.990]` gives `+2.3e−3, +6.2e−9, ~0, ~0` and left-only `[0.751, 0.895]` gives
 `+1.1e−5, +1.2e−8, +1.0e−11, ~0`. This matches table row 15 and lit. review §6.2: Pick is blind on both sides.

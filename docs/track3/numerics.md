@@ -51,7 +51,7 @@ The floor is needed because double precision loses about 1e-13–1e-12 relative 
 | chi13_1 | 10 | 1.10e-11 (1.6e-12) | 10 / 0 / 0 | yes |
 | chi13_6 | 10 | 1.23e-12 (3.6e-13) | 10 / 0 / 0 | yes |
 
-- **No Pick matrix is negative beyond error** (164 node sets in total).
+- **No Pick matrix is negative beyond error** (152 node sets in total).
 - **Inconclusive sets are ill-conditioned:** every inconclusive set has condition number ≥ 2e12. These are n = 8–10 sets, where the true λ_min is far below the double-precision floor. For zeta, mpmath gives +1.2e-18 to +3e-22 on such sets.
 - **CM signs** for k = 1..4 hold at every tested point, and every two-node pair defect is positive (min 2.8e-5).
 
