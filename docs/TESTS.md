@@ -1226,8 +1226,7 @@ The counterterm is taken `[0, ∞]`-valued, 𝓒ᴱ(α) = (1/2π) ∫⁻ |H(1−
   χ ≠ 1, GRH χ ⇔ PickHypF χ ∧ FinAE χ.
   * `PickHypF`, the single named gap, is the two-node inequality 𝓒ᴱ((a+b)/2)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(b) on nodes in (3/4, 1)
     where 𝓒ᴱ is finite at a, at b **and at the midpoint**.
-  * `FinAE` (𝓒ᴱ < ∞ for a.e. α) is kept explicit and is not proved. A paper proof and a Lean plan are in
-    `docs/track3/finae_proof_plan.md`.
+  * `FinAE` (𝓒ᴱ < ∞ for a.e. α) is now proved unconditionally (`finAE_of_ne_one`, next section).
   * Proof of ⇐: an off-line zero gives α* with 𝓒ᴱ ≥ c/|α − α*| nearby. Steinhaus applied to
     {a : 𝓒ᴱ(a), 𝓒ᴱ(2α* − a) ≤ M} gives finite nodes a, b with 𝓒ᴱ(a), 𝓒ᴱ(b) ≤ M, whose finite midpoint is so close
     to α* that 𝓒ᴱ((a+b)/2) > M.
@@ -1244,6 +1243,36 @@ model D = L·R, for χ₋₄ (0.8, 5), χ₋₃ (0.7, 2) and ζ (0.7, 2).
 * The predicted constant for a conjugate pair is K = |Γ(s₀)|²/(4|D′(ρ)|²).
 * C(α)·|α − α₀|/K tends to 1, at 1.0124, 1.0004 and 1.0005 at |δ| = 10⁻⁶.
 * The two-sided Richardson estimate agrees with K to < 10⁻⁵.
+
+## Step 4, Track 3, Lean: `FinAE` unconditionally, GRH ⇔ `PickHypF`
+
+`lean/RiemannLab/FinAEUncond.lean` and `lean/RiemannLab/FinAE/` (`Interface`, `J1`, `J2`, `J3Alt`, `LocalInv`,
+`LWindow`, `HBound`, `SumLemma`, `Assembly`). 11 audited theorems on standard axioms only, with no `sorry`, `admit`,
+new `axiom` or `native_decide` (`python -m riemann_lab lean`: PASS, 474 proved, 0 open). Proof plan:
+`docs/track3/finae_proof_plan.md`.
+
+* `finAE_of_ne_one` (unconditional): for every Dirichlet character χ ≠ 1, primitive or not, 𝓒ᴱ(α) < ∞ for almost
+  every α ∈ (3/4, 1). No GRH, functional equation, Hadamard product or N(T) is used.
+* `grh_iff_pickHypF`: for primitive χ ≠ 1, **GRH χ ⇔ PickHypF χ**. This is a reformulation of GRH with a single named
+  hypothesis, not a proof of GRH. `PickHypF` is not proved. `grh_iff_finPropHypE` is the same for the
+  finiteness-propagation variant.
+* Ingredients:
+  * `j1`: zero extraction on a closed disc.
+  * `j2`: Jensen in product form, via Blaschke factors and maximum modulus.
+  * `j3'`: Borel–Carathéodory lower bound for a zero-free function.
+  * `localInvBound_of` (Lemma A): |1/f| ≤ (2M)^A δ^(−m) with m ≤ 38 log(2M) and M ≥ 1. The hypothesis M ≥ 1 is
+    needed: f ≡ 1/2 is a counterexample without it.
+  * `lBoundAt_of` (Lemma B): Lemma A applied to L(·, χ) at c = 4 + it₀ with M = 5N(|t₀|+8).
+  * `hBound`: the Γ factor.
+  * `sumLemma`.
+  * `finAE_of`: windows I_n = [n/4, (n+1)/4], exceptional sets of measure ≪ log|n|·|n|^(−3), Borel–Cantelli.
+
+Numerics: `riemann_lab/t3_finae.py` and `tests/test_t3_finae.py` (22 tests), for χ₋₄, characters mod 5 and χ₈.
+* HBound: the ratio is at most 0.212.
+* Jensen counts: m ≤ 2 in the windows c = 4 + it₀, t₀ ≤ 100. The count agrees with the argument principle, and
+  |L(c)|/(M(37/38)^m) ≤ 0.836.
+* Lemma B shape: empirical A ≤ 0.583.
+* Summability: with A = 50, B = 40, b_n < e^(−n/8) for n ≥ 42 979. The constants are huge but harmless.
 
 ## S3.3, Lean: sufficient conditions for `ZeroL2Log`
 

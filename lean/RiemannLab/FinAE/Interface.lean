@@ -52,12 +52,12 @@ def J3 : Prop :=
       ∀ z ∈ closedBall c r, ‖g c‖ * (‖g c‖ / K) ^ (2 * r / (R - r)) ≤ ‖g z‖
 
 /-- **Lemma A, the local lower bound.** Absolute constants `A, B`: for entire `f` with
-`|f(c)| ≥ 1/2` and `|f| ≤ M` on `closedBall c (19/5)`, the zeros `Z` of `f` in
+`|f(c)| ≥ 1/2`, `M ≥ 1` and `|f| ≤ M` on `closedBall c (19/5)`, the zeros `Z` of `f` in
 `closedBall c (37/10)` number at most `m ≤ B log(2M)` (with multiplicity), and
 `|1/f(z)| ≤ (2M)^A δ^{-m}` on `closedBall c (18/5)` wherever `|z − ρ| ≥ δ` for all `ρ ∈ Z`. -/
 def LocalInvBound : Prop :=
   ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
-    ∀ (f : ℂ → ℂ) (c : ℂ) (M : ℝ), Differentiable ℂ f → 1 / 2 ≤ ‖f c‖ →
+    ∀ (f : ℂ → ℂ) (c : ℂ) (M : ℝ), Differentiable ℂ f → 1 / 2 ≤ ‖f c‖ → 1 ≤ M →
       (∀ z ∈ closedBall c (19 / 5), ‖f z‖ ≤ M) →
       ∃ (Z : Finset ℂ) (m : ℕ),
         (∀ ρ, ρ ∈ Z ↔ (ρ ∈ closedBall c (37 / 10) ∧ f ρ = 0)) ∧ Z.card ≤ m ∧
