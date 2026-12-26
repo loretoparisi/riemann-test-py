@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 473 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 477 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1208,6 +1208,41 @@ generator emits `linarith only` with the two bounds each step needs (`_chain_the
 chain files are unchanged). About 40 min of kernel time summed (38.5 min for the certificates, 0.4 min for the data
 file, 0.7 min for `Cert/M12`), about 12 min of wall time with 4 parallel jobs.
 Tests: `test_m12_certificates`, `test_generated_m12_files_are_current`.
+
+**Step 4, Track 2 undecies: N(175) = 66 for ζ** (`Cert/M13*`, `Cert/M13`, generated).
+`riemannZeta_zeros_im_le_175`: there is a strictly increasing γ : Fin 66 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin175`: the fifty-eight windows of `zetaWin160`, then 161.1885, 163.030, 165.5365, 167.184, 169.094, 169.9115,
+173.411, 174.754) such that {s | ζ(s) = 0, 0 < Im s ≤ 175} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_175_ncard`: N(175) = 66. These are certified finite zero counts up to height 175; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_160`, then the M12 chain with eight big rectangles
+[160, 162.2], [162.1, 164.4], [164.3, 166.5], [166.4, 168.2], [168.1, 169.6], [169.5, 171.1], [171, 174.2], [174.1, 175.2]
+and chain heights 162.1, 164.3, 166.4, 168.1, 169.5, 171, 174.1, 175, each strictly between two consecutive zeros (the
+first rectangle starts in the gap 158.85 < y < 161.19, inside the last M12 rectangle [158.2, 160.2]; γ₆₇ ≈ 176.44 lies
+above). γ₅₉ ≈ 161.188964, γ₆₁ ≈ 165.537069 and γ₆₄ ≈ 169.911976 lie within 10⁻⁴ of a point of the 10⁻³ grid, so their
+windows are shifted by 5·10⁻⁴ (lower ends 322377/2000, 331073/2000, 339823/2000), still of width 10⁻³, each zero near
+the centre. Euler–Maclaurin N = 47 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 46 fails the thin cover
+around γ₆₆ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9 fails the
+thin cover around γ₆₆); 868 leaves in 16 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`), as in M12. About 43 min of kernel time summed (41.4 min for the certificates,
+0.4 min for the data file, 1.1 min for `Cert/M13`), about 12 min of wall time with 4 parallel jobs.
+Tests: `test_m13_certificates`, `test_generated_m13_files_are_current`.
+
+**Step 4, Track 2 duodecies: N(60) = 25 for L(s, χ₋₄)** (`Cert/M14*`, `Cert/M14`, generated).
+`LFunction_chi4_zeros_im_le_60`: there is a strictly increasing γ : Fin 25 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win60`: the twenty windows of `chi4Win50`, then 51.6855, 52.768, 55.267, 56.934, 58.116) such
+that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 60} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_60_ncard`:
+N(60) = 25. These are certified finite zero counts up to height 60; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_50`, then the M11 chain with five big rectangles [50, 52.2], [52.1, 54.1],
+[54, 56.2], [56.1, 57.6], [57.5, 60.2] and chain heights 52.1, 54, 56.1, 57.5, 60, each strictly between two consecutive
+zeros (the first rectangle starts in the gap 49.72 < y < 51.69, inside the last M11 rectangle [48.5, 50.2]; γ₂₆ ≈ 60.42
+lies above). γ₂₁ ≈ 51.686093 lies within 10⁻⁴ of a point of the 10⁻³ grid, so its window is shifted by 5·10⁻⁴ (lower
+end 103371/2000), still of width 10⁻³, the zero near the centre. Zeros computed with mpmath in (0, 65]; the twenty
+below 50 agree with the earlier windows. Euler–Maclaurin N = 31 (N = 30 fails the φ-series check at the top corner
+60.2), `exp` scaling 2⁻⁸ (2⁻⁷ fails the range check of the scaled exponent), `exp` Taylor degree 9 and φ order 5
+(degree 8 and order 4 fail the thin covers), the smallest values the generator accepts; 578 leaves in 10 certificates.
+The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`). About 45 min of kernel time summed
+(44.8 min for the certificates, 0.1 min for the data file, 0.4 min for `Cert/M14`), about 14 min of wall time with 4
+parallel jobs. Tests: `test_m14_certificates`, `test_generated_m14_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la

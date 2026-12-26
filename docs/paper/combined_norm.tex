@@ -30,15 +30,15 @@
 %   grep -c '^#print axioms' lean/Audit.lean
 %   find lean/RiemannLab -name '*.lean' | wc -l
 %   find lean/RiemannLab lean/RiemannLab.lean -name '*.lean' -print0 | xargs -0 cat | wc -l
-% The names riemannZeta_zeros_im_le_160 and LFunction_chi4_zeros_im_le_50 (two places) go with the heights.
-\newcommand{\LeanDecls}{473}
-\newcommand{\LeanModules}{340}
-\newcommand{\LeanLines}{64\,785}
-\newcommand{\LeanLinesRounded}{64\,800}
-\newcommand{\ZetaHeight}{160}
-\newcommand{\ZetaZeros}{58}
-\newcommand{\ChiHeight}{50}
-\newcommand{\ChiZeros}{20}
+% The names riemannZeta_zeros_im_le_175 and LFunction_chi4_zeros_im_le_60 (two places) go with the heights.
+\newcommand{\LeanDecls}{477}
+\newcommand{\LeanModules}{370}
+\newcommand{\LeanLines}{68\,113}
+\newcommand{\LeanLinesRounded}{68\,100}
+\newcommand{\ZetaHeight}{175}
+\newcommand{\ZetaZeros}{66}
+\newcommand{\ChiHeight}{60}
+\newcommand{\ChiZeros}{25}
 \newcommand{\Mt}{\widetilde{M}_\chi}
 \newcommand{\Mel}{\mathcal{M}}
 \newcommand{\R}{\mathbb{R}}
@@ -1074,8 +1074,8 @@ The boundary certificates use Euler--Maclaurin with $N=5$, $K=8$ up to height $2
 
 \noindent Theorem~\ref{thm:firstzeros} is a verification of known facts: the first zeros of $\zeta$ have been computed to far greater height and precision, and RH is known up to $3\cdot10^{12}$ \cite{PT}.
 What is new is that the statements, including ``exactly on the line'' and ``simple'', are Lean theorems whose numerics are checked by the kernel, with no trusted floating point.
-They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. The same method, in stages that extend the zero list, now gives $N_\zeta(\ZetaHeight)=\ZetaZeros$ (\lean{riemannZeta_zeros_im_le_160}, \lean{riemannZeta_zeros_im_le_160_ncard}) and
-$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_50}, \lean{LFunction_chi4_zeros_im_le_50_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
+They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. The same method, in stages that extend the zero list, now gives $N_\zeta(\ZetaHeight)=\ZetaZeros$ (\lean{riemannZeta_zeros_im_le_175}, \lean{riemannZeta_zeros_im_le_175_ncard}) and
+$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_60}, \lean{LFunction_chi4_zeros_im_le_60_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
 
 \section{Pick positivity and its converse (Step 4, Track 3)}\label{sec:track3}
 
@@ -1660,7 +1660,7 @@ Declaration & Status & \#print axioms \\
 \lean{winding_eq_count}, \lean{sum_segInt_logDeriv_eq}, \lean{eq_half_and_simple_of_count_eq_one} & proved & standard three \\
 \lean{riemannZeta_zeros_im_le_20}, \lean{LFunction_chi4_zeros_im_le_8} & proved, kernel-checked numerics & standard three \\
 \lean{riemannZeta_zeros_im_le_30}, \lean{LFunction_chi4_zeros_im_le_15} and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
-\lean{riemannZeta_zeros_im_le_160}, \lean{LFunction_chi4_zeros_im_le_50}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
+\lean{riemannZeta_zeros_im_le_175}, \lean{LFunction_chi4_zeros_im_le_60}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
 \bottomrule
 \end{tabular}
 \end{center}
