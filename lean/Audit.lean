@@ -3,6 +3,27 @@ import RiemannLab
 /-! Axiom audit, parsed by `python -m riemann_lab lean`. Proved theorems must depend only on
 `propext`, `Classical.choice` and `Quot.sound`; the open ones show `sorryAx`. -/
 
+#print axioms RiemannLab.Gamma_local_lower
+#print axioms RiemannLab.H_line_mem
+#print axioms RiemannLab.LFunction_local_of_zero
+#print axioms RiemannLab.Arg.analyticOrderAt_LFunction_chi4_one_sub_conj
+#print axioms RiemannLab.blk_log_bounds
+#print axioms RiemannLab.countertermE_eq_ofReal_of_grh
+#print axioms RiemannLab.countertermE_lt_top_of_grh
+#print axioms RiemannLab.differentiableOn_H_endpoint
+#print axioms RiemannLab.exists_blk
+#print axioms RiemannLab.exists_lower_341
+#print axioms RiemannLab.exists_zero_right_of_not_grh
+#print axioms RiemannLab.integrableOn_fM_of_GRH
+#print axioms RiemannLab.inv_LFunction_le_of_one_le_abs_im
+#print axioms RiemannLab.Cert.lchi4HP_sound
+#print axioms RiemannLab.Cert.m2_assemble
+#print axioms RiemannLab.measurable_H
+#print axioms RiemannLab.normFinite_of_tower_rate
+#print axioms RiemannLab.norm_H_right_line_le
+#print axioms RiemannLab.re_le_of_tailRate
+#print axioms RiemannLab.zeroTerm_zero_eq_zero_of_odd
+#print axioms RiemannLab.Cert.zetaHP_sound
 #print axioms RiemannLab.mellin_g
 #print axioms RiemannLab.integrableOn_g_norm
 #print axioms RiemannLab.scale_identity
@@ -480,24 +501,5 @@ import RiemannLab
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_175_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_60
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_60_ncard
-#print axioms RiemannLab.Gamma_local_lower
-#print axioms RiemannLab.H_line_mem
-#print axioms RiemannLab.LFunction_local_of_zero
-#print axioms RiemannLab.Arg.analyticOrderAt_LFunction_chi4_one_sub_conj
-#print axioms RiemannLab.blk_log_bounds
-#print axioms RiemannLab.countertermE_eq_ofReal_of_grh
-#print axioms RiemannLab.countertermE_lt_top_of_grh
-#print axioms RiemannLab.differentiableOn_H_endpoint
-#print axioms RiemannLab.exists_blk
-#print axioms RiemannLab.exists_lower_341
-#print axioms RiemannLab.exists_zero_right_of_not_grh
-#print axioms RiemannLab.integrableOn_fM_of_GRH
-#print axioms RiemannLab.inv_LFunction_le_of_one_le_abs_im
-#print axioms RiemannLab.Cert.lchi4HP_sound
-#print axioms RiemannLab.Cert.m2_assemble
-#print axioms RiemannLab.measurable_H
-#print axioms RiemannLab.normFinite_of_tower_rate
-#print axioms RiemannLab.norm_H_right_line_le
-#print axioms RiemannLab.re_le_of_tailRate
-#print axioms RiemannLab.zeroTerm_zero_eq_zero_of_odd
-#print axioms RiemannLab.Cert.zetaHP_sound
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_190
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_190_ncard

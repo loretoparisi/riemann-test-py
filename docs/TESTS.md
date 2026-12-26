@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 498 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 500 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1243,6 +1243,26 @@ below 50 agree with the earlier windows. Euler–Maclaurin N = 31 (N = 30 fails 
 The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`). About 45 min of kernel time summed
 (44.8 min for the certificates, 0.1 min for the data file, 0.4 min for `Cert/M14`), about 14 min of wall time with 4
 parallel jobs. Tests: `test_m14_certificates`, `test_generated_m14_files_are_current`.
+
+**Step 4, Track 2 terdecies: N(190) = 74 for ζ** (`Cert/M15*`, `Cert/M15`, generated).
+`riemannZeta_zeros_im_le_190`: there is a strictly increasing γ : Fin 74 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin190`: the sixty-six windows of `zetaWin175`, then 176.441, 178.377, 179.916, 182.2065, 184.874, 185.598,
+187.2285, 189.416) such that {s | ζ(s) = 0, 0 < Im s ≤ 190} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_190_ncard`: N(190) = 74. These are certified finite zero counts up to height 190; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_175`, then the M13 chain with eight big rectangles
+[175, 177.5], [177.4, 179.2], [179.1, 181.1], [181, 183.6], [183.5, 185.3], [185.2, 186.5], [186.4, 188.4],
+[188.3, 190.2] and chain heights 177.4, 179.1, 181, 183.5, 185.2, 186.4, 188.3, 190, each strictly between two
+consecutive zeros (the first rectangle starts in the gap 174.75 < y < 176.44, inside the last M13 rectangle
+[174.1, 175.2]; γ₇₅ ≈ 192.03 lies above). γ₇₀ ≈ 182.207078 and γ₇₃ ≈ 187.228923 lie within 10⁻⁴ of a point of the
+10⁻³ grid, so their windows are shifted by 5·10⁻⁴ (lower ends 364413/2000, 374457/2000), still of width 10⁻³, each zero
+near the centre. Euler–Maclaurin N = 52 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 51 fails the thin
+cover around γ₇₂ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9
+fails the thin covers around γ₇₁ and γ₇₂); 975 leaves in 16 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`); with 74 zeros the elaboration of the final `![…]` and membership terms exceeds the
+default recursion depth, so the generator emits `set_option maxRecDepth 2048 in` before the theorem
+(`rec_depth=2048`; the earlier chain files are unchanged). About 55 min of kernel time summed (53.7 min for the
+certificates, 0.5 min for the data file, 1.3 min for `Cert/M15`), about 18 min of wall time with 4 parallel jobs.
+Tests: `test_m15_certificates`, `test_generated_m15_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1263,12 +1283,12 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
-## Pre-freeze check of 26 Dec 2026, third pass (`main` at `e3c0bcb`, after PR #88)
+## Pre-freeze check of 26 Dec 2026, third pass (`main` at `ffe3cce`, after PR #89)
 
 It has to be repeated on the final commit of 30 Dec.
 
-* Full `lake build`: green (@JOBS@ jobs), with the certificate modules M13 and M14 built two at a time.
-* `Audit.lean`: 498 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound`. This is the 477 of
+* Full `lake build`: green (@JOBS@ jobs), with the certificate modules M13 to M15 built two at a time.
+* `Audit.lean`: 500 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound`. This is the 479 of
   `main` plus 21 lemmas that the paper cites and the audit did not list. No `sorry`, `admit`, new `axiom` or
   `native_decide` in `lean/`.
 * `pytest`: all 423 tests pass (43 test files: three shards, and the Lean audit test after the build).
