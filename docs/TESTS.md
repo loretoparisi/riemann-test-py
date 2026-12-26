@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 502 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 504 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1284,6 +1284,27 @@ memory). Height 70 (a sixth rectangle [68, 70.1] around γ₃₁, below γ₃₂
 passes the generator (668 leaves), but its certificates take about 55–65 min of kernel time summed, above the budget of
 this stage.
 Tests: `test_m16_certificates`, `test_generated_m16_files_are_current`.
+
+**Step 4, Track 2 quindecies: N(203) = 81 for ζ** (`Cert/M17*`, `Cert/M17`, generated).
+`riemannZeta_zeros_im_le_203`: there is a strictly increasing γ : Fin 81 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin203`: the seventy-four windows of `zetaWin190`, then 192.026, 193.079, 195.265, 196.876, 198.015, 201.264,
+202.493) such that {s | ζ(s) = 0, 0 < Im s ≤ 203} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_203_ncard`: N(203) = 81. These are certified finite zero counts up to height 203; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_190`, then the M15 chain with seven big rectangles
+[190, 192.6], [192.5, 194.6], [194.5, 196.1], [196, 197.5], [197.4, 200.1], [200, 202.1], [202, 203.1] and chain
+heights 192.5, 194.5, 196, 197.4, 200, 202, 203, each strictly between two consecutive zeros (the first rectangle starts
+in the gap 189.42 < y < 192.03, inside the last M15 rectangle [188.3, 190.2]; γ₈₂ ≈ 204.19 lies above). No zero lies
+within 10⁻⁴ of a point of the 10⁻³ grid, so no window is shifted. Zeros from mpmath `zetazero`. Euler–Maclaurin
+N = 54 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 53 fails the thin cover around γ₈₁ even with degree and
+scaling up to 12, though N = 53 with degree 10 suffices up to height 202; 2⁻⁹ fails the range check of the scaled
+exponent; degree 10 fails the thin cover around γ₈₁, degree 9 the thin covers around γ₇₅, …, γ₈₁); 806 leaves in 14
+certificates. The chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`
+(`_chain_theorem(..., only=True, rec_depth=2048)`). About 47 min of kernel time summed (45.2 min for the
+certificates, 0.2 min for the data file, 1.9 min for `Cert/M17`), about 26 min of wall time with 2 parallel jobs (peak
+about 7.5 GB in use). Height 205 (an eighth rectangle [203, 205.1] around γ₈₂, below γ₈₃ ≈ 205.39) passes the
+generator with the same parameters, but would take about 55 min of kernel time summed, at the limit of the budget of
+this stage.
+Tests: `test_m17_certificates`, `test_generated_m17_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
