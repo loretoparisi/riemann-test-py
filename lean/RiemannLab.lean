@@ -436,3 +436,15 @@ import RiemannLab.Cert.M19ZetaThin86
 import RiemannLab.Cert.M19ZetaBig87
 import RiemannLab.Cert.M19ZetaThin87
 import RiemannLab.Cert.M19
+import RiemannLab.Cert.M20Chi4Data
+import RiemannLab.Cert.M20Chi4Big36
+import RiemannLab.Cert.M20Chi4Thin36
+import RiemannLab.Cert.M20Chi4Big37
+import RiemannLab.Cert.M20Chi4Thin37
+import RiemannLab.Cert.M20Chi4Big38
+import RiemannLab.Cert.M20Chi4Thin38
+import RiemannLab.Cert.M20Chi4Big39
+import RiemannLab.Cert.M20Chi4Thin39
+import RiemannLab.Cert.M20Chi4Big40
+import RiemannLab.Cert.M20Chi4Thin40
+import RiemannLab.Cert.M20

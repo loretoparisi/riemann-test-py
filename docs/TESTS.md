@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, Track 2 undecies, N(175) = 66, Track 2 duodecies, N(60) = 25 for L(s, χ₋₄), Track 2 terdecies, N(190) = 74, Track 2 quattuordecies, N(68) = 30 for L(s, χ₋₄), Track 2 quindecies, N(203) = 81, Track 2 sexdecies, N(76) = 35 for L(s, χ₋₄), and Track 2 septendecies, N(214) = 87): 487 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, Track 2 undecies, N(175) = 66, Track 2 duodecies, N(60) = 25 for L(s, χ₋₄), Track 2 terdecies, N(190) = 74, Track 2 quattuordecies, N(68) = 30 for L(s, χ₋₄), Track 2 quindecies, N(203) = 81, Track 2 sexdecies, N(76) = 35 for L(s, χ₋₄), Track 2 septendecies, N(214) = 87, and Track 2 octodecies, N(84) = 40 for L(s, χ₋₄)): 489 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1346,6 +1346,26 @@ parallel jobs (peak about 8.7 GB in use). Height 215 (a seventh rectangle [213.9
 γ₈₉ ≈ 216.170) needs N = 63 and degree 12 (N = 62 fails the thin cover around γ₈₈); it was built: 821 leaves in 14
 certificates, about 61.5 min of kernel time summed, above the budget of this stage.
 Tests: `test_m19_certificates`, `test_generated_m19_files_are_current`.
+
+**Step 4, Track 2 octodecies: N(84) = 40 for L(s, χ₋₄)** (`Cert/M20*`, `Cert/M20`, generated).
+`LFunction_chi4_zeros_im_le_84`: there is a strictly increasing γ : Fin 40 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win84`: the thirty-five windows of `chi4Win76`, then 76.696, 78.8095, 80.2095, 81.2135, 83.666)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 84} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_84_ncard`: N(84) = 40. These are certified finite zero counts up to height 84; they are
+not evidence for GRH above that height. Route: `LFunction_chi4_zeros_im_le_76`, then the M18 chain with five big
+rectangles [76, 78.1], [78, 79.6], [79.5, 80.8], [80.7, 82.5], [82.4, 84.1] and chain heights 78, 79.5, 80.7, 82.4, 84,
+each strictly between two consecutive zeros (the first rectangle starts in the gap 75.15 < y < 76.69, inside the last
+M18 rectangle [74.4, 76.1]; γ₄₁ ≈ 84.732 lies above). γ₃₇ ≈ 78.809998, γ₃₈ ≈ 80.210131 and γ₃₉ ≈ 81.213952 lie within
+1.4·10⁻⁴ of a point of the 10⁻³ grid (the thin covers on the grid fail), so their windows are shifted by 5·10⁻⁴.
+Zeros from mpmath (`findroot` from a scan of \|L(1/2 + it, χ₋₄)\| on (76, 88)). Euler–Maclaurin N = 43 with `exp`
+scaling 2⁻⁹, `exp` Taylor degree 8 and φ order 5 (N = 42 fails the φ-series check at the top corner 84.1; 2⁻⁸ fails
+the range check of the scaled exponent; degree 7 and order 4 fail the thin covers), the smallest values the generator
+accepts; 593 leaves in 10 certificates. The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`).
+About 72 min of kernel time summed (70.3 min for the certificates, 0.8 min for the data file, 0.5 min for `Cert/M20`),
+built one file at a time (peak about 5.8 GB in use). Height 85 (a sixth rectangle [84, 85.1] around γ₄₁, below
+γ₄₂ ≈ 86.578) keeps N = 43 but its thin cover fails with degree 8 and order 5 (it passes with order 6); about 118 more
+leaves, estimated at about 85 min of kernel time summed, above the budget of this stage.
+Tests: `test_m20_certificates`, `test_generated_m20_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
