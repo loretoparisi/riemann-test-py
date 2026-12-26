@@ -1058,14 +1058,18 @@ def _win(lo):
     return _frac(Fraction(lo) / 1000)
 
 
-def _chain_theorem(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win=None):
+def _chain_theorem(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win=None, only=False):
     """Lean source of a chained zero-set theorem: from `prev` (the zeros up to height `T0`, with
     window lower ends `prev_lows`) one big/thin rectangle pair per zero in `zs` (`{ns}.Big{k}`,
     `{ns}.Thin{k}`, `k = first, first + 1, ...`), each step by `extend_zero_set`.
 
     `prev_win = None`: `prev` is a three-zero theorem of `Cert/M3` (named zeros `g1, g2, g3`);
     otherwise `prev` is a chained theorem of the same shape (`∃ γ : Fin n → ℝ, ...`) whose windows
-    are `prev_win`, and its zeros enter as `γ 0, …, γ (n - 1)`."""
+    are `prev_win`, and its zeros enter as `γ 0, …, γ (n - 1)`.
+
+    `only = True`: every `linarith` gets just the two window bounds it needs (`linarith only`),
+    one case at a time; with all the window bounds in the context the final `linarith` calls run
+    out of heartbeats from about 58 zeros on."""
     Z = "riemannZeta" if kind == "zeta" else "LFunction chi4"
     Zp = "riemannZeta" if kind == "zeta" else "(LFunction chi4)"
     uniq = "riemannZeta_unique_zero_of_cert" if kind == "zeta" else "LFunction_chi4_unique_zero_of_cert"
@@ -1120,15 +1124,27 @@ def _chain_theorem(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win
         L.append(f"  have h{k} := extend_zero_set (Z := fun s => {Z} s = 0) (T₀ := {_frac(prevT)})")
         L.append(f"    (T := {_frac(Tk)}) {B}.cert h{k - 1} hz{k} hstrip (by rw [p{k}0]; norm_num [D])")
         L.append(f"    (by rw [p{k}1]; norm_num [D]) (by rw [p{k}2]; norm_num [D]) (by rw [p{k}3]; norm_num [D])")
-        L.append(f"    (by norm_num) (by linarith) (by linarith)")
+        if only:
+            L.append(f"    (by norm_num) (by linarith only [a{k}]) (by linarith only [b{k}])")
+        else:
+            L.append(f"    (by norm_num) (by linarith) (by linarith)")
         prevT = Tk
     gs = ", ".join(old + [f"g{j}" for j in range(m + 1, n + 1)])
     L.append(f"  refine ⟨![{gs}], ?_, ?_, ?_, ?_⟩")
     L.append("  · rw [Fin.strictMono_iff_lt_succ]")
     L.append("    intro i")
-    L.append("    fin_cases i <;> simp <;> linarith")
-    L.append("  · intro j")
-    L.append(f"    fin_cases j <;> simp [{win}] <;> constructor <;> linarith")
+    if only:
+        L.append("    fin_cases i")
+        for j in range(1, n):
+            L.append(f"    · simp; linarith only [b{j}, a{j + 1}]")
+        L.append("  · intro j")
+        L.append("    fin_cases j")
+        for j in range(1, n + 1):
+            L.append(f"    · simp [{win}]; constructor <;> linarith only [a{j}, b{j}]")
+    else:
+        L.append("    fin_cases i <;> simp <;> linarith")
+        L.append("  · intro j")
+        L.append(f"    fin_cases j <;> simp [{win}] <;> constructor <;> linarith")
     L.append(f"  · rw [h{n}]")
     L.append("    ext s")
     if prev_win is None:
@@ -1793,10 +1809,99 @@ M11_FILES = _m11_files()
 M11_FILES.append(("M11", emit_m11_main))
 
 
+# ---------------------------------------------------------------- M12 = Track 2 decies (N(160) for ζ)
+#
+# The ζ chain of M10 continued from `riemannZeta_zeros_im_le_145` (eight more zeros, heights 145 to
+# 160; the first big rectangle starts at 145 inside the gap 143.11 < y < 146.00, inside the last
+# M10 rectangle [142.1, 145.2]; γ₅₉ ≈ 161.19 lies above 160.2). Consecutive big rectangles overlap
+# by 0.1, each chain height lies strictly between two consecutive zeros.
+# γ₅₁ ≈ 146.000982, γ₅₆ ≈ 156.112909 and γ₅₈ ≈ 158.849988 lie within 10^-4 of a point of the grid
+# 10^-3, so their windows of width 10^-3 are shifted by 5·10^-4 to (146.0005, 146.0015),
+# (156.1125, 156.1135) and (158.8495, 158.8505) (the zero near the centre). Euler–Maclaurin with
+# N = 43, `exp` scaling 2^-10 (k = 10) and `exp` Taylor degree m = 9: N = 42 fails the covers of the
+# thin rectangles around γ₅₇ and γ₅₈, k = 9 fails the `exp` range check, m = 8 fails the thin covers.
+
+ZETA_M12_ZEROS = [(Fraction(292001, 2), "145", "146.7", "146.6"), (147422, "146.6", "149.1", "149"),
+                  (150053, "149", "150.6", "150.5"), (150925, "150.5", "152.1", "152"),
+                  (153024, "152", "155.1", "155"), (Fraction(312225, 2), "155", "156.9", "156.8"),
+                  (157597, "156.8", "158.3", "158.2"), (Fraction(317699, 2), "158.2", "160.2", "160")]
+M12_GAMMAS = dict(zeta=[146.00098248676552, 147.4227653425596, 150.05352042078488, 150.92525761224147,
+                        153.0246938111989, 156.11290929423787, 157.59759181759406, 158.8499881714205])
+M12_FIRST = dict(zeta=51)
+ZETA_M12_CFG = _chain_cfg(dict(N=43, K=8, m=9, k=10), ZETA_M12_ZEROS, M12_GAMMAS["zeta"], 51)
+
+
+def _m12(kind, which):
+    return lambda: emit_m2_rect(kind, which, ZETA_M12_CFG, "M12", "decies", which[0].upper() + which[1:])
+
+
+def _m12_files():
+    out = [("M12ZetaData", (lambda: (emit_m2_data("zeta", ZETA_M12_CFG, "M12", "decies"), 0, None)))]
+    for i in range(len(ZETA_M12_ZEROS)):
+        j = M12_FIRST["zeta"] + i
+        for w in (f"big{j}", f"thin{j}"):
+            out.append((f"M12Zeta{w[0].upper() + w[1:]}", _m12("zeta", w)))
+    return out
+
+
+M12_HEAD = """import RiemannLab.Cert.M10
+{imports}
+
+/-!
+# Track 2 decies: `N(160) = 58` for `ζ` (Step 4)
+
+**Generated by `python -m riemann_lab.lean_cert`; do not edit.**
+
+* `riemannZeta_zeros_im_le_160`: the zeros of `ζ` with `0 < Im s ≤ 160` are exactly
+  fifty-eight points `1/2 + iγⱼ`, `γ` strictly increasing, each in its window `(w, w + 10^-3)`
+  (`zetaWin160`), all simple; `riemannZeta_zeros_im_le_160_ncard`: `N(160) = 58`.
+
+These are certified finite zero counts; they say nothing about zeros above this height.
+
+**Route.** Up to height `145` this is `riemannZeta_zeros_im_le_145`. Above it the chain of
+`Cert/M10` continues: one big rectangle `[0, 1] × [y₀, y₁]` per further zero (label sum `8`),
+each with a thin rectangle in the window, consecutive big rectangles overlapping; `big_thin_zero`
+locates each zero, `extend_zero_set` extends the zero set by one point per rectangle. The windows
+of `γ₅₁ ≈ 146.001`, `γ₅₆ ≈ 156.113` and `γ₅₈ ≈ 158.850` are `(146.0005, 146.0015)`,
+`(156.1125, 156.1135)` and `(158.8495, 158.8505)`, off the grid `10^-3`, so that each zero sits
+near the centre of its window. Certificates in `Cert/M12*.lean` (Euler–Maclaurin `N = 43`, `exp`
+scaling `2^-10`).
+
+**Proved here (no `sorry`).**
+-/
+
+namespace RiemannLab.Cert
+
+open Complex Set RiemannLab.Arg DirichletCharacter RiemannLab.EM
+"""
+
+
+def _m12_theorem():
+    prev_lows = ([14134, 21022, 25010] + [z[0] for z in ZETA_M4_ZEROS]
+                 + [z[0] for z in ZETA_M5_ZEROS] + [z[0] for z in ZETA_M6_ZEROS]
+                 + [z[0] for z in ZETA_M8_ZEROS] + [z[0] for z in ZETA_M9_ZEROS]
+                 + [z[0] for z in ZETA_M10_ZEROS])
+    return _chain_theorem("zeta", "M12Zeta", "riemannZeta_zeros_im_le_145", prev_lows,
+                          ZETA_M12_ZEROS, "145", 51, "zetaWin160", "riemannZeta_zeros_im_le_160",
+                          prev_win="zetaWin145", only=True)
+
+
+def emit_m12_main():
+    imps = [f"import RiemannLab.Cert.{name}" for name, _ in M12_FILES if "Data" not in name and name != "M12"]
+    src = M12_HEAD.replace("{imports}", "\n".join(imps))
+    src += "\n" + _m12_theorem() + "\n\nend RiemannLab.Cert\n"
+    return src, 0, None
+
+
+M12_FILES = _m12_files()
+M12_FILES.append(("M12", emit_m12_main))
+
+
 def main():
     files = ((("ZetaCover", emit_zeta), ("LChi4Cover", emit_chi4)) + tuple(M2_FILES) + tuple(M3_FILES)
              + tuple(M4_FILES) + tuple(M5_FILES) + tuple(M6_FILES) + tuple(M7_FILES)
-             + tuple(M8_FILES) + tuple(M9_FILES) + tuple(M10_FILES) + tuple(M11_FILES))
+             + tuple(M8_FILES) + tuple(M9_FILES) + tuple(M10_FILES) + tuple(M11_FILES)
+             + tuple(M12_FILES))
     for name, fn in files:
         src, n, _ = fn()
         (LEAN_DIR / f"{name}.lean").write_text(src)
