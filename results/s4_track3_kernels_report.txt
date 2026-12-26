@@ -1,17 +1,17 @@
 == riemann-lab Step 4 Track 3: second-kernel candidates K1, K1', K2, K3 (numerical evidence, not proof) ==
-   git d1a7b98, runtime 1688s; planted controls on chi_-4: D = L P, P = prod (1 - 2^(a - w))
+   git 0e3f35d, runtime 1447s; planted controls on chi_-4: D = L P, P = prod (1 - 2^(a - w))
 
 [K1] one-sided bound: m(X) = min_(x<=X) x^(1/4) Re f(x), Max(X) = max; x <= 1e11 (series x <= 60, zeros above)
      (all x: m and Max over (0, 1e11]; large x: extremes over [1e3, 1e11]; osc: extremes of x^(1/4)(f - trivial-zero terms) on [60, 1e11] in units of A, the almost-periodic part, |osc| <= A under GRH + simple zeros)
      label    plant         part  A=sum|c|   m(1e11)      at x      Max(1e11)    at x    | m large     at x      Max large    at x    | osc min/A max/A | #sign ch. first  series-vs-zeros dT(200/100) dbl-vs-mp30 Moebius(<=1e8)
-     zeta     true          re   2.9341e-05 -7.57101e-01 3.16e+00 +2.93360e-05 2.75e+10 | -1.58299e-04 1.01e+04 +2.93360e-05 2.75e+10 | -1.0000 +0.9998 |     34  4.10e+04  9.0e-14  0.0e+00  1.4e-19  3.3e-15
+     zeta     true          re   2.9341e-05 -7.57101e-01 3.16e+00 +2.93360e-05 2.75e+10 | -2.57447e-03 1.00e+03 +2.93360e-05 2.75e+10 | -1.0000 +0.9998 |     34  4.10e+04  9.0e-14  0.0e+00  1.4e-19  3.3e-15
      chi4     true          re   1.3179e-02 -1.31279e-02 3.36e+09 +2.37378e-01 3.45e+00 | -1.31279e-02 3.36e+09 +1.42565e-02 4.23e+03 | -0.9977 +0.9997 |     18  1.02e+03  2.8e-13  0.0e+00  2.4e-16  2.0e-14
-     chi3_1   true          re   2.8950e-03 -2.88507e-03 1.87e+09 +4.48012e-01 2.89e+00 | -2.88507e-03 1.87e+09 +6.37075e-03 2.95e+03 | -0.9966 +0.9966 |     22  6.03e+03  3.6e-13  4.3e-19  1.7e-18  5.1e-15
-     chi5_2   true          re   6.6645e-03 -8.31021e-04 1.91e+10 +1.17909e+00 4.00e+00 | -8.31021e-04 1.91e+10 +7.57648e-02 4.32e+05 | -0.9670 +0.9938 |      3  1.61e+10  5.1e-13  2.0e-18  9.8e-17  1.7e-14
+     chi3_1   true          re   2.8950e-03 -2.88507e-03 1.87e+09 +4.48012e-01 2.89e+00 | -2.88507e-03 1.87e+09 +8.28306e-03 1.00e+03 | -0.9966 +0.9966 |     22  6.03e+03  3.6e-13  4.3e-19  1.7e-18  5.1e-15
+     chi5_2   true          re   6.6645e-03 -8.31021e-04 1.91e+10 +1.17909e+00 4.00e+00 | -2.03876e-03 1.00e+11 +3.24273e-01 1.00e+03 | -0.9670 +0.9938 |      3  1.61e+10  5.1e-13  2.0e-18  9.8e-17  1.7e-14
      chi5_1   true          re   4.3806e-02 -4.03114e-02 2.78e+08 +1.16471e-01 6.33e+00 | -4.03114e-02 2.78e+08 +4.30619e-02 3.11e+10 | -0.9202 +0.9830 |     15  5.74e+01  2.5e-13  6.9e-18  6.9e-18  1.5e-15
      chi5_1   true          im   4.3806e-02 -1.05115e-01 1.91e+00 +4.02826e-02 1.66e+06 | -4.20442e-02 2.97e+09 +4.02826e-02 1.66e+06 | -0.9598 +0.9279 |     14  8.00e+01  2.5e-13  0.0e+00  2.8e-17  2.1e-16
-     chi7_2   true          re   2.7975e-02 -1.74701e-02 1.87e+09 +7.45504e-01 4.37e+00 | -1.74701e-02 1.87e+09 +1.75247e-01 2.84e+03 | -0.9033 +0.9185 |      6  8.42e+07  4.0e-13  3.5e-18  5.2e-17  1.5e-14
-     chi7_2   true          im   2.7975e-02 -2.25377e-02 6.41e+10 +2.19436e-01 2.80e+00 | -2.25377e-02 6.41e+10 +5.82311e-02 1.02e+04 | -0.9408 +0.9705 |     11  3.24e+04  4.0e-13  3.5e-18  1.4e-17  1.3e-16
+     chi7_2   true          re   2.7975e-02 -1.74701e-02 1.87e+09 +7.45504e-01 4.37e+00 | -1.74701e-02 1.87e+09 +1.84924e-01 1.00e+03 | -0.9033 +0.9185 |      6  8.42e+07  4.0e-13  3.5e-18  5.2e-17  1.5e-14
+     chi7_2   true          im   2.7975e-02 -2.25377e-02 6.41e+10 +2.19436e-01 2.80e+00 | -2.25377e-02 6.41e+10 +6.23182e-02 1.00e+03 | -0.9408 +0.9705 |     11  3.24e+04  4.0e-13  3.5e-18  1.4e-17  1.3e-16
      chi7_3   true          re   5.4984e-02 -5.48592e-02 5.37e+07 +1.06996e-01 9.03e+00 | -5.48592e-02 5.37e+07 +5.38545e-02 2.77e+03 | -0.9977 +0.9655 |     17  2.45e+00  1.8e-13  0.0e+00  7.2e-16  7.3e-15
      chi8a    true          re   2.6944e-02 -2.41570e-02 2.91e+10 +6.42469e-01 4.85e+00 | -2.41570e-02 2.91e+10 +1.90271e-01 1.14e+03 | -0.9882 +0.9889 |      8  9.14e+06  3.5e-13  6.9e-18  1.0e-15  1.2e-14
      chi8b    true          re   9.3463e-02 -8.94756e-02 5.21e+09 +1.17300e-01 1.98e+01 | -8.94756e-02 5.21e+09 +9.31115e-02 7.86e+05 | -0.9667 +0.9961 |     14  5.22e+00  2.0e-13  1.4e-17  2.8e-17  5.3e-15
@@ -23,7 +23,7 @@
      chi4     pair_b0.6_t3  re   9.1589e-02 -5.77045e-01 3.40e+09 +3.62615e-01 1.28e+10 | -5.77045e-01 3.40e+09 +3.62615e-01 1.28e+10 | -6.3004 +3.9591 |     12  6.05e+00  1.3e-13  0.0e+00  2.3e-14  3.6e-14
      chi4     real_b0.7     re   7.2297e-03 +5.48635e-05 1.00e-04 +7.84507e+01 1.00e+11 | +1.24257e+01 1.00e+03 +7.84507e+01 1.00e+11 | +1298.4882 +10853.2976 |      0  None  1.5e-12  0.0e+00  0.0e+00  2.8e-14
      running extremes by decade (X = 1e5 .. 1e11), and log-log envelope slopes over X >= 1e5:
-     zeta   true          re: m = -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01; Max = +6.981e-06 +2.847e-05 +2.921e-05 +2.929e-05 +2.932e-05 +2.933e-05 +2.934e-05; slopes m +0.000, Max +0.068
+     zeta   true          re: m = -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01 -7.571e-01; Max = +1.673e-05 +2.847e-05 +2.921e-05 +2.929e-05 +2.932e-05 +2.933e-05 +2.934e-05; slopes m +0.000, Max +0.027
      chi4   true          re: m = -1.240e-02 -1.299e-02 -1.304e-02 -1.304e-02 -1.304e-02 -1.313e-02 -1.313e-02; Max = +2.374e-01 +2.374e-01 +2.374e-01 +2.374e-01 +2.374e-01 +2.374e-01 +2.374e-01; slopes m +0.003, Max +0.000
      chi3_1 true          re: m = -2.201e-03 -2.822e-03 -2.822e-03 -2.844e-03 -2.844e-03 -2.885e-03 -2.885e-03; Max = +4.480e-01 +4.480e-01 +4.480e-01 +4.480e-01 +4.480e-01 +4.480e-01 +4.480e-01; slopes m +0.013, Max +0.000
      chi4   pair_b0.7_t3  re: m = -3.953e-01 -6.235e-01 -6.235e-01 -9.721e-01 -9.721e-01 -1.503e+00 -1.503e+00; Max = +3.308e-01 +3.308e-01 +4.956e-01 +4.956e-01 +7.321e-01 +7.974e-01 +1.070e+00; slopes m +0.096, Max +0.088
@@ -178,14 +178,14 @@
      zeta   true          K=0       0.000e+00 8.14e+22  -7.932e-02 at 6.0e+01   [-0.9, 0.245, 30]      +1.197e-44 +1.197e-44  0/0
      zeta   true          K=0       0.000e+00 8.14e+22  -7.932e-02 at 6.0e+01   [-0.95, 0.245, 40]     +1.727e-58 +1.727e-58  0/0
      exhaustive lattice scan (grid step 0.0025 in sigma on [-0.95, 0.245], n = 2..6 nodes, every spacing and offset; float screen, worst window rechecked at dps 60/120):
-     true          K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -1.1e-15, recheck {'60': 1.5605077323204131e-21, '120': 1.5605077323204131e-21}
-     true          K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -1.0e-15, recheck {'60': 6.863680537323951e-23, '120': 6.863680537323951e-23}
-     pair_b0.7_t3  K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -7.8e-16, recheck {'60': 3.434360917704979e-21, '120': 3.434360917704979e-21}
-     pair_b0.7_t3  K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -9.0e-16, recheck {'60': 2.3107114630234656e-22, '120': 2.3107114630234656e-22}
-     pair_b0.6_t3  K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -7.5e-16, recheck {'60': 5.9605943647990696e-21, '120': 5.9605943647990696e-21}
-     pair_b0.6_t3  K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -9.0e-16, recheck {'60': 2.260125911017527e-23, '120': 2.260125911017527e-23}
-     real_b0.7     K=1.05A  windows 129777, screened negative (< -1e-10) 20363, worst screen -inf, recheck {'60': 'diag<=0', '120': 'diag<=0'}
-     real_b0.7     K=0      windows 129777, screened negative (< -1e-10) 20363, worst screen -inf, recheck {'60': 'diag<=0', '120': 'diag<=0'}
+     true          K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -1.1e-15, recheck {60: 1.5605077323204131e-21, 120: 1.5605077323204131e-21}
+     true          K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -1.0e-15, recheck {60: 6.863680537323951e-23, 120: 6.863680537323951e-23}
+     pair_b0.7_t3  K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -7.8e-16, recheck {60: 3.434360917704979e-21, 120: 3.434360917704979e-21}
+     pair_b0.7_t3  K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -9.0e-16, recheck {60: 2.3107114630234656e-22, 120: 2.3107114630234656e-22}
+     pair_b0.6_t3  K=1.05A  windows 129777, screened negative (< -1e-10) 0, worst screen -7.5e-16, recheck {60: 5.9605943647990696e-21, 120: 5.9605943647990696e-21}
+     pair_b0.6_t3  K=0      windows 129777, screened negative (< -1e-10) 0, worst screen -9.0e-16, recheck {60: 2.260125911017527e-23, 120: 2.260125911017527e-23}
+     real_b0.7     K=1.05A  windows 129777, screened negative (< -1e-10) 20363, worst screen -inf, recheck {60: 'diag<=0', 120: 'diag<=0'}
+     real_b0.7     K=0      windows 129777, screened negative (< -1e-10) 20363, worst screen -inf, recheck {60: 'diag<=0', 120: 'diag<=0'}
      K sweep, 30 nodes on [-0.9, 0.245]:
      true          K = 0.00e+00: min x^(1/4) g = -1.313e-02; lambda_min dps100 +5.0334e-39, dps200 +5.0334e-39, #neg 0
      true          K = 1.00e-04: min x^(1/4) g = -1.303e-02; lambda_min dps100 +1.2653e-30, dps200 +1.2653e-30, #neg 0

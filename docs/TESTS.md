@@ -1245,6 +1245,14 @@ A second pass of the 30 Dec freeze audit (the first was at `0e3f35d`); it has to
   hypotheses lost in summaries, status labels, proof-sketch slips and rounding.
 * The S3.4 line "92 of 151 cells within 3σ" mixed two things: 76 fits agree, and 16 tails diverge as predicted. Of the
   151 cells, 84 are planted or moved-zero models.
+* **Track 3 numerics rerun from scratch** (every stored JSON in `results/track3/` and `results/s4_track3/`, code of
+  `0e3f35d`). No sign, verdict or certificate changed.
+  * Identical: the 12 characters, all planted-zero files, and the PR #74 Pick campaign (87 633 values).
+  * Equal up to rounding or below the stated error: `kernel2*.json`, `crosscheck.json`, `chars_zeta_mp.json`.
+  * Arb: the same 12 certificates and the same one attempt that fails at 64 bits.
+  * **One stale file, replaced:** the K1 rows for the true L-functions in `kernels.json` predated the inclusion of the
+    window endpoints, so 28 stored values (window extremes, their positions and fitted slopes) were wrong, by up to 0.25.
+    No document quotes them, and the oscillating part, on which the G1 statement about K1 rests, is unchanged.
 
 ## Step 4, Track 3: Pick / Gram numerics of the counterterm and complete-monotonicity signs
 
