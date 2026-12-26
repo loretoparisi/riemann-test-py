@@ -919,6 +919,18 @@ PROVED = {
         "summability over Z of e^(-pi|n|/4) (poly * (|n|+2)^(3B log(|n|+3)) + c)^2 and of B log(|n|+3)/(|n|+2)^3",
     "RiemannLab.FinAEI.finAE_of":
         "HBound, SumLemma and LBoundAt => FinAE (exceptional sets and Borel-Cantelli)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_120":
+        "the zeros of zeta with 0 < Im s <= 120 are exactly thirty-eight simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_120_ncard":
+        "N(120) = 38 for zeta",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_135":
+        "the zeros of zeta with 0 < Im s <= 135 are exactly forty-six simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_135_ncard":
+        "N(135) = 46 for zeta",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_145":
+        "the zeros of zeta with 0 < Im s <= 145 are exactly fifty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_145_ncard":
+        "N(145) = 50 for zeta",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

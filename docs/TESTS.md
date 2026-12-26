@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, and Track 2 quinquies, N(45) = 17 for L(s, χ₋₄)): 443 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, and Track 2 octies, N(145) = 50): 469 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1128,6 +1128,54 @@ consecutive zeros (the first rectangle starts in the gap 34.20 < y < 36.14, insi
 10 certificates; about 31 min of kernel time summed (30 min for the certificates, 1 min for `Cert/M7`), 10 min of wall time with 4
 parallel jobs. Height 50 (eight more zeros, N = 26, 806 leaves) also certifies but took about 55 min of
 kernel time, over the budget of this stage. Tests: `test_m7_certificates`, `test_generated_m7_files_are_current`.
+
+**Step 4, Track 2 sexies: N(120) = 38 for ζ** (`Cert/M8*`, `Cert/M8`, generated).
+`riemannZeta_zeros_im_le_120`: there is a strictly increasing γ : Fin 38 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin120`: the twenty-nine windows of `zetaWin100`, then 101.317, 103.725, 105.446, 107.168, 111.029, 111.874,
+114.320, 116.226, 118.790) such that {s | ζ(s) = 0, 0 < Im s ≤ 120} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_120_ncard`: N(120) = 38. This is a certified finite zero count up to height 120; it says
+nothing about RH above that height. Route: `riemannZeta_zeros_im_le_100`, then the same chain with nine big rectangles
+[100, 102.6], [102.5, 104.6], [104.5, 106.3], [106.2, 109.1], [109, 111.45], [111.35, 113.1], [113, 115.3],
+[115.2, 117.5], [117.4, 120.2] and chain heights 102.55, 104.55, 106.25, 109.05, 111.4, 113.05, 115.25, 117.45, 120,
+each strictly between two consecutive zeros (the first rectangle starts in the gap 98.83 < y < 101.32, inside the last
+M6 rectangle [97.3, 100.2]; the close pair 111.03/111.87 sits in separate rectangles; γ₃₉ ≈ 121.37 lies above).
+Euler–Maclaurin N = 31 with `exp` scaling 2⁻⁹ (k = 8 fails the range check of the scaled exponent; with k = 9 the big
+rectangles certify from N = 26, the thin ones need N = 31, N = 30 fails around γ₃₅ and γ₃₈); 904 leaves in 18
+certificates; about 26 min of kernel time summed (23 min for the certificates, 2.5 min for `Cert/M8`), 9 min of wall
+time with 4 parallel jobs. Tests: `test_m8_certificates`, `test_generated_m8_files_are_current`.
+
+**Step 4, Track 2 septies: N(135) = 46 for ζ** (`Cert/M9*`, `Cert/M9`, generated).
+`riemannZeta_zeros_im_le_135`: there is a strictly increasing γ : Fin 46 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin135`: the thirty-eight windows of `zetaWin120`, then 121.370, 122.946, 124.256, 127.516, 129.578, 131.087,
+133.497, 134.756) such that {s | ζ(s) = 0, 0 < Im s ≤ 135} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_135_ncard`: N(135) = 46. This is a certified finite zero count up to height 135; it says
+nothing about RH above that height. Route: `riemannZeta_zeros_im_le_120`, then the same chain with eight big rectangles
+[119.9, 122.2], [122, 123.7], [123.5, 126], [125.8, 128.6], [128.4, 130.4], [130.2, 132.4], [132.2, 134.2],
+[134, 135.4] and chain heights 122.1, 123.6, 125.9, 128.5, 130.3, 132.3, 134.1, 135, each strictly between two
+consecutive zeros (the first rectangle starts in the gap 118.79 < y < 121.37, inside the last M8 rectangle
+[117.4, 120.2]; γ₄₇ ≈ 138.12 lies above). Euler–Maclaurin N = 36 with `exp` scaling 2⁻⁹ and `exp` Taylor degree 11
+(N = 35 fails the thin covers around γ₄₅ and γ₄₆; degree 11 needs the same leaves as 12 and is cheaper); 840 leaves in
+16 certificates; about 31 min of kernel time summed (27.5 min for the certificates, 3.5 min for `Cert/M9`), 11.5 min of wall
+time with 4 parallel jobs. Height 140 (ten more zeros, N(140) = 48) also certifies, with N = 41 and scaling 2⁻¹⁰ (2⁻⁹
+fails the range check of the scaled exponent at height 140 once N ≥ 38, and the thin rectangle around
+γ₄₇ ≈ 138.116, only 4·10⁻⁵ above its window end, needs N = 41), 1096 leaves, but took about 47 min of kernel time,
+over the budget of this stage. Tests: `test_m9_certificates`, `test_generated_m9_files_are_current`.
+
+**Step 4, Track 2 octies: N(145) = 50 for ζ** (`Cert/M10*`, `Cert/M10`, generated).
+`riemannZeta_zeros_im_le_145`: there is a strictly increasing γ : Fin 50 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin145`: the forty-six windows of `zetaWin135`, then 138.1155, 139.736, 141.123, 143.111) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 145} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_145_ncard`:
+N(145) = 50. This is a certified finite zero count up to height 145; it says nothing about RH above that height.
+Route: `riemannZeta_zeros_im_le_135`, then the same chain with four big rectangles [135, 138.9], [138.8, 140.4],
+[140.3, 142.2], [142.1, 145.2] and chain heights 138.8, 140.3, 142.1, 145, each strictly between two consecutive zeros
+(the first rectangle starts in the gap 134.76 < y < 138.12, inside the last M9 rectangle [134, 135.4]; γ₅₁ ≈ 146.00
+lies above). γ₄₇ ≈ 138.116042 lies only 4.2·10⁻⁵ above 138.116, so its window is shifted off the 10⁻³ grid to
+(138.1155, 138.1165) (lower end 276231/2000), still of width 10⁻³, with γ₄₇ near its centre; the thin rectangle then
+keeps its full margin 2.5·10⁻⁴ (with the grid window it needs N = 41). Euler–Maclaurin N = 38 with `exp` scaling 2⁻¹⁰
+and `exp` Taylor degree 9 (2⁻⁹ fails the range check of the scaled exponent once N ≥ 36 at this height, N = 37 fails
+the thin covers around γ₄₈, γ₄₉, γ₅₀, degree 8 fails the thin covers); 454 leaves in 8 certificates; about 19 min of
+kernel time summed (15.7 min for the certificates, 3.3 min for `Cert/M10`), 8 min of wall time with 4 parallel jobs.
+Tests: `test_m10_certificates`, `test_generated_m10_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
