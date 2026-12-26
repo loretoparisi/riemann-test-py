@@ -1,0 +1,212 @@
+{
+ "chi4": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 5.782994226246348e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 3.168965381539219e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 6.986820613533971e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 2.6441873799208467e-09,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 2.0143059409458639e-10,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": 3.070999191108447e-07,
+   "sigma>1_wide": 2.9259422207024326e-06
+  }
+ },
+ "chi4+planted(0.8,0)": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 4.698524920412952e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 3.5373862519007766e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 1.8577997542106706e-08,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 1.1191693784487414e-06,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 4.230285212627129e-06,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": -0.052082552978716876,
+   "sigma>1_wide": -0.036809223532871874
+  }
+ },
+ "chi4+planted(0.6,0)": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 5.041960816961057e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 4.02764586894459e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 2.2494701725290544e-08,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 1.7526835891517812e-05,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 2.7502208470913474e-07,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": -0.0013639476841942112,
+   "sigma>1_wide": -0.0009016045659451944
+  }
+ },
+ "chi4+planted(0.7,6)": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 7.640034415051233e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 2.6142949014530966e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 2.116684865162563e-08,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 6.8185789351329034e-06,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 3.693278954609891e-07,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": 1.996083414028823e-07,
+   "sigma>1_wide": 1.9804721370525126e-06
+  }
+ },
+ "chi4+planted(0.55,10)": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 6.951392064011861e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 3.5668364607038563e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 7.877577445557059e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 4.0463687151407804e-07,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 1.4133845730883965e-09,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": 3.544857641469683e-07,
+   "sigma>1_wide": 3.204050732590143e-06
+  }
+ },
+ "chi4+planted(0.5,8)": {
+  "K1_straddle4": {
+   "T10": {
+    "lmin": 7.396930979724725e-10,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T100": {
+    "lmin": 3.882456256945122e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   },
+   "T1000": {
+    "lmin": 8.830260650748964e-09,
+    "err": 4e-13,
+    "verdict": "PSD within error"
+   }
+  },
+  "K3a_3": {
+   "left": {
+    "lmin": 4.001766194877264e-09,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   },
+   "right": {
+    "lmin": 2.6446509516262664e-10,
+    "err": 6e-12,
+    "verdict": "PSD within error"
+   }
+  },
+  "K5a_4": {
+   "sigma>1": 2.979329006383658e-07,
+   "sigma>1_wide": 2.7163196981258727e-06
+  }
+ }
+}

@@ -181,7 +181,7 @@ def pick(Cf, nodes) -> np.ndarray:
     out = np.empty_like(M)
     for i in range(len(nodes)):
         for j in range(len(nodes)):
-            key = round(float(M[i, j]), 13)
+            key = float(M[i, j])  # exact key: rounding midpoints shifts alpha by up to 5e-14 (~1e-12 rel. in C)
             if key not in vals:
                 vals[key] = Cf(key)
             out[i, j] = vals[key]
