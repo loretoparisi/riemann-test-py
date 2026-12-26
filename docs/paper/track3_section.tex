@@ -1,0 +1,198 @@
+% Track 3 section of combined_norm.tex (Step 4, Track 3: Pick positivity of the counterterm and its converse).
+% DRAFT, written 2026-12-26 ahead of the 30 Dec freeze. Not \input anywhere yet; to be integrated by hand.
+% Uses only macros and environments already defined in the preamble of combined_norm.tex
+% (\lean, \status, \R, \Re, \Im, theorem/proposition/lemma/definition/hypothesis/remark).
+%
+% Integration TODOs (for whoever merges this into combined_norm.tex):
+%  - Insert after Section~\ref{sec:step4} and before Section~\ref{sec:lean}.
+%  - The Lean modules cited here are NOT on main yet: CountertermConverse.lean is on branch
+%    box/track3-lean-converse; CountertermBlowup.lean, CountertermMeasurable.lean, PickMeasure.lean and
+%    CountertermPickF.lean are in progress on the same branch. Re-check every name below against the merged PR
+%    (and #print axioms) before the freeze.
+%  - Add the five modules to the module list of Section~\ref{sec:lean} (new item "Step~4, Track~3").
+%  - Update the declaration / module / line counts in the abstract and Section~\ref{sec:lean}.
+%  - Table~\ref{tab:hyp}: decide whether PickHypF and FinAE are listed as named hypotheses (both unproved;
+%    PickHypF is equivalent to GRH given FinAE). If so, "nine named hypotheses" becomes eleven.
+%  - Add one item to "What is new, and of what kind", one sentence to the abstract and to the Conclusion,
+%    each labelled as a reformulation.
+%  - The existing Step~3 row "Pick positivity ... 222 pairs" in Section~\ref{sec:numerics} is an earlier, smaller
+%    campaign; cross-reference it to Table~\ref{tab:t3num} or drop it.
+
+\section{Pick positivity and its converse (Step 4, Track 3)}\label{sec:track3}
+
+Theorem~\ref{thm:pick} shows that GRH makes every Pick matrix $\bigl[C(\frac{a_j+a_k}2)\bigr]_{j,k}$ of the counterterm positive semidefinite. Track~3 asked whether some
+positivity property of $C$ holds without GRH and forces GRH. None was found. This section records what was proved instead, sorted into four kinds of
+statement: (A) unconditional Lean theorems; (B) a Lean equivalence that isolates the gap in one named hypothesis; (C) consequences of GRH; and
+(D) numerical evidence. Section~(E) lists what is open. \emph{Nothing in this section proves GRH or RH}. The equivalence of part~(B) is a reformulation: its
+named hypothesis is, granted a sketch, as strong as GRH itself.
+
+\subsection*{The counterterm with values in $[0,\infty]$}
+The Lean \lean{counterterm} is a real number. On a line where $y\mapsto|H(1-\alpha+iy)|^2$ is not integrable it takes the junk value $0$, because the Bochner integral of a
+non-integrable function is $0$ in Lean; those are exactly the lines on which an off-line zero would show itself. So the converse is stated with
+\[C^{\mathrm E}(\alpha)=\frac1{2\pi}\int^-_\R|H(1-\alpha+iy)|^2\,dy\in[0,\infty]\qquad(\text{\lean{countertermE}}),\]
+a lower Lebesgue integral with no junk value. It equals $C(\alpha)$ wherever the line integrand is integrable (\lean{countertermE_eq_ofReal}). For a nontrivial zero $\rho$ write
+$\alpha^*(\rho)=(1+\Re\rho)/2$, the exponent whose line $\Re s=1-\alpha$ passes through the pole $s_0=(1-\rho)/2$ of $H$.
+
+\subsection*{(A) Unconditional results}
+
+\begin{theorem}[Pole and blow-up]\label{thm:t3pole}\status{Lean: \lean{countertermE_eq_top_of_zero}, \lean{LFunction_ne_zero_of_countertermE_lt_top},
+\lean{countertermE_blowup}% TODO confirm when merged
+}
+Let $\chi\ne1$, let $\rho$ be a zero of $L(\cdot,\chi)$ and let $\alpha_0<1$ with $\Re\rho=2\alpha_0-1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $C^{\mathrm E}(\alpha_0)=\infty$. Equivalently, if $C^{\mathrm E}(\alpha)<\infty$ for some $\alpha<1$, then $L(\cdot,\chi)$ has no zero on $\Re w=2\alpha-1$.
+\item There are $c,\delta>0$ with $C^{\mathrm E}(\alpha)\ge c/|\alpha-\alpha_0|$ whenever $0<|\alpha-\alpha_0|<\delta$, on both sides of $\alpha_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Near $\rho$, $L$ has no other zero and $|L(w)|\le K|w-\rho|$ (\lean{LFunction_local_of_zero}). Near $s_0$, $|\Gamma|\ge m>0$ (\lean{Gamma_local_lower}). Since
+$H(s)=\Gamma(s)\bigl(1/L(1-2s,\chi)-C_\chi\bigr)$ (\lean{H_eq}), this gives $|H(s)|\ge\kappa/|s-s_0|$ near $s_0$. (i) On the line through $s_0$ the lower bound is
+$\kappa/|y-y_0|$, whose square is not integrable at $y_0$. (ii) On a parallel line at horizontal distance $d=|\alpha-\alpha_0|$ the same bound, integrated over
+$|y-y_0|\le d$, gives a contribution $\gg\kappa^2/d$.
+\end{proof}
+
+\begin{lemma}[A Steinhaus lemma]\label{lem:t3steinhaus}\status{Lean: \lean{exists_pick_violation}% TODO confirm when merged
+}
+Let $f:\R\to[0,\infty]$ be measurable, let $\varepsilon,c,\delta>0$, and suppose that $f<\infty$ almost everywhere on $(a_0-\varepsilon,a_0+\varepsilon)$ and that $f(a)\ge c/|a-a_0|$
+for $0<|a-a_0|<\delta$. Then there are $a,b\in(a_0-\varepsilon,a_0+\varepsilon)$ with $f(a)$, $f(b)$ and $f(\frac{a+b}2)$ all finite and
+\[f(a)\,f(b)<f\bigl(\tfrac{a+b}2\bigr)^2.\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Choose $M$ such that $E=\{a\in(a_0-\varepsilon',a_0):f(a)\le M,\ f(2a_0-a)\le M\}$ has positive measure; this uses $f<\infty$ a.e., the reflection $a\mapsto2a_0-a$ and continuity of
+measure from above, hence measurability of $f$. By Steinhaus' theorem $E-E$ contains an interval $(-\eta,\eta)$. Take $t\in(0,\eta)$ small, with $f(a_0+t/2)<\infty$, and write
+$t=a_1-a_2$ with $a_i\in E$. Then $a=a_1$ and $b=2a_0-a_2$ have $f(a),f(b)\le M$ and midpoint $a_0+t/2$, where $f\ge2c/t>M$.
+\end{proof}
+
+\begin{lemma}[Measurability]\label{lem:t3meas}\status{Lean: \lean{measurable_H}, \lean{measurable_countertermE}% TODO confirm when merged
+}
+For $\chi\ne1$, $H$ is measurable on $\C$ and $\alpha\mapsto C^{\mathrm E}(\alpha)$ is measurable.
+\end{lemma}
+
+\noindent The second statement follows from joint measurability of $(\alpha,y)\mapsto|H(1-\alpha+iy)|^2$ and the measurability of a lower integral in a parameter.
+Lemma~\ref{lem:t3steinhaus} is pure measure theory: it says nothing about $L$-functions, and it is the only place where measurability is used.
+
+\begin{theorem}[GRH $\Leftrightarrow$ finiteness on every line]\label{thm:t3finite}\status{Lean: \lean{grh_iff_countertermE_lt_top}, \lean{grh_of_countertermE_lt_top}, \lean{countertermE_lt_top_of_grh}}
+Let $\chi\ne1$ be primitive. Then GRH holds for $\chi$ if and only if $C^{\mathrm E}(\alpha)<\infty$ for every $\alpha\in(3/4,1)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If GRH fails, the functional equation gives a zero with $1/2<\Re\rho<1$ (\lean{exists_zero_right_of_not_grh}), so $\alpha^*(\rho)\in(3/4,1)$ and Theorem~\ref{thm:t3pole}(i) applies.
+Conversely, under GRH $|H|^2$ is integrable on every line of the strip (\lean{H_line_mem}).
+\end{proof}
+
+\noindent Theorem~\ref{thm:t3finite} is unconditional, but it is an equivalence whose right side is as open as GRH; it is a further form of \lean{grh_iff_finite_norm}. It is also
+the trap that a converse of Pick must avoid: any hypothesis that cheaply implies finiteness on every line is GRH in disguise, and the Pick inequality plays no role in it.
+
+\begin{remark}[Blindness of one-sided node sets]\label{rem:t3blind}\status{conditional; sketch, not in Lean}
+If $L(\cdot,\chi)$ has no zero with $\Re\rho>\theta$ for some $\theta<1$, the argument of Theorem~\ref{thm:pick} runs on $((1+\theta)/2,1)$, so every Pick matrix with all nodes there is
+positive semidefinite. More generally (also a sketch), Pick positivity holds on node sets inside any band of exponents whose lines meet no pole $s_0$ of $H$. A finite Pick test can therefore detect a zero only when its nodes straddle $\alpha^*(\rho)$.
+\end{remark}
+
+\subsection*{(B) The guarded converse: an equivalence with one named gap}
+
+\begin{hypothesis}[\texttt{FinAE}]\label{hyp:finae}\status{named hypothesis; not proved; believed unconditional (sketch)}
+\lean{FinAE}$\;\chi$: $C^{\mathrm E}(\alpha)<\infty$ for almost every $\alpha\in(3/4,1)$.
+\end{hypothesis}
+
+\begin{hypothesis}[\texttt{PickHypF}]\label{hyp:pickf}\status{named hypothesis; not proved; equivalent to GRH given \texttt{FinAE}}
+\lean{PickHypF}$\;\chi$: for all $a,b\in(3/4,1)$ such that $C^{\mathrm E}(a)$, $C^{\mathrm E}(b)$ \emph{and} $C^{\mathrm E}(\frac{a+b}2)$ are finite,
+\[C^{\mathrm E}\bigl(\tfrac{a+b}2\bigr)^2\le C^{\mathrm E}(a)\,C^{\mathrm E}(b).\]
+\end{hypothesis}
+
+\begin{theorem}[GRH $\Leftrightarrow$ \texttt{PickHypF} $\wedge$ \texttt{FinAE}]\label{thm:t3pickf}\status{Lean: \lean{grh_iff_pickHypF_finAE}, \lean{grh_of_pickHypF_finAE}, \lean{pickHypF_of_grh}, \lean{finAE_of_grh}% TODO confirm when merged (CountertermPickF.lean)
+}
+Let $\chi\ne1$ be primitive. Then GRH holds for $\chi$ if and only if \lean{PickHypF}$\;\chi$ and \lean{FinAE}$\;\chi$ both hold.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+($\Rightarrow$) Under GRH, $C^{\mathrm E}=C<\infty$ on $(3/4,1)$ (\lean{countertermE_eq_ofReal_of_grh}), which gives \lean{FinAE}, and \lean{PickHypF} is
+\lean{counterterm_midpoint_sq_le_of_grh} (Theorem~\ref{thm:pick}). ($\Leftarrow$) If GRH fails, take a zero with $1/2<\Re\rho<1$ and $a_0=\alpha^*(\rho)\in(3/4,1)$. By
+Theorem~\ref{thm:t3pole}(ii), Lemma~\ref{lem:t3meas} and \lean{FinAE} restricted to a neighbourhood of $a_0$ inside $(3/4,1)$, Lemma~\ref{lem:t3steinhaus} applies to
+$f=C^{\mathrm E}$ and gives nodes $a,b$ with all three values finite and $C^{\mathrm E}(a)C^{\mathrm E}(b)<C^{\mathrm E}(\frac{a+b}2)^2$, contradicting \lean{PickHypF}.
+\end{proof}
+
+\noindent The direction ($\Leftarrow$) uses the size of the Pick inequality: the blow-up of Theorem~\ref{thm:t3pole}(ii) near $a_0$ is played against a bound $M$ at two finite nodes
+placed symmetrically about it. Neither hypothesis alone implies finiteness on any line: \lean{PickHypF} holds vacuously if $C^{\mathrm E}\equiv\infty$, and \lean{FinAE} allows a null set
+of infinite values, which is what off-line zeros produce (the countably many $\alpha^*(\rho)$, with no other exceptional lines expected).
+
+\begin{remark}[Why the endpoint-guarded variant is idle]\label{rem:t3idle}\status{Lean: \lean{grh_iff_finPropHypE_finAE}, \lean{grh_of_finPropHypE_finAE}}
+A first version guards only the two nodes: \lean{FinPropHypE}$\;\chi$ asks $C^{\mathrm E}(\frac{a+b}2)^2\le C^{\mathrm E}(a)C^{\mathrm E}(b)$ whenever $C^{\mathrm E}(a)$ and
+$C^{\mathrm E}(b)$ are finite. Since $\infty^2\le(\text{finite})$ is false in $[0,\infty]$, this forces $C^{\mathrm E}(\frac{a+b}2)<\infty$: the finiteness set is midpoint-convex. A
+midpoint-convex set of full measure in an interval is the whole interval (for each $x$, the sets $D$ and $2x-D$ meet), so \lean{FinPropHypE}$\;\wedge\;$\lean{FinAE} gives
+finiteness on every line, and GRH follows from Theorem~\ref{thm:t3finite}. The Lean proof of \lean{grh_of_finPropHypE_finAE} uses only this propagation of finiteness, through
+the reflection $a\mapsto2a_0-a$ and \texttt{ENNReal.mul\_lt\_top}; log-convexity plays no role. The equivalence GRH $\Leftrightarrow$ \lean{FinPropHypE}$\;\wedge\;$\lean{FinAE} is
+correct, but it is Theorem~\ref{thm:t3finite} up to a null set, not a converse of Pick. Guarding the midpoint as well, as in \lean{PickHypF}, removes the propagation:
+the inequality is then never evaluated at the pole itself, and the proof has to use its size at finite nodes near the pole.
+\end{remark}
+
+\noindent\emph{Honest reading.} Theorem~\ref{thm:t3pickf} renames the gap; it does not close it. \lean{FinAE} is expected to be a theorem: by a Borel--Cantelli argument, almost every line
+$\Re w=\sigma$ keeps distance at least $|\gamma_n|^{-2}$ (or $e^{-\sqrt{|\gamma_n|}}$) from all but finitely many zeros, since $\sum_n|\gamma_n|^{-2}<\infty$, and the local factorisation of
+$1/L$ then gives a sub-exponential bound on the line, which $|\Gamma(s)|^2\asymp e^{-\pi|\Im s|}$ beats. This is a sketch, and it needs the local formula for $\log|L|$ (Davenport, ch.~16), which is
+not in Mathlib, so \lean{FinAE} is kept as an explicit hypothesis. Granted the sketch, \lean{PickHypF} alone is equivalent to GRH. In that sense the whole difficulty sits in
+\lean{PickHypF}, a two-node log-convexity statement about $C^{\mathrm E}$ on finite triples. The fallback form GRH $\Leftrightarrow$ quasi-GRH $\wedge$ dense finite lines
+$\wedge$ guarded Pick is also correct on paper, but it carries quasi-GRH, a famous open problem, and is not formalised.
+
+\subsection*{(C) Consequences of GRH}
+
+\begin{theorem}[Pick positivity under GRH, in $[0,\infty]$]\label{thm:t3grh}\status{Lean: \lean{counterterm_pick_psd_of_grh}, \lean{counterterm_midpoint_sq_le_of_grh}, \lean{countertermE_eq_ofReal_of_grh}, \lean{pickHypF_of_grh}% TODO confirm when merged (pickHypF_of_grh)
+}
+Let $\chi\ne1$ satisfy GRH. Then $C^{\mathrm E}=C<\infty$ on $(3/4,1)$, every Pick form $\sum_{j,k}\xi_j\xi_kC(\frac{a_j+a_k}2)$ with nodes in $(3/4,1)$ is $\ge0$, and
+\lean{FinPropHypE}, \lean{PickHypF} and \lean{FinAE} hold.
+\end{theorem}
+
+\noindent This is Theorem~\ref{thm:pick}(i) transported to $C^{\mathrm E}$. Its contrapositives (Theorem~\ref{thm:pick}(ii)) are the unconditional refutation certificates:
+a single negative Pick form, evaluated by certified arithmetic, would refute GRH for $\chi$. No such certificate has been produced, and none is expected.
+
+\subsection*{(D) Numerical evidence}
+Two independent campaigns computed $C$, its Pick matrices and planted controls: PR~\#74 (\path{riemann_lab/s4_track3_pick.py}, \path{s4_track3_kernels.py},
+\path{docs/track3/g1_report.md}) and PR~\#76 (\path{riemann_lab/t3_*.py}, \path{results/track3/}, \path{docs/track3/numerics.md}); a third, by Hexley with Arb
+(python-flint), shares no code with either. Every item is \status{numerical}. None is a certificate, none is used in a Lean proof, and \emph{none bears on GRH beyond the zeros
+already known to lie on the line}. Nodes are mostly uniform in $u=-\log(\alpha-\frac34)$ on $[\alpha_{\mathrm{lo}},0.99]$, Pick matrices are diagonally rescaled, and a verdict
+``negative'' means $\lambda_{\min}<0$ beyond a Weyl bound built from two quadratures, a $y$-cutoff change and an mpmath-calibrated floor of about $10^{-12}$. ``Planted
+$\beta_0$'' means $L(w,\chi)(1-2^{\beta_0-w})$, with zeros on $\Re w=\beta_0$ and $\alpha^*=(1+\beta_0)/2$; ``moved $k$'' replaces the $k$-th zero pair of $L(\cdot,\chi_{-4})$ by an off-line
+quadruple in the zero expansion. The characters are the 12 primitive $L$-functions of S3.4 ($\zeta$ included numerically only; the Lean statements assume $\chi\ne1$).
+
+\begin{table}[ht]
+\centering
+\small\begin{tabular}{@{}p{0.46\textwidth}p{0.44\textwidth}@{}}
+\toprule
+Check & Result \\
+\midrule
+Pick matrices of $C$, 12 true $L$-functions, PR~\#76 (164 node sets, $n\le10$) & 0 negative beyond error; inconclusive sets all have condition number $\ge2\cdot10^{12}$ (for $\zeta$, mpmath gives $+1.2\cdot10^{-18}$ to $+3\cdot10^{-22}$ on them) \\
+Same, PR~\#74 (77 matrices, $n\in\{4,8\}$, $\alpha_{\mathrm{lo}}\in\{0.751,0.9\}$) & 49 positive, 28 below the floor, 0 negative \\
+Independent checks of $C$ & mpmath tanh-sinh vs.\ double: rel.\ $\le2.5\cdot10^{-13}$ over 39 values; $C_{\chi_{-4}}(0.9)=0.089046392708292560583$; Arb: $C_{\chi_{-4}}(0.87)=0.0945487014094719841$; $\lambda_{\min}$ on 8 linear nodes $[0.755,0.985]$: $+6.4529\cdot10^{-11}$ (Arb) vs.\ $+6.4523\cdot10^{-11}$ \\
+Planted $\beta_0\in[0.51,0.9]$, $\gamma\le20$, for $\chi_{-4}$, $\zeta$, $\chi_{3}$ & every plant with $\beta_0-\frac12\ge0.01$ is negative on some straddling node set; at $\gamma=0$, $\lambda_{\min}$ from $-5.7$ ($\beta_0=0.51$) to $-200$ ($\beta_0=0.9$); on the 8 linear nodes $-3.88,-11.5,-31.9,-32.2$ for $\beta_0=0.55,0.6,0.7,0.8$ \\
+One-sided node sets (all nodes left or right of $\alpha^*$) & 0 negative among 196 sets per label (PR~\#76) and among 56 sets over 6 models (PR~\#74) (Remark~\ref{rem:t3blind}) \\
+Minimal detectable $\beta_0-\frac12$, planted $\chi_{-4}$, $\gamma\le10$, against the straddling bound $2(\alpha_{\mathrm{lo}}-\frac34)$ & $\alpha_{\mathrm{lo}}=0.751,0.76,0.8,0.9$: bound $0.002,0.02,0.1,0.3$; detected $0.003,0.022,0.102,0.302$ (PR~\#76); with $n=16$ the bound is reached at every grid point (PR~\#74) \\
+Height: moved pair $\beta-\frac12=0.05$, $\chi_{-4}$, fixed nodes on $[0.751,0.99]$, $n=16$ & $\lambda_{\min}=-1.33\cdot10^{-1},-2.26\cdot10^{-5},-1.02\cdot10^{-7},-3.47\cdot10^{-10}$ for $k=1..4$ ($\gamma_k=6.02..16.34$; $k=4$ not monotone); $k=5..10$ ($\gamma=18.29..29.66$) not detected \\
+Decay in $\gamma$ on fixed nodes & step ratios of $|\lambda_{\min}|$: $1.7\cdot10^{-4},4.5\cdot10^{-3},3.4\cdot10^{-3}$ vs.\ $e^{-\pi\Delta\gamma/2}$: $1.3\cdot10^{-3},1.3\cdot10^{-2},5.1\cdot10^{-3}$; fitted slope$/\pi$ between $-0.51$ and $-0.66$ \\
+Local node sets within $10^{-4}$ of $\alpha^*$ & still detect $\beta_0-\frac12=0.01$ at $\gamma=20$: $\lambda_{\min}\in[-2\cdot10^{-9},-3\cdot10^{-10}]$, error $\approx10^{-13}$ \\
+Signs of $(-1)^kC^{(k)}$, $k=1..4$ & hold at every tested point for the true data; fail only for planted or moved models, and only left of or straddling $\alpha^*$ (complete monotonicity is not known to follow from GRH) \\
+Second-kernel candidates & Pick matrix of $C-N_T$ for all $T$: equivalent to GRH (its $1\times1$ case is \lean{grh_iff_counterterm}); ``number of negative eigenvalues $=$ number of crossed pole lines'': false (13 of 50 configurations); one-sided bound $\Re f_\chi\ge-Kx^{-1/4}$: blind to real zeros \\
+\bottomrule
+\end{tabular}
+\caption{Numerical evidence for Track~3. Sources: \path{docs/track3/numerics.md}, \path{docs/track3/g1_report.md} \S3, and the G1 review of 25 Dec 2026.}\label{tab:t3num}
+\end{table}
+
+\noindent Two features of the table are explained by the analysis rather than by luck. First, the \emph{minimal detectable} $\beta_0-\frac12$ is set by the node span alone: a zero is
+seen once its pole line lies inside the span, $\alpha^*>\alpha_{\mathrm{lo}}$, that is $\beta_0-\frac12>2(\alpha_{\mathrm{lo}}-\frac34)$, and it does not shrink with $\beta_0$.
+Second, the \emph{height horizon}: near $s_0=(1-\rho)/2$ the residue of $H$ is $-\Gamma(s_0)/(2L'(\rho,\chi))$ for a simple zero, and $|\Gamma(s_0)|^2\asymp e^{-\pi|\gamma|/2}$ since $\Im s_0=-\gamma/2$.
+The spike of Theorem~\ref{thm:t3pole}(ii) therefore has weight of order $e^{-\pi|\gamma|/2}|L'(\rho,\chi)|^{-2}$ against entries of order $1$, and $e^{-\pi\gamma/2}$ reaches a floor of
+$10^{-12}$ at $\gamma\approx17.6$, which matches the observed horizon $\gamma\approx16$--$18$ on fixed nodes. This is a heuristic (the rate $C=|\mathrm{Res}\,H|^2/(2|\alpha-\alpha^*|)+O(1)$ is
+sketched, not proved). The horizon is not intrinsic, since nodes placed within $10^{-4}$ of $\alpha^*$ still see a zero at $\gamma=20$, but it means that placing nodes requires
+knowing $\alpha^*$ to that precision. GRH is verified far beyond these heights for small moduli, so finite Pick tests on true $L$-functions test the machinery and cannot be
+expected to find zeros; this is the analogue for $C$ of the visibility estimate of Section~\ref{sec:numerics}.
+
+\subsection*{(E) What is open}
+\begin{itemize}[leftmargin=1.5em]
+\item \lean{PickHypF} (Hypothesis~\ref{hyp:pickf}). Together with \lean{FinAE} it is equivalent to GRH (Theorem~\ref{thm:t3pickf}), and, granted the \lean{FinAE} sketch, it is
+equivalent to GRH alone. Proving it would prove GRH; any proof would need arithmetic input that yields positivity for $C$, such as Weil-type positivity of the explicit formula, and the
+literature review (\path{docs/track3/literature_review.md}) found no such transfer.
+\item \lean{FinAE} (Hypothesis~\ref{hyp:finae}): believed unconditional by the Borel--Cantelli sketch above, not proved, and not formalisable without the local
+factorisation of $\log|L|$.
+\item Remark~\ref{rem:t3blind}, the rate of the blow-up and the residue identity for the Gram matrix are sketches, not Lean theorems. Complete monotonicity of $C$ under GRH is open.
+\end{itemize}
+
+\noindent No positivity property of $C$ was found that holds without GRH and implies GRH. Nothing in this section proves GRH or the Riemann hypothesis.
