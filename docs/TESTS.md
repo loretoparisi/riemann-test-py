@@ -1345,6 +1345,27 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 26 Dec 2026, fourth pass (`main` at `b5a9a54`, after PR #92)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* Full `lake build`: green (19 108 jobs), with the certificate modules M16 to M18 built two at a time.
+* `Audit.lean`: 506 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound` (the 485 of `main`
+  plus the 21 lemmas of the third pass). No `sorry`, `admit`, new `axiom` or `native_decide` in `lean/`.
+* `pytest`: all 431 tests pass (43 test files, in three parts; the Lean audit test after the build).
+* **The older numerical reports rerun from scratch.** The second pass reran the Track 3 numerics; this one reruns the
+  reports in `results/` that predate Track 3 and compares each with the stored file, line by line, ignoring run times.
+  No verdict changed.
+  * Identical: `report`, `extended`, `ramanujan`, `hlr` (Möbius sums to 10¹¹), `majorana_reg`, `majorana_ct`,
+    `majorana_cl`, `converse`, `combined`, `uncond`, `endpoint`, `zfr`, `zeta_u4`, `zeta_s32`, `s33_constants`, `s33_gram`,
+    `s33_zerol2`, `s33_tower`, `s33b_semigroup` (same lines, sections in another order), `s34_tower_decay` (rebuilt from
+    the stored cells), `s4_track1.json` and the two `verify` windows.
+  * Equal up to rounding: `majorana_hp` (changes below 10⁻¹²) and `s33b_ridge` (one ratio 1.000002 → 1.000000).
+  * `majorana`: same verdicts and norms. Some quoted residuals moved, most of them down: for the Ξ expansion at λ = 3/4 the
+    error of S₁₆₀ is 1.8·10⁻¹⁶ of Ξ(0) instead of 6.9·10⁻¹⁵. No document quotes these residuals.
+  * S3.4 tower grid (wave 1): all 60 cells recomputed from scratch, every stored number identical.
+  * Not rerun: waves 2 to 5 of S3.4, and the plots.
+
 ## Pre-freeze check of 26 Dec 2026, third pass (`main` at `ffe3cce`, after PR #89)
 
 It has to be repeated on the final commit of 30 Dec.
