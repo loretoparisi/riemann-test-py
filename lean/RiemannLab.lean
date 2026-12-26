@@ -422,3 +422,17 @@ import RiemannLab.Cert.M18Chi4Thin34
 import RiemannLab.Cert.M18Chi4Big35
 import RiemannLab.Cert.M18Chi4Thin35
 import RiemannLab.Cert.M18
+import RiemannLab.Cert.M19ZetaData
+import RiemannLab.Cert.M19ZetaBig82
+import RiemannLab.Cert.M19ZetaThin82
+import RiemannLab.Cert.M19ZetaBig83
+import RiemannLab.Cert.M19ZetaThin83
+import RiemannLab.Cert.M19ZetaBig84
+import RiemannLab.Cert.M19ZetaThin84
+import RiemannLab.Cert.M19ZetaBig85
+import RiemannLab.Cert.M19ZetaThin85
+import RiemannLab.Cert.M19ZetaBig86
+import RiemannLab.Cert.M19ZetaThin86
+import RiemannLab.Cert.M19ZetaBig87
+import RiemannLab.Cert.M19ZetaThin87
+import RiemannLab.Cert.M19
