@@ -889,6 +889,14 @@ PROVED = {
         "L(w, chi) != 0 for Re w > sigma1, sigma1 in [1/2, 1) => Pick matrix PSD on nodes in ((1+sigma1)/2, 1) cap (3/4, 1)",
     "RiemannLab.not_zeroFree_of_counterterm_pick_neg":
         "a negative Pick value on nodes in ((1+theta)/2, 1) => L(w, chi) = 0 for some Re w > theta",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_100":
+        "the zeros of zeta with 0 < Im s <= 100 are exactly twenty-nine simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_100_ncard":
+        "N(100) = 29 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_45":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 45 are exactly seventeen simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_45_ncard":
+        "N(45) = 17 for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
