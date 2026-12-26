@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), and Track 2 decies, N(160) = 58): 473 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, and Track 2 undecies, N(175) = 66): 475 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1209,6 +1209,24 @@ generator emits `linarith only` with the two bounds each step needs (`_chain_the
 chain files are unchanged). About 40 min of kernel time summed (38.5 min for the certificates, 0.4 min for the data
 file, 0.7 min for `Cert/M12`), about 12 min of wall time with 4 parallel jobs.
 Tests: `test_m12_certificates`, `test_generated_m12_files_are_current`.
+
+**Step 4, Track 2 undecies: N(175) = 66 for ζ** (`Cert/M13*`, `Cert/M13`, generated).
+`riemannZeta_zeros_im_le_175`: there is a strictly increasing γ : Fin 66 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin175`: the fifty-eight windows of `zetaWin160`, then 161.1885, 163.030, 165.5365, 167.184, 169.094, 169.9115,
+173.411, 174.754) such that {s | ζ(s) = 0, 0 < Im s ≤ 175} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_175_ncard`: N(175) = 66. These are certified finite zero counts up to height 175; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_160`, then the M12 chain with eight big rectangles
+[160, 162.2], [162.1, 164.4], [164.3, 166.5], [166.4, 168.2], [168.1, 169.6], [169.5, 171.1], [171, 174.2], [174.1, 175.2]
+and chain heights 162.1, 164.3, 166.4, 168.1, 169.5, 171, 174.1, 175, each strictly between two consecutive zeros (the
+first rectangle starts in the gap 158.85 < y < 161.19, inside the last M12 rectangle [158.2, 160.2]; γ₆₇ ≈ 176.44 lies
+above). γ₅₉ ≈ 161.188964, γ₆₁ ≈ 165.537069 and γ₆₄ ≈ 169.911976 lie within 10⁻⁴ of a point of the 10⁻³ grid, so their
+windows are shifted by 5·10⁻⁴ (lower ends 322377/2000, 331073/2000, 339823/2000), still of width 10⁻³, each zero near
+the centre. Euler–Maclaurin N = 47 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 46 fails the thin cover
+around γ₆₆ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9 fails the
+thin cover around γ₆₆); 868 leaves in 16 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`), as in M12. About 43 min of kernel time summed (41.4 min for the certificates,
+0.4 min for the data file, 1.1 min for `Cert/M13`), about 12 min of wall time with 4 parallel jobs.
+Tests: `test_m13_certificates`, `test_generated_m13_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
