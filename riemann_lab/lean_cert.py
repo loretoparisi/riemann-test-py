@@ -1,4 +1,4 @@
-"""Untrusted generator of the Lean certificates of Step 4, Track 2 (M1, M2, N(30)/N(15)) and Track 2 bis.
+"""Untrusted generator of the Lean certificates of Step 4, Track 2 (M1, M2, N(30)/N(15)), Track 2 bis and Track 2 ter.
 
 The Lean side (lean/RiemannLab/Cert/*.lean) proves, with `decide +kernel`, that
 `(s - 1) ζ(s)` (written by Euler–Maclaurin) and `ζ(s, 1/4) - ζ(s, 3/4)` (= 4^s L(s, χ₋₄)) do not
@@ -22,7 +22,7 @@ boundary certificates (one direction label and one cover tree per axis-parallel 
 `emit_m2_*` for `Cert/M2{Zeta,Chi4}{Data,Thin,Big}.lean`.
 
 Run: `python -m riemann_lab.lean_cert` (writes lean/RiemannLab/Cert/Zeta*.lean, LChi4*.lean,
-M2*.lean, M3*.lean, M4*.lean).
+M2*.lean, M3*.lean, M4*.lean, M5*.lean).
 """
 from __future__ import annotations
 
@@ -935,16 +935,20 @@ M4_GAMMAS = dict(zeta=[30.424876125859512, 32.93506158773919, 37.586178158825675
                        23.27837652045953])
 
 
-def _m4_cfg(kind):
-    base = (dict(N=20, K=8, m=12, k=8) if kind == "zeta"
-            else dict(N=16, K=8, m=12, k=8, mphi=10))
-    zs = ZETA_M4_ZEROS if kind == "zeta" else CHI4_M4_ZEROS
-    first = 4
-    for i, ((lo, b0, b1, _), g) in enumerate(zip(zs, M4_GAMMAS[kind])):
+def _chain_cfg(base, zs, gammas, first):
+    """Config of a chain of big/thin rectangles: `big{j}`, `thin{j}` for `j = first, first + 1, ...`."""
+    for i, ((lo, b0, b1, _), g) in enumerate(zip(zs, gammas)):
         j = first + i
         base[f"big{j}"] = (_dm(b0), _dm(b1))
         base[f"thin{j}"] = _thin(g, Fraction(lo, 1000))
     return base
+
+
+def _m4_cfg(kind):
+    base = (dict(N=20, K=8, m=12, k=8) if kind == "zeta"
+            else dict(N=16, K=8, m=12, k=8, mphi=10))
+    zs = ZETA_M4_ZEROS if kind == "zeta" else CHI4_M4_ZEROS
+    return _chain_cfg(base, zs, M4_GAMMAS[kind], 4)
 
 
 ZETA_M4_CFG = _m4_cfg("zeta")
@@ -1045,21 +1049,23 @@ theorem ncard_range_half_line {n : ℕ} {γ : Fin n → ℝ} (h : StrictMono γ)
 """
 
 
-def _m4_theorem(kind):
+def _chain_theorem(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win=None):
+    """Lean source of a chained zero-set theorem: from `prev` (the zeros up to height `T0`, with
+    window lower ends `prev_lows`) one big/thin rectangle pair per zero in `zs` (`{ns}.Big{k}`,
+    `{ns}.Thin{k}`, `k = first, first + 1, ...`), each step by `extend_zero_set`.
+
+    `prev_win = None`: `prev` is a three-zero theorem of `Cert/M3` (named zeros `g1, g2, g3`);
+    otherwise `prev` is a chained theorem of the same shape (`∃ γ : Fin n → ℝ, ...`) whose windows
+    are `prev_win`, and its zeros enter as `γ 0, …, γ (n - 1)`."""
     Z = "riemannZeta" if kind == "zeta" else "LFunction chi4"
     Zp = "riemannZeta" if kind == "zeta" else "(LFunction chi4)"
-    ns = "M4Zeta" if kind == "zeta" else "M4Chi4"
     uniq = "riemannZeta_unique_zero_of_cert" if kind == "zeta" else "LFunction_chi4_unique_zero_of_cert"
     strip = ("riemannZeta_zero_re_mem" if kind == "zeta" else "LFunction_chi4_zero_re_mem")
-    prev = "riemannZeta_zeros_im_le_30" if kind == "zeta" else "LFunction_chi4_zeros_im_le_15"
-    lows = [14134, 21022, 25010] if kind == "zeta" else [6020, 10243, 12988]
-    zs = ZETA_M4_ZEROS if kind == "zeta" else CHI4_M4_ZEROS
-    T0 = "30" if kind == "zeta" else "15"
-    lows = lows + [z[0] for z in zs]
+    m = len(prev_lows)
+    assert first == m + 1
+    lows = list(prev_lows) + [z[0] for z in zs]
     n = len(lows)
     T = _frac(zs[-1][3])
-    win = "zetaWin50" if kind == "zeta" else "chi4Win25"
-    name = "riemannZeta_zeros_im_le_50" if kind == "zeta" else "LFunction_chi4_zeros_im_le_25"
     what = "ζ" if kind == "zeta" else "L(·, χ₋₄)"
     L = []
     L.append(f"/-- Windows (lower ends) of the first {n} zeros of `{what}`. -/")
@@ -1073,12 +1079,23 @@ def _m4_theorem(kind):
     L.append(f"      {{s : ℂ | {Z} s = 0 ∧ 0 < s.im ∧ s.im ≤ {T}}} =")
     L.append("        Set.range (fun j => (1 / 2 : ℂ) + (γ j : ℂ) * I) ∧")
     L.append(f"      ∀ j, analyticOrderAt {Zp} (1 / 2 + (γ j : ℂ) * I) = 1 := by")
-    L.append(f"  obtain ⟨g1, g2, g3, a1, b1, a2, b2, a3, b3, h3, o1, o2, o3⟩ := {prev}")
+    if prev_win is None:
+        L.append(f"  obtain ⟨g1, g2, g3, a1, b1, a2, b2, a3, b3, h3, o1, o2, o3⟩ := {prev}")
+        old = [f"g{j}" for j in range(1, m + 1)]
+    else:
+        L.append(f"  obtain ⟨γ, -, hw, h{m}, ho⟩ := {prev}")
+        for j in range(m):
+            L.append(f"  obtain ⟨a{j + 1}, b{j + 1}⟩ := hw {j}")
+        ab = " ".join(f"a{j + 1} b{j + 1}" for j in range(m))
+        L.append(f"  norm_num [{prev_win}] at {ab}")
+        for j in range(m):
+            L.append(f"  have o{j + 1} := ho {j}")
+        old = [f"γ {j}" for j in range(m)]
     L.append(f"  have hstrip : ∀ s, {Z} s = 0 → 0 < s.im → 0 < s.re ∧ s.re < 1 :=")
     L.append(f"    fun s hz h0 => {strip} hz (ne_of_gt h0)")
     prevT = T0
     for i, (lo, b0, b1, Tk) in enumerate(zs):
-        k = 4 + i
+        k = first + i
         B, Th = f"{ns}.Big{k}", f"{ns}.Thin{k}"
         L.append(f"  obtain ⟨ρ{k}, hB{k}, hre{k}, ho{k}⟩ := {uniq} _ {B}.wf {B}.sym")
         L.append(f"    {B}.y0_nonneg {B}.pieces {B}.label_sum")
@@ -1096,23 +1113,50 @@ def _m4_theorem(kind):
         L.append(f"    (by rw [p{k}1]; norm_num [D]) (by rw [p{k}2]; norm_num [D]) (by rw [p{k}3]; norm_num [D])")
         L.append(f"    (by norm_num) (by linarith) (by linarith)")
         prevT = Tk
-    gs = ", ".join(f"g{j}" for j in range(1, n + 1))
+    gs = ", ".join(old + [f"g{j}" for j in range(m + 1, n + 1)])
     L.append(f"  refine ⟨![{gs}], ?_, ?_, ?_, ?_⟩")
     L.append("  · rw [Fin.strictMono_iff_lt_succ]")
     L.append("    intro i")
     L.append("    fin_cases i <;> simp <;> linarith")
     L.append("  · intro j")
     L.append(f"    fin_cases j <;> simp [{win}] <;> constructor <;> linarith")
-    L.append(f"  · rw [h{3 + len(zs)}]")
+    L.append(f"  · rw [h{n}]")
     L.append("    ext s")
-    L.append("    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_range, Fin.exists_fin_succ,")
-    L.append("      IsEmpty.exists_iff, or_false, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ,")
-    L.append("      Fin.succ_zero_eq_one]")
-    L.append("    simp only [eq_comm (a := s)]")
-    pat = " | ".join(["h"] * n)
-    L.append("    constructor")
-    L.append(f"    · rintro ({pat}) <;> simp only [h, true_or, or_true]")
-    L.append(f"    · rintro ({pat}) <;> simp only [h, true_or, or_true]")
+    if prev_win is None:
+        L.append("    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_range, Fin.exists_fin_succ,")
+        L.append("      IsEmpty.exists_iff, or_false, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ,")
+        L.append("      Fin.succ_zero_eq_one]")
+        L.append("    simp only [eq_comm (a := s)]")
+        pat = " | ".join(["h"] * n)
+        L.append("    constructor")
+        L.append(f"    · rintro ({pat}) <;> simp only [h, true_or, or_true]")
+        L.append(f"    · rintro ({pat}) <;> simp only [h, true_or, or_true]")
+    else:
+        # `insert p_n (… (insert p_{m+1} (range (γ ·)))) = range (![γ 0, …, g_n] ·)`
+        new = n - m
+        L.append("    constructor")
+        L.append("    · rintro (" + " | ".join(["rfl"] * new) + " | ⟨j, rfl⟩)")
+        for k in range(n, m, -1):
+            L.append(f"      · exact ⟨{k - 1}, rfl⟩")
+        L.append("      · fin_cases j")
+        L.append("        exacts [" + ", ".join(f"⟨{j}, rfl⟩" for j in range(m)) + "]")
+        L.append("    · rintro ⟨j, rfl⟩")
+        L.append("      fin_cases j")
+        terms = []
+        for j in range(n):
+            if j < m:
+                t = f"⟨{j}, rfl⟩"
+                depth = new
+            else:
+                t = "Set.mem_insert _ _"
+                depth = n - 1 - j
+            for _ in range(depth):
+                t = f"Set.mem_insert_of_mem _ ({t})"
+            terms.append(t)
+        L.append("      exacts [" + terms[0] + ",")
+        for t in terms[1:-1]:
+            L.append("        " + t + ",")
+        L.append("        " + terms[-1] + "]")
     L.append("  · intro j")
     L.append("    fin_cases j")
     L.append("    exacts [" + ", ".join(f"o{j}" for j in range(1, n + 1)) + "]")
@@ -1126,6 +1170,14 @@ def _m4_theorem(kind):
     return "\n".join(L)
 
 
+def _m4_theorem(kind):
+    if kind == "zeta":
+        return _chain_theorem("zeta", "M4Zeta", "riemannZeta_zeros_im_le_30", [14134, 21022, 25010],
+                              ZETA_M4_ZEROS, "30", 4, "zetaWin50", "riemannZeta_zeros_im_le_50")
+    return _chain_theorem("chi4", "M4Chi4", "LFunction_chi4_zeros_im_le_15", [6020, 10243, 12988],
+                          CHI4_M4_ZEROS, "15", 4, "chi4Win25", "LFunction_chi4_zeros_im_le_25")
+
+
 def emit_m4_main():
     imps = [f"import RiemannLab.Cert.{name}" for name, _ in M4_FILES if "Data" not in name and name != "M4"]
     src = M4_HEAD.replace("{imports}", "\n".join(imps))
@@ -1137,8 +1189,108 @@ M4_FILES = _m4_files()
 M4_FILES.append(("M4", emit_m4_main))
 
 
+# ---------------------------------------------------------------- M5 = Track 2 ter (N(75), N(35))
+#
+# The chain of M4 continued from the M4 theorems (`extend_zero_set`, one big rectangle per zero,
+# consecutive big rectangles overlapping by 0.1). ζ from height 50 to 75 (eight more zeros, the
+# first big rectangle starts at 50 inside the gap 49.77 < y < 52.97; γ₁₉ ≈ 75.70 lies above 75.2);
+# χ₋₄ from 25 to 35 (five more zeros, γ₁₃ ≈ 36.14 lies above 35.5). Euler–Maclaurin with N = 20
+# for ζ (the smallest N for which every thin rectangle certifies: the big ones pass from N = 12 on,
+# the thin ones, with an edge within 2.5·10^-4 of the zero, need N = 20) and N = 18 for χ₋₄ (the
+# φ-series needs |log((N + 1/4)/(N + 3/4))| |1 - s| ≤ 1 up to height 35.5, so N ≥ 18).
+
+ZETA_M5_ZEROS = [(52970, "50", "54.75", "54.7"), (56446, "54.65", "57.95", "57.9"),
+                 (59347, "57.85", "60.15", "60.1"), (60831, "60.05", "63.05", "63"),
+                 (65112, "62.95", "66.15", "66.1"), (67079, "66.05", "68.35", "68.3"),
+                 (69546, "68.25", "70.85", "70.8"), (72067, "70.75", "75.2", "75")]
+CHI4_M5_ZEROS = [(25728, "24.9", "27.45", "27.4"), (28359, "27.35", "29.05", "29"),
+                 (29656, "28.95", "31.2", "31.1"), (32592, "31", "33.45", "33.4"),
+                 (34199, "33.35", "35.5", "35")]
+M5_GAMMAS = dict(zeta=[52.970321477714464, 56.44624769706339, 59.34704400260235, 60.83177852460981,
+                       65.1125440480816, 67.07981052949417, 69.54640171117398, 72.0671576744819],
+                 chi4=[25.72875642508873, 28.359634343025327, 29.656384014593154, 32.59218652711716,
+                       34.19995750921315])
+M5_FIRST = dict(zeta=11, chi4=8)
+ZETA_M5_CFG = _chain_cfg(dict(N=20, K=8, m=12, k=8), ZETA_M5_ZEROS, M5_GAMMAS["zeta"], 11)
+CHI4_M5_CFG = _chain_cfg(dict(N=18, K=8, m=12, k=8, mphi=10), CHI4_M5_ZEROS, M5_GAMMAS["chi4"], 8)
+
+
+def _m5(kind, which):
+    cfg = ZETA_M5_CFG if kind == "zeta" else CHI4_M5_CFG
+    return lambda: emit_m2_rect(kind, which, cfg, "M5", "ter", which[0].upper() + which[1:])
+
+
+def _m5_files():
+    out = []
+    for kind, ns, zs in (("zeta", "Zeta", ZETA_M5_ZEROS), ("chi4", "Chi4", CHI4_M5_ZEROS)):
+        cfg = ZETA_M5_CFG if kind == "zeta" else CHI4_M5_CFG
+        out.append((f"M5{ns}Data", (lambda k=kind, c=cfg: (emit_m2_data(k, c, "M5", "ter"), 0, None))))
+        for i in range(len(zs)):
+            j = M5_FIRST[kind] + i
+            for w in (f"big{j}", f"thin{j}"):
+                out.append((f"M5{ns}{w[0].upper() + w[1:]}", _m5(kind, w)))
+    return out
+
+
+M5_HEAD = """import RiemannLab.Cert.M4
+{imports}
+
+/-!
+# Track 2 ter: `N(75) = 18` for `ζ` and `N(35) = 12` for `L(·, χ₋₄)` (Step 4)
+
+**Generated by `python -m riemann_lab.lean_cert`; do not edit.**
+
+* `riemannZeta_zeros_im_le_75`: the zeros of `ζ` with `0 < Im s ≤ 75` are exactly eighteen points
+  `1/2 + iγⱼ`, `γ` strictly increasing, each in its window `(w, w + 10^-3)` (`zetaWin75`), all
+  simple; `riemannZeta_zeros_im_le_75_ncard`: `N(75) = 18`.
+* `LFunction_chi4_zeros_im_le_35`: the same for `L(·, χ₋₄)` with `0 < Im s ≤ 35` and twelve zeros
+  (`chi4Win35`); `LFunction_chi4_zeros_im_le_35_ncard`: `N(35) = 12`.
+
+These are certified finite zero counts; they say nothing about zeros above these heights.
+
+**Route.** Up to height `50` (resp. `25`) this is `riemannZeta_zeros_im_le_50`
+(`LFunction_chi4_zeros_im_le_25`). Above it the chain of `Cert/M4` continues: one big rectangle
+`[0, 1] × [y₀, y₁]` per further zero (label sum `8`), each with a thin rectangle in the window,
+consecutive big rectangles overlapping; `big_thin_zero` locates each zero, `extend_zero_set`
+extends the zero set by one point per rectangle. Certificates in `Cert/M5*.lean`
+(Euler–Maclaurin `N = 20` for `ζ`, `N = 18` for `χ₋₄`).
+
+**Proved here (no `sorry`).**
+-/
+
+namespace RiemannLab.Cert
+
+open Complex Set RiemannLab.Arg DirichletCharacter RiemannLab.EM
+"""
+
+
+def _m5_theorem(kind):
+    if kind == "zeta":
+        prev_lows = [14134, 21022, 25010] + [z[0] for z in ZETA_M4_ZEROS]
+        return _chain_theorem("zeta", "M5Zeta", "riemannZeta_zeros_im_le_50", prev_lows,
+                              ZETA_M5_ZEROS, "50", 11, "zetaWin75", "riemannZeta_zeros_im_le_75",
+                              prev_win="zetaWin50")
+    prev_lows = [6020, 10243, 12988] + [z[0] for z in CHI4_M4_ZEROS]
+    return _chain_theorem("chi4", "M5Chi4", "LFunction_chi4_zeros_im_le_25", prev_lows,
+                          CHI4_M5_ZEROS, "25", 8, "chi4Win35", "LFunction_chi4_zeros_im_le_35",
+                          prev_win="chi4Win25")
+
+
+def emit_m5_main():
+    imps = [f"import RiemannLab.Cert.{name}" for name, _ in M5_FILES if "Data" not in name and name != "M5"]
+    src = M5_HEAD.replace("{imports}", "\n".join(imps))
+    src += "\n" + _m5_theorem("zeta") + "\n\n" + _m5_theorem("chi4") + "\n\nend RiemannLab.Cert\n"
+    return src, 0, None
+
+
+M5_FILES = _m5_files()
+M5_FILES.append(("M5", emit_m5_main))
+
+
 def main():
-    for name, fn in (("ZetaCover", emit_zeta), ("LChi4Cover", emit_chi4)) + tuple(M2_FILES) + tuple(M3_FILES) + tuple(M4_FILES):
+    files = ((("ZetaCover", emit_zeta), ("LChi4Cover", emit_chi4)) + tuple(M2_FILES) + tuple(M3_FILES)
+             + tuple(M4_FILES) + tuple(M5_FILES))
+    for name, fn in files:
         src, n, _ = fn()
         (LEAN_DIR / f"{name}.lean").write_text(src)
         print(f"wrote {name}.lean: {n} leaves")
