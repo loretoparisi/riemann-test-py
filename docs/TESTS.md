@@ -1287,11 +1287,11 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
 
 It has to be repeated on the final commit of 30 Dec.
 
-* Full `lake build`: green (@JOBS@ jobs), with the certificate modules M13 to M15 built two at a time.
+* Full `lake build`: green (19 028 jobs), with the certificate modules M13 to M15 built two at a time.
 * `Audit.lean`: 500 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound`. This is the 479 of
   `main` plus 21 lemmas that the paper cites and the audit did not list. No `sorry`, `admit`, new `axiom` or
   `native_decide` in `lean/`.
-* `pytest`: all 423 tests pass (43 test files: three shards, and the Lean audit test after the build).
+* `pytest`: all 425 tests pass (43 test files, run in parallel parts; the Lean audit test after the build).
 * The Mathlib checkout is at the revision of `lake-manifest.json`; its only local changes are seven deleted files under
   `scripts/bench/build`, none of them Lean code.
 * **Paper proof of `FinAE`** (`docs/track3/finae_proof_plan.md`): every step was read twice, independently, by Claude. No
