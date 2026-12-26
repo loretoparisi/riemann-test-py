@@ -308,3 +308,11 @@ import RiemannLab.Cert.M10ZetaThin49
 import RiemannLab.Cert.M10ZetaBig50
 import RiemannLab.Cert.M10ZetaThin50
 import RiemannLab.Cert.M10
+import RiemannLab.Cert.M11Chi4Data
+import RiemannLab.Cert.M11Chi4Big18
+import RiemannLab.Cert.M11Chi4Thin18
+import RiemannLab.Cert.M11Chi4Big19
+import RiemannLab.Cert.M11Chi4Thin19
+import RiemannLab.Cert.M11Chi4Big20
+import RiemannLab.Cert.M11Chi4Thin20
+import RiemannLab.Cert.M11
