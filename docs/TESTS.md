@@ -1206,6 +1206,45 @@ Numerics in `riemann_lab/s33_gram.py` (S3.3) cover both sides. For χ₋₄ all 
 inequality, with minimum defect +9.6·10⁻⁵. In the planted model (β₀ = 0.8), 94 of the 108 pairs straddling α* = 0.9
 violate it.
 
+## Step 4, Track 3, Lean: the guarded converse of the counterterm Pick criterion
+
+`lean/RiemannLab/CountertermConverse.lean`, `CountertermBlowup.lean`, `CountertermMeasurable.lean`, `PickMeasure.lean`,
+`CountertermPickF.lean` and `CountertermPickZeroFree.lean`. 20 audited theorems on standard axioms only, with no
+`sorry`, `admit`, new `axiom` or `native_decide` (`python -m riemann_lab lean`: 463 proved, 0 open).
+
+The counterterm is taken `[0, ∞]`-valued, 𝓒ᴱ(α) = (1/2π) ∫⁻ |H(1−α+iy)|² dy, so it has no junk values; it equals
+𝓒(α) wherever |H|² is integrable on the line (`countertermE_eq_ofReal`).
+
+* **Unconditional.**
+  * `countertermE_eq_top_of_zero`, the pole: a zero ρ with Re ρ = 2α − 1, α < 1, gives 𝓒ᴱ(α) = ∞.
+  * `countertermE_blowup` (A4): near such an α₀, 𝓒ᴱ(α) ≥ c/|α − α₀|.
+  * `measurable_countertermE`, using `measurable_complex_Gamma`, which Mathlib lacks.
+  * `exists_pick_violation`: a Steinhaus lemma for any measurable f: ℝ → [0, ∞] that is finite a.e. and blows up
+    like c/|a − a₀|.
+  * `grh_iff_countertermE_lt_top`: GRH ⇔ 𝓒ᴱ < ∞ on all of (3/4, 1).
+* **The reduction (an equivalence, a reformulation of GRH, not a proof).** `grh_iff_pickHypF_finAE`: for primitive
+  χ ≠ 1, GRH χ ⇔ PickHypF χ ∧ FinAE χ.
+  * `PickHypF`, the single named gap, is the two-node inequality 𝓒ᴱ((a+b)/2)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(b) on nodes in (3/4, 1)
+    where 𝓒ᴱ is finite at a, at b **and at the midpoint**.
+  * `FinAE` (𝓒ᴱ < ∞ for a.e. α) is kept explicit and is not proved. A paper proof and a Lean plan are in
+    `docs/track3/finae_proof_plan.md`.
+  * Proof of ⇐: an off-line zero gives α* with 𝓒ᴱ ≥ c/|α − α*| nearby. Steinhaus applied to
+    {a : 𝓒ᴱ(a), 𝓒ᴱ(2α* − a) ≤ M} gives finite nodes a, b with 𝓒ᴱ(a), 𝓒ᴱ(b) ≤ M, whose finite midpoint is so close
+    to α* that 𝓒ᴱ((a+b)/2) > M.
+* **The finiteness-propagation variant.** `grh_iff_finPropHypE_finAE` uses `FinPropHypE`, which is guarded only at
+  a and b. That guard forces finiteness at the midpoint, so with `FinAE` it is `grh_iff_countertermE_lt_top` in
+  disguise: the Pick inequality is idle. It is kept, but it is not the named gap.
+* **A1, zero-free abscissa.** `counterterm_pick_psd_of_zeroFree'`: if L(w, χ) ≠ 0 for Re w > θ (0 ≤ θ < 1), the
+  Pick matrix 𝓒((a_j+a_k)/2) is PSD on nodes in ((1+θ)/2, 1).
+  * `not_zeroFree_of_counterterm_pick_neg`: a negative Pick value on such nodes locates a zero with Re w > θ.
+  * With θ = 1/2 this gives back `counterterm_pick_psd_of_grh`.
+
+Numerics: `riemann_lab/t3_blowup.py` and `tests/test_t3_blowup.py` (21 tests) check the blow-up rate in the planted
+model D = L·R, for χ₋₄ (0.8, 5), χ₋₃ (0.7, 2) and ζ (0.7, 2).
+* The predicted constant for a conjugate pair is K = |Γ(s₀)|²/(4|D′(ρ)|²).
+* C(α)·|α − α₀|/K tends to 1, at 1.0124, 1.0004 and 1.0005 at |δ| = 10⁻⁶.
+* The two-sided Richardson estimate agrees with K to < 10⁻⁵.
+
 ## S3.3, Lean: sufficient conditions for `ZeroL2Log`
 
 `lean/RiemannLab/ZeroL2LogSuff.lean` and `ZeroL2LogSimple.lean` add 4 audited theorems on standard axioms only
