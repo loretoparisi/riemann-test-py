@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, and Track 2 bis, N(50) = 10, N(25) = 7): 435 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, and Track 2 ter, N(75) = 18, N(35) = 12): 439 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1083,6 +1083,21 @@ further zero (ζ: [29.9, 31.8], [31.6, 35.3], [35.1, 39.3], [39.1, 42.2], [42.0,
 above; χ₋₄: [14.8, 17.3], [17.1, 19.9], [19.7, 22.4], [22.2, 25.4], with γ₈ ≈ 25.73 above), each with a thin rectangle in
 its window; `extend_zero_set` adds one zero per rectangle. Euler–Maclaurin N = 20 (ζ) and N = 16 (χ₋₄); 1 113 leaves in 22
 certificates; about 22 min of kernel time summed, 6 min of wall time with 4 parallel jobs.
+
+**Step 4, Track 2 ter: N(75) = 18 for ζ, N(35) = 12 for L(s, χ₋₄)** (`Cert/M5*`, `Cert/M5`, generated).
+`riemannZeta_zeros_im_le_75`: there is a strictly increasing γ : Fin 18 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin75`: the ten windows of `zetaWin50`, then 52.970, 56.446, 59.347, 60.831, 65.112, 67.079, 69.546, 72.067) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 75} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_35`: the same for
+L(s, χ₋₄) with 0 < Im s ≤ 35 and twelve zeros (`chi4Win35`: `chi4Win25`, then 25.728, 28.359, 29.656, 32.592, 34.199);
+`…_ncard`: N(75) = 18, N(35) = 12. These are certified finite zero counts, not evidence for RH or GRH above these heights.
+Route: the M4 theorems, then the same chain (`extend_zero_set`, one big rectangle with label sum 8 and one thin rectangle
+per zero, consecutive big rectangles overlapping by 0.1). ζ: [50, 54.75], [54.65, 57.95], [57.85, 60.15], [60.05, 63.05],
+[62.95, 66.15], [66.05, 68.35], [68.25, 70.85], [70.75, 75.2] (the first starts in the gap 49.77 < y < 52.97, inside the
+last M4 rectangle [48.8, 51.0]; γ₁₉ ≈ 75.70 lies above). χ₋₄: [24.9, 27.45], [27.35, 29.05], [28.95, 31.2], [31, 33.45],
+[33.35, 35.5] (γ₁₃ ≈ 36.14 above). Euler–Maclaurin N = 20 for ζ (the smallest N at which every thin rectangle certifies;
+the big ones pass from N = 12) and N = 18 for χ₋₄ (the φ-series condition |log((N + 1/4)/(N + 3/4))|·|1 − s| ≤ 1 at
+height 35.5 fails for N = 17); 1 265 leaves in 26 certificates; about 32 min of kernel time summed, 10 min of wall time
+with 4 parallel jobs. Tests: `test_m5_certificates`, `test_generated_m5_files_are_current` in `tests/test_lean_cert.py`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
