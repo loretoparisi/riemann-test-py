@@ -442,3 +442,7 @@ import RiemannLab
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_35
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_75_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_35_ncard
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_100
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_100_ncard
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_45
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_45_ncard

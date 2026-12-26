@@ -385,3 +385,94 @@ def test_generated_m5_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M6 = Track 2 quater (N(100))
+
+
+def test_m6_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.ZETA_M6_CFG, C.ZETA_M6_ZEROS, C.zeta1_mp
+    g = [mp.im(mp.zetazero(n)) for n in range(1, 31)]
+    prev_T, first, k0 = mp.mpf(75), 18, 19
+    m5_last = C.ZETA_M5_CFG["big18"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M5 one
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M6_GAMMAS["zeta"], g[first:]))
+    assert len(C.M6_GAMMAS["zeta"]) == len(zs) == 11
+    assert cfg[f"big{k0}"][0] < m5_last[1]
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        assert big[0] <= prev_T * D and mp.mpf(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T = mp.mpf(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("zeta", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_T == 100
+
+
+def test_generated_m6_files_are_current():
+    for name, fn in C.M6_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M7 = Track 2 quinquies (N(45) for χ₋₄)
+
+
+def test_m7_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.CHI4_M7_CFG, C.CHI4_M7_ZEROS, C.lchi4_mp
+    g = [mp.im(mp.findroot(C.lchi4_mp, mp.mpc(0.5, t)))
+         for t in (6.0209, 10.2437, 12.9881, 16.3426, 18.2920, 21.4506, 23.2784, 25.7288,
+                   28.3596, 29.6564, 32.5922, 34.2000, 36.1429, 38.5119, 40.3227, 41.8071,
+                   44.6179, 45.5996)]
+    prev_T, first, k0 = mp.mpf(35), 12, 13
+    m5_last = C.CHI4_M5_CFG["big12"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M5 one
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M7_GAMMAS["chi4"], g[first:]))
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M5_GAMMAS["chi4"], g[7:first]))
+    assert len(C.M7_GAMMAS["chi4"]) == len(zs) == 5
+    assert cfg[f"big{k0}"][0] < m5_last[1]
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        assert big[0] <= prev_T * D and mp.mpf(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T = mp.mpf(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("chi4", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_T == 45
+    # the φ-series condition |log((N + 1/4)/(N + 3/4))| |1 - s| ≤ 1 on the top corner
+    N, top = cfg["N"], cfg[f"big{k0 + len(zs) - 1}"][1] / mp.mpf(D)
+    assert abs(mp.log((N + mp.mpf(1) / 4) / (N + mp.mpf(3) / 4))) * abs(mp.mpc(1, -top)) <= 1
+
+
+def test_generated_m7_files_are_current():
+    for name, fn in C.M7_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
