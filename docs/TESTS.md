@@ -1228,19 +1228,23 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
-## Pre-freeze check of 26 Dec 2026 (`main` at `0e3f35d`)
+## Pre-freeze check of 26 Dec 2026 (`main` at `7db2e93`, after PR #86)
 
-A first pass of the 30 Dec freeze audit; it has to be repeated on the final commit.
+A second pass of the 30 Dec freeze audit (the first was at `0e3f35d`); it has to be repeated on the final commit.
 
-* Full `lake build`: green (18 896 jobs). `Audit.lean`: 471 theorems, each depending on exactly `propext`,
+* Full `lake build`: green (18 932 jobs). `Audit.lean`: 473 theorems, each depending on exactly `propext`,
   `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, new `axiom` or `native_decide` in `lean/`.
-* `pytest`: all 417 tests pass, run as three disjoint shards of the 43 test files. `test_lean_audit` needs the finished
-  Lean build: it failed when run before the build ended and passes after it.
+* `pytest`: all 419 tests pass, run as three disjoint shards of the 43 test files. `test_lean_audit` needs the finished
+  Lean build: it fails when run before the build ends and passes after it.
 * On 15 GB of RAM the certificate modules M8 to M11 do not build at `lake`'s default parallelism (exit 137, out of
-  memory; one module can take about 6 GB). Building the missing ones two at a time, then `lake build`, works.
-* The Track 3 section of the paper was checked statement by statement against Lean and number by number against the
-  committed JSON. Two counts in `docs/track3/` were wrong and are corrected: 152 node sets (not 164) in
-  `numerics.md`, and 7 models (not 6) for the one-sided sets in `g1_report.md`.
+  memory; one module can take about 6 GB). Building the missing ones two at a time, then `lake build`, works; M12 was
+  built the same way.
+* The whole paper was compared with Lean and with the stored data, section by section. No Lean theorem and no theorem
+  table row turned out false. One printed statement was false and is corrected: the "count of 1" clause of the
+  argument-principle theorem needs the rectangle to lie in Im s ≥ 0, as Lean assumes. The other corrections restore
+  hypotheses lost in summaries, status labels, proof-sketch slips and rounding.
+* The S3.4 line "92 of 151 cells within 3σ" mixed two things: 76 fits agree, and 16 tails diverge as predicted. Of the
+  151 cells, 84 are planted or moved-zero models.
 
 ## Step 4, Track 3: Pick / Gram numerics of the counterterm and complete-monotonicity signs
 
