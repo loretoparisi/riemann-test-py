@@ -1210,6 +1210,20 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 26 Dec 2026 (`main` at `0e3f35d`)
+
+A first pass of the 30 Dec freeze audit; it has to be repeated on the final commit.
+
+* Full `lake build`: green (18 896 jobs). `Audit.lean`: 471 theorems, each depending on exactly `propext`,
+  `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, new `axiom` or `native_decide` in `lean/`.
+* `pytest`: all 417 tests pass, run as three disjoint shards of the 43 test files. `test_lean_audit` needs the finished
+  Lean build: it failed when run before the build ended and passes after it.
+* On 15 GB of RAM the certificate modules M8 to M11 do not build at `lake`'s default parallelism (exit 137, out of
+  memory; one module can take about 6 GB). Building the missing ones two at a time, then `lake build`, works.
+* The Track 3 section of the paper was checked statement by statement against Lean and number by number against the
+  committed JSON. Two counts in `docs/track3/` were wrong and are corrected: 152 node sets (not 164) in
+  `numerics.md`, and 7 models (not 6) for the one-sided sets in `g1_report.md`.
+
 ## Step 4, Track 3: Pick / Gram numerics of the counterterm and complete-monotonicity signs
 
 Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s4_track3_pick.py`
