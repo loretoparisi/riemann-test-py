@@ -476,3 +476,45 @@ def test_generated_m7_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M8 = Track 2 sexies (N(120) for ζ)
+
+
+def test_m8_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.ZETA_M8_CFG, C.ZETA_M8_ZEROS, C.zeta1_mp
+    g = [mp.im(mp.zetazero(n)) for n in range(1, 40)]
+    prev_T, first, k0 = mp.mpf(100), 29, 30
+    m6_last = C.ZETA_M6_CFG["big29"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M6 one
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M8_GAMMAS["zeta"], g[first:]))
+    assert len(C.M8_GAMMAS["zeta"]) == len(zs) == 9
+    assert cfg[f"big{k0}"][0] < m6_last[1]
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        assert big[0] <= prev_T * D and mp.mpf(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T = mp.mpf(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("zeta", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_T == 120
+
+
+def test_generated_m8_files_are_current():
+    for name, fn in C.M8_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
