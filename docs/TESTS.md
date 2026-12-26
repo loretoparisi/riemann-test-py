@@ -1263,6 +1263,25 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 26 Dec 2026, third pass (`main` at `e3c0bcb`, after PR #88)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* Full `lake build`: green (@JOBS@ jobs), with the certificate modules M13 and M14 built two at a time.
+* `Audit.lean`: 498 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound`. This is the 477 of
+  `main` plus 21 lemmas that the paper cites and the audit did not list. No `sorry`, `admit`, new `axiom` or
+  `native_decide` in `lean/`.
+* `pytest`: all 423 tests pass (43 test files: three shards, and the Lean audit test after the build).
+* The Mathlib checkout is at the revision of `lake-manifest.json`; its only local changes are seven deleted files under
+  `scripts/bench/build`, none of them Lean code.
+* **Paper proof of `FinAE`** (`docs/track3/finae_proof_plan.md`): every step was read twice, independently, by Claude. No
+  gap affects the theorem. Corrected: an additive constant missing in Lemma A(b), an upper bound for |L(4 + it)| used
+  without a source, the case of a window without zeros, and one side remark (|L| ≤ e^{o(T)} is not enough;
+  e^{o(T/log T)} is). `FinAE` stays a hypothesis in the Lean development described here.
+* **Weil / de Branges assessment** (`docs/track3/transfer_assessment.md`): the verdicts stand, five statements are
+  corrected. The main one: convexity of log G is not equivalent to GRH; for χ₋₄ at σ = 3/4 the second derivative is
+  −0.086 at T = 21, below which all zeros are certified on the line.
+
 ## Pre-freeze check of 26 Dec 2026 (`main` at `7db2e93`, after PR #86)
 
 A second pass of the 30 Dec freeze audit (the first was at `0e3f35d`); it has to be repeated on the final commit.

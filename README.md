@@ -319,7 +319,7 @@ short consequence with a proof sketch, conditional where marked), *numerical ext
 
 ```bash
 pip install -e ".[test,rigorous]"   # numpy, scipy, mpmath, matplotlib (+ pytest, python-flint)
-pytest -q                   # 419 tests (the Lean audit test skips without lake or an existing Lean build)
+pytest -q                   # 423 tests (the Lean audit test skips without lake or an existing Lean build)
 python -m riemann_lab report --quick      # original checks, ~10 s
 python -m riemann_lab report              # bigger ranges, ~1 min
 python -m riemann_lab extended --quick    # new criteria with convergence verdicts, ~1.5 min
