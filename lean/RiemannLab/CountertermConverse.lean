@@ -21,11 +21,11 @@ whenever `|H|²` is integrable on the line (`countertermE_eq_ofReal`).
 * `LFunction_ne_zero_of_countertermE_lt_top`: a finite `𝓒ᴱ(α)` excludes zeros on `Re w = 2α − 1`.
 * `grh_of_countertermE_lt_top`, `grh_iff_countertermE_lt_top`: for primitive nontrivial `χ`,
   GRH ⇔ `𝓒ᴱ(α) < ∞` for every `α ∈ (3/4, 1)`.
-* `grh_of_pickHypE_finAE`: the two-node Pick inequality on finite nodes (`PickHypE`) together with
+* `grh_of_finPropHypE_finAE`: the two-node Pick inequality on finite nodes (`FinPropHypE`) together with
   finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)` (`FinAE`) implies GRH.
-* `grh_iff_pickHypE_finAE`: for primitive nontrivial `χ`, GRH ⇔ `PickHypE χ ∧ FinAE χ`.
+* `grh_iff_finPropHypE_finAE`: for primitive nontrivial `χ`, GRH ⇔ `FinPropHypE χ ∧ FinAE χ`.
 
-The content of `grh_of_pickHypE_finAE` is that `FinAE` alone does not give GRH a priori (a null set
+The content of `grh_of_finPropHypE_finAE` is that `FinAE` alone does not give GRH a priori (a null set
 of infinite values is allowed), and the Pick inequality propagates finiteness from two nodes
 `a, 2α* − a` to their midpoint `α*`, where an off-line zero would put a pole. Neither hypothesis is
 known unconditionally; this is a reduction, not a proof of GRH.
@@ -264,7 +264,7 @@ theorem grh_iff_countertermE_lt_top (χ : DirichletCharacter ℂ N) (hprim : χ.
 
 /-- **The named hypothesis**: the two-node Pick (midpoint log-convexity) inequality for `𝓒ᴱ`,
 on nodes where `𝓒ᴱ` is finite. -/
-def PickHypE (χ : DirichletCharacter ℂ N) : Prop :=
+def FinPropHypE (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ a b : ℝ, a ∈ Ioo (3 / 4 : ℝ) 1 → b ∈ Ioo (3 / 4 : ℝ) 1 →
     countertermE χ a < ⊤ → countertermE χ b < ⊤ →
       countertermE χ ((a + b) / 2) ^ 2 ≤ countertermE χ a * countertermE χ b
@@ -273,13 +273,13 @@ def PickHypE (χ : DirichletCharacter ℂ N) : Prop :=
 def FinAE (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ᵐ α ∂(volume.restrict (Ioo (3 / 4 : ℝ) 1)), countertermE χ α < ⊤
 
-/-- **The reduction**: `PickHypE χ` and `FinAE χ` imply GRH for a primitive nontrivial `χ`.
+/-- **The reduction**: `FinPropHypE χ` and `FinAE χ` imply GRH for a primitive nontrivial `χ`.
 
 An off-line zero gives `α* ∈ (3/4, 1)` with `𝓒ᴱ(α*) = ∞`. By `FinAE` and the invariance of Lebesgue
 measure under `a ↦ 2α* − a`, some `a` near `α*` has `𝓒ᴱ(a) < ∞` and `𝓒ᴱ(2α* − a) < ∞`; then
-`PickHypE` gives `∞ = 𝓒ᴱ(α*)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(2α* − a) < ∞`. -/
-theorem grh_of_pickHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
-    (hP : PickHypE χ) (hF : FinAE χ) : GRH χ := by
+`FinPropHypE` gives `∞ = 𝓒ᴱ(α*)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(2α* − a) < ∞`. -/
+theorem grh_of_finPropHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+    (hP : FinPropHypE χ) (hF : FinAE χ) : GRH χ := by
   by_contra hG
   obtain ⟨ρ, hz, h1, h2⟩ := exists_zero_right_of_not_grh χ hprim hχ hG
   set a₀ : ℝ := (1 + ρ.re) / 2 with ha₀
@@ -313,9 +313,9 @@ theorem grh_of_pickHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrim
   rw [show (a + (2 * a₀ - a)) / 2 = a₀ by ring, htop, ENNReal.top_pow two_ne_zero] at hpick
   exact (not_le.mpr (ENNReal.mul_lt_top (ha hA) (hb hB))) hpick
 
-/-- Under GRH, `PickHypE` holds (from `counterterm_midpoint_sq_le_of_grh`). -/
-theorem pickHypE_of_grh (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) :
-    PickHypE χ := by
+/-- Under GRH, `FinPropHypE` holds (from `counterterm_midpoint_sq_le_of_grh`). -/
+theorem finPropHypE_of_grh (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) :
+    FinPropHypE χ := by
   intro a b ha hb _ _
   have hm : (a + b) / 2 ∈ Ioo (3 / 4 : ℝ) 1 := ⟨by linarith [ha.1, hb.1], by linarith [ha.2, hb.2]⟩
   rw [countertermE_eq_ofReal_of_grh χ hχ hGRH ha, countertermE_eq_ofReal_of_grh χ hχ hGRH hb,
@@ -329,9 +329,9 @@ theorem finAE_of_grh (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GR
     (ae_of_all _ fun _ hα => countertermE_lt_top_of_grh χ hχ hGRH hα)
 
 /-- **GRH ⇔ Pick hypothesis + almost-everywhere finiteness** (primitive nontrivial `χ`). -/
-theorem grh_iff_pickHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
-    (hχ : χ ≠ 1) : GRH χ ↔ PickHypE χ ∧ FinAE χ :=
-  ⟨fun hG => ⟨pickHypE_of_grh χ hχ hG, finAE_of_grh χ hχ hG⟩,
-    fun h => grh_of_pickHypE_finAE χ hprim hχ h.1 h.2⟩
+theorem grh_iff_finPropHypE_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
+    (hχ : χ ≠ 1) : GRH χ ↔ FinPropHypE χ ∧ FinAE χ :=
+  ⟨fun hG => ⟨finPropHypE_of_grh χ hχ hG, finAE_of_grh χ hχ hG⟩,
+    fun h => grh_of_finPropHypE_finAE χ hprim hχ h.1 h.2⟩
 
 end RiemannLab
