@@ -1409,9 +1409,10 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
 
 It has to be repeated on the final commit of 30 Dec.
 
-* Full `lake build`: @@BUILD@@
-* `Audit.lean`: @@AUDIT@@
-* `pytest`: @@TEST@@
+* Full `lake build`: **pending** (the M21 certificate modules are being built, two at a time).
+* `Audit.lean`: 512 entries listed; the `#print axioms` run is **pending** on that build. No `sorry`, `admit`, new `axiom` or
+  `native_decide` in `lean/`. Against `main`, the only Lean change on this branch is the 21 audit lines.
+* `pytest`: 436 of the 437 tests pass; the remaining one, `test_lean_audit`, needs the finished build and is **pending**.
 * **Independent check of the certified windows.** The 40 windows of `chi4Win84` each contain a sign change of Hardy's Z
   for L(s, χ₋₄) (mpmath, not certified), with 40 sign changes in (0, 84] on a 0.01 grid; the 94
   windows of `zetaWin225` each contain the matching zero of ζ from Arb (`acb.zeta_zeros`, 120 bits), and
