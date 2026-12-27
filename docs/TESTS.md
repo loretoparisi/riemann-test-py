@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 508 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 510 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1345,6 +1345,26 @@ parallel jobs (peak about 8.7 GB in use). Height 215 (a seventh rectangle [213.9
 γ₈₉ ≈ 216.170) needs N = 63 and degree 12 (N = 62 fails the thin cover around γ₈₈); it was built: 821 leaves in 14
 certificates, about 61.5 min of kernel time summed, above the budget of this stage.
 Tests: `test_m19_certificates`, `test_generated_m19_files_are_current`.
+
+**Step 4, Track 2 octodecies: N(84) = 40 for L(s, χ₋₄)** (`Cert/M20*`, `Cert/M20`, generated).
+`LFunction_chi4_zeros_im_le_84`: there is a strictly increasing γ : Fin 40 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win84`: the thirty-five windows of `chi4Win76`, then 76.696, 78.8095, 80.2095, 81.2135, 83.666)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 84} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_84_ncard`: N(84) = 40. These are certified finite zero counts up to height 84; they are
+not evidence for GRH above that height. Route: `LFunction_chi4_zeros_im_le_76`, then the M18 chain with five big
+rectangles [76, 78.1], [78, 79.6], [79.5, 80.8], [80.7, 82.5], [82.4, 84.1] and chain heights 78, 79.5, 80.7, 82.4, 84,
+each strictly between two consecutive zeros (the first rectangle starts in the gap 75.15 < y < 76.69, inside the last
+M18 rectangle [74.4, 76.1]; γ₄₁ ≈ 84.732 lies above). γ₃₇ ≈ 78.809998, γ₃₈ ≈ 80.210131 and γ₃₉ ≈ 81.213952 lie within
+1.4·10⁻⁴ of a point of the 10⁻³ grid (the thin covers on the grid fail), so their windows are shifted by 5·10⁻⁴.
+Zeros from mpmath (`findroot` from a scan of \|L(1/2 + it, χ₋₄)\| on (76, 88)). Euler–Maclaurin N = 43 with `exp`
+scaling 2⁻⁹, `exp` Taylor degree 8 and φ order 5 (N = 42 fails the φ-series check at the top corner 84.1; 2⁻⁸ fails
+the range check of the scaled exponent; degree 7 and order 4 fail the thin covers), the smallest values the generator
+accepts; 593 leaves in 10 certificates. The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`).
+About 72 min of kernel time summed (70.3 min for the certificates, 0.8 min for the data file, 0.5 min for `Cert/M20`),
+built one file at a time (peak about 5.8 GB in use). Height 85 (a sixth rectangle [84, 85.1] around γ₄₁, below
+γ₄₂ ≈ 86.578) keeps N = 43 but its thin cover fails with degree 8 and order 5 (it passes with order 6); about 118 more
+leaves, estimated at about 85 min of kernel time summed, above the budget of this stage.
+Tests: `test_m20_certificates`, `test_generated_m20_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la

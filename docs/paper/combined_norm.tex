@@ -30,15 +30,15 @@
 %   grep -c '^#print axioms' lean/Audit.lean
 %   find lean/RiemannLab -name '*.lean' | wc -l
 %   find lean/RiemannLab lean/RiemannLab.lean -name '*.lean' -print0 | xargs -0 cat | wc -l
-% The names riemannZeta_zeros_im_le_214 and LFunction_chi4_zeros_im_le_76 (two places) go with the heights.
-\newcommand{\LeanDecls}{508}
-\newcommand{\LeanModules}{442}
-\newcommand{\LeanLines}{76\,587}
-\newcommand{\LeanLinesRounded}{76\,600}
+% The names riemannZeta_zeros_im_le_214 and LFunction_chi4_zeros_im_le_84 (two places) go with the heights.
+\newcommand{\LeanDecls}{510}
+\newcommand{\LeanModules}{454}
+\newcommand{\LeanLines}{78\,002}
+\newcommand{\LeanLinesRounded}{78\,000}
 \newcommand{\ZetaHeight}{214}
 \newcommand{\ZetaZeros}{87}
-\newcommand{\ChiHeight}{76}
-\newcommand{\ChiZeros}{35}
+\newcommand{\ChiHeight}{84}
+\newcommand{\ChiZeros}{40}
 \newcommand{\Mt}{\widetilde{M}_\chi}
 \newcommand{\Mel}{\mathcal{M}}
 \newcommand{\R}{\mathbb{R}}
@@ -1075,7 +1075,7 @@ The boundary certificates use Euler--Maclaurin with $N=5$, $K=8$ up to height $2
 \noindent Theorem~\ref{thm:firstzeros} is a verification of known facts: the first zeros of $\zeta$ have been computed to far greater height and precision, and RH is known up to $3\cdot10^{12}$ \cite{PT}.
 What is new is that the statements, including ``exactly on the line'' and ``simple'', are Lean theorems whose numerics are checked by the kernel, with no trusted floating point.
 They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. The same method, in stages that extend the zero list, now gives $N_\zeta(\ZetaHeight)=\ZetaZeros$ (\lean{riemannZeta_zeros_im_le_214}, \lean{riemannZeta_zeros_im_le_214_ncard}) and
-$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_76}, \lean{LFunction_chi4_zeros_im_le_76_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
+$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_84}, \lean{LFunction_chi4_zeros_im_le_84_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
 
 \section{Pick positivity and its converse (Step 4, Track 3)}\label{sec:track3}
 
@@ -1595,7 +1595,7 @@ Declaration & Status & \#print axioms \\
 \lean{norm_riemannZeta_le}, \lean{exists_norm_LFunction_sq_le}, \lean{exists_norm_deriv_LFunction_le}, \lean{invLLineBound} & proved & standard three \\
 \lean{norm_H_le_endpoint}, \lean{fM_eq_mellinInv_zero} & proved, given \lean{InvLLineBound} (discharged by \lean{invLLineBound}) & standard three \\
 \lean{integrableOn_fM_endpoint'}, \lean{normF_eq_counterterm_one'}, \lean{tower_hasSum_counterterm_one'} & proved & standard three \\
-\lean{exists_H_bound_of_zeroFreeRegion}, \lean{norm_fM_le_rect}, \lean{norm_fM_le_of_zeroFreeRegion}, \lean{norm_M_le_of_zeroFreeRegion}, \lean{truncNormSq_le_of_zeroFreeRegion} & proved, given the region (discharged in Part~5); \lean{norm_fM_le_rect} instead takes $H$ holomorphic and bounded on a rectangle, and bounded on $\Re s=0$ & standard three \\
+\lean{exists_H_bound_of_zeroFreeRegion}, \lean{norm_fM_le_rect}, \lean{norm_fM_le_of_zeroFreeRegion}, \lean{norm_M_le_of_zeroFreeRegion}, \lean{truncNormSq_le_of_zeroFreeRegion} & proved, given the region (discharged in Part~5); \lean{norm_fM_le_rect} instead takes $H$ holomorphic on a rectangle, with $|H(s)|\le Ke^{-|\Im s|}$ there and on $\Re s=0$ & standard three \\
 \lean{Hzeta_zero}, \lean{mellin_Mzeta}, \lean{Mzeta_eq_mellinInv_left}, \lean{norm_riemannZeta_le_of_re_pos} & proved & standard three \\
 \lean{norm_inv_riemannZeta_le}, \lean{norm_Hzeta_le}, \lean{Mzeta_eq_mellinInv}, \lean{finite_norm_zeta_of_RH} & proved, RH as an argument & standard three \\
 \lean{riemannZeta_ne_zero_of_normFiniteZeta}, \lean{riemannHypothesis_of_finite_norm_zeta}, \lean{riemannHypothesis_iff_finite_norm_zeta} & proved & standard three \\
@@ -1660,7 +1660,7 @@ Declaration & Status & \#print axioms \\
 \lean{winding_eq_count}, \lean{sum_segInt_logDeriv_eq}, \lean{eq_half_and_simple_of_count_eq_one} & proved & standard three \\
 \lean{riemannZeta_zeros_im_le_20}, \lean{LFunction_chi4_zeros_im_le_8} & proved, kernel-checked numerics & standard three \\
 \lean{riemannZeta_zeros_im_le_30}, \lean{LFunction_chi4_zeros_im_le_15} and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
-\lean{riemannZeta_zeros_im_le_214}, \lean{LFunction_chi4_zeros_im_le_76}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
+\lean{riemannZeta_zeros_im_le_214}, \lean{LFunction_chi4_zeros_im_le_84}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
 \bottomrule
 \end{tabular}
 \end{center}
