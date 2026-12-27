@@ -476,3 +476,11 @@ import RiemannLab.Cert.M22Chi4Thin44
 import RiemannLab.Cert.M22
 import RiemannLab.Cert.M23ZetaData
 import RiemannLab.Cert.M23
+import RiemannLab.Cert.M24Chi4Data
+import RiemannLab.Cert.M24Chi4Big45
+import RiemannLab.Cert.M24Chi4Thin45
+import RiemannLab.Cert.M24Chi4Big46
+import RiemannLab.Cert.M24Chi4Thin46
+import RiemannLab.Cert.M24Chi4Big47
+import RiemannLab.Cert.M24Chi4Thin47
+import RiemannLab.Cert.M24
