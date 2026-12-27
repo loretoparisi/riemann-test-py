@@ -115,7 +115,8 @@ Nothing is left unconverged. The gap decay rate is not one exponent. It is the r
 which the zero expansion (with its trivial terms) gives to within 3e-4 at n = 2000:
 - n^{−1/2} for chi5_1, where the zeros dominate;
 - n^{−1} for chi5_2, where the trivial x^{−1/2} term has coefficient ≈ 2 against B ≈ 1e-5;
-- for chi4 also n^{−1/2} asymptotically; the fitted −0.61 reflects oscillation and the 11-point grid.
+- for chi4 also n^{−1/2} asymptotically; the fitted −0.61 on [200, 2000] comes mainly from the trivial x^{−1} term and
+  its cross terms with the zeros, which are still visible there (the zeros alone give −0.51 on the same 11 points).
 
 The tower and x-side tails use zeros below height 80 that are on the line by computation. So they test the zero
 expansion, not GRH. The endpoint identity itself (E1 against E2) uses no zeros on the Mellin side.

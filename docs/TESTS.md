@@ -824,7 +824,7 @@ the proved (\|t\| + 2)⁴ bound is far from sharp, as expected (classically O(lo
 
 Done criteria: [zfr_done_criteria.md](zfr_done_criteria.md). `python -m riemann_lab zfr`: 5/5 in 96 s; with the proof check Z6
 below, 6/6 in 141 s (full output in `results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.29 on the curves Re w = 1 − c/log(\|t\| + 3),
-c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.45 (≤ 1.32 for c ≤ 0.1) with no growth across windows (a finite scan, not a proof of the
+c = 0.05, 0.1, 0.2, and, for 1 ≤ \|t\| ≤ 1000, \|1/L\|/log(\|t\| + 3) ≤ 1.45 (≤ 1.32 for c ≤ 0.1) with no growth across windows (a finite scan, not a proof of the
 region). The shifted contour reproduces f_χ(x) to 3.5·10^−15 (no residue crossed), and \|f_χ\| ≤ the Lean majorant
 K x^{−σ} + 5K e^{−T/2} at all 34 test points x ∈ [2, 10^11]. The bound is far from sharp (ratio up to 6.5·10^5); a √log
 fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays bounded (flat for χ₋₄ and χ5_1 beyond x ≈ 10³), as GRH predicts.
@@ -906,7 +906,7 @@ Python only, no Lean changes. Four independent modules, each with a fast test fi
 * `riemann_lab/s33_zerol2.py` (`results/s33_zerol2_report.txt`, `tests/test_s33_zerol2.py`). B(K) =
   Σ|c_ρ|² log(|γ|+8)^{2K+1} for ζ (341 zeros, T ≤ 600) and χ₋₄ (64 zeros, T ≤ 120), K = 0…3, stable to double
   precision by T ≈ 40; min |L′(ρ)| shows no decay; J₋₁(T) grows linearly. ZeroL2Log follows from simple zeros plus
-  |L′(ρ)|⁻¹ ≪ e^{θ|γ|} with θ < π/4 (the series in the bound converges exactly for θ < π/4; the fitted θ is 0.016 for ζ and 0 for χ₋₄), which is far weaker than conjectures but not known.
+  |L′(ρ)|⁻¹ ≪ e^{θ|γ|} with θ < π/4 (the series in the bound converges exactly for θ < π/4; the smallest θ that works with constant 1 on the computed zeros is 0.016 for ζ and 0 for χ₋₄), which is far weaker than conjectures but not known.
 * `riemann_lab/s33_constants.py` (`results/s33_constants_report.txt`, `tests/test_s33_constants.py`). A model of the
   explicit ζ zero-free-region proof chain reproduces the then-current c = 10⁻¹⁰ as feasible (Lean now has 5·10⁻⁵). Best c with the same lemmas: 1.1·10⁻⁸
   (numerals only), 4.8·10⁻⁶ (private lemmas re-parameterized), 6·10⁻⁵ with a centre-only Landau constant 32/7.
@@ -1455,6 +1455,15 @@ It has to be repeated on the final commit of 30 Dec.
   `#print axioms` run is **pending** on that build, and so is `test_lean_audit`.
 * The seventh pass (commit `d9b7436`: about 150 corrected statements, 439 of 440 tests) also ended before its full build and
   audit, so the last complete audit on this branch is the fifth pass.
+* `pytest`: at the merge of `9dc2d31`, 443 of 444 tests pass (all but `test_lean_audit`). Two tests were added after that run, and
+  they pass together with the other tests of their two files.
+* **Re-read of the seventh-pass edits** (8 readers). Nothing false in Lean statements or stored verdicts. Corrected here:
+  * GRH was still described as open. A Lean proof of RH and of GRH for all Dirichlet L-functions was announced on 20 November
+    2026 (L. Alpöge, with Claude). The paper, README, G1 report and literature review now say so; it is not checked or used here.
+  * the audit tool accepted stale `.olean` files; it now requires an up-to-date build, and every `#print axioms` line to be parsed;
+  * `results/track3/arb_evidence.md` rounded some certified bounds the unsafe way; the table is regenerated with outward rounding;
+  * the \|1/L\| scan bound holds for 1 ≤ \|t\| ≤ 1000, not near t = 0; the −0.61 slope for χ₋₄ comes from the trivial zero term;
+  * hypotheses added to three Lean docstrings; about ten smaller wording corrections.
 
 ## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `97bddcd`, after PR #95)
 

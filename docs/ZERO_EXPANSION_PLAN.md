@@ -4,7 +4,8 @@
 standard axioms only; no statement in the library uses `sorry`.
 
 The text below is the original plan. As built, the zero count is `sum_divisor_LFunction_le`, the zero-free step is
-`exists_factor_zeros` with `norm_inv_le_of_zeroFree` (Borel–Carathéodory), the good-height exponent is O(log²), and
+`exists_factor_zeros` with `norm_inv_le_of_zeroFree` (Borel–Carathéodory), the good-height exponent `goodExp`
+is O(log·log log), as planned (the docstrings state the weaker O(log²)), and
 `Open.lean` now holds only shared definitions (including `GRH`).
 
 `blowup_limit` (in `Open.lean`) was the only statement still stated with `sorry`. `Blowup.lean`

@@ -1107,9 +1107,19 @@ def audit(timeout: int = 1800) -> dict:
     lake = find_lake()
     if lake is None:
         return {"ok": False, "skipped": True, "problems": ["lake not found"]}
+    # `lake env lean` reads whatever .olean files exist; refuse an audit of a missing or stale build
+    fresh = _run([lake, "build", "--no-build"], timeout)
+    if fresh.returncode != 0:
+        return {"ok": False, "skipped": False, "raw": fresh.stdout + fresh.stderr, "returncode": fresh.returncode,
+                "proved": [], "open": [], "problems": ["the Lean build is missing or out of date: run `lake build`"]}
     r = _run([lake, "env", "lean", "Audit.lean"], timeout)
     out = r.stdout + r.stderr
-    res = classify(parse_axioms(out))
+    axioms = parse_axioms(out)
+    res = classify(axioms)
+    listed = len(re.findall(r"^#print axioms", (LEAN_DIR / "Audit.lean").read_text(), re.M))
+    if listed != len(axioms):
+        res["problems"].append(f"Audit.lean has {listed} `#print axioms` lines but {len(axioms)} results were parsed")
+        res["ok"] = False
     res.update({"skipped": False, "raw": out, "returncode": r.returncode})
     res["ok"] = res["ok"] and r.returncode == 0
     return res

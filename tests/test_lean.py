@@ -99,6 +99,20 @@ def test_audit_fails_on_missing_unlisted_and_exit_code(monkeypatch):
     assert not B.audit()["ok"]
 
 
+def test_audit_refuses_stale_build_and_unparsed_lines(monkeypatch):
+    import types
+    good = "".join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]\n" for n in B.PROVED)
+    monkeypatch.setattr(B, "find_lake", lambda: "lake")
+    monkeypatch.setattr(B, "_run", lambda cmd, *a, **k: types.SimpleNamespace(
+        returncode=3 if "--no-build" in cmd else 0, stdout=good, stderr=""))
+    res = B.audit()                                                # the .olean files are stale: no PASS
+    assert not res["ok"] and "out of date" in res["problems"][0]
+    monkeypatch.setattr(B, "PROVED", {n: v for n, v in list(B.PROVED.items())[1:]} if isinstance(B.PROVED, dict)
+                        else list(B.PROVED)[1:])
+    _fake_run(monkeypatch, good.split("\n", 1)[1])                 # one `#print axioms` result was not parsed
+    assert not B.audit()["ok"]
+
+
 def test_build_reports_sorry_warning(monkeypatch):
     _fake_run(monkeypatch, "warning: RiemannLab/Foo.lean:3:8: declaration uses `sorry`\n")  # Lake's log format
     b = B.build()

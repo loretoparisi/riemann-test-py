@@ -100,3 +100,11 @@ def test_cached_campaign():
         assert r["tail_rel_max"] < 1e-20
         assert r["margin_after_tail"] > 0
         assert min(r["nodes"]) < 0.76 and max(r["nodes"]) > 0.98     # straddles every alpha* in between
+
+
+def test_table_bounds_are_rounded_outward():
+    from riemann_lab.t3_arb import _sci
+    for x in (2.84e-15, 1.0889e-7, 9.996e-3, 1.0, 4.9715e-4):
+        assert float(_sci(x, 1, True)) >= x >= float(_sci(x, 1, False))
+    assert _sci(1.0889e-7, 3, False) == "1.088e-07" and _sci(-1.3751e-9, 3, False) == "-1.376e-09"
+    assert _sci(0.0, 1, True) == "0.0e+00"

@@ -33,7 +33,7 @@
 % The names riemannZeta_zeros_im_le_235 and LFunction_chi4_zeros_im_le_91 (two places) go with the heights.
 \newcommand{\LeanDecls}{516}
 \newcommand{\LeanModules}{492}
-\newcommand{\LeanLines}{83\,006}
+\newcommand{\LeanLines}{83\,007}
 \newcommand{\LeanLinesRounded}{83\,000}
 \newcommand{\ZetaHeight}{235}
 \newcommand{\ZetaZeros}{99}
@@ -73,7 +73,7 @@ region holds for every Dirichlet character, with $M_\chi(x)=O(\exp(-c'\sqrt{\log
 of the tower tail at one exponent and by a two-node Pick inequality together with almost-everywhere finiteness, and under GRH and stated conditions on the zeros the blow-up
 constant at $\alpha=3/4$. Kernel-checked interval arithmetic and the argument principle prove that $\zeta$ has exactly $\ZetaZeros$ zeros with
 $0<\Im s\le\ZetaHeight$ and $L(s,\chi_{-4})$ exactly $\ChiZeros$ with $0<\Im s\le\ChiHeight$, all simple and on the critical line. The development has \LeanDecls{} audited
-declarations, which depend only on Lean's three standard axioms. Nothing in this paper proves GRH or the Riemann hypothesis.
+declarations, which depend only on Lean's three standard axioms. Nothing in this paper proves GRH or the Riemann hypothesis; a Lean proof of both, by other authors, was announced in November 2026 and is not used here.
 \end{abstract}
 
 \maketitle
@@ -146,7 +146,7 @@ found the other statements in \cite{HL,Dixit,GM,DRZ}; they may be known elsewher
 finite certificates that would refute GRH (Theorem~\ref{thm:pick}); sufficient conditions for \lean{ZeroL2Log} (Theorem~\ref{thm:l2suff}); and an exact
 formula for the tower coefficients, a GRH rate for the tower tail and its converse at a single exponent (Theorems~\ref{thm:towerexact}--\ref{thm:towertailiff}).
 The last is a further \emph{reformulation} of GRH.
-\item Two groups of Lean results of S3.4 and Step~4 (Section~\ref{sec:step4}): an unconditional transfer between the tower tail and the $x$-side, which gives the exact tail exponent $2\alpha-1-\Theta_\chi$ when $\Theta_\chi<2\alpha-1$ (for primitive $\chi\ne1$ with a nontrivial zero) and a capped version at $\alpha=1$ (Theorems~\ref{thm:tailexp} and~\ref{thm:tailexpone}); and certified zeros, which prove $N_\zeta(30)=3$ and $N_{\chi_{-4}}(15)=3$ with every zero simple and on the line (Theorem~\ref{thm:firstzeros}). The first is a further \emph{reformulation}; the second is a formal verification of known numerics.
+\item Two groups of Lean results of S3.4 and Step~4 (Section~\ref{sec:step4}): an unconditional transfer between the tower tail and the $x$-side, which gives the exact tail exponent $2\alpha-1-\Theta_\chi$ when $\Theta_\chi<2\alpha-1$ (for primitive $\chi\ne1$ with a nontrivial zero) and a capped version at $\alpha=1$ (Theorems~\ref{thm:tailexp} and~\ref{thm:tailexpone}); and certified zeros, which prove $N_\zeta(30)=3$ and $N_{\chi_{-4}}(15)=3$ (the numbers of zeros with $0<\Im s\le30$ and $0<\Im s\le15$) with every zero simple and on the line (Theorem~\ref{thm:firstzeros}). The first is a further \emph{reformulation}; the second is a formal verification of known numerics.
 \item A guarded converse of Pick positivity (Section~\ref{sec:track3}): GRH $\Leftrightarrow$ \lean{PickHypF} $\wedge$ \lean{FinAE} for primitive $\chi\ne1$ (Theorem~\ref{thm:t3pickf}), with the unconditional blow-up of the counterterm at the exponent of a zero (Theorem~\ref{thm:t3pole}). It is a further \emph{reformulation} of GRH and proves no positivity.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions, exploratory numerics for Step~3, and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
@@ -204,6 +204,11 @@ standard axioms (a statement that takes a named hypothesis as an argument is lab
 evidence for the identity, the blow-up constant and the zero expansion, exploratory numerics for the tower tail, the Pick matrices and
 \texttt{ZeroL2Log}, and a visibility estimate showing why such
 evidence says nothing about high zeros. Nothing in this paper proves GRH or the Riemann hypothesis.
+
+\medskip\noindent\textbf{Announced proofs of GRH.} On 20 November 2026, while this work was in progress, L.~Alp\"oge announced a proof, found with Claude and formalised in Lean, of the Riemann hypothesis and of GRH for all Dirichlet $L$-functions \cite{Alpoge}.
+The Lean FRO and the Mathlib Initiative certified the statement and the proof of the Riemann hypothesis \cite{LeanFRO}; an independent machine check covers the GRH theorems as well \cite{Rubinstein}, and there are a shorter version \cite{Sernau} and an exposition \cite{Banks}.
+We have not checked this proof, and no statement below uses it. Where this paper calls GRH, or a statement equivalent to it, a hypothesis or not proved, that describes what is proved \emph{here}.
+If GRH holds for all Dirichlet $L$-functions, then for primitive $\chi\ne1$ the norms are finite for every $\alpha\in(3/4,1)$, and \lean{PickHypF} and \lean{FinAE} hold (\lean{pickHypF_of_grh}, \lean{finAE_of_grh}); simplicity of the zeros and lower bounds for $|L'(\rho,\chi)|$ do not follow.
 
 \section{The function $M_\chi$ and its Mellin transform}
 
@@ -681,7 +686,7 @@ is $<1$. Item (iii) is (ii) with $T=0$: the real zeros lie in $(0,1)$. For (iv),
 \end{proof}
 
 \noindent By (i), a finite-norm statement at an exponent $\alpha<1$ cannot be an unconditional theorem unless one proves $\Theta_\chi<1$, that is, that the zeros stay a fixed distance from $\Re s=1$. We do not prove that: the classical zero-free region of U3
-only gives $\Re\rho<1-c/\log(|\Im\rho|+3)$. A zero-free half-plane $\Re s>7/8$ for $\zeta$ and all Dirichlet $L$-functions was announced on 30 September 2026 in a preprint with a Lean proof \cite{OpenAIQRH} (see also \cite{Liu}). We have not checked it and nothing here uses it. If it holds, then $\Theta_\chi\le7/8$ for every $\chi\ne1$, and by Theorem~\ref{thm:theta} the norm of $M_\chi$ is finite for $15/16<\alpha<1$; this does not give GRH. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
+only gives $\Re\rho\le1-c/\log(|\Im\rho|+3)$ for $|\Im\rho|\ge1/2$. A zero-free half-plane $\Re s>7/8$ for $\zeta$ and all Dirichlet $L$-functions was announced on 30 September 2026 in a preprint with a Lean proof \cite{OpenAIQRH} (see also \cite{Liu}). If it holds, then $\Theta_\chi\le7/8$ for every $\chi\ne1$, and by Theorem~\ref{thm:theta} the norm of $M_\chi$ is finite for $15/16<\alpha<1$. The later announcement of GRH itself \cite{Alpoge} would give $\Theta_\chi=1/2$ and every $\alpha\in(3/4,1)$. We have checked neither, and nothing here uses them. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
 
 \subsection*{U2. The endpoint $\alpha=1$}
 
@@ -772,7 +777,7 @@ Finally $M_\chi=f_\chi+C_\chi e^{-x}$ and $e^{-x}$ is negligible. The bound for 
 Lemma~\ref{lem:landau} and from the strip bound); for $\zeta$, explicit numerals are proved in Theorem~\ref{thm:zetaeff}. For $\chi\ne1$ the essential obstruction is the range $|\Im w|<1$: the zeros of height at
 most $1$ are controlled only through the number $\theta$ of Theorem~\ref{thm:quasi}(ii), a maximum over finitely many zeros that is not given by any formula, and for real characters these include the
 possible exceptional real zero near $s=1$. By Siegel's theorem \cite{Siegel} a real zero $\beta$ of $L(s,\chi_d)$ satisfies $\beta<1-c(\varepsilon)|d|^{-\varepsilon}$ with $c(\varepsilon)$ ineffective for $\varepsilon<1/2$,
-and no effective bound of this strength is known. The rate $\exp(-c'\sqrt{\log x})$ is slower than any power $x^{-\delta}$, so the theorem does not give a finite norm at any $\alpha<1$, in line with Theorem~\ref{thm:quasi}(i): that would need $\Theta_\chi<1$.
+and no effective bound of this strength was known before the announcements mentioned after Theorem~\ref{thm:quasi}. The rate $\exp(-c'\sqrt{\log x})$ is slower than any power $x^{-\delta}$, so the theorem does not give a finite norm at any $\alpha<1$, in line with Theorem~\ref{thm:quasi}(i): that would need $\Theta_\chi<1$.
 
 \subsection*{U4. The case of $\zeta$}
 
@@ -797,7 +802,7 @@ $|1/\zeta(w)|\le C(|\Im w|+8)^K$ for $1/2+d\le\Re w\le3$ and $|\Im w|$ large (\l
 Mellin inversion on $\Re s=-1/4$ is unconditional (\lean{Mzeta_eq_mellinInv_left}); a contour shift gives it on $\Re s=c'$ (\lean{Mzeta_eq_mellinInv}), and Mellin--Plancherel gives the norm at $\alpha=1-c'$.
 \end{proof}
 
-\noindent This is the Hilbert-scale form of the Hardy--Littlewood criterion for $\zeta$ \cite{HL}. It is not an instance of Theorem~\ref{thm:single} or of \lean{grh_iff_finite_norm}, which need $\chi\ne1$ and a constant $1/L(1,\chi)$; for $\zeta$ the pole is cancelled in $H_\zeta$ instead. Both sides of the equivalence are open, and nothing here proves RH.
+\noindent This is the Hilbert-scale form of the Hardy--Littlewood criterion for $\zeta$ \cite{HL}. It is not an instance of Theorem~\ref{thm:single} or of \lean{grh_iff_finite_norm}, which need $\chi\ne1$ and a constant $1/L(1,\chi)$; for $\zeta$ the pole is cancelled in $H_\zeta$ instead. This paper proves neither side of the equivalence.
 
 \paragraph{The other unconditional results for $\zeta$.}
 Everything in U2 and U3 has a counterpart for $\zeta$, with $\zeta_1$ in place of $L$ and no counterterm, since $M_\zeta(0^+)=0$. Write
@@ -823,7 +828,7 @@ $\int_0^X|M_\zeta|^2x^{1-2\alpha}dx\le C(1+X^{2-2\alpha}\exp(-c'\sqrt{\log X}))$
 
 \noindent The proofs are those of Theorems~\ref{thm:alpha1}, \ref{thm:tower}, \ref{thm:zfrholds} and~\ref{thm:zfr}. For (i) the polynomial bound for $1/\zeta_1$ comes from the
 $3$-$4$-$1$ argument of Theorem~\ref{thm:alpha1}, and $\zeta_1$ has no zero on $\Re w\ge1$, the pole of $\zeta$ being cancelled. Item (iii) is a second Hilbert-scale form of the Hardy--Littlewood criterion;
-both sides are open. Unlike Theorem~\ref{thm:zfr}, item (v) has no exceptional-zero obstruction: $\zeta$ has no zero on $\Re w\ge9/10$, $|\Im w|\le1/2$ apart from the pole,
+neither side is proved here. Unlike Theorem~\ref{thm:zfr}, item (v) has no exceptional-zero obstruction: $\zeta$ has no zero on $\Re w\ge9/10$, $|\Im w|\le1/2$ apart from the pole,
 and in the next theorem this is made explicit.
 
 \begin{theorem}[Explicit constants for $\zeta$]\label{thm:zetaeff}\status{Lean: \lean{riemannZeta_zeroFree_explicit}, \lean{norm_inv_riemannZeta_le_explicit}, \lean{riemannZeta_ne_zero_low_explicit},
@@ -968,7 +973,7 @@ The forward direction is Theorem~\ref{thm:towertail}. Conversely, the lower boun
 As $\alpha'\downarrow3/4$ this gives finite norms on $(3/4,\alpha)$, so $\Re\rho\le2\alpha''-1$ for all such $\alpha''$ by Theorem~\ref{thm:single}, hence $\Theta_\chi=1/2$, which is GRH for primitive $\chi$ (\lean{Theta_eq_half_iff}).
 \end{proof}
 
-\noindent Theorem~\ref{thm:towertailiff} is a \emph{reformulation} of GRH, not a proof of it: neither side is known. Its difference from \lean{grh_iff_tower} and \lean{grh_iff_normFinite} is that it reads the tower at one fixed exponent and asks
+\noindent Theorem~\ref{thm:towertailiff} is a \emph{reformulation} of GRH, not a proof of it: neither side is proved here. Its difference from \lean{grh_iff_tower} and \lean{grh_iff_normFinite} is that it reads the tower at one fixed exponent and asks
 for a rate, where those need boundedness or finiteness on the whole range $(3/4,1)$. The proof uses the Laplace structure of $f_\chi$: Proposition~\ref{prop:towerpoint}, which rests on Theorem~\ref{thm:towerexact}, compares the coefficients with the values
 $f_\chi(2m+2)$, and point values are not controlled for a general element of the weighted $L^2$ space. The rate matches the numerical tail exponent $2\alpha-3/2$ of Section~\ref{sec:numerics}.
 
@@ -1083,7 +1088,7 @@ Theorem~\ref{thm:pick} shows that GRH makes every Pick matrix $\bigl[C(\frac{a_j
 Bernstein and Widder \cite{Widder}, not the Nevanlinna--Pick interpolation condition.) Track~3 asked whether some
 positivity property of $C$ holds without GRH and forces GRH. None was found. This section records what was proved instead, sorted into four kinds of
 statement: (A) unconditional Lean theorems; (B) a Lean equivalence that isolates the gap in one named hypothesis; (C) consequences of GRH or of a zero-free half-plane; and
-(D) numerical evidence. Section~(E) lists what is open. \emph{Nothing in this section proves GRH or RH}. The equivalence of part~(B) is a reformulation: its
+(D) numerical evidence. Section~(E) lists what is not proved here. \emph{Nothing in this section proves GRH or RH}. The equivalence of part~(B) is a reformulation: its
 named hypothesis is, granted a paper proof that is not part of the Lean development described here, as strong as GRH itself.
 
 \subsection*{The counterterm with values in $[0,\infty]$}
@@ -1139,7 +1144,7 @@ If GRH fails, the functional equation gives a zero with $1/2<\Re\rho<1$ (\lean{e
 Conversely, under GRH $|H|^2$ is integrable on every line $\Re s=1-\alpha$ with $\alpha\in(3/4,1)$ (\lean{H_line_mem}).
 \end{proof}
 
-\noindent Theorem~\ref{thm:t3finite} is unconditional, but it is an equivalence whose right side is as open as GRH; it is a further form of \lean{grh_iff_finite_norm}. It is also
+\noindent Theorem~\ref{thm:t3finite} is unconditional, but it is an equivalence whose right side is as strong as GRH; it is a further form of \lean{grh_iff_finite_norm}. It is also
 the trap that a converse of Pick must avoid: any hypothesis that cheaply implies finiteness on every line is GRH in disguise, and the Pick inequality plays no role in it.
 
 
@@ -1262,7 +1267,7 @@ sketched, not proved). The horizon is not intrinsic, since nodes placed within $
 knowing $\alpha^*$ to that precision. Finite Pick tests at these heights on true $L$-functions test the machinery and cannot be
 expected to find zeros; this is the analogue for $C$ of the visibility estimate of Section~\ref{sec:numerics}.
 
-\subsection*{(E) What is open}
+\subsection*{(E) What is not proved here}
 \begin{itemize}[leftmargin=1.5em]
 \item \lean{PickHypF} (Hypothesis~\ref{hyp:pickf}). For primitive $\chi\ne1$, together with \lean{FinAE} it is equivalent to GRH (Theorem~\ref{thm:t3pickf}), and, granted the paper proof of \lean{FinAE}, it is
 equivalent to GRH alone. Proving it would prove GRH, given \lean{FinAE}, which is a hypothesis in Lean and has only a paper proof; any proof would need arithmetic input that yields positivity for $C$, such as Weil-type positivity of the explicit formula \cite{Weil}. The
@@ -1707,7 +1712,7 @@ Name & Content & Status \\
 \lean{MellinPlancherel} & Mellin--Plancherel on a line & discharged: \lean{mellin_plancherel}, \lean{combined_norm_identity_unconditional} \\
 \bottomrule
 \end{tabular}
-\caption{The eleven named hypotheses of the Lean development. The first three are unproved statements about the zeros whose truth is open. \texttt{FinAE} has a paper proof but no Lean proof here, and \texttt{PickHypF} is open. The other six were hypotheses in earlier versions and are now theorems, four of them under GRH and conditions on the zeros; the last of them to be discharged is \texttt{ZeroFreeRegion}, the classical zero-free region. \texttt{TowerTailRate} (Definition~\ref{def:towertail}) is not a named hypothesis: it is equivalent to GRH (Theorem~\ref{thm:towertailiff}). \texttt{FinPropHypE} (Remark~\ref{rem:t3idle}), a discarded variant of \texttt{PickHypF}, is also unproved and is not counted; \texttt{InvLLineBound}, an intermediate bound proved for every $\chi\ne1$ by \texttt{invLLineBound}, is not counted either.}\label{tab:hyp}
+\caption{The eleven named hypotheses of the Lean development. The first three are unproved statements about the zeros whose truth is open. \texttt{FinAE} has a paper proof but no Lean proof here, and \texttt{PickHypF} is not proved here. The other six were hypotheses in earlier versions and are now theorems, four of them under GRH and conditions on the zeros; the last of them to be discharged is \texttt{ZeroFreeRegion}, the classical zero-free region. \texttt{TowerTailRate} (Definition~\ref{def:towertail}) is not a named hypothesis: it is equivalent to GRH (Theorem~\ref{thm:towertailiff}). \texttt{FinPropHypE} (Remark~\ref{rem:t3idle}), a discarded variant of \texttt{PickHypF}, is also unproved and is not counted; \texttt{InvLLineBound}, an intermediate bound proved for every $\chi\ne1$ by \texttt{invLLineBound}, is not counted either.}\label{tab:hyp}
 \end{table}
 
 
@@ -1866,6 +1871,11 @@ Soc. \textbf{53} (2021), 792--797.
 \bibitem{OpenAIQRH} OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$}, preprint, 30 September 2026,
 with a Lean formalisation, \url{https://github.com/openai/math}.
 \bibitem{Liu} B.~Liu, \emph{Improved zero-free half-planes for the quasi-Riemann hypothesis}, preprint, 2026. arXiv:2610.12234.
+\bibitem{Alpoge} L.~Alp\"oge, with Claude, Lean proof of the Riemann hypothesis and of GRH for Dirichlet $L$-functions, announced 20 November 2026, \url{https://alpo.ge/remark.pdf}.
+\bibitem{LeanFRO} Lean FRO and Mathlib Initiative, \emph{Lean verification of the Riemann Hypothesis}, 21 November 2026, \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\bibitem{Rubinstein} M.~Rubinstein, \emph{GRH Lean Check}, November 2026, \url{https://mrubinst.github.io/grh-lean-verification/}.
+\bibitem{Sernau} L.~Sernau et al., \emph{GRH for Dirichlet L-functions, in Lean 4}, 25 November 2026, \url{https://github.com/lsernau/grh-lean}.
+\bibitem{Banks} W.~D.~Banks, \emph{The Alp\"oge--Claude proof of the Riemann hypothesis}, preprint, 2026. arXiv:2612.09198.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381.
 \end{thebibliography}
 

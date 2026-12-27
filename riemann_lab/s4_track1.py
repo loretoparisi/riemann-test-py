@@ -23,7 +23,7 @@ it ripple-limited), so the tolerance is max(3 sigma, 1e-4), with the floor 10x t
 Finite-n diagnosis (closed form, cheap: a few seconds per character). The leading-order closed form of the tail,
 T_n ~ 2^(2-2alpha) sum_(j,k) d_j conj(d_k) 2^(-S) n^e / (-e) (`s34_falsify.lead_logT`, residue terms from the zero cache),
 fitted with the same estimator on the same window, gives the finite-window prediction e_win (the plain LS fits of
-tower and closed form agree to 6e-5 in every cell; the ripple fits to 1e-2, so the plain pair is compared); its secant between
+tower and closed form agree to 6e-5 in every cell; the ripple fits to 5e-5; the plain pair is compared); its secant between
 n = 2^(K/2) and 2^K, K = 10^5, gives the closed form's asymptotic exponent e_far. A cell that misses e* is classified
   * pre-asymptotic when the stored fit equals e_win (within the cell tolerance) and e_far equals e* (within 1e-3, or
     the closed form diverges where e* <= 0): the data window [2^10, 2^17] is below the crossover where the

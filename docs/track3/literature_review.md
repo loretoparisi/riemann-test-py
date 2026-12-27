@@ -96,7 +96,8 @@ carried by ℝ.
   for large supports.
 - **Connes–Consani (2021) [proved].** The archimedean part satisfies `W_∞(f) ≥ 0` for smooth
   positive-definite `f` supported in `(1/2, 2)` (multiplicative notation) whose Fourier transform
-  vanishes at `±i/2`; this was known, and they strengthen it to a trace lower bound. Here `f = g * g^*` with
+  vanishes at `±i/2`; this was known. They strengthen it to `W_∞(g * g^*) ≥ Tr(ϑ(g) S ϑ(g)^*)` when the transform of `g` also
+  vanishes at `0`; without that the bound loses a term `c|ĝ(0)|²`, `13 < c < 17`. Here `f = g * g^*` with
   `g` supported in `[2^{−1/2}, 2^{1/2}]` (`connes-2021-weil-positivity-trace-formula-archimedean.md`).
   On this support no prime power contributes (`log n ≥ log 2`), so the statement has no arithmetic
   content beyond the archimedean place. That is exactly why it can be proved.
@@ -163,7 +164,7 @@ measure on the whole interval ⇔ (given finiteness) `H` is analytic in the stri
 ### 2.2 Asymptotics and numerics
 
 - Under RH: `λ_n = (n/2)(log n − 1 + γ − log 2π) + O(√n log n)` **[conditional on RH]**. Keiper
-  (1992) found this numerically and conjectured it; Voros (2004) announced it and Lagarias (2007) proved it, both under RH, and
+  (1992) found this numerically and conjectured it; Oesterlé had an unpublished proof (2000), Voros (2004, 2006) derived it by a saddle-point argument and Lagarias (2007) proved it, all under RH, and
   Arias de Reyna (2011) gave further asymptotics. If RH fails, a zero with `|1 − 1/ρ| > 1` makes
   `λ_n` oscillate with amplitude growing like `|1−1/ρ|^n`, so infinitely many `λ_n < 0` [proved].
   Since `|1−1/ρ|² = 1 + (1−2β)/|ρ|²`, the growth becomes visible only for `n ≳ |γ|²/|1−2β|`. Li's
@@ -222,7 +223,7 @@ Li's criterion is a **linear** positivity condition on a sequence. The Pick form
 - **Pustyl'nikov (1999)** proved positivity and sign results for the Taylor coefficients of `ξ` at
   `s = 1/2` connected with RH. I am not confident of the exact statement and do not rely on it.
 - **Lagarias, Morse potential (2009) [proved].** A Schrödinger operator with Morse potential on a half
-  line whose Weyl–Titchmarsh `m`-function, a Herglotz function, is a ratio of Whittaker functions.
+  line whose Weyl–Titchmarsh `m`-function, a Herglotz function, is, up to an additive constant, a ratio of Whittaker functions.
   It is a toy model for operators whose eigenvalues mimic zeta zeros, not an RH criterion
   (`lagarias-2009-schrodinger-operator-morse-potential.md`).
 
@@ -658,7 +659,12 @@ compatible with decrease.
    numerically to the relevant height), that would show that the "second kernel" is a Conrey–Li-type
    dead end. If it held robustly, it would be a new conjecture **stronger** than GRH, not a proof.
 4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`). We know of
-   no earlier formalisation of it; it is not new mathematics.
+   no earlier formalisation of this particular reduction; it is not new mathematics.
+5. **GRH announced as proved (November 2026).** L. Alpöge, with Claude, announced a Lean proof of RH and of GRH for all Dirichlet
+   L-functions on 20 November 2026 (https://alpo.ge/remark.pdf). The Lean FRO and the Mathlib Initiative certified the RH statement and
+   proof; M. Rubinstein's machine check covers the GRH theorems too; a shorter version is github.com/lsernau/grh-lean and an
+   exposition is arXiv 2612.09198. A human audit is under way (arXiv 2612.08225). We have not checked it and do not use it. If it
+   stands, `GRH`, `PickHypF` and `FinAE` all hold for primitive `χ ≠ 1`, and the reduction in item 4 has only expository value.
 
 ### 7.3 No-go warnings
 
@@ -802,6 +808,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - T. J. Stieltjes, "Recherches sur les fractions continues", Ann. Fac. Sci. Toulouse 8 (1894) J1–J122.
 - E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (rev. D. R. Heath-Brown), Oxford,
   1986 (§9.6 for the local zero formula).
+- A. Voros, "Sharpenings of Li's criterion for the Riemann Hypothesis", Math. Phys. Anal. Geom. 9 (2006) 53–63, arXiv math/0506326.
 - V. V. Volchkov, "On an equality equivalent to the Riemann hypothesis", Ukrainian Math. J. 47 (1995)
   491–493.
 - A. Weil, "Sur les 'formules explicites' de la théorie des nombres premiers", Comm. Sém. Math. Univ.
