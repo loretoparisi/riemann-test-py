@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 510 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 512 theorems proved on the standard axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1365,6 +1365,26 @@ built one file at a time (peak about 5.8 GB in use). Height 85 (a sixth rectangl
 γ₄₂ ≈ 86.578) keeps N = 43 but its thin cover fails with degree 8 and order 5 (it passes with order 6); about 118 more
 leaves, estimated at about 85 min of kernel time summed, above the budget of this stage.
 Tests: `test_m20_certificates`, `test_generated_m20_files_are_current`.
+
+**Step 4, Track 2 novodecies: N(225) = 94 for ζ** (`Cert/M21*`, `Cert/M21`, generated).
+`riemannZeta_zeros_im_le_225`: there is a strictly increasing γ : Fin 94 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin225`: the eighty-seven windows of `zetaWin214`, then 214.5465, 216.169, 219.067, 220.7145, 221.430, 224.0065,
+224.983) such that {s | ζ(s) = 0, 0 < Im s ≤ 225} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_225_ncard`: N(225) = 94. These are certified finite zero counts up to height 225; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_214`, then the M19 chain with seven big rectangles
+[214, 215.6], [215.5, 217.6], [217.5, 220], [219.9, 221.1], [221, 222.1], [222, 224.6], [224.5, 225.1] and chain heights
+215.5, 217.5, 219.9, 221, 222, 224.5, 225, each strictly between two consecutive zeros (the first rectangle starts in the
+gap 213.35 < y < 214.55, inside the last M19 rectangle [212.5, 214.1]; γ₉₅ ≈ 227.421 lies above). γ₈₈ ≈ 214.547045,
+γ₉₁ ≈ 220.714919 and γ₉₃ ≈ 224.007000 lie within 2.6·10⁻⁴ of a point of the 10⁻³ grid (the thin covers on the grid
+fail there), so their windows are shifted by 5·10⁻⁴; this is why M19 needed N = 63 for height 215. Zeros from mpmath
+`zetazero`. Euler–Maclaurin N = 61 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 60 fails the thin covers
+around γ₉₁ and γ₉₂ with degree 11 or 12, and with degree 13 and scaling 2⁻¹¹; degree 10 fails the same thin covers; 2⁻⁹
+fails the range check of the scaled exponent), the smallest values the generator accepts; 832 leaves in 14 certificates.
+The chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`. About 50.5 min of kernel time summed
+(47.7 min for the certificates, 0.4 min for the data file, 2.4 min for `Cert/M21`), about 28 min of wall time with 2
+parallel jobs (peak about 8.7 GB in use). The next zeros γ₉₅ ≈ 227.421, γ₉₆ ≈ 229.337 need further rectangles above
+the budget of this stage.
+Tests: `test_m21_certificates`, `test_generated_m21_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1385,7 +1405,7 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
-## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `a2984d9`, after PR #94)
+## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `97bddcd`, after PR #95)
 
 It has to be repeated on the final commit of 30 Dec.
 
@@ -1393,8 +1413,9 @@ It has to be repeated on the final commit of 30 Dec.
 * `Audit.lean`: @@AUDIT@@
 * `pytest`: @@TEST@@
 * **Independent check of the certified windows.** The 40 windows of `chi4Win84` each contain a sign change of Hardy's Z
-  for L(s, χ₋₄) (mpmath, not certified), with 40 sign changes in (0, 84] on a 0.01 grid; the 87 windows of `zetaWin214`
-  were checked again against Arb.
+  for L(s, χ₋₄) (mpmath, not certified), with 40 sign changes in (0, 84] on a 0.01 grid; the 94
+  windows of `zetaWin225` each contain the matching zero of ζ from Arb (`acb.zeta_zeros`, 120 bits), and
+  γ₉₅ = 227.421444… lies above 225.
 * **Re-read of the fifth-pass edits** (5 readers, against the Lean source and the stored results). None of the edited
   Lean statements was found false. Corrected, mostly in older sentences next to the edits:
   * S3.4: the expansion fit is within 2·10⁻³ of 2α − 3/2 in 50 of the 60 cells, not 55 (chi7_3 and chi7_2 four cells
