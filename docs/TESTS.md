@@ -1385,6 +1385,29 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `a2984d9`, after PR #94)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* Full `lake build`: @@BUILD@@
+* `Audit.lean`: @@AUDIT@@
+* `pytest`: @@TEST@@
+* **Independent check of the certified windows.** The 40 windows of `chi4Win84` each contain a sign change of Hardy's Z
+  for L(s, χ₋₄) (mpmath, not certified), with 40 sign changes in (0, 84] on a 0.01 grid; the 87 windows of `zetaWin214`
+  were checked again against Arb.
+* **Re-read of the fifth-pass edits** (5 readers, against the Lean source and the stored results). None of the edited
+  Lean statements was found false. Corrected, mostly in older sentences next to the edits:
+  * S3.4: the expansion fit is within 2·10⁻³ of 2α − 3/2 in 50 of the 60 cells, not 55 (chi7_3 and chi7_2 four cells
+    each, chi13_1 two); the stored numbers are unchanged.
+  * `docs/track3/arb_evidence.md`: seven certified lower bounds and two tail upper bounds had been rounded in the
+    unsafe direction (last digit); one certified margin (ζ, n = 8) is below e^{−πγ/2} at γ = 16–18, contrary to the text.
+  * `docs/track3/numerics.md`: detection threshold 0.102–0.104 at α_lo = 0.8, node spacing 4·10⁻⁴, inconclusive sets
+    from n = 6, and K1-remote is not implied by GRH alone. `g1_report.md`: not every straddling node set detects a
+    plant (β₀ = 0.6 on [0.7995, 0.990] with n = 4, 8, 12 does not).
+  * Paper: the exponential decay assumed by `norm_fM_le_rect`; primitivity for the trivial zero at 0; |Im w| ≥ 1 in the
+    1/L bound of the introduction; the Hurwitz-zeta routine shared by the two Track 3 campaigns; the fixed error floor
+    of the PR #74 margin scans.
+
 ## Pre-freeze check of 27 Dec 2026, fifth pass (`main` at `4018dda`, after PR #93)
 
 It has to be repeated on the final commit of 30 Dec.
