@@ -1306,3 +1306,56 @@ def test_generated_m24_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M25 = Track 2 tervicies (N(249) for ζ)
+
+
+def test_m25_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.ZETA_M25_CFG, C.ZETA_M25_ZEROS, C.zeta1_mp
+    g = [mp.im(mp.zetazero(n)) for n in range(99, 109)]
+    prev_T, prev_F, first, k0 = mp.mpf(235), C.Fraction(235), 1, 100
+    m23_last = C.ZETA_M23_CFG["big99"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M23 one
+    assert abs(g[first - 1] - C.M23_GAMMAS["zeta"][-1]) < 1e-9
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M25_GAMMAS["zeta"], g[first:]))
+    assert len(C.M25_GAMMAS["zeta"]) == len(zs) == 8
+    assert cfg[f"big{k0}"][0] <= C.Fraction(235) * D and cfg[f"big{k0}"][0] < m23_last[1]
+    # the shifted windows of γ₁₀₀, γ₁₀₁, γ₁₀₃, γ₁₀₅, γ₁₀₆, γ₁₀₇ have width 10^-3 and each zero is
+    # near the centre
+    for i in (0, 1, 3, 5, 6, 7):
+        lo = zs[i][0]
+        assert isinstance(lo, C.Fraction) and lo.denominator == 2
+        assert abs(float(g[first + i]) - float((lo + C.Fraction(1, 2)) / 1000)) < 3e-4
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        if isinstance(lo, int):
+            # windows on the grid 10^-3, no zero within 10^-4 of a grid point
+            assert 1e-4 < float(gam) * 1000 - lo < 1 - 1e-4
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        # exact rational chain heights
+        assert big[0] <= prev_F * D and C.Fraction(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T, prev_F = mp.mpf(Tk), C.Fraction(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("zeta", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_F == 249
+
+
+def test_generated_m25_files_are_current():
+    for name, fn in C.M25_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
