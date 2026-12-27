@@ -234,8 +234,8 @@
   "C_clean",
   "argmax_n_clean"
  ],
- "runtime_s": 0.001,
- "git_sha": "c813c10",
+ "runtime_s": 0.002,
+ "git_sha": "b6233d8",
  "real": true,
  "parity": 1,
  "gamma1": 8.039737155681467,
@@ -786,7 +786,7 @@
     "131072": 0.001913821819361095
    },
    "raw_minus_clean_rel_slope": -0.9594023235226471,
-   "gamma_fit": 0.04000161478511798,
+   "gamma_fit": 0.03999826838448096,
    "theta_hat": 0.4915639227343059,
    "constants": {
     "0.753333": {

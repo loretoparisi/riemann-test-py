@@ -221,7 +221,7 @@ Planned files and estimated size (0 `sorry`, no new axioms):
 | `LocalJensen.lean` | Lemma A: zero split `P·g` (I5 plus the polynomial `Q`), max modulus, log on the disc, B–C, assembly. Main risk: the `finsum`/`divisor` bookkeeping and moving the codiscrete equality to pointwise equality. | 400–600 |
 | `InvLLocal.lean` | Lemma B for `L`: disc geometry, `M = 5N(|t₀|+8)`, `|L(c)| ≥ 1/Z`, explicit `A`, `B`; finiteness of `Z(t₀)` | 150–250 |
 | `FinAE.lean` | (C), covering `I_n`, `U_n` and their measure, `c_n` bound, summability (`log²` vs linear: `Real.isLittleO_log_rpow_atTop` or an explicit `exp` estimate), Borel–Cantelli on `ℤ`, `lintegral` over the cover (`lintegral_iUnion_le`), the small-`n` case, final `FinAE χ` | 350–550 |
-| `CountertermPickF.lean` (edit) | `grh_iff_pickHypF : GRH χ ↔ PickHypF χ` from `grh_iff_pickHypF_finAE` and `finAE_of_ne_one` | 10 |
+| `CountertermPickF.lean` (edit) | `grh_iff_pickHypF (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) : GRH χ ↔ PickHypF χ` from `grh_iff_pickHypF_finAE` and `finAE_of_ne_one` | 10 |
 
 Total: about **900–1400 lines**. Every analytic input is already in Mathlib or in the repo; nothing deep
 (Hadamard, functional equation, Gauss sums) has to be built. A simplification for Lean: take

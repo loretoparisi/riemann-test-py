@@ -1365,6 +1365,45 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 27 Dec 2026, fifth pass (`main` at `4018dda`, after PR #93)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* Full `lake build`: green (19 136 jobs), with the twelve certificate modules of M19 built two at a time.
+* `Audit.lean`: 508 theorems, each depending on exactly `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit`,
+  new `axiom` or `native_decide` in `lean/`. Against `main`, the only Lean change on this branch is the 21 audit lines.
+* `pytest`: all 433 tests pass (354 without Lean, then the 79 of `test_lean.py` and `test_lean_cert.py` after the build).
+* **Independent check of the certified windows.** The 87 windows of `zetaWin214` each contain one zero of ζ from Arb
+  (`acb.zeta_zeros`, 120 bits), with 87 zeros below 214 and γ₈₈ = 214.547044…; the 35 windows of `chi4Win76` each contain
+  a sign change of Hardy's Z for L(s, χ₋₄) (mpmath, not certified), with 35 sign changes in (0, 76] on a 0.01 grid.
+* **Second independent read of the paper, README and `docs/track3/`** (13 readers, each finding checked by a second
+  reader against the Lean source): 53 findings, 49 confirmed, 4 rejected; 48 corrected. No Lean theorem was found
+  wrong; the defects are in the prose, and several of them overstated what is proved. Most corrections restore a hypothesis that the Lean
+  statement has and the text dropped: absolute summability (not only finiteness of B_χ) for the blow-up limit; a bound
+  on multiplicities for the `ZeroL2Log` limit (four places); Θ_χ < 1 for the threshold `isGLB_normFinite`; χ ≠ 1 and
+  X ≥ 2 in README rows. Others: a sign (`zeroTerm` at ρ = 0 is minus the residue), the shared code of the two Track 3
+  campaigns (characters from `hecke.py`), the error model of the planted runs (relative floor 10⁻¹⁴, not the
+  calibrated one), a certified Arb lower bound that had been rounded up (2.27·10⁻³, not 2.3·10⁻³), the README command
+  for the 10⁵ and 10⁶ windows, and a stale tolerance (2·10⁻⁴, not 10⁻⁵, for the tower/x-tail ratio). The stale comment
+  at `CombinedNorm.lean:33` is left, since changing it rebuilds the project.
+* **S3.4 waves 2 to 5 and the plots rerun from scratch** in an isolated copy (78 jobs, all exit 0), compared field by
+  field with the stored files. No verdict changed.
+  * Identical up to run times and `git_sha`: wave 2 (20 files), wave 5 except three `constants_*` files (24 of 27,
+    including `explicit_constant`, `generic_and_model` and the 12 `structure_*` files), `counterterm_chi4`, and the
+    wave 4 cell `zeta_a0.77`.
+  * Stale stored files, replaced by the regenerated ones (18 files, `git_sha` set to `b6233d8`, whose `riemann_lab`
+    code the copy ran): the wave 4 edge cells and the wave 3 planted and moved-zero files had been written by a working
+    copy older than the committed code (nine ripple frequencies instead of seven; a field `theta_rip_clean_at_max_n`
+    that was `None`). Only fitted ripple quantities move. Edge `gamma_fit` moves toward the prediction: χ₋₄ at
+    α = 0.76, 0.77, 0.78: 0.019996, 0.039989, 0.059977 → 0.019999, 0.039999, 0.059998; χ₃,₁ at 0.77: 0.040002 →
+    0.039998; χ₋₄ at α = 1, n = 2²⁰: 0.500021 → 0.500012. `constants_chi3_1`, `constants_chi4`, `constants_zeta`
+    follow. `counterterm_offline.json` lacked the mpmath values for the `moved0.55` model; they now agree with the
+    fast quadrature to 1.5·10⁻¹⁴ and give the same verdict (4 straddling violations of 19 pairs, 0 one-sided).
+  * `results/s34_tower_decay_report.txt` rebuilt: five lines change (the edge `gamma_fit` values above);
+    `docs/s34_done_criteria.md` updated to 0.019999. The S3.4 tests (41) pass on the new files.
+  * Plots: the 14 figures regenerate with the same curves; image sizes differ by a few pixels because of the font
+    available on the box. The stored figures are kept.
+
 ## Pre-freeze check of 26 Dec 2026, fourth pass (`main` at `b5a9a54`, after PR #92)
 
 It has to be repeated on the final commit of 30 Dec.

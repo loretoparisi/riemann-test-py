@@ -32,7 +32,7 @@ Notation: c_m(α) = `towerCoeff χ α m`, T_n = Σ_{m≥n} |c_m|², GRH rate T_n
 ## What the numbers say
 
 * The GRH rate holds on all 12 characters, real and complex, with amplitude A₀ (geometric mean of T_n n^{2α−3/2}/A₀
-  within 1 ± 0.03), and near α = 3/4 (α = 0.76: fitted 0.019996 against 0.02).
+  within 1 ± 0.03), and near α = 3/4 (α = 0.76: fitted 0.019999 against 0.02).
 * The ripple is R = r_χ (2α − 3/2) relative to the diagonal, with r_χ = 0.07 (ζ) to 0.41 (chi11_5).
 * At α = 1, Parseval Σ|c_m(1)|² = C(1) holds to 9e-11 (chi4, nmax 2^20) and 2e-15 (ζ).
 * Off-line zeros at low height are detected from n ≈ 10² to 10³ for β₀ ≥ 0.55. β₀ ≤ 0.52 needs slope or growth

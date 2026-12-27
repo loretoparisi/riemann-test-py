@@ -54,7 +54,7 @@ integrand is integrable; elsewhere `C_E ∈ [0,∞]` denotes the `lintegral` ver
 | 14 | rate `C(α) = |Res H|²/(2|α−α*|) + O(1)` (simple zero, isolated line) | [sketch] | lit. review §6.3 |
 | 15 | Pick PSD on `((1+θ)/2, 1)` given `ZeroFreeRe χ θ`, `θ < 1` | [proved, sketch] | converse note (F1) |
 | 16 | `P − G =` residue sum (§4, A3) | [sketch]; [num] to `1e−14` | [R1] §4 |
-| 17 | `FinAE`: `C_E(α) < ∞` for a.e. `α ∈ (3/4,1)` | [sketch] unconditional (Borel–Cantelli) | lit. review §6.4 |
+| 17 | `FinAE`: `C_E(α) < ∞` for a.e. `α ∈ (3/4,1)` | [proved] on paper, unconditional, not refereed, not in Lean (`finae_proof_plan.md`) | lit. review §6.4; `finae_proof_plan.md` |
 | 18 | GRH ⇔ `FinAE ∧ GuardedPick` | [equiv], [sketch] | §4 B2 |
 | 19 | GRH ⇔ `QuasiGRH ∧ LineDense ∧ GuardedPick` | [equiv], [sketch] | §4 B3; `QuasiGRH` on `main` (`ConverseTheta.lean`) |
 | 20 | K2: GRH ⇔ `P − P^T ⪰ 0` for all `T` and node sets | [equiv]; ⇐ by row 5 | §4 B4 |
@@ -343,9 +343,10 @@ end RiemannLab
 Honest reading of `grh_iff_pickHyp`: `PickHyp` is equivalent to GRH. The theorem renames the gap; it does not close it.
 `FinAE` is a non-Pick conjunct that is believed unconditional, so in that sense the remaining content of the gap is
 `GuardedPickE`. Formalising `FinAE` would need the local zero-sum formula for `log|L|`, which is not in Mathlib, so it
-is out of scope for 29 Dec. The main Lean risks are `measurable_countertermE` (joint measurability of `H` along lines,
-which should follow from continuity off a countable set but is unchecked), the filter bookkeeping in the pole lower bound
-behind `countertermE_ge_near_zero`, and the measure count in B2. The size estimate is 400–600 lines. This is an
+is out of scope for 29 Dec. The main Lean risks at the time of G1 were `measurable_countertermE` (joint measurability of `H` along
+lines), the pole lower bound behind `countertermE_ge_near_zero`, and the measure count in B2. All three have since been
+proved in Lean: `measurable_countertermE` (`CountertermMeasurable.lean`, for `χ ≠ 1`), `countertermE_blowup`
+(`CountertermBlowup.lean`) and `exists_pick_violation` (`PickMeasure.lean`), used in `grh_of_pickHypF_finAE`. The size estimate is 400–600 lines. This is an
 estimate, not a commitment. If B2's measure theory stalls, B3 is the fallback; it needs F2 from `norm_H_le_of_zeroFree`.
 
 ## 5. Negative results

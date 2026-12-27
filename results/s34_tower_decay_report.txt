@@ -168,11 +168,11 @@ off-line models (C has a pole at alpha* = (1 + beta)/2; violations come only fro
    (the Lean certificate is stated for Dirichlet characters; on these models it only shows that the test separates).
 
 == Wave 4: edges (alpha near 3/4; alpha = 1 at nmax 2^19 / 2^20) ==
-chi3_1_a0.77         pred 0.0400, gamma_fit 0.040002, A0 ratio 1.00019 [0.9924, 1.0073], Theta_hat 0.4916
-chi4_a0.76           pred 0.0200, gamma_fit 0.019996, A0 ratio 1.00010 [0.9962, 1.0037], Theta_hat 0.5016
-chi4_a0.77           pred 0.0400, gamma_fit 0.039989, A0 ratio 1.00020 [0.9925, 1.0075], Theta_hat 0.5017
-chi4_a0.78           pred 0.0600, gamma_fit 0.059977, A0 ratio 1.00028 [0.9887, 1.0112], Theta_hat 0.5017
-chi4_a1.00_n2^20     pred 0.5000, gamma_fit 0.500021, A0 ratio 0.99758 [0.9076, 1.0917], Theta_hat 0.5055; Parseval sum|c_m(1)|^2 vs C(1): -8.6e-11
+chi3_1_a0.77         pred 0.0400, gamma_fit 0.039998, A0 ratio 1.00019 [0.9924, 1.0073], Theta_hat 0.4916
+chi4_a0.76           pred 0.0200, gamma_fit 0.019999, A0 ratio 1.00010 [0.9962, 1.0037], Theta_hat 0.5016
+chi4_a0.77           pred 0.0400, gamma_fit 0.039999, A0 ratio 1.00020 [0.9925, 1.0075], Theta_hat 0.5017
+chi4_a0.78           pred 0.0600, gamma_fit 0.059998, A0 ratio 1.00028 [0.9887, 1.0112], Theta_hat 0.5017
+chi4_a1.00_n2^20     pred 0.5000, gamma_fit 0.500012, A0 ratio 0.99758 [0.9076, 1.0917], Theta_hat 0.5055; Parseval sum|c_m(1)|^2 vs C(1): -8.6e-11
 zeta_a0.77           pred 0.0400, gamma_fit 0.039998, A0 ratio 0.99999 [0.9971, 1.0029], Theta_hat 0.5010
 zeta_a1.00_n2^19     pred 0.5000, gamma_fit 0.499970, A0 ratio 0.99881 [0.9639, 1.0360], Theta_hat 0.5019; Parseval sum|c_m(1)|^2 vs C(1): -1.6e-15
 Near 3/4 the rate 2alpha - 3/2 is tiny and the ripple is small (relative R = r_chi (2alpha - 3/2)); fits that span many

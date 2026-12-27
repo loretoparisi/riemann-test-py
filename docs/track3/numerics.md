@@ -61,7 +61,7 @@ The chi8b–chi13_6 batch used lo ∈ {0.751, 0.76, 0.82} and n ≤ 8. Its error
 
 Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.6, 0.7, 0.8, 0.9} and γ ∈ {0, 5, 10, 13, 16.3, 18.3, 20}.
 
-- **Positivity margin:** every plant with β₀ − 1/2 ≥ 0.01 and γ ≤ 20 is **negative beyond error** on some straddling node set, for all three labels. At γ = 0, λ_min ranges from −5.7 (β₀ = 0.51) to −200 (β₀ = 0.9), with error about 1e-12.
+- **Positivity margin:** every plant with β₀ − 1/2 ≥ 0.01 and γ ≤ 20 is **negative beyond error** on some straddling node set, for all three labels. At γ = 0, λ_min ranges from about −5.5 (β₀ = 0.52) to −200 (β₀ = 0.9), with error about 1e-12.
 - **One-sided node sets are blind,** as the theory predicts. There are 0 negative results among 196 one-sided sets per label, and 0 among the 320 checks of the main chi4 grid.
 - **Minimal detectable β₀ − 1/2** depends on the node span (chi4 fine scan, γ ≤ 10). It is set by the straddling condition α* > lo, that is β₀ − 1/2 > 2(lo − 3/4):
 
@@ -82,7 +82,7 @@ No candidate is both unconditional and able to detect the plants (details in `re
 - **Candidates that do detect are all implied by GRH:**
   - **K2** (the Pick matrix of C − N_T, for all T) is equivalent to GRH; its 1×1 case is `grh_iff_counterterm`. On true chi4 it is PSD (+1.4e-5) up to T = 1e9. It catches the real-zero plants on one-sided nodes from T = 10–1e3, but misses the χ₋₄ (0.55, 10) pair up to T = 1e12.
   - **K5a** (the Lagarias–Loewner kernel) is also equivalent to GRH, and also catches the planted real zeros.
-  - **K1-remote** (`Re f ≥ −K x^{−1/4}`) is implied by GRH asymptotically. It catches pairs, but a real zero with the physical sign makes `f → +∞`, so it is blind to physical real-zero plants.
+  - **K1-remote** (`Re f ≥ −K x^{−1/4}`) would follow from GRH together with simple zeros and `Σ_ρ |Γ((1−ρ)/2)/L′(ρ)| < ∞` (open; `g1_report.md` B5). It is not known to follow from GRH alone. It catches pairs, but a real zero with the physical sign makes `f → +∞`, so it is blind to physical real-zero plants.
 - **K3-remote is refuted:** "number of negative eigenvalues = number of crossed lines" fails.
 
 ## 4. Comparison with the remote Claude's independent run (vault note, 25 Dec 22:46)

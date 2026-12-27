@@ -655,7 +655,7 @@ compatible with decrease.
 3. **Characters where CM/Mon holds or fails.** If `Mon` failed for some true `χ` (with GRH verified
    numerically to the relevant height), that would show that the "second kernel" is a Conrey–Li-type
    dead end. If it held robustly, it would be a new conjecture **stronger** than GRH, not a proof.
-4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH in Lean with `lintegral` is achievable. It would be a new
+4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`). It would be a new
    formal reduction, but it is not new mathematics.
 
 ### 7.3 No-go warnings

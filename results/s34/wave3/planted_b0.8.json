@@ -11,8 +11,8 @@
  "theta_hat": 0.8016021921205284,
  "A0_ratio": null,
  "C_emp": null,
- "runtime_s": 118.9,
- "git_sha": "c813c10",
+ "runtime_s": 97.3,
+ "git_sha": "b6233d8",
  "beta0": 0.8,
  "alpha_star": 0.9,
  "alphas": [
@@ -770,7 +770,7 @@
     "delta_S_clean": -0.1998521318093052,
     "gamma_fit": 0.1999847364166805,
     "gamma_fit_rms": 1.6716736766976872e-05,
-    "gamma_fit_ripple": 0.19996872018611808,
+    "gamma_fit_ripple": 0.1999846096470544,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.8333296920480271,
@@ -1117,7 +1117,7 @@
     "delta_S_clean": -0.2698878797684802,
     "gamma_fit": 0.20884295723601556,
     "gamma_fit_rms": 0.02459425452496445,
-    "gamma_fit_ripple": 0.20978134664862952,
+    "gamma_fit_ripple": 0.2096082970465442,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.7165194399226418,
@@ -1704,7 +1704,7 @@
     "delta_S_clean": -0.523446278876961,
     "gamma_fit": 0.495314497223196,
     "gamma_fit_rms": 0.05900128367817484,
-    "gamma_fit_ripple": 0.4987687751992497,
+    "gamma_fit_ripple": 0.49996444728980977,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.5179242533004329,
@@ -1833,7 +1833,7 @@
     "delta_S_clean": -0.12896881404089305,
     "gamma_fit": 0.09905903529114976,
     "gamma_fit_rms": 0.011796697204680389,
-    "gamma_fit_ripple": 0.09994252793934132,
+    "gamma_fit_ripple": 0.09999601910572459,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.4943455723366774,
@@ -1962,7 +1962,7 @@
     "delta_S_clean": -0.3262070054562267,
     "gamma_fit": 0.2971755841993553,
     "gamma_fit_rms": 0.03540606577270704,
-    "gamma_fit_ripple": 0.29954111022196594,
+    "gamma_fit_ripple": 0.2999832447929115,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.5046789416664369,
@@ -2091,7 +2091,7 @@
     "delta_S_clean": -0.5234462786752568,
     "gamma_fit": 0.4953144971996297,
     "gamma_fit_rms": 0.05900128368315799,
-    "gamma_fit_ripple": 0.49876877512162593,
+    "gamma_fit_ripple": 0.4999644472830743,
     "T_finite": true,
     "theta_loc_clean": {
      "128": 0.5179242533233612,
