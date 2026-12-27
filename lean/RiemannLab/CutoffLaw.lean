@@ -21,7 +21,7 @@ phase that does not settle.
 * `tower_cutoff_law_of_comparison`: the Majorana tower version,
   `h (2n)^{2h} (C(α) − Σ_{m<n} |c_m(α)|²) ≤ B_χ + ε` for all `n ≥ 1` once `α` is close to `3/4`. It is
   proved from the named hypothesis `TowerTailComparison`, which compares the Laguerre tail with the
-  x-tail at the turning point `x ≈ 2n` and needs Plancherel–Rotach asymptotics not available here.
+  x-tail at the turning point `x ≈ 2n`; it is proved in `TailComparison.lean` (`towerTailComparison_of_GRH`).
 -/
 
 open Complex Filter Topology MeasureTheory Set
@@ -529,7 +529,7 @@ def towerGap (χ : DirichletCharacter ℂ N) (α : ℝ) (n : ℕ) : ℝ :=
 /-- **Named hypothesis: the Laguerre tail against the x-tail.** The tower gap at level `n` exceeds the
 x-tail beyond the turning point `x = 2n` by at most `o(1) · (2n)^{-2h}/h`, uniformly in `n ≥ 1`, as
 `h = α − 3/4 ↓ 0`. Level `m` of Majorana's basis `x^{2α-1} e^{-x} L_m^{(2α-1)}(2x)` lives on `x ≲ 2m`;
-proving this needs Plancherel–Rotach asymptotics for the Laguerre functions, uniform as `α → 3/4`. -/
+proved under GRH, simple zeros and `Σ|c_ρ| < ∞` by `towerTailComparison_of_GRH` (`TailComparison.lean`). -/
 def TowerTailComparison (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ ε > 0, ∀ᶠ α in 𝓝[>] (3 / 4 : ℝ), ∀ n : ℕ, 1 ≤ n →
     (α - 3 / 4) * ((2 * n : ℝ) ^ (2 * (α - 3 / 4)) *

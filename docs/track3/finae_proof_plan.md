@@ -196,7 +196,7 @@ No measurability of `α ↦ 𝓒ᴱ(α)` is needed: `∀ᵐ` only asks that the 
 
 ## 5. Lean formalisation cost
 
-Grep of `/workspace/riemann-test-py-main/lean/.lake/packages/mathlib/Mathlib`, 2026-12-26:
+Grep of `lean/.lake/packages/mathlib/Mathlib`, 2026-12-26:
 
 * **Hadamard**: only the three-lines theorem (`Analysis/Complex/Hadamard.lean`) and Hadamard matrices.
   There is **no** Hadamard/Weierstrass factorisation of entire functions of finite order, and no

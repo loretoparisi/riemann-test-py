@@ -26,7 +26,7 @@ as it is.
 * `truncF_mono`: `T ↦ N_T(α)` is nondecreasing, so once `Δ_T > 0` it stays positive.
 * `tower_bessel_le_counterterm`: under GRH, the partial sums `Σ_{m<n} |⟨e_m, v⟩|²` of any
   orthonormal family (Majorana's tower) are `≤ 𝓒(α)`, given the named identification
-  `‖v‖² = ∫₀^∞ |f_χ|² x^{1-2α}` of `v` with the `D⁺_α` vector of `f_χ` (not formalised here).
+  `‖v‖² = ∫₀^∞ |f_χ|² x^{1-2α}` of `v` with the `D⁺_α` vector of `f_χ` (removed in `MajoranaBasis.lean`, `tower_sum_le_counterterm`).
 
 **Not proved.** That an off-line zero forces `Δ_T > 0` at some explicit `T` (that needs the zero
 expansion, `ZeroExpansion` in `Blowup.lean`), and any statement for a fixed `T` alone: a finite
@@ -318,8 +318,8 @@ theorem not_grh_of_cutoff_excess (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
 
 /-- **Tower partial sums stay below the counterterm under GRH**, for any orthonormal family
 (Majorana's level basis of `D⁺_α`), given the named identification `hv` of `v` with the `D⁺_α`
-vector of `f_χ`. This is Bessel's inequality plus `normF_eq_counterterm`; the identification of
-the concrete Laguerre basis with an orthonormal family in `L²(x^{1-2α} dx)` is not formalised. -/
+vector of `f_χ`. This is Bessel's inequality plus `normF_eq_counterterm`; the concrete
+Laguerre basis is treated in `MajoranaBasis.lean` (`levelVec_orthonormal`, `tower_sum_le_counterterm`). -/
 theorem tower_bessel_le_counterterm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) (hGRH : GRH χ) {α : ℝ} (hα : α ∈ Ioo (3 / 4 : ℝ) 1)
     {e : ℕ → E} (he : Orthonormal ℂ e) (v : E)

@@ -84,7 +84,7 @@ def check_decay(quick: bool) -> Check:
         ok &= abs(slope_nt + 0.25) <= 0.02 and bfit > 0
         ok &= lan[0] > lan[1] > lan[2] and lan[2] <= 1e-2
     lines.append("M -> 0 for every function (unconditional); the x^(-1/4) envelope with x^1/4|M - trivial| <= A is the")
-    lines.append("GRH signature of zeros on the line (zeta: the trivial x^(-3/2) dominates until x ~ 1e9, A = 2.9e-5).")
+    lines.append("GRH signature of zeros on the line (zeta: the trivial x^(-3/2) dominates until x ~ 4e4, A = 2.9e-5).")
     return Check("decay", ok, lines)
 
 

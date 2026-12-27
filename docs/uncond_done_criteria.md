@@ -11,6 +11,9 @@ PR U1 proves three unconditional facts about M_χ(x) = Σ μ(n)χ(n)/n · e^{−
 3. The full norm is still infinite for α ≥ 1 and χ ≠ 1, because M_χ(0+) = 1/L(1, χ) ≠ 0. The ε-cut integral
    ∫_ε^1 |M|² x^{1−2α} dx grows like |1/L(1)|² ε^{2−2α}/(2α − 2) for α > 1, and like |1/L(1)|² log(1/ε) at α = 1.
 
+Lean checks the limit, the finiteness of the tail and the divergence for α ≥ 1. The o(X^{2−2α}) rate and the ε-cut
+asymptotics are elementary consequences that are not stated in Lean.
+
 The numerics below test these statements. They also show which parts of the picture depend on where the zeros are.
 The fact that M → 0 holds unconditionally. The rate x^{−1/4} is the GRH signature (Hardy–Littlewood, Garg–Maji), and
 a planted off-line zero changes the rate but not the limit.
@@ -77,7 +80,8 @@ Scouting (numerics only, before the checks were written):
   Decade envelope over A: 0.93–1.00.
 - Log-log slope of the decade envelope of the full |M| on [1e2, 1e11]: −0.27 (chi4), −0.25 (chi5_1), −0.48 (chi5_2),
   −0.59 (ζ). The last two are dominated by the trivial terms x^{−1/2} (coefficient ≈ 2 for chi5_2) and x^{−3/2}
-  (ζ, whose on-line amplitude is only A = 2.9e-5) until x ≈ 1e10. This is why the slope criterion uses M − trivial.
+  (ζ, whose on-line amplitude is only A = 2.9e-5) until x ≈ 1e10 for chi5_2 and x ≈ 4e4 for ζ (whose early
+  decades still steepen the fitted slope). This is why the slope criterion uses M − trivial.
   The √log fit coefficients are 1.8–4.5, all positive.
 - tail(X) X^{2α−3/2}(2α − 3/2)/B at X = 1e11: 0.88/0.76 (chi4, α = 1.1/1.5), 1.02/1.05 (chi5_1), 1.10/0.93 (chi5_2),
   1.03/1.07 (ζ). It oscillates by ±25% because of the cross terms between zeros. For chi5_2 it reaches O(1) only near
@@ -111,7 +115,7 @@ Full pass 2: 5/5 in 74 s (`--quick`: 5/5 in 48 s). Full output in `results/uncon
 | decade RMS of x^{1/4}(M − trivial) / √B | ≈ 1 | 0.949–1.046, 0.989–1.009, 0.911–1.086, 0.984–1.014 |
 | envelope slope of \|M − trivial\| | −1/4 | −0.2467, −0.2512, −0.2510, −0.2494 |
 | full \|M\| slope; √log fit b | sanity only; b > 0 | −0.272, −0.246, −0.480, −0.587; b = 2.03, 1.81, 3.54, 4.50 |
-| Landau max \|A(t)\|/t, T = 1e5, 1e6, 1e7 (chi4) | → 0 | 3.69e-3, 1.79e-3, 4.42e-4 (all four decreasing, ≤ 5e-3 → ≤ 5e-4) |
+| Landau max \|A(t)\|/t, T = 1e5, 1e6, 1e7 (chi4) | → 0 | 3.69e-3, 1.79e-3, 4.42e-4 (all four decreasing, ≤ 5.4e-3 → ≤ 5e-4) |
 | I(∞) = ∫_1^∞ \|M\|² x^{1−2α}, α = 1.1 / 1.5 | finite, cut-independent | chi4 0.20724732088 / 0.14599642370; chi5_1 0.11728662555 / 0.08590414801; chi5_2 2.3145265810 / 1.3277859028; ζ 0.50310789178 / 0.25850149551; X₀ spread ≤ 2.2e-16 |
 | tail(X) X^{2α−2}, X = 1e3 → 1e11 | → 0 (o(X^{2−2α})) | falls by 1e-4 (chi4, chi5_1) to 3e-8 (ζ) |
 | tail(1e11) X^{2α−3/2}(2α−3/2)/B, α = 1.1 / 1.5 | ≈ 1 (GRH rate) | 0.877 / 0.756 (chi4), 1.018 / 1.051 (chi5_1), 1.104 / 0.930 (chi5_2), 1.031 / 1.071 (ζ) |
@@ -129,6 +133,6 @@ Full pass 2: 5/5 in 74 s (`--quick`: 5/5 in 48 s). Full output in `results/uncon
 | max \|A_D(t)\|/t, T = 1e5, 1e6, 1e7; log-slope | → 0, β₀ − 1 = −0.2 | 0.440, 0.291, 0.192; −0.180 |
 
 Nothing is left unconverged. The χ₋₄ envelope slope (−0.229 against −0.25, tolerance 0.03) is the closest margin: the
-decade maxima of an almost periodic sum with 30 frequencies fluctuate by a few percent. The envelope of M − trivial
+decade maxima of an almost periodic sum with 74 frequencies (37 conjugate pairs of zeros) fluctuate by a few percent. The envelope of M − trivial
 over the longer range [1e2, 1e11] gives −0.2467. All GRH-rate items use zeros that are on the line by computation,
 below height 80, so they test the zero expansion, not GRH.

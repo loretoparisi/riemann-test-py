@@ -80,7 +80,7 @@ def test_decay_profile_both_shapes(chi4):
     assert D.max() <= 3 * D[0]
 
 
-def test_n_alpha_converges_below_bound_shape(chi4):
+def test_n_alpha_converges(chi4):
     chi, ze = chi4
     na = Z.NAlpha(chi, ze)
     a = 0.9
@@ -92,8 +92,6 @@ def test_n_alpha_converges_below_bound_shape(chi4):
     assert np.all(np.diff(N) >= 0) and N[-1] <= lim
     for n, X in zip(N[2:], Xs[2:]):
         assert abs((n + na.tail(a, X)) / lim - 1) < 1e-10
-    for cp in (0.5, 1.0, 2.0):
-        assert np.all(N / Z.bound_shape(Xs, a, cp) <= lim * (1 + 1e-12))
 
 
 # ------------------------------------------------------------------ the Lean proof of the region (zeroFreeRegion_holds)

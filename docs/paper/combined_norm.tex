@@ -67,7 +67,7 @@ Hardy--Littlewood--Ramanujan criterion for GRH, with a Lean~4 verification of it
 For a Dirichlet character $\chi$ let $M_\chi(x)=\sum_{n\ge1}\mu(n)\chi(n)n^{-1}e^{-x/n^2}$. Hardy and Littlewood (for $\zeta$) and Garg and Maji
 (for primitive $\chi$) showed that GRH for $\chi$ is equivalent to $M_\chi(x)=O(x^{-1/4+\varepsilon})$. We restate this criterion through a scale of weighted
 $L^2$ norms of $M_\chi$, indexed by $\alpha$, and verify the following in Lean~4 with Mathlib. For primitive $\chi\ne1$, GRH is equivalent to finiteness of the norms for all
-$\alpha\in(3/4,1)$; neither side is proved. A finite norm at a single $\alpha<1$ gives $\Re\rho<2\alpha-1$ for every nontrivial zero $\rho$. Unconditionally,
+$\alpha\in(3/4,1)$; neither side is proved. For $\chi\ne1$, a finite norm at a single $\alpha<1$ gives $\Re\rho<2\alpha-1$ for every nontrivial zero $\rho$. Unconditionally,
 the norm of $M_\chi$ is finite exactly when the partial sums of $|c_m|^2$, with $c_m$ the coefficients of $M_\chi-e^{-x}/L(1,\chi)$ in Majorana's Laguerre tower, are bounded ($\chi\ne1$, $0<\alpha<1$), and the classical zero-free
 region holds for every Dirichlet character, with $M_\chi(x)=O(\exp(-c'\sqrt{\log x}))$ for $\chi\ne1$. We give two further reformulations of GRH, by the decay rate
 of the tower tail at one exponent and by a two-node Pick inequality together with almost-everywhere finiteness, and under GRH and stated conditions on the zeros the blow-up
@@ -101,8 +101,8 @@ through the Mellin pair $\Gamma(1-s)/\zeta(2s)$ (up to normalisation): the ratio
 \item Hardy and Littlewood \cite{HL} proved $\mathrm{RH}\iff\sum_k(-x)^k/(k!\,\zeta(2k+1))=O(x^{-1/4+\varepsilon})$
 (\S2.5). In \S2.51 they \emph{record}, without proof and assuming simple zeros, an identity for
 $\alpha\beta=\pi$ that they attribute to Ramanujan, with a sum over the zeros of the shape
-$\sum_\rho\Gamma(\frac{1-\rho}2)\beta^\rho/\zeta'(\rho)$. In \S2.52 they say that a proof would need a contour integral to
-tend to $0$ along a sequence of heights, that it is highly probable that the series over the zeros converges very rapidly,
+$\sum_\rho\Gamma(\frac{1-\rho}2)\beta^\rho/\zeta'(\rho)$. In \S2.52 they say that for a proof it would be enough that a contour integral
+tends to $0$ along a sequence of heights, that it is highly probable that the series over the zeros converges very rapidly,
 and that they cannot prove this even under the Riemann hypothesis.
 \item Dixit \cite{Dixit} gave the character analogues of the $\alpha\beta$ identity for even and odd primitive $\chi$, assuming simple zeros and convergence of the zero series.
 Dixit, Roy and Zaharescu \cite{DRZ} proved a one-variable generalisation of these (their Theorem~1.2, $\alpha\beta=1$, with a Gauss
@@ -140,7 +140,7 @@ a Lean proof of the classical zero-free region with the bound $1/L\ll\log(|\Im w
 $\exp(-c'\sqrt{\log x})$ (Theorem~\ref{thm:zfr}); and RH $\Leftrightarrow$ finite norms of $M_\zeta$ (Theorem~\ref{thm:zeta}), with the endpoint,
 the tower, the zero-free region and the decay for $\zeta$, the last two also with explicit constants (Theorems~\ref{thm:zetauncond} and~\ref{thm:zetaeff}).
 All of these are unconditional Lean theorems. The inputs are classical (the functional equation, the $3$-$4$-$1$ inequality, Landau's lemma) and the arguments
-adapt the Hardy--Littlewood--Garg--Maji method. The zero-free region is a classical theorem \cite{dlVP,Landau}; what is new is its formalisation. We have not
+adapt the Hardy--Littlewood--Garg--Maji method. The zero-free region is a classical theorem \cite{dlVP,Landau}. For $\zeta$ it was formalised before, in Isabelle/HOL by Song and Yao \cite{SongYao}; here it is formalised for every Dirichlet character. We have not
 found the other statements in \cite{HL,Dixit,GM,DRZ}; they may be known elsewhere.
 \item Three results of Step~3 that bear on GRH without proving it (Section~\ref{sec:step3}): Pick positivity of the counterterm on $(3/4,1)$ under GRH and
 finite certificates that would refute GRH (Theorem~\ref{thm:pick}); sufficient conditions for \lean{ZeroL2Log} (Theorem~\ref{thm:l2suff}); and an exact
@@ -358,7 +358,7 @@ both approaches the statement that would give GRH (there the validity of the tra
 
 For $\alpha\in\R$ write $\|M_\chi\|_\alpha^2=\int_0^\infty|M_\chi(x)|^2x^{1-2\alpha}\,dx$ and say that the norm is finite at
 $\alpha$ if this integral converges (\lean{NormFinite}). The nontrivial zeros of $L(\cdot,\chi)$ are the $\rho$ with
-$0<\Re\rho<1$ and $L(\rho,\chi)=0$ (\lean{zeros}). Put
+$0<\Re\rho<1$ and $L(\rho,\chi)=0$ (\lean{zeros}). GRH for $\chi$ means that every nontrivial zero has $\Re\rho=1/2$ (\lean{GRH}); for imprimitive $\chi$ the zeros on $\Re s=0$ are not counted. Put
 \[\Theta_\chi=\sup\bigl(\{1/2\}\cup\{\Re\rho:\rho\text{ a nontrivial zero}\}\bigr)\in[1/2,1]\]
 (\lean{Theta}); the $1/2$ is adjoined so that the set is nonempty. For primitive $\chi\ne1$, $\Theta_\chi=1/2$ if and only if
 GRH (\lean{Theta_eq_half_iff}). Quasi-GRH means $\Theta_\chi<1$. Everything in this section is unconditional and applies to
@@ -650,8 +650,8 @@ The integral converges absolutely, because $H(\frac34+iy)=O((1+y^2)^{-1})$.
 
 \noindent The statement needs no GRH, no bound on the multiplicities and no summability of the zero terms. It is a limit of finite sums. It does not say that the series over the zeros
 converges, absolutely or in $L^2$, and it does not bound $R_\chi$ beyond what the definition shows: the integral is $O(x^{-3/4})$, and $\mathrm{zeroTerm}_0$ is $x^{-1/2}$ times a polynomial in $\log x$.
-In particular it does not give the blow-up constant, which needs the $L^2$ remainder of Section~\ref{sec:multiplicity}. The brackets are the device of Dixit, Roy and Zaharescu \cite[Theorem~1.2]{DRZ}, where the zero sum is
-bracketed and a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$. The heights are good heights, at which $1/L$ is bounded by a fixed function of the height on the horizontal segment (\lean{exists_good_height}).
+In particular it does not give the blow-up constant, which needs the $L^2$ remainder of Section~\ref{sec:multiplicity}. Bracketing the zero sum goes back to Hardy and Littlewood (\cite{HL}, \S2.52, footnote); the form with multiplicities, where
+a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$, is that of Dixit, Roy and Zaharescu \cite[Theorem~1.2]{DRZ}. The heights are good heights, at which $1/L$ is bounded by a fixed function of the height on the horizontal segment (\lean{exists_good_height}).
 
 \begin{proof}[Proof sketch]
 The proof under GRH (Section~\ref{sec:multiplicity}) uses GRH in three places: Mellin inversion on the line $\Re s=1/8$, integrability of $H$ on $\Re s=3/8$, and the summation of the zero terms. Here
@@ -680,8 +680,8 @@ Item (i) is the statement that no exponent has a finite norm if and only if $\Th
 is $<1$. Item (iii) is (ii) with $T=0$: the real zeros lie in $(0,1)$. For (iv), summation by parts against Theorem~\ref{thm:musum}, using that the weights $e^{-x/n^2}$ increase in $n$, gives $M_\chi(x)\to0$; boundedness on $[1,\infty)$ follows, and the tail integral converges because $\int_1^\infty x^{1-2\alpha}dx<\infty$ for $\alpha>1$.
 \end{proof}
 
-\noindent By (i), a finite-norm statement at an exponent $\alpha<1$ cannot be an unconditional theorem unless one proves $\Theta_\chi<1$, that is, that the zeros stay a fixed distance from $\Re s=1$. That is not known: the classical zero-free region of U3
-only gives $\Re\rho<1-c/\log(|\Im\rho|+3)$. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
+\noindent By (i), a finite-norm statement at an exponent $\alpha<1$ cannot be an unconditional theorem unless one proves $\Theta_\chi<1$, that is, that the zeros stay a fixed distance from $\Re s=1$. We do not prove that: the classical zero-free region of U3
+only gives $\Re\rho<1-c/\log(|\Im\rho|+3)$. A zero-free half-plane $\Re s>7/8$ for $\zeta$ and all Dirichlet $L$-functions was announced on 30 September 2026 in a preprint with a Lean proof \cite{OpenAIQRH} (see also \cite{Liu}). We have not checked it and nothing here uses it. If it holds, then $\Theta_\chi\le7/8$ for every $\chi\ne1$, and by Theorem~\ref{thm:theta} the norm of $M_\chi$ is finite for $15/16<\alpha<1$; this does not give GRH. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
 
 \subsection*{U2. The endpoint $\alpha=1$}
 
@@ -922,7 +922,7 @@ where $\lambda^{(a)}_m=\frac{m!}{\Gamma(m+a+1)}L^{(a)}_m$. For $0<a\le1$ the wei
 \end{lemma}
 
 \begin{theorem}[Exact tower coefficients]\label{thm:towerexact}\status{Lean: \lean{towerCoeff_eq_alt}, \lean{towerCoeff_eq_tsum_integral}, \lean{Gt_summable}}
-For every $\chi$, every $\alpha>1/2$ and every $m$, the series defining $G(k)$ converges absolutely and
+For every $\chi\ne1$, every $\alpha>1/2$ and every $m$, the series defining $G(k)$ converges absolutely and
 \[c_m(\alpha)=\frac{N_m}2\Bigl(\sum_{k=1}^m d_k(-1)^kG(k)+(-1)^mG(m+1)\Bigr).\]
 \end{theorem}
 
@@ -933,7 +933,7 @@ Lemma~\ref{lem:lagexp}, and Abel summation of $D_m(q)=(1+q)\sum_ib_i(-q)^{m-i}$ 
 
 \begin{proposition}[Pointwise bounds]\label{prop:towerpoint}\status{Lean: \lean{towerCoeff_pointwise}, \lean{fM_le_towerCoeff}, \lean{norm_Gt_succ_sub_le}, \lean{norm_Gt_sub_fM_le}, \lean{norm_fM_sub_le},
 \lean{abel_alt_bound}, \lean{levelNorm_sq_le}, \lean{levelN_lower}}
-Let $\chi$ be a Dirichlet character, $\frac12<\alpha\le1$ and $a=2\alpha-1$. There is $C$ such that for every $m\ge1$
+Let $\chi\ne1$ be a Dirichlet character, $\frac12<\alpha\le1$ and $a=2\alpha-1$. There is $C$ such that for every $m\ge1$
 \[|c_m(\alpha)|\le C(m+1)^{-a/2}\Bigl(|f_\chi(2m+2)|+(m+1)^{-1/2}\bigl(1+\log(m+1)\bigr)\Bigr),\]
 \[|f_\chi(2m+2)|\le C(m+1)^{a/2}|c_m(\alpha)|+C(m+1)^{-1/2}\bigl(1+\log(m+1)\bigr).\]
 \end{proposition}
@@ -1029,7 +1029,7 @@ Neither group is a failure (Section~\ref{sec:numerics}).
 
 \subsection*{Track 2: certified zeros}
 The second group of results evaluates $\zeta$ and $L(s,\chi_{-4})$ inside Lean, by computations that the kernel checks, and counts their zeros with the argument principle. No step uses
-\texttt{native\_decide}: every numerical fact is a \texttt{decide +kernel} computation, so the axioms stay \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\texttt{native\_decide}: every evaluation of $\zeta$ or $L(s,\chi_{-4})$ and every certificate check is a \texttt{decide +kernel} computation (the remaining comparisons of rational numbers use \texttt{norm\_num} and \texttt{linarith}), so the axioms stay \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \begin{theorem}[Euler--Maclaurin]\label{thm:em}\status{Lean: \lean{em_finite}, \lean{hurwitzZeta_eq_em}, \lean{riemannZeta_eq_em}, \lean{norm_emRem_le}, \lean{LFunction_chi4_eq}}
 For $0<a\le1$, $N\ge0$, $K\ge1$ and $s\ne1$ with $\Re s>1-2K$,
@@ -1056,7 +1056,7 @@ so an odd count in a symmetric rectangle in the upper half-plane forces a zero o
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item $\zeta(s)\ne0$ for $0<\Im s\le14$, and $L(s,\chi_{-4})\ne0$ for $0<\Im s\le6$.
 \item The zeros of $\zeta$ with $0<\Im s\le30$ are exactly $\frac12+i\gamma_j$, $j=1,2,3$, with
-$14.134<\gamma_1<14.135$, $21.022<\gamma_2<21.023$ and $25.010<\gamma_3<25.011$, and all three are simple. In particular $N_\zeta(20)=1$ and $N_\zeta(30)=3$.
+$14.134<\gamma_1<14.135$, $21.022<\gamma_2<21.023$ and $25.010<\gamma_3<25.011$, and all three are simple. In particular, writing $N_\zeta(T)$ and $N_{\chi_{-4}}(T)$ for the number of zeros with $0<\Im s\le T$, $N_\zeta(20)=1$ and $N_\zeta(30)=3$.
 \item The zeros of $L(\cdot,\chi_{-4})$ with $0<\Im s\le15$ are exactly $\frac12+i\gamma_j$, $j=1,2,3$, with $6.020<\gamma_1<6.021$, $10.243<\gamma_2<10.244$ and $12.988<\gamma_3<12.989$, and all three are simple.
 In particular $N_{\chi_{-4}}(8)=1$ and $N_{\chi_{-4}}(15)=3$.
 \end{enumerate}
@@ -1822,8 +1822,8 @@ $M_\zeta$ on $(3/4,1)$ and to bounded tower sums, while the endpoint, the region
 Step~3 adds three statements about GRH that do not prove it: Pick positivity of the counterterm on $(3/4,1)$ under GRH, so that finitely many certified values could refute GRH;
 sufficient conditions for \texttt{ZeroL2Log} (GRH together with simple zeros and a lower bound for $|L'(\rho,\chi)|$, the last two not known even under GRH); and, through an exact formula for the tower
 coefficients, the equivalence, for primitive $\chi\ne1$, of GRH with the rate $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{2\alpha'-2\alpha})$, $\alpha'\in(3/4,\alpha)$, at a single exponent $\alpha\in(3/4,1]$.
-What remains unproved: the hypotheses \texttt{ZeroL2Log}, \texttt{ZeroTailSmall} and \texttt{ZeroTailSmallOn}
-(about the tail of the zero expansion), \texttt{PickHypF}, \texttt{FinAE} (in Lean), GRH and RH themselves, and quasi-GRH.
+What is not proved here: the hypotheses \texttt{ZeroL2Log}, \texttt{ZeroTailSmall} and \texttt{ZeroTailSmallOn}
+(about the tail of the zero expansion), \texttt{PickHypF}, \texttt{FinAE} (in Lean), GRH and RH themselves, and quasi-GRH (on a recent announcement of the last, see the remark after Theorem~\ref{thm:quasi}).
 S3.4 and Step~4 make the tower tail quantitative and add the first certified zeros. The transfer between the tower and the $x$-side identifies the supremum of the tail exponents at $\alpha\in(3/4,1)$ as $2\alpha-1-\Theta_\chi$, for primitive $\chi\ne1$ with a nontrivial zero and whenever $\Theta_\chi<2\alpha-1$, so an unconditional improvement at one exponent would be a zero-free strip.
 Kernel-checked Euler--Maclaurin evaluation and the argument principle prove that $\zeta$ has exactly three zeros up to height $30$ and $L(s,\chi_{-4})$ exactly three up to height $15$, all simple and on the critical line: finitely many instances of RH and GRH, which the numerics had long established, now as Lean theorems; later certificates reach height $\ZetaHeight$ ($\ZetaZeros$ zeros) and $\ChiHeight$ ($\ChiZeros$ zeros).
 Track~3 looked for a positivity property of the counterterm that holds without GRH and implies it, and found none. It gives a reformulation: for primitive $\chi\ne1$, GRH is equivalent to the guarded two-node inequality \texttt{PickHypF}
@@ -1861,6 +1861,11 @@ Selecta Math. \textbf{5} (1999), 29--106.
 \bibitem{Masullo} A.~M. Masullo, \emph{The Music of the Primes}, manuscript, 2026.
 \bibitem{PT} D.~Platt and T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull. Lond. Math.
 Soc. \textbf{53} (2021), 792--797.
+\bibitem{SongYao} S.~Song and B.~Yao, \emph{Prime Number Theorem with Remainder Term}, Archive of Formal Proofs, May 2024,
+\url{https://isa-afp.org/entries/PNT_with_Remainder.html}.
+\bibitem{OpenAIQRH} OpenAI, \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re(s)>7/8$}, preprint, 30 September 2026,
+with a Lean formalisation, \url{https://github.com/openai/math}.
+\bibitem{Liu} B.~Liu, \emph{Improved zero-free half-planes for the quasi-Riemann hypothesis}, preprint, 2026. arXiv:2610.12234.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381.
 \end{thebibliography}
 

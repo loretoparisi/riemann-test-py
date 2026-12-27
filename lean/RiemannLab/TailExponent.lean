@@ -12,7 +12,7 @@ import RiemannLab.ConverseEndpoint
 * Every tail rate `e > 0` gives `Re ρ ≤ 2α - 1 - min(e, α - 1/2)` for all zeros (`re_le_of_tailRate`):
   an unconditional improvement of the exponent is a zero-free region. Consequences: `quasiGRH_of_tailRate`,
   and `grh_of_tailRate`: the GRH rate `e = 2α - 3/2` at one `α ∈ (3/4, 1]` already implies GRH.
-* For `3/4 < α < 1` (primitive `χ`, zeros nonempty): `tail_exponent_eq_theta`, the supremum of the
+* For `3/4 < α < 1` (primitive `χ`, zeros nonempty, `Θ_χ < 2α - 1`): `tail_exponent_eq_theta`, the supremum of the
   tail rates is exactly `2α - 1 - Θ_χ`. At `α = 1` the same holds for rates capped at `1/2`
   (`tail_exponent_eq_theta_one`).
 
@@ -110,7 +110,8 @@ theorem le_of_tailRate (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) 
     have hT : Theta χ ≤ 2 * α - 1 - e := Theta_le_of_forall χ (by linarith) hre
     linarith
 
-/-- **`tail_exponent_eq_theta`.** For `3/4 < α < 1`, the optimal tail exponent of the tower is
+/-- **`tail_exponent_eq_theta`.** For primitive `χ` with a nontrivial zero, `3/4 < α < 1` and
+`Θ_χ < 2α - 1`, the optimal tail exponent of the tower is
 `2α - 1 - Θ_χ`. -/
 theorem tail_exponent_eq_theta (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
     (hne : (zeros χ).Nonempty) {α : ℝ} (hα : α ∈ Ioo (3 / 4 : ℝ) 1) (hΘ : Theta χ < 2 * α - 1) :

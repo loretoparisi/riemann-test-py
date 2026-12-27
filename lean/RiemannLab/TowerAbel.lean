@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 /-!
 # Abel summation and tail-weight lemmas for the tower rate
 
-Two abstract analytic inputs for the tower tail rate (`/tmp/step3_route.md`, lemmas L6 and L10).
+Two abstract analytic inputs for the tower tail rate (lemmas L6 and L10 of the route).
 Neither uses number theory; GRH enters L10 only through its integrability hypothesis (in the
 application, `integrableOn_fM_of_GRH`).
 

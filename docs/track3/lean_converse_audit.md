@@ -90,9 +90,9 @@ The file never assumes integrability on every line: no hypothesis has the form `
 - **Remote H_D** (`LogConvE`, unguarded ENNReal) is the same kind of object as the branch's `PickHypE`. The remote analysis
   calls it "essentially a restatement", which agrees with §2.1.
 - **Remote H_C** (`GuardedPick` with `pickConverse_of_quasiGRH_lineDense`): the Pick content is right, but the side
-  conditions are not. `QuasiGRH` (`Θ < 1`) is a famous open problem, and it is used only to get a finite far node via (F2).
+  conditions are not. `QuasiGRH` (`Θ < 1`) is not proved here, and it is used only to get a finite far node via (F2).
   The `FinAE` route below needs neither `QuasiGRH` nor (F2), and `FinAE ⇒ LineDense` is immediate. So
-  "GRH ⇔ QuasiGRH ∧ LineDense ∧ GuardedPick" is honest, but it brings in an unnecessary open hypothesis.
+  "GRH ⇔ QuasiGRH ∧ LineDense ∧ GuardedPick" is honest, but it brings in an unnecessary hypothesis.
 
 ### Recommended single named hypothesis (literature review Hyp_PickF, in ENNReal form)
 

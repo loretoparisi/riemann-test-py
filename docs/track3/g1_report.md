@@ -24,8 +24,8 @@ certificates; (ii) Pick PSD of `C` holds *unconditionally* on node sets inside a
 are blind unless the nodes straddle a pole line `α* = (1+β)/2`; (iii) the converse "Pick PSD ⇒ GRH" can be stated
 without junk values and without assuming integrability on every line, and in that form it is equivalent to GRH under an
 a.e.-finiteness hypothesis `FinAE` that is proved on paper (not refereed, not in Lean). That equivalence is a reformulation.
-It is the one concrete, checkable claim we propose for the 28–29 Dec Lean reduction. Numerically, all 77 Pick matrices for
-the 12 true L-functions have no eigenvalue below the noise floor, every planted control is
+It is the one concrete, checkable claim we propose for the 28–29 Dec Lean reduction. Numerically, none of the 77 Pick matrices for
+the 12 true L-functions has a negative eigenvalue beyond the noise floor (28 are undecided), every planted control is
 detected by some straddling node set, every one-sided node set is blind, and detection of a moved zero pair dies at height `γ ≈ 16–18` for `χ₋₄`.
 This matches the predicted `e^{−πγ/2}` horizon. Of the four second-kernel candidates, K2 is a true equivalence with
 GRH that adds nothing new logically, K1 needs extra inputs and its Pick form K1′ is numerically weak, and K3 is false in
@@ -258,7 +258,7 @@ that note's §2.2 against the definitions on `main`. The interval for `j₀` is 
 calls `PickConverse := GuardedPick → GRH` "the named hypothesis". Under B3 it is a *theorem* given `QuasiGRH ∧ LineDense`.
 Under B2 together with the `FinAE` sketch it is an unconditional theorem. So the converse-of-Pick implication is not
 where the difficulty lies. The difficulty is `GuardedPick` itself, which is equivalent to GRH. B2 is preferable to B3:
-`QuasiGRH` is a famous open problem, while `FinAE` has a paper proof (not refereed, not in Lean). Also, `FinAE ⇒ LineDense`.
+`QuasiGRH` is not proved here (a proof was announced in September 2026; see the remark after Theorem thm:quasi in the paper), while `FinAE` has a paper proof (not refereed, not in Lean). Also, `FinAE ⇒ LineDense`.
 
 **B4. K2.** GRH ⇔ for all `T ≥ 0` and all node sets in `(3/4,1)`, `[C(m_jk) − N_T(m_jk)]_{jk} ⪰ 0`. ⇒: under GRH the
 matrix is the Pick matrix of `∫_T^∞ |f|² x^{1−2α}`. ⇐: the `1×1` case is `grh_iff_counterterm`. [proved] from Lean rows 4

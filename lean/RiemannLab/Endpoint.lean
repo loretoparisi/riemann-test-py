@@ -7,12 +7,12 @@ import RiemannLab.InvLLine
 
 At `α = 1` the counterterm line is `Re s = 0`, where `w = 1 - 2s` has `Re w = 1`. Mathlib's
 nonvanishing of `L(w, χ)` on `Re w ≥ 1` makes `H` holomorphic on `-1/2 ≤ Re s ≤ 0`, and a
-polynomial bound for `1/L` on `1 ≤ Re w ≤ 3` (`InvLLineBound`) replaces the GRH input of
+polynomial bound for `1/L` on `1 ≤ Re w ≤ 3` (`InvLLineBound`, proved in `InvLLine.lean`) replaces the GRH input of
 `GRHToNorm.lean`. This gives, unconditionally for nontrivial `χ`:
 
 * Mellin inversion on `Re s = 0` (`fM_eq_mellinInv_zero`),
-* `∫₀^∞ |f_χ(x)|² x^{-1} dx = 𝓒(1)` (`normF_eq_counterterm_one`),
-* Parseval in Majorana's level basis at `α = 1` (`tower_hasSum_counterterm_one`).
+* `∫₀^∞ |f_χ(x)|² x^{-1} dx = 𝓒(1)` (`normF_eq_counterterm_one'`),
+* Parseval in Majorana's level basis at `α = 1` (`tower_hasSum_counterterm_one'`).
 -/
 
 open Complex MeasureTheory Set Filter Topology DirichletCharacter

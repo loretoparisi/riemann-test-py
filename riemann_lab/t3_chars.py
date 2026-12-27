@@ -463,7 +463,7 @@ def write_table(out=Path("results/track3")):
             md += (f"| [{r['span'][0]}, 0.99], {r['n']} | {r['lambda_rounded_midpoints']:.3e} | "
                    f"{r['lambda_exact_midpoints']:.2e} ({r['err_bound']:.1e}) | {r['lambda_min_scaled_mp']:.3e} | "
                    f"{r['max_rel_C_dev_double_vs_mp']:.1e} |\n")
-    md += ("\nBatch C (chi8b, chi11_5, chi13_1, chi13_6) is reported separately by `t3_chars_c.py` (chars_C.md).\n")
+    md += ("\nBatch C (chi8b, chi11_5, chi13_1, chi13_6) is reported separately by `t3_chars_c.py` (chars_c.md).\n")
     (out / "chars.md").write_text(md)
     return md
 

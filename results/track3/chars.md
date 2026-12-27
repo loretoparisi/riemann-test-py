@@ -21,4 +21,4 @@ Driver `riemann_lab/t3_chars.py` (batches A + B). Node sets: u = -log(alpha - 3/
 | [0.82, 0.99], 8 | -1.349e-13 | 2.01e-16 (2.1e-13) | 2.512e-18 | 2.4e-15 |
 | [0.82, 0.99], 10 | -1.095e-13 | -2.24e-15 (2.6e-13) | 3.301e-22 | 2.2e-15 |
 
-Batch C (chi8b, chi11_5, chi13_1, chi13_6) is reported separately by `t3_chars_c.py` (chars_C.md).
+Batch C (chi8b, chi11_5, chi13_1, chi13_6) is reported separately by `t3_chars_c.py` (chars_c.md).

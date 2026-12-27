@@ -209,7 +209,7 @@ def check_region(quick: bool) -> Check:
     n0, marg = S.zero_margins(C_REGION, T)
     lines.append(f"   the {n0} zeros 1/2 + i gamma with gamma <= {T:.0f}: smallest margin (1 - c/log(gamma + 3)) - 1/2 = {marg:.4f} > 0")
     ok &= n0 == 29 and marg > 0
-    lines.append("zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) with no growth across windows: the")
+    lines.append("zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) (rising from 0.92 to 1.11 between the windows): the")
     lines.append("shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the")
     lines.append("zeros found are on Re w = 1/2).")
     return Check("region", ok, lines)

@@ -61,7 +61,7 @@ Every node set spans `[0.755, 0.985]`. So it straddles every hypothetical pole l
 
 - An unconditional bound needs an upper bound for `|1/L(w, χ)|` on the line `Re w = 2α − 1 ∈ (1/2, 1)` for large
   `|Im w|`.
-- Such a bound is a zero-free statement on that line, which is exactly what is not known.
+- Such a bound is a zero-free statement on that line, which is not proved here.
 
 **Non-rigorous tail estimate.** We report `T(m) = (1/2π) ∫_{Y<|y|<50} |H|² dy`, computed with the double-precision
 `t3_pick.Model.H` and graded Gauss–Legendre. Beyond `|y| = 50` the `|Γ|²` factor is below `e^{−157}`. From it we form
@@ -79,17 +79,17 @@ Every row below is certified. "min pivot" is the lower endpoint of the smallest 
 | label | n | nodes | prec (bits) | min pivot of P_Y (lower) | certified σ ≤ λ_min(A_Y) | double λ_min(A_Y) | max entry rel. radius | max tail/C (double) | n·max T′ (double) | CPU s |
 |---|---|---|---|---|---|---|---|---|---|---|
 | zeta | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 1.5054e-06 | 8.27e-08 | 9.1938e-08 | 4.0e-15 | 1.1e-21 | 4.5e-21 | 11 |
-| chi4 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 2.1282e-05 | 4.22e-05 | 4.6939e-05 | 2.8e-15 | 4.2e-21 | 1.7e-20 | 41 |
-| chi4 | 6 | equispaced 0.7550001 … 0.9849977 | 64 | 1.0886e-07 | 5.96e-08 | 6.6238e-08 | 3.2e-15 | 4.2e-21 | 2.5e-20 | 62 |
+| chi4 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 2.1282e-05 | 4.22e-05 | 4.6939e-05 | 2.9e-15 | 4.2e-21 | 1.7e-20 | 41 |
+| chi4 | 6 | equispaced 0.7550001 … 0.9849977 | 64 | 1.0886e-07 | 5.96e-08 | 6.6238e-08 | 3.3e-15 | 4.2e-21 | 2.5e-20 | 62 |
 | chi3_1 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 2.3128e-05 | 9.52e-06 | 1.0580e-05 | 3.5e-15 | 3.0e-22 | 1.2e-21 | 53 |
-| chi5_1 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 8.8474e-05 | 0.000578 | 6.4271e-04 | 1.1e-14 | 2.7e-21 | 1.1e-20 | 149 |
-| chi8b | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 7.8111e-05 | 0.00227 | 2.5239e-03 | 6.0e-15 | 1.3e-21 | 5.0e-21 | 104 |
+| chi5_1 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 8.8474e-05 | 0.000578 | 6.4271e-04 | 1.2e-14 | 2.7e-21 | 1.1e-20 | 149 |
+| chi8b | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 7.8111e-05 | 0.00227 | 2.5239e-03 | 6.1e-15 | 1.3e-21 | 5.0e-21 | 104 |
 | zeta | 6 | equispaced 0.7550001 … 0.9849977 | 128 | 1.0427e-09 | 1.36e-11 | 1.5119e-11 | 2.4e-34 | 1.1e-21 | 6.7e-21 | 118 |
 | chi4 | 8 | equispaced 0.7550001 … 0.9849987 | 128 | 4.2091e-10 | 5.81e-11 | 6.4536e-11 | 9.2e-35 | 4.2e-21 | 3.4e-20 | 529 |
 | chi7_2 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 4.9717e-04 | 8.12e-05 | 9.0276e-05 | 3.9e-15 | 1.1e-22 | 4.4e-22 | 342 |
-| chi4 | 5 | u-grid: 0.7519999, 0.7565851, 0.7716799, 0.8213768, 0.9849997 | 64 | 4.6448e-04 | 0.00041 | 4.5541e-04 | 4.0e-15 | 9.8e-21 | 4.9e-20 | 118 |
-| zeta | 8 | equispaced 0.7550001 … 0.9849987 | 192 | 9.3736e-13 | 2.22e-15 | 2.4721e-15 | 8.3e-54 | 1.1e-21 | 8.9e-21 | 466 |
-| chi13_6 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 5.1120e-04 | 0.000332 | 3.6878e-04 | 4.5e-15 | 1.7e-22 | 6.8e-22 | 789 |
+| chi4 | 5 | u-grid: 0.7519999, 0.7565851, 0.7716799, 0.8213768, 0.9849997 | 64 | 4.6448e-04 | 0.00041 | 4.5541e-04 | 4.1e-15 | 9.8e-21 | 4.9e-20 | 118 |
+| zeta | 8 | equispaced 0.7550001 … 0.9849987 | 192 | 9.3736e-13 | 2.22e-15 | 2.4721e-15 | 8.4e-54 | 1.1e-21 | 8.9e-21 | 466 |
+| chi13_6 | 4 | equispaced 0.7550001 … 0.9850006 | 64 | 5.1120e-04 | 0.000332 | 3.6878e-04 | 4.6e-15 | 1.7e-22 | 6.8e-22 | 789 |
 
 Columns:
 - **nodes:** the exact values are in the JSON. "equispaced" means `a_j = a_1 + jh`, with `a_1` and `h` multiples of

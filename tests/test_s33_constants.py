@@ -1,5 +1,5 @@
 """Fast tests for S3.3 sub-problem 4 (riemann_lab.s33_constants): the model of the explicit zeta constant chain accepts
-the Lean constants, and the optimised constants are feasible and at least the reported values."""
+the original Lean constants (c = 1e-10, before S3.3 step 4) and the present ones (c = 5e-5), and the optimised constants are feasible and at least the reported values."""
 
 import math
 from dataclasses import replace
@@ -17,6 +17,13 @@ def test_lean_constants_feasible():
     assert S.levelA_feasible(4000.0, 0.5, 1 / (8 * 4000.0 ** 2), crude=True)
     assert not S.levelA_feasible(4000.0, 0.5, 1e-8)                # beyond (1-k)/((3+k)T^2) = 8.9e-9
     assert S.landau_K_center(0.25, 0.125) == pytest.approx(48.0)   # Lean's radii give K = 48
+
+
+def test_current_lean_constants_feasible():
+    # cZetaZFR = 5e-5 with D = 2700, kappa = 12/25 and the centre-only Landau constant 32/7
+    lean = replace(S.LEAN, K=32 / 7)
+    assert S.levelB_feasible(2700, 0.48, 3, 5e-5, lean)
+    assert not S.levelB_feasible(2700, 0.48, 3, 5e-4, lean)
 
 
 def test_lean_downstream_reproduced():

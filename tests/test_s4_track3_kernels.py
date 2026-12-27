@@ -46,7 +46,7 @@ def test_dirichlet_coeffs_planted():
 def test_k1_true_bounded_and_planted_grows(chi4, pair):
     u = np.linspace(math.log(1e3), math.log(1e11), 20001)
     v = (chi4.f_osc(np.exp(u)) * np.exp(u / 4)).real
-    assert v.min() < 0 < v.max() and np.abs(v).max() <= chi4.amplitude * 1.001
+    assert v.min() < 0 < v.max() and np.abs(v).max() <= chi4.amplitude * 1.001  # triangle inequality: consistency only
     w = (pair.f_exp(np.exp(u)) * np.exp(u / 4)).real
     assert w.min() < -50 * chi4.amplitude                  # planted pair: x^(1/4) f unbounded below (grows ~ x^0.1)
 
@@ -56,7 +56,7 @@ def test_psi_mellin(chi4):
     assert r["rel"] < 1e-12
 
 
-def test_k1p_real_plant_kills_and_pair_survives():
+def test_k1p_real_plant_kills_only_across_pole():
     real = K.Model("chi4", K.PLANTS["real_b0.7"], T=30.0)
     r = K.k1p_pick(real, 0.0138, 0.01, -0.9, 0.24, 6, 40)
     assert r["n_neg"] >= 1                                  # pole of H at sigma0 = 0.15 inside the node range

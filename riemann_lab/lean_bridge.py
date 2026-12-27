@@ -1060,8 +1060,8 @@ def build(timeout: int = 4 * 3600) -> dict:
     t0 = time.time()
     r = _run([lake, "build"], timeout)
     out = r.stdout + r.stderr
-    sorry_warnings = sorted(set(re.findall(r"(RiemannLab/\S+\.lean):\d+:\d+: warning: declaration uses [`']sorry[`']", out)))
-    return {"ok": r.returncode == 0, "skipped": False, "seconds": time.time() - t0,
+    sorry_warnings = sorted(set(re.findall(r"warning: (?:\./)*(RiemannLab/\S+\.lean):\d+:\d+: declaration uses [`']sorry[`']", out)))
+    return {"ok": r.returncode == 0 and not sorry_warnings, "skipped": False, "seconds": time.time() - t0,
             "sorry_files": sorry_warnings, "log": out[-4000:]}
 
 
@@ -1089,6 +1089,7 @@ def classify(axioms: dict[str, set[str]]) -> dict:
             problems.append(f"{name}: missing from audit output")
         elif "sorryAx" not in axioms[name]:
             problems.append(f"{name}: listed as open but no longer uses sorryAx (update the lists)")
+    problems += [f"{n}: in the audit output but not listed" for n in axioms if n not in PROVED and n not in OPEN]
     return {"ok": not problems, "problems": problems,
             "proved": [n for n in PROVED if n in axioms and axioms[n] <= STANDARD_AXIOMS],
             "open": [n for n in OPEN if n in axioms and "sorryAx" in axioms[n]]}

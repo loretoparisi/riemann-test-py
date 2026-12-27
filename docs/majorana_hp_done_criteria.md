@@ -7,7 +7,7 @@ lowest-weight representations D+_k of SL(2, R) (here k is the Bargmann index: K0
 a mass state; the compact generator K0 gives Majorana's discrete mass spectrum m k/(k + n). The two *noncompact*
 generators (boosts) have continuous spectrum on the whole real line.
 
-The combined norm of the earlier runs (Lean: GRH(chi) <=> finite for all alpha in (3/4, 1)) has a Mellin side
+The combined norm of the earlier runs (Lean: GRH(chi) <=> finite for all alpha in (3/4, 1), chi primitive, chi != 1) has a Mellin side
 (1/2pi) int |Gamma(c + iE)/L(1 - 2c - 2iE, chi)|^2 dE on the line Re z = c = 1 - alpha. The weight |Gamma(c + iE)|^2 dE
 is exactly the spectral measure of the boost K1 = (K+ + K-)/2 of D+_k on its lowest state when k = c (a classical
 fact: the Jacobi matrix of K1 in the level basis is the Meixner-Pollaczek recurrence). At the critical value

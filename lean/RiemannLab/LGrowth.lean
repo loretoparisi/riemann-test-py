@@ -8,7 +8,7 @@ For a nontrivial Dirichlet character `χ` mod `N`:
 
 * the partial sums `Σ_{1 ≤ k ≤ n} χ(k)` are bounded by `N` (`norm_partialSum_le`);
 * `L(s, χ) = s ∫₁^∞ A(t) t^{-s-1} dt` with `A(t) = Σ_{k ≤ t} χ(k)`, for every `Re s > 0`
-  (`LFunction_eq_mul_integral`, Mathlib's Abel summation for `Re s > 1` and the identity theorem);
+  (`LFunction_eq_J`, Mathlib's Abel summation for `Re s > 1` and the identity theorem);
 * hence `|L(s, χ)| ≤ N |s| / Re s` (`norm_LFunction_le`);
 * `L(conj s, χ⁻¹) = conj L(s, χ)` (`LFunction_inv_conj`).
 -/

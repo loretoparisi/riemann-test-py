@@ -5,7 +5,7 @@
 Can the Majorana tower / Hilbert-Polya operator be added to the combined norm
 N(alpha) = int_0^oo |M_chi(x)|^2 x^(1-2alpha) dx as a regularisation term that stabilises its convergence for
 alpha in (3/4, 1)? A term that breaks the GRH equivalence is rejected (Lean:
-GRH(chi) <=> N(alpha) < oo for all alpha in (3/4, 1), `grh_iff_finite_norm`).
+GRH(chi) <=> N(alpha) < oo for all alpha in (3/4, 1), chi primitive, chi != 1, `grh_iff_finite_norm`).
 
 The analysis, stated before testing. Any regularisation R_eps with R_eps(alpha) < oo for every chi at a fixed
 eps > 0 cannot be equivalent to GRH: it is finite whether or not GRH holds, so it cannot detect an off-line
@@ -14,8 +14,8 @@ original criterion, with the same difficulty (a bound uniform in eps). So a regu
 numbers but it cannot make the criterion easier. The two regularisations tested:
 
 * R1, tower cut-off (x side): N_n(alpha) = sum_{m < n} |c_m|^2, c_m the coefficients of M_chi in the orthonormal
-  Majorana basis psi_m(t) ~ t^(2alpha-1) e^(-t) L_m^(2alpha-1)(2t) of L^2(t^(1-2alpha) dt) (level m lives on t < ~4m).
-  Lean companion: `truncNorm_integrable` (a fixed cut-off is finite for every chi) and `grh_iff_truncNorm_bounded`.
+  Majorana basis psi_m(t) ~ t^(2alpha-1) e^(-t) L_m^(2alpha-1)(2t) of L^2(t^(1-2alpha) dt) (level m lives on t < ~2m).
+  Lean companion, for the x-side cut-off at T: `truncNorm_integrable` (a fixed cut-off is finite for every chi) and `grh_iff_truncNorm_bounded`.
 * R2, Tikhonov on the Majorana boost (Mellin side, critical line): N_eps = <v0| (|L(1/2 - 2i K1)|^2 + eps)^-1 |v0>
   = (1/2pi) int |Gamma(1/4 + iE)|^2 / (|L(1/2 - 2iE)|^2 + eps) dE in D+_{1/4}.
 
@@ -40,7 +40,9 @@ Iterate: run -> any NOT CONSISTENT -> fix numerics or the test (log why) -> reru
 
 1. Before the first run, after trials: rows 1-3 rewritten. For zeta the model terms carry |d|^2 ~ 1e-10 and are invisible,
    so the model uses chi4 (first zero at gamma = 6.02, |d| ~ 6e-3). For chi4 the true N_n converges like n^(-2(1-alpha))
-   (0.05 relative gap at n = 4096, alpha = 0.8; 39% at alpha = 0.95), not like the zero-driven n^(-(2alpha-3/2)) first
+   (0.016 relative gap at n = 4096, alpha = 0.8; 39% at alpha = 0.95), not like the zero-driven n^(-(2alpha-3/2)) first
    predicted, because M_chi(0) = 1/L(1) != 0; the original "gap below 1e-3" is replaced by the rate test. The off-line
    growth law n^(beta + 1 - 2alpha) is not visible at n <= 2^17 (log-periodic oscillation, slow approach), so the test is
    the difference of window-averaged exponents between two alphas.
+2. Row 4: eps is scaled to (f S/N_bg)^2 with f = 10, 1, 0.1, 0.01, not 1e-4 ... 1e-10, since S ranges from 4e-15 to 1e-4
+   (this change was made in the code and in docs/TESTS.md at the time, and is recorded here on 27 Dec 2026).

@@ -43,7 +43,7 @@
        Re w = 3.0   min |zeta| = 0.8540; max |1/zeta|/log(|t| + 3) over [1, 10], [10, 100]: 0.6457, 0.4147
        2-D grid of the region (boundary to Re w = 3): min |zeta| = 0.3167 at w = 0.9824-14.120i
        the 29 zeros 1/2 + i gamma with gamma <= 100: smallest margin (1 - c/log(gamma + 3)) - 1/2 = 0.4824 > 0
-    zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) with no growth across windows: the
+    zeta has no zero in R(c) on this range and |1/zeta| <= 1.2 log(|t| + 3) (rising from 0.92 to 1.11 between the windows): the
     shape of zeroFreeRegion_zeta (a finite scan, not a proof of the region; any c <= 1/8 works here, the
     zeros found are on Re w = 1/2).
 

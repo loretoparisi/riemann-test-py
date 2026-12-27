@@ -5,8 +5,8 @@ import RiemannLab.ZetaExplicit
 
 With the explicit inputs of `ZetaExplicit.lean`, the 3-4-1 argument of `ZFRNonvanish.lean` gives a
 numeric constant `cZetaZFR`: every zero with `|Im ρ| ≥ 1/2` has
-`Re ρ ≤ 1 - cZetaZFR / log(|Im ρ| + 3)`. Together with `riemannZeta₁_ne_zero_low` this covers the
-whole half-plane `Re ρ ≥ 9/10` except `ρ = 1`. The constant is not optimized.
+`Re ρ ≤ 1 - cZetaZFR / log(|Im ρ| + 3)`. Together with `riemannZeta₁_ne_zero_low`
+(`Re ρ ≥ 9/10`, `|Im ρ| ≤ 1/2`) this excludes every zero with `Re ρ > 1 - cZetaZFR / log(|Im ρ| + 3)`. The constant is not optimized.
 -/
 
 open Complex Set Filter Topology DirichletCharacter

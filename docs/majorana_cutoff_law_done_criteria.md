@@ -10,7 +10,7 @@ reaches C(α) at a fixed α, that is, what the cutoff at level n leaves out.
 
 ## The law
 
-Put h = α − 3/4. Under GRH, for large x, f_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/2} + O(x^{−3/8}), with |c_ρ| = |Γ/L′|/2
+Put h = α − 3/4. Under GRH, with simple zeros and Σ_ρ |Γ((1−ρ)/2)/L′(ρ)| < ∞, for large x, f_χ(x) = Σ_ρ c_ρ x^{−(1−ρ)/2} + O(x^{−3/8}), with |c_ρ| = |Γ/L′|/2
 (`zeroExpansion_of_GRH`). So |f_χ|² has mean 2B_χ x^{−1/2} (Parseval for almost periodic functions). The basis function
 ψ_m lives on t ≲ 2m, the turning point of L_m(2t)e^{−t}. So the levels m ≥ n carry the part of the norm beyond t ≈ 2n:
 

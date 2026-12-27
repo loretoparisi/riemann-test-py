@@ -108,6 +108,10 @@ def test_supp_cached(lab):
     # a real planted zero beta0 = 0.6 is detected by the u-node set on [0.751, 0.99]
     assert any(t["status"] == "negative beyond error" for t in r["table"]
                if t["beta0"] == 0.6 and t["gamma"] == 0.0 and t["lo"] == 0.751)
+    # every planted (beta0, gamma), beta0 - 1/2 >= 0.01 and gamma <= 20, is detected by some grid or local node set
+    pairs = {(t["beta0"], t["gamma"]) for t in r["table"]}
+    seen = {(t["beta0"], t["gamma"]) for t in r["table"] + r["local"] if t["status"] == "negative beyond error"}
+    assert len(pairs) == 49 and seen == pairs
 
 
 def test_supp_value_reproduces():

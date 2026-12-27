@@ -95,7 +95,8 @@ carried by ℝ.
   finite-dimensional eigenvalue problem, and off-line zeros would show up as negative eigenvalues
   for large supports.
 - **Connes–Consani (2021) [proved].** The archimedean part satisfies `W_∞(f) ≥ 0` for smooth
-  positive-definite `f` supported in `(1/2, 2)` (multiplicative notation), i.e. `f = g * g^*` with
+  positive-definite `f` supported in `(1/2, 2)` (multiplicative notation) whose Fourier transform
+  vanishes at `±i/2`; this was known, and they strengthen it to a trace lower bound. Here `f = g * g^*` with
   `g` supported in `[2^{−1/2}, 2^{1/2}]` (`connes-2021-weil-positivity-trace-formula-archimedean.md`).
   On this support no prime power contributes (`log n ≥ log 2`), so the statement has no arithmetic
   content beyond the archimedean place. That is exactly why it can be proved.
@@ -106,7 +107,7 @@ carried by ℝ.
   prolate wave operators" 2024) approximates low zeros by spectra of explicit operators on finite
   support `[λ^{−1}, λ]`. The vault also lists `connes-2026-eigenvalues-weil-quadratic-form.md`
   (arXiv 2612.11934), which bounds the smallest eigenvalue `ε_λ` of the restricted Weil form. I took
-  that summary from the vault note and did not check it independently.
+  that summary from the vault note. The paper is by A. Connes and D. Kastoris; it proves an upper bound for `ε_λ`.
 - **Burnol [proved].** Burnol studied the Weil/explicit-formula positivity through co-Poisson
   formulas and Sonine spaces (§4.3). The result most relevant here is his lower bound in the
   Nyman–Beurling problem (§5.1).
@@ -146,8 +147,9 @@ measure on the whole interval ⇔ (given finiteness) `H` is analytic in the stri
   (`li-1997-positivity-of-a-sequence-of-numbers-and-riemann-hypothesis.md`).
 - **Bombieri–Lagarias (1999) [proved].** Let `R` be any multiset of complex numbers, not containing
   1, with `Σ (1+|Re ρ|)/(1+|ρ|²) < ∞`. Then `Re ρ ≤ 1/2` for all `ρ ∈ R` iff
-  `Σ_ρ Re[1 − (1−1/ρ)^n] ≥ 0` for all `n`. This is a statement about multisets, with no arithmetic.
-  They also give an arithmetic formula for `λ_n` and, under RH, the asymptotic below
+  `Σ_ρ Re[1 − (1−1/ρ)^{−n}] ≥ 0` for all `n ≥ 1`. (With exponent `+n` and `0 ∉ R` the conclusion is
+  `Re ρ ≥ 1/2`; for `R` invariant under `ρ ↦ 1−ρ̄` the two conditions coincide.) This is a statement about multisets, with no arithmetic.
+  They also give an arithmetic formula for `λ_n` and relate it to Weil positivity
   (`bombieri-1999-complements-li-criterion-preprint.md`).
 - **Dirichlet and automorphic L-functions [equivalent to GRH].** The zeros of `ξ(s,χ)` are invariant
   under `ρ ↦ 1−ρ̄`. So the Bombieri–Lagarias theorem applied to them gives GRH for `χ` ⇔
@@ -155,13 +157,13 @@ measure on the whole interval ⇔ (given finiteness) `H` is analytic in the stri
   including `m = 1`, and proves under GRH `λ_n(π) = (m/2) n log n + c_π n + O(√n log n)`, with a
   constant `c_π` that depends on the conductor (`lagarias-2007-li-coefficients-automorphic-l-functions.md`).
 - **Sekatskii (2013/14) [equivalent to RH].** Generalised Li coefficients
-  `k_{n,a} = Σ_ρ [1 − ((ρ−a)/(ρ+a−1))^n]`, `a ≠ 1/2`, with the appropriate sign
+  `k_{n,a} = Σ_ρ [1 − ((ρ−a)/(ρ+a−1))^n]`, for any fixed real `a ≠ 1/2`: RH ⇔ `k_{n,a} ≥ 0` for all `n`
   (`sekatskii-2013-generalized-bombieri-lagarias-li.md`).
 
 ### 2.2 Asymptotics and numerics
 
 - Under RH: `λ_n = (n/2)(log n − 1 + γ − log 2π) + O(√n log n)` **[conditional on RH]**. Keiper
-  (1992) found this numerically and conjectured it; Bombieri–Lagarias proved it under RH, and
+  (1992) found this numerically and conjectured it; Voros (2004) announced it and Lagarias (2007) proved it, both under RH, and
   Arias de Reyna (2011) gave further asymptotics. If RH fails, a zero with `|1 − 1/ρ| > 1` makes
   `λ_n` oscillate with amplitude growing like `|1−1/ρ|^n`, so infinitely many `λ_n < 0` [proved].
   Since `|1−1/ρ|² = 1 + (1−2β)/|ρ|²`, the growth becomes visible only for `n ≳ |γ|²/|1−2β|`. Li's
@@ -220,8 +222,8 @@ Li's criterion is a **linear** positivity condition on a sequence. The Pick form
 - **Pustyl'nikov (1999)** proved positivity and sign results for the Taylor coefficients of `ξ` at
   `s = 1/2` connected with RH. I am not confident of the exact statement and do not rely on it.
 - **Lagarias, Morse potential (2009) [proved].** A Schrödinger operator with Morse potential on a half
-  line whose Weyl–Titchmarsh `m`-function, a Herglotz function, is built from the archimedean factor.
-  It is a model for how Herglotz structure and Gamma factors interact, not an RH criterion
+  line whose Weyl–Titchmarsh `m`-function, a Herglotz function, is a ratio of Whittaker functions.
+  It is a toy model for operators whose eigenvalues mimic zeta zeros, not an RH criterion
   (`lagarias-2009-schrodinger-operator-morse-potential.md`).
 
 **Name clash.** The matrix `C((a_j+a_k)/2)` in `CountertermPick.lean` is **not** a Nevanlinna–Pick
@@ -274,8 +276,8 @@ Remarks used below.
    and in `L²` on vertical lines, locally uniformly, then `G` is the Mellin (two-sided Laplace)
    transform of a `φ` with `∫|φ(u)|² e^{2cu} du = (1/2π)∫|G(c+iy)|² dy` for every `c` in the strip
    (Paley–Wiener 1934). Hence `c ↦ ∫|G(c+iy)|² dy` is exponentially convex, and in particular
-   log-convex: Doetsch's three-lines theorem for `L²` means (Doetsch 1920; I have not verified the
-   bibliographic details). **This is the whole content of `counterterm_pick_psd_of_grh`**: Plancherel
+   log-convex: the `L²`-mean analogue (Hardy–Ingham–Pólya 1927) of Doetsch's three-lines theorem for
+   suprema (1920); I have checked the bibliographic data, not the text, of both. **This is the whole content of `counterterm_pick_psd_of_grh`**: Plancherel
    on each line, plus analyticity of `H` in the strip `0 < Re s < 1/4`, which GRH supplies.
 
 ---
@@ -392,9 +394,9 @@ the de Branges `h`-range in disguise. Positivity statements:
 |---|---|---|---|
 | Weil | `W(g*g̃) ≥ 0` ∀`g` | [equivalent to RH/GRH] | Weil 1952 |
 | Yoshida/Bombieri | positivity for small support | [proved] | Yoshida 1992, Bombieri 2000 |
-| Connes–Consani | archimedean positivity on `(1/2,2)` | [proved] | Connes–Consani 2021 |
+| Connes–Consani | archimedean positivity on `(1/2,2)`, for `f̂(±i/2) = 0` | [proved] | Connes–Consani 2021 |
 | Li / Bombieri–Lagarias | `λ_n ≥ 0` ∀`n` | [equivalent to RH/GRH] | Li 1997, B–L 1999, Lagarias 2007 |
-| Li asymptotic | `(n/2) log n + c n + O(√n log n)` | [conditional on RH] | B–L 1999, Lagarias 2007 |
+| Li asymptotic | `(n/2) log n + c n + O(√n log n)` | [conditional on RH] | Lagarias 2007 |
 | Lagarias `Re ξ'/ξ > 0` | Herglotz on `Re s > 1/2` | [equivalent to RH] | Lagarias 1999 |
 | de Branges positivity | Hermitian form on `H(E)` | **false** (Conrey–Li) | de Branges 1986/92, Conrey–Li 2000 |
 | `E_h` Hermite–Biehler | `h ∈ (0,1/2)` | [equivalent to RH]; [proved] for `h ≥ 1/2` | Lagarias 2005/06 |
@@ -634,7 +636,7 @@ compatible with decrease.
 ### 7.1 Restatements (already equivalent to GRH or already known)
 
 - `grh_iff_finite_norm`, `grh_iff_counterterm`, `grh_iff_tower`: `L²` forms of Hardy–Littlewood–Riesz.
-- `counterterm_pick_psd_of_grh`: Plancherel plus Paley–Wiener/Doetsch on a zero-free strip. It contains
+- `counterterm_pick_psd_of_grh`: Plancherel plus Paley–Wiener/Hardy–Ingham–Pólya on a zero-free strip. It contains
   no arithmetic beyond "`H` is analytic in `0 < Re s < 1/4`".
 - Hyp_PickE, Hyp_PickF, `Sym`: reformulations equivalent to GRH (§6.4).
 - The finite certificates `not_grh_of_counterterm_midpoint` and `not_grh_of_cutoff_excess`: correct and
@@ -655,8 +657,8 @@ compatible with decrease.
 3. **Characters where CM/Mon holds or fails.** If `Mon` failed for some true `χ` (with GRH verified
    numerically to the relevant height), that would show that the "second kernel" is a Conrey–Li-type
    dead end. If it held robustly, it would be a new conjecture **stronger** than GRH, not a proof.
-4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`). It is a new
-   formal reduction, but it is not new mathematics.
+4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`). We know of
+   no earlier formalisation of it; it is not new mathematics.
 
 ### 7.3 No-go warnings
 
@@ -702,7 +704,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - A. Beurling, "A closure problem related to the Riemann zeta-function", Proc. Natl. Acad. Sci. USA 41
   (1955) 312–314.
 - E. Bombieri, "Remarks on Weil's quadratic functional in the theory of prime numbers, I", Rend. Mat.
-  Acc. Lincei (9) 11 (2000) 183–233 *(page range unverified)*.
+  Acc. Lincei (9) 11 (2000) 183–233.
 - E. Bombieri, "Problems of the Millennium: the Riemann Hypothesis", Clay Mathematics Institute, 2000.
 - E. Bombieri, "A variational approach to the explicit formula", Comm. Pure Appl. Math. 56 (2003)
   1151–1164.
@@ -730,7 +732,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - A. Connes, C. Consani, H. Moscovici, "Zeta zeros and prolate wave operators", Ann. Funct. Anal. (2024);
   arXiv 2310.18423.
 - Vault: `connes-2026-eigenvalues-weil-quadratic-form.md`, "On eigenvalues of the Weil quadratic form",
-  arXiv 2612.11934 *(authorship and content taken from the vault note, not verified)*.
+  by A. Connes and D. Kastoris, arXiv 2612.11934.
 - J. B. Conrey, X.-J. Li, "A note on some positivity conditions related to zeta and L-functions", Int.
   Math. Res. Notices 2000, no. 18, 929–940; arXiv math/9812166.
 - G. Csordas, T. S. Norfolk, R. S. Varga, "The Riemann hypothesis and the Turán inequalities", Trans.
@@ -740,7 +742,9 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - A. Dixit, A. Roy, A. Zaharescu, "Riesz-type criteria and theta transformation analogues", J. Number
   Theory 160 (2016) 385–408.
 - G. Doetsch, "Über die obere Grenze des absoluten Betrages einer analytischen Funktion auf Geraden",
-  Math. Z. 8 (1920) 237–240 *(unverified detail)*.
+  Math. Z. 8 (1920) 237–240.
+- G. H. Hardy, A. E. Ingham, G. Pólya, "Theorems concerning mean values of analytic functions", Proc. R. Soc. A 113
+  (1927) 542–569.
 - M. Garg, B. Maji, "Hardy–Littlewood–Riesz type equivalent criteria for the Generalized Riemann
   hypothesis", Monatsh. Math. (2023); arXiv 2208.07596.
 - M. Griffin, K. Ono, L. Rolen, D. Zagier, "Jensen polynomials for the Riemann zeta function and other
@@ -765,7 +769,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - X.-J. Li, "The positivity of a sequence of numbers and the Riemann hypothesis", J. Number Theory 65
   (1997) 325–333; doi 10.1006/jnth.1997.2137.
 - K. Maślanka, "Li's criterion for the Riemann hypothesis — numerical approach", Opuscula Math. 24
-  (2004) 103–114 *(unverified detail)*.
+  (2004) 103–114.
 - R. Nevanlinna, "Über beschränkte Funktionen, die in gegebenen Punkten vorgeschriebene Werte
   annehmen", Ann. Acad. Sci. Fenn. Ser. A 13 (1920).
 - C. M. Newman, "Fourier transforms with only real zeros", Proc. AMS 61 (1976) 245–251.
@@ -781,7 +785,8 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
   Danske Vid. Selsk. Math.-Fys. Medd. 7 (1927) 3–33.
 - D. H. J. Polymath, "Effective approximation of heat flow evolution of the Riemann ξ function, and a
   new upper bound for the de Bruijn–Newman constant", Res. Math. Sci. 6 (2019) 31; arXiv 1904.12438.
-- L. D. Pustyl'nikov, Russian Math. Surveys 54 (1999) *(statement and title not verified; not relied on)*.
+- L. D. Pustyl'nikov, "On a property of the classical zeta-function associated with the Riemann hypothesis",
+  Russian Math. Surveys 54:1 (1999) 262–263 *(statement not verified; not relied on)*.
 - M. Riesz, "Sur l'hypothèse de Riemann", Acta Math. 40 (1916) 185–190.
 - B. Rodgers, T. Tao, "The de Bruijn–Newman constant is non-negative", Forum Math. Pi 8 (2020) e6;
   arXiv 1801.05914.
@@ -790,7 +795,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
   the Riemann ζ-function and equivalent to the Riemann hypothesis", Ukrainian Math. J. 64 (2012) 247–261;
   preprints "A few equalities involving integrals …", arXiv 0806.1596 (I) and 0904.1277 (II).
 - S. K. Sekatskii, "Generalized Bombieri–Lagarias' theorem and generalized Li's criterion with its
-  arithmetic interpretation", arXiv 1304.7895 (Ukrainian Math. J., 2014 *(unverified detail)*).
+  arithmetic interpretation", arXiv 1304.7895 (Ukrainian Math. J. 66 (2014) 415–431).
 - W. Sierpiński, "Sur les fonctions convexes mesurables", Fund. Math. 1 (1920) 125–128.
 - J. Sondow, C. Dumitrescu, "A monotonicity property of Riemann's xi function and a reformulation of
   the Riemann hypothesis", Period. Math. Hungar. 60 (2010) 37–40.
@@ -798,7 +803,7 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (rev. D. R. Heath-Brown), Oxford,
   1986 (§9.6 for the local zero formula).
 - V. V. Volchkov, "On an equality equivalent to the Riemann hypothesis", Ukrainian Math. J. 47 (1995)
-  *(page numbers unverified)*.
+  491–493.
 - A. Weil, "Sur les 'formules explicites' de la théorie des nombres premiers", Comm. Sém. Math. Univ.
   Lund, tome suppl. (1952) 252–265.
 - D. V. Widder, "Necessary and sufficient conditions for the representation of a function by a doubly

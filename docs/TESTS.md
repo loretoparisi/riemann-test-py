@@ -17,10 +17,12 @@ each section below are the counts at the time of that run.
 ## Lean 4 formalisation (seventh to ninth runs)
 
 `python -m riemann_lab lean` (and the `Lean` GitHub Actions workflow on every PR touching `lean/`). It runs
-`lake build`, then `lake env lean Audit.lean`, which prints `#print axioms` for every theorem, and then mpmath
+`lake build`, then `lake env lean Audit.lean`, which prints `#print axioms` for each of the 512 theorems listed there (not every auxiliary lemma), and then mpmath
 checks of the same statements. A theorem counts as proved only if its axioms are exactly Lean's standard three
 (`propext`, `Classical.choice`, `Quot.sound`); a theorem using `sorryAx` is open. Raw output:
 [`results/lean_report.txt`](../results/lean_report.txt).
+
+The table is a selection; the full list is `lean/Audit.lean`.
 
 | Status | Lean name | Statement |
 | --- | --- | --- |
@@ -35,7 +37,7 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `mellin_plancherel` | ∫₀^∞\|f\|² x^{2c−1} dx = (1/2π)∫\|𝓜f(c+it)\|² dt when x^{c−1}f and x^{2c−1}\|f\|² are integrable |
 | proved | `combined_norm_identity_unconditional` | the norm identity on 1 < α < 2 with no hypothesis |
 | proved | `mellinOn_differentiableAt` | ∫_S t^{s−1}f(t) dt is holomorphic where t^{σ−1}\|f\| is integrable on S ⊆ (0, ∞) |
-| proved | `K_mul_LFunction_eq` | K(s) L(1 − 2s, χ) = Γ(s + 1) on −1 < Re s < 0, K(s) = s(∫₀¹x^{s−1}M̃ + ∫₁^∞x^{s−1}M) + 1/L(1, χ) |
+| proved | `K_mul_LFunction_eq` | given finite norms, χ ≠ 1: K(s) L(1 − 2s, χ) = Γ(s + 1) on −1 < Re s < 0, K(s) = s(∫₀¹x^{s−1}M̃ + ∫₁^∞x^{s−1}M) + 1/L(1, χ) |
 | proved | `LFunction_ne_zero_of_finiteNorms` | finite norms for all α ∈ (3/4, 1) ⇒ L(w, χ) ≠ 0 for 1/2 < Re w < 1 |
 | proved | `grh_of_finiteNorms` | finite norms for χ and χ⁻¹ ⇒ GRH(χ), χ primitive, χ ≠ 1 |
 | named hypothesis (now discharged) | `MellinPlancherel` | Mellin–Plancherel on Re s = c; kept as a definition, proved by `mellin_plancherel` |
@@ -59,7 +61,7 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `integral_boundary_rect_eq_two_pi_I_smul_sum_of_tendsto` | rectangle residue theorem, finitely many simple poles (vendored from mathlib4#47038) |
 | proved | `norm_Gamma_le_poly`, `norm_Gamma_ge` | 3Γ(σ)(1 + \|T\|)e^{−π\|T\|/2} ≥ \|Γ(σ + iT)\| for 0 < σ ≤ 3/2; Γ(σ)e^{−π\|T\|/2} ≤ \|Γ(σ + iT)\| for σ ≥ 1/2 |
 | proved | `GRH_inv`, `norm_inv_LFunction_quarter` | GRH(χ) ⇒ GRH(χ⁻¹) and \|1/L(1/4 − it, χ)\| ≤ C(\|t\| + 8)^K, χ primitive (functional equation) |
-| proved | `tendsto_residue`, `fM_eq_zeroSum` | residue −c_ρ x^{−(1−ρ)/2} at (1 − ρ)/2; M̃_χ − g/L(1) = (1/2π)∫ x^{−(3/8+iy)}H(3/8+iy)dy + Σ_ρ c_ρ x^{−(1−ρ)/2} for x > 1 |
+| proved | `tendsto_residue`, `fM_eq_zeroSum` | residue −c_ρ x^{−(1−ρ)/2} at (1 − ρ)/2; under GRH, simple zeros, Σ\|c_ρ\| < ∞, χ primitive, χ ≠ 1: M̃_χ − g/L(1) = (1/2π)∫ x^{−(3/8+iy)}H(3/8+iy)dy + Σ_ρ c_ρ x^{−(1−ρ)/2} for x > 1 |
 | proved | `zeroExpansion_of_GRH` | GRH(χ), simple zeros, Σ\|c_ρ\| < ∞ ⇒ `ZeroExpansion χ`, χ primitive, χ ≠ 1 |
 | proved | `blowup_limit` | (α − 3/4)\|\|M_χ\|\|² → B_χ, given GRH, simple zeros, absolute convergence, χ primitive, χ ≠ 1 |
 | proved | `integral_boundary_rect_eq_two_pi_I_smul_sum_of_principalPart` | rectangle residue theorem for poles of finite order: only the 1/(s − p) coefficient of each principal part contributes |
@@ -101,8 +103,8 @@ checks of the same statements. A theorem counts as proved only if its axioms are
 | proved | `tower_not_bounded_of_zero`, `tower_tendsto_atTop_of_zero` | a zero ρ: Σ_{m<n}\|c_m(α)\|² → ∞ for 0 < α ≤ (1 + Re ρ)/2 |
 | proved | `tower_bounded_iff_normFinite`, `tower_bounded_of_normFinite`, `normFinite_of_tower_bounded`, `tower_tendsto_atTop_of_not_normFinite` | 0 < α < 1, no GRH: the tower sums Σ_{m<n}\|c_m(α)\|² are bounded iff ∫₀^∞\|M_χ\|²x^{1−2α} < ∞ (Bessel one way, completeness of the level basis the other), and diverge to ∞ otherwise |
 | proved | `normFinite_iff_strict`, `not_normFinite_Theta_of_attained` | the iff of `normFinite_iff` with Re ρ < 2α − 1 strict; if Θ_χ is attained by a zero, the endpoint (1 + Θ_χ)/2 has infinite norm |
-| proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1; a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
-| proved | `normFinite_nonempty_iff` | unconditional: some α has a finite norm ⇔ quasi-GRH (Θ_χ < 1); so no finite-norm statement at any α is provable unconditionally with current knowledge |
+| proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1 and α ≤ (1 + Θ_χ + ε)/2; for α < 1, a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
+| proved | `normFinite_nonempty_iff` | unconditional: some α has a finite norm ⇔ quasi-GRH (Θ_χ < 1); so a finite-norm statement at any α is unconditional only with a proof of quasi-GRH, which is not proved here |
 | proved | `exists_Theta_lowHeight_lt_one`, `exists_max_real_zero_lt_one` | unconditional, ineffective: the zeros with \|Im ρ\| ≤ T, and the real zeros, lie in Re ρ ≤ θ for some θ < 1 |
 | proved | `tendsto_M_atTop`, `integrableOn_M_tail_of_one_lt` | unconditional: M_χ(x) → 0 as x → ∞ (summation by parts against Σ_{n≤X} μχ(n)/n → 1/L(1, χ), the weight e^{−x/n²} increasing in n), and ∫₁^∞\|M_χ\|²x^{1−2α} < ∞ for α > 1 |
 | proved | `fM_eq_bracketed_zeroSum` | χ primitive, no GRH, no multiplicity bound, no summability: along good heights τ₁(k) → −∞, τ₂(k) → ∞ (independent of x), Σ_{τ₁<Im ρ<τ₂} zeroTerm(ρ, x) → f_χ(x) − R(x) for x > 1, with R the absolutely convergent integral on Re s = 3/4 plus the residue at s = 1/2 from the trivial zero w = 0 (even χ). Inputs: Mellin inversion on Re s = −1/4 (Euler product, `fM_eq_mellinInv_left`), \|1/L(w)\| ≤ C(1 + \|Im w\|)³\|1/L(1 − w̄)\| on −1/2 ≤ Re w ≤ 1/4 (functional equation, `inv_LFunction_left`), good heights extended to −1/2 ≤ σ ≤ 3 |
@@ -215,7 +217,7 @@ Raw output is in [`../results/`](../results/): `pytest.txt`, `report.txt`, `veri
 * Tests: 106 of 106 pass (25 original + 19 for the extended criteria + 23 for the Ramanujan × Masullo checks + 19 for the Majorana × Masullo checks + 13 for the HLR investigation + 7 for the combined norm).
 * Zeros: all 4,491 zeros with 100 < t ≤ 5000, all 4,626 with 10^5 < t ≤ 1.03·10^5 and all 3,812 with 10^6 < t ≤ 1.002·10^6 lie on the critical line (sign changes of Z equal N(T2) − N(T1)).
 * Gram's law holds for 959 of the first 1,001 Gram intervals.
-* Schoenfeld's RH bound |π(x) − li(x)| < √x log x / 8π holds up to 10^6 (tightest at x = 2657, ratio 0.964).
+* Schoenfeld's RH bound |π(x) − li(x)| < √x log x / 8π holds for 2657 ≤ x ≤ 10^6 (tightest as x → 2659⁻, ratio 0.980; the script samples 2000 log-spaced integers, and every integer and left limit was checked separately on 27 Dec 2026).
 * Robin's inequality holds for 5040 < n ≤ 10^6 (max ratio 1.755814 at n = 10080) and at 19,992 colossally abundant numbers up to 10^96728 (max ratio 1.7808203 vs e^γ = 1.7810724).
 * Lagarias's inequality holds for n ≤ 10^6.
 * Mertens: |M(x)|/√x stays below 1 up to 10^6 (max 0.894 at x = 5).
@@ -482,7 +484,7 @@ With F_χ(w) = Σ μ(n)χ(n) n/(1 − i n² w) (the Laplace transform of M_χ) a
      (Majorana tower)     (Laplace side)            (Masullo line norm)          (Ramanujan: RMT + Plancherel)
 
 * Unconditional for M_χ − 1/L(1, χ) on α ∈ (1, 2). For M_χ on every α ∈ (3/4, 1) it holds **iff GRH** (Hardy–Littlewood /
-  Garg–Maji), and with simple zeros (α − 3/4)||F_χ||² → B_χ = (1/8)Σ|Γ((1−ρ)/2)/L′(ρ)|² as α → 3/4.
+  Garg–Maji), and, under GRH, with simple zeros and Σ_ρ|Γ((1−ρ)/2)/L′(ρ)| < ∞, (α − 3/4)||F_χ||² → B_χ = (1/8)Σ|Γ((1−ρ)/2)/L′(ρ)|² as α → 3/4.
 * An off-line zero with real part β leaves the norm finite for α > (1 + β)/2 and infinite below: coarse spaces hide it,
   only the finest exclude it, and membership there is GRH.
 
@@ -522,7 +524,7 @@ proof: the operator is built from L and cannot exclude zeros off the line.
 2. `boost-spectral-measure`: the n-level boost K₁ of D⁺_k is the Gauss rule of |Γ(k + iE)|² dE for k = 0.05 … 0.25: mass
    2πΓ(2k)/4^k to 10^−15, moments E^{2m} (m ≤ 10) to 7·10^−16, characteristic function to 10^−15 already at n = 200.
 3. `tower-norm`: the combined norm as (1/2π) Σ_j w_j/|L(1 − 2k − 2iE_j)|² over the tower's eigenvalues (no zeros). ζ:
-   errors 8·10^−7 → 1.4·10^−8 from n = 200 to 800 (p ≈ 2.7–2.9). Characters: 2·10^−6 … 10^−2 at n = 800, slow and
+   errors 8·10^−7 → 1.4·10^−8 at k = 0.05 and 3·10^−6 → 10^−7 at k = 0.2 from n = 200 to 800 (p ≈ 2.6–2.9). Characters: 2·10^−7 … 10^−2 at n = 800, slow and
    non-monotone, because the eigenvalues near height E are spaced ~π/log(n/E) ≈ 0.5, wider than the peak width
    1/4 − k of 1/L near the low zeros (E ≈ 2–4). The finite tower cannot resolve the critical line at any feasible n.
 4. `boost-point-spectrum`: k = 1/4 − h, h = 10^−3, 10^−4, 10^−5, Jacobi matrix (n = peaks + 32) of
@@ -603,9 +605,9 @@ no zeros. The models are χ4 with its first pair 1/2 ± 6.0209i moved to β ± 6
    is nondecreasing. −Δ_T decays with exponent 0.093 and 0.102 (predicted 0.1) at α = 0.8, and 0.279 and 0.307
    (predicted 0.3) at α = 0.9.
 3. `cutoff-offline-sign`: Δ_T > 0 from T = 10³ for (β, α) = (0.8, 0.8), and from 10⁴ for (0.8, 0.85), (0.7, 0.8) and
-   (0.6, 0.76). The increments grow with exponent 0.189, 0.096 and 0.076, against β + 1 − 2α = 0.2, 0.1 and 0.1.
-   (0.8, 0.95) has no crossed zero and stays negative at every T, so there is no false alarm. (0.6, 0.79) has exponent
-   0.02 and has not crossed by 10⁸: the crossing cutoff grows without bound as α → (1+β)/2.
+   (0.6, 0.76). The increments grow with exponent 0.189, 0.096, 0.076 and 0.029, against β + 1 − 2α = 0.2, 0.1, 0.1 and 0.08 (the last is not yet asymptotic).
+   (0.8, 0.95) has no crossed zero and stays negative at every T, so there is no false alarm. (0.6, 0.79) has measured
+   exponent −0.027 (predicted 0.02) and has not crossed by 10⁸: the crossing cutoff grows without bound as α → (1+β)/2.
 4. `tower-counterterm`: the tower coefficients of f_χ at FFT sizes 2^16 and 2^17 agree to 2·10⁻¹⁴. For the true χ4,
    Σ_{m<n}|c_m|² − C < 0 and is nondecreasing for n = 16 … 8192. For the β = 0.8 model it is positive from n = 256
    (α = 0.8) and n = 4096 (α = 0.85).
@@ -722,8 +724,8 @@ below level n.
 6. `xside-law` (criteria #7, amendment 4): with N_X = ∫_0^X |f_χ|² x^{1−2α} dx from the Möbius sum, the residual of
    C − N_X ≈ (B_χ/h)X^{−2h} at X = 2n, n ≥ 512, is within ±0.079 for χ4 at all five α, and the x-side scale is
    1.002–1.012. The law holds on the x side with scale 1.
-7. `tail-comparison` (criteria #8): (C − S_n)/(C − N_{2n}) = 1 to 10⁻⁵ for n ≥ 512 at every α. The leak N_{2n} − S_n
-   is 10⁻⁹–10⁻¹⁰ absolute from n = 4096. The first n Laguerre levels carry the x-norm up to X = 2n: the factor 2 of
+7. `tail-comparison` (criteria #8): (C − S_n)/(C − N_{2n}) = 1 to 2·10⁻⁴ for n ≥ 512 at every α (6·10⁻⁶ at α = 0.76). The leak |N_{2n} − S_n|
+   is between 3·10⁻¹¹ and 2.3·10⁻⁹ from n = 4096. The first n Laguerre levels carry the x-norm up to X = 2n: the factor 2 of
    check 2 is the turning point. This is the comparison that reduces the tower law to the x-side law, which is
    proved in Lean uniformly in X as α ↓ 3/4 (`xcutoff_law`; the comparison is now proved too, `towerTailComparison_of_GRH`).
 8. `verdict`: what is proved in Lean (`grh_iff_tower`, `tower_hasSum_counterterm`, `tower_blowup`,
@@ -801,8 +803,8 @@ off-line zero gives (c − σ)∫\|Γ/f\|² → π\|R\|² (0.9908 at c − σ = 
 Done criteria: [uncond_done_criteria.md](uncond_done_criteria.md). `python -m riemann_lab uncond`: 5/5 in 74 s (full output
 in `results/uncond_report.txt`). For ζ, χ₋₄ and the characters mod 5, the Möbius sum to N = 10^7 and the power series
 agree with the Γ-weighted zero expansion to 2.5·10^−10 x^{−1/4} on [10², 10^11]; the decade maxima of \|M_χ\| decrease
-to 10^−5–10^−7 and sup x^{1/4}\|M − trivial\| stays at 0.99–1.00 of the amplitude A_χ. The α > 1 tail integrals are
-finite and independent of the cut (spread ≤ 2·10^−16), while ∫_ε^1 diverges like \|1/L(1)\|²ε^{2−2α}/(2α − 2)
+to between 9·10^−8 (ζ) and 1.3·10^−4 (χ5_1) and sup x^{1/4}\|M − trivial\| stays at 0.99–1.00 of the amplitude A_χ. The α > 1 tail integrals are
+finite and independent of the cut (spread ≤ 2·10^−16), while for χ ≠ 1 ∫_ε^1 diverges like \|1/L(1)\|²ε^{2−2α}/(2α − 2)
 (log(1/ε) at α = 1). The planted series with a zero at 0.8 also tends to 0, with slope −0.100002: M → 0 is
 unconditional, its rate sees Θ.
 
@@ -820,11 +822,11 @@ the proved (\|t\| + 2)⁴ bound is far from sharp, as expected (classically O(lo
 ## Zero-free-region bounds (Step 2, U3, numerics)
 
 Done criteria: [zfr_done_criteria.md](zfr_done_criteria.md). `python -m riemann_lab zfr`: 5/5 in 96 s; with the proof check Z6
-below, 6/6 in 141 s (full output in `results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.30 on the curves Re w = 1 − c/log(\|t\| + 3),
-c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.32 with no growth across windows (a finite scan, not a proof of the
+below, 6/6 in 141 s (full output in `results/zfr_report.txt`). For χ₋₄, χ5_1 and χ5_2 on \|t\| ≤ 1000: \|L\| ≥ 0.29 on the curves Re w = 1 − c/log(\|t\| + 3),
+c = 0.05, 0.1, 0.2, and \|1/L\|/log(\|t\| + 3) ≤ 1.45 (≤ 1.32 for c ≤ 0.1) with no growth across windows (a finite scan, not a proof of the
 region). The shifted contour reproduces f_χ(x) to 3.5·10^−15 (no residue crossed), and \|f_χ\| ≤ the Lean majorant
 K x^{−σ} + 5K e^{−T/2} at all 34 test points x ∈ [2, 10^11]. The bound is far from sharp (ratio up to 6.5·10^5); a √log
-fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays flat, as GRH predicts.
+fit and a power fit cannot be told apart on this range, and x^{1/4}\|M\| stays bounded (flat for χ₋₄ and χ5_1 beyond x ≈ 10³), as GRH predicts.
 
 **The proof of the region (Step 3 S3.1, Lean).** `ZeroFreeRegion χ c 1` is now proved for every χ ≠ 1
 (`zeroFreeRegion_holds`), so the decay bounds above are unconditional (`norm_M_le_uncond`, `truncNormSq_le_uncond`).
@@ -893,18 +895,19 @@ Python only, no Lean changes. Four independent modules, each with a fast test fi
   (χ₋₄) the tail Σ_{m≥n}|c_m|² decays like n^{−(2α−3/2)} times a bounded ripple (fitted exponents 0.1000–0.5000 for
   α = 0.8…1). Planted zero β₀: block sums grow like n^{1+β₀−2α} (within 2·10⁻⁴, 9 cases). A Gaussian-window
   log-slope estimator recovers sup Re ρ at a single α (0.50 ± 0.01 for ζ, χ₃, χ₋₄, χ₅ after subtracting the
-  zero-free part; β₀ to 10⁻³ for the planted model). Not converged: the raw dyadic estimator and moved-zero models.
-* `riemann_lab/s33_gram.py` (`results/s33_gram_report.txt`, `tests/test_s33_gram.py`). All Gram/Hankel matrices of f
-  or of the tower are PSD for both χ₋₄ and the planted model, so none is a criterion. The counterterm C(α) is a
+  zero-free part; β₀ to within 3·10⁻³ in the last octave for the planted model). Not converged: the raw dyadic estimator and moved-zero models.
+* `riemann_lab/s33_gram.py` (`results/s33_gram_report.txt`, `tests/test_s33_gram.py`). The moment Hankel matrices of f
+  at a single α and the Gram matrices of the tower are PSD for both χ₋₄ and the planted model, and the Hankel windows of
+  (−1)^m c_m are indefinite for both, so none is a criterion. The counterterm C(α) is a
   Laplace transform of a positive density, so its Pick matrices C((a_j+a_k)/2) are PSD under GRH; for the planted
-  model they are indefinite exactly when the nodes straddle α* = (1+β₀)/2 (94 of 108 straddling pairs negative;
+  model they are indefinite only when the nodes straddle α* = (1+β₀)/2 (94 of 108 straddling pairs negative;
   LP fallback: no positive measure fits).
 * `riemann_lab/s33_zerol2.py` (`results/s33_zerol2_report.txt`, `tests/test_s33_zerol2.py`). B(K) =
   Σ|c_ρ|² log(|γ|+8)^{2K+1} for ζ (341 zeros, T ≤ 600) and χ₋₄ (64 zeros, T ≤ 120), K = 0…3, stable to double
   precision by T ≈ 40; min |L′(ρ)| shows no decay; J₋₁(T) grows linearly. ZeroL2Log follows from simple zeros plus
-  |L′(ρ)|⁻¹ ≪ e^{θ|γ|} with θ < π/4 (threshold checked), which is far weaker than conjectures but not known.
+  |L′(ρ)|⁻¹ ≪ e^{θ|γ|} with θ < π/4 (the series in the bound converges exactly for θ < π/4; the fitted θ is 0.016 for ζ and 0 for χ₋₄), which is far weaker than conjectures but not known.
 * `riemann_lab/s33_constants.py` (`results/s33_constants_report.txt`, `tests/test_s33_constants.py`). A model of the
-  explicit ζ zero-free-region proof chain reproduces c = 10⁻¹⁰ as feasible. Best c with the same lemmas: 1.1·10⁻⁸
+  explicit ζ zero-free-region proof chain reproduces the then-current c = 10⁻¹⁰ as feasible (Lean now has 5·10⁻⁵). Best c with the same lemmas: 1.1·10⁻⁸
   (numerals only), 4.8·10⁻⁶ (private lemmas re-parameterized), 6·10⁻⁵ with a centre-only Landau constant 32/7.
   Downstream log CZetaInv drops from ~10¹³ to O(log 1/c).
 
@@ -1109,7 +1112,7 @@ nothing about RH above that height. Route: `riemannZeta_zeros_im_le_75`, then th
 97.35, 100, each strictly between two consecutive zeros (the first rectangle starts in the gap 72.07 < y < 75.70, inside
 the last M5 rectangle [70.75, 75.2]; the close pairs 87.43/88.81 and 94.65/95.87 sit in separate rectangles; γ₃₀ ≈
 101.32 lies above). Euler–Maclaurin N = 26 with `exp` scaling 2⁻⁹ (k = 9; at height 100, k = 8 fails the range check
-of the scaled exponent, and with k = 9 the generator's covers fail for N ≤ 25); 1 156 leaves in 22 certificates;
+of the scaled exponent, and with k = 9 the generator's covers fail for N ≤ 25); 1 116 leaves in 22 certificates;
 about 27 min of kernel time summed (25 min for the certificates, 2 min for `Cert/M6`), 9 min of wall time with 4
 parallel jobs. L(s, χ₋₄) stays at N(35) = 12. Tests: `test_m6_certificates`, `test_generated_m6_files_are_current`.
 
@@ -1257,7 +1260,7 @@ consecutive zeros (the first rectangle starts in the gap 174.75 < y < 176.44, in
 10⁻³ grid, so their windows are shifted by 5·10⁻⁴ (lower ends 364413/2000, 374457/2000), still of width 10⁻³, each zero
 near the centre. Euler–Maclaurin N = 52 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 51 fails the thin
 cover around γ₇₂ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9
-fails the thin covers around γ₇₁ and γ₇₂); 975 leaves in 16 certificates. The chain theorem uses `linarith only`
+fails the thin covers around γ₇₁ and γ₇₂); 895 leaves in 16 certificates. The chain theorem uses `linarith only`
 (`_chain_theorem(..., only=True)`); with 74 zeros the elaboration of the final `![…]` and membership terms exceeds the
 default recursion depth, so the generator emits `set_option maxRecDepth 2048 in` before the theorem
 (`rec_depth=2048`; the earlier chain files are unchanged). About 55 min of kernel time summed (53.7 min for the
@@ -1399,10 +1402,10 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Generator.** L_α = −(x/2)∂² + (α−1)∂ + (x/2 − α) has ψ_n as eigenfunctions with eigenvalue n, to 4·10⁻³⁹ at 40 digits. The Hille–Hardy kernel of e^{−tL_α} matches the series.
   - **Abel norm.** A(t) = Σ e^{−2nt}|c_n|² satisfies e^{−2(N−1)t}S_N ≤ A(t) ≤ S_N + e^{−2Nt}·tail, with 0 violations in 320 checks. It also satisfies the exact identity A(t) = (1−e^{−2t})Σ e^{−2nt}S_{n+1}, to 4·10⁻¹⁶.
   - **Abelian asymptotics.** |c_n|² ~ C n^{δ−1} gives A(t) ~ CΓ(δ)(2t)^{−δ}, verified with an O(t^δ) correction.
-  - **Detection horizon.** An off-line zero at height γ, real part β, dominates the tower only beyond n* ≈ ½(Σ′|d_ρ|²/|d_β|²)^{1/(β−1/2)}, independent of α. Measured crossings agree to 1–2%. For χ₋₄ a moved first zero shows at n ≈ 120–345, a moved second zero only beyond about 10⁹.
+  - **Detection horizon.** An off-line zero at height γ, real part β, dominates the tower only beyond n* ≈ ½(Σ′|d_ρ|²/|d_β|²)^{1/(β−1/2)}, independent of α (and beyond its crossing with the trivial-zero term, which sets n* for the first zero of χ₋₄). Measured crossings agree with the window-corrected formula to 1–2%. For χ₋₄ a moved first zero shows at n ≈ 120–345, a moved second zero only beyond about 10⁹.
 * `riemann_lab/s33b_ridge.py` (`results/s33b_ridge_report.txt`, `tests/test_s33b_ridge.py`).
   - **Ridge monotonicity.** For Nyman–Beurling G_N (N ≤ 200, κ ≈ 3.8N²), J_N(λ) = 1 − bᵀ(G+λ)⁻¹b is strictly increasing in λ with derivative ‖w_λ‖², and R_N is increasing. Also 0 ≤ J − d_N² ≤ λbᵀG⁻²b, tight.
-  - **Solvers.** Jacobi-PCG needs the fewest matrix–vector products (35 at N = 25, 173 at N = 200).
+  - **Solvers.** For λ ≤ 10⁻⁴ Jacobi-PCG needs the fewest matrix–vector products (at λ = 10⁻⁶: 31 at N = 25, 173 at N = 200); at λ = 10⁻² plain CG is as good or better for N ≥ 50.
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
 ## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `97bddcd`, after PR #95)
@@ -1551,8 +1554,8 @@ Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s4_tra
   λ_min = −32.2, −11.5, −3.88; true χ₋₄ gives +6.4527·10⁻¹¹ (mpmath, 30 digits; his +6.2·10⁻¹¹ comes from
   `s33_gram.pick` rounding the midpoints to 12 digits); CM3 fails at α ≤ 0.8855 (β₀ = 0.8) and only at α = 0.76
   (β₀ = 0.55). All 56 one-sided node sets are blind.
-* Minimal detectable β₀ − 1/2 (planted) is the next grid value above the geometric bound 2(α_lo − 3/4) for Pick and CM3
-  alike. For the moved-pair control the negative eigenvalue scales like e^{−πγ/2}; with n = 16 on [0.751, 0.99] it is seen
+* Minimal detectable β₀ − 1/2 (planted) is within one grid step of the geometric bound 2(α_lo − 3/4) for Pick and CM3
+  alike (two steps for Pick with n = 4 at α_lo = 0.751). For the moved-pair control the negative eigenvalue scales like e^{−πγ/2}; with n = 16 on [0.751, 0.99] it is seen
   up to γ ≈ 16 (k = 4), and above that it is smaller than the positive λ_min ≈ 3·10⁻¹¹ of the true matrix.
 * Gram: P − G equals the residue sum over the poles between the two lines to ≤ 2·10⁻¹⁴ (planted χ₋₄, ζ) and P = G to
   2·10⁻¹⁴ for the true L.

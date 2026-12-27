@@ -56,7 +56,7 @@ from fractions import Fraction
 import numpy as np
 from scipy.optimize import brentq, linprog, minimize, minimize_scalar
 
-C_LEAN = 1e-10                       # cZetaZFR
+C_LEAN = 1e-10                       # the original cZetaZFR, before S3.3 step 4 (Lean now has 5e-5)
 LIT_INV = 5.558691                   # literature: 1/c for zeta (Mossinghoff-Trudgian-Yang), log|t| normalisation
 LOG_3_5 = math.log(3.5)
 EULER_GAMMA = 0.5772156649015329

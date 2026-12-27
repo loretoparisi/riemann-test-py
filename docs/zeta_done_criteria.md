@@ -113,7 +113,7 @@ run; the numerics needed no fixes. Full output in `results/zeta_u4_report.txt`.
 | max \|H(s) + 2\|/\|s\|, \|s\| = 1e-2 … 1e-6, 8 directions | ≤ 1.5, → 2γ = 1.1544 | 1.1818, 1.1572, 1.1547, 1.15446, 1.15443 |
 | \|(H(s) + 2)/s + 2γ\| | O(\|s\|) | 2.738e-2, 2.729e-3, 2.728e-4, 2.728e-5, 2.728e-6 (ratio 10.03, 10.00, 10.00, 10.00; second Taylor coefficient \|a₂\| = 2.7283) |
 | −2Γ(s+1)/Z₁(1−2s), Z₁ from 40 Stieltjes terms, vs Γ(s)/ζ(1−2s) | ≤ 1e-25 | ≤ 8.8e-37 (\|s\| ≤ 1e-2), 1.1e-41 (\|s\| = 0.1); exactly −2 at s = 0 |
-| ∫₀^∞ M x^{s−1} dx vs H(s), −1 < Re s < 0 (6 points, X₀ = 30, 50) | ≤ 1e-14 | ≤ 1.1e-16 (≤ 1e-28 at the real points) |
+| ∫₀^∞ M x^{s−1} dx vs H(s), −1 < Re s < 0 (6 points, X₀ = 30, 50) | ≤ 1e-14 | ≤ 1.1e-16 (≤ 1.3e-28 at the real points) |
 | the same on the RH side s = 0, 0.1, 0.2, 0.1+2i | ≤ 1e-12 | ≤ 1.3e-27; ∫₀^∞ M dx/x = −2.000000000000000 |
 | series vs zero expansion, x ≤ 100 (x^{1/4} units) | ≤ 1e-10 | 2.8e-13 |
 | Möbius sum (N = 1e7) vs zero expansion, 20 points in [1e2, 1e11], incl. budget | ≤ 1e-8 | 2.5e-10 |

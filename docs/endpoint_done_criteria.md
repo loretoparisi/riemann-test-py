@@ -80,7 +80,7 @@ Scouting (numerics only, before the checks were written):
 - x side, method A (h = 0.2) and method B (h = 0.25) vs C(1): ≤ 1.4e-13 relative for all three characters, about
   2 s each.
 - Tower, nmax = 4096: FFT 2^16 vs 2^17 ≤ 1.5e-14, Holo N = 3000 vs 10000 ≤ 9e-16. gap/tail(2n) = 0.9997–0.9998 at
-  n = 2000, and 0.990–0.998 at n = 200. Log-log slopes of the gap on [200, 2000]: chi4 −0.734 (law −0.735),
+  n = 2000, and 0.997–0.998 at n = 200. Log-log slopes of the gap (fit on n = 200, 800, 2000): chi4 −0.734 (law −0.735),
   chi5_1 −0.515 (−0.516), chi5_2 −1.000 (−1.001, trivial x^{−1/2} term).
 - 1/L(1 + it), |t| ≤ 1000: the window maxima of R are 1.16/0.66/0.44 (chi4), 1.22/0.80/0.55 (chi5_1) and
   2.11/0.74/0.49 (chi5_2). max |1/L| = 2.38, 3.04 and 3.05. Step 0.02 vs 0.05 changes max R by ≤ 3e-5.
@@ -115,7 +115,7 @@ Nothing is left unconverged. The gap decay rate is not one exponent. It is the r
 which the zero expansion (with its trivial terms) gives to within 3e-4 at n = 2000:
 - n^{−1/2} for chi5_1, where the zeros dominate;
 - n^{−1} for chi5_2, where the trivial x^{−1/2} term has coefficient ≈ 2 against B ≈ 1e-5;
-- in between for chi4 on this range.
+- for chi4 also n^{−1/2} asymptotically; the fitted −0.61 reflects oscillation and the 11-point grid.
 
 The tower and x-side tails use zeros below height 80 that are on the line by computation. So they test the zero
 expansion, not GRH. The endpoint identity itself (E1 against E2) uses no zeros on the Mellin side.

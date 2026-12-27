@@ -137,7 +137,7 @@ Pass 1 (`--quick`): 3/5. Two failures, both in the checks, not the numerics:
    the fix: ≤ 2e-4. The tolerance is unchanged.
 2. `n-alpha`: the item "Q(10^k) ≤ 1.01 Q(10^{k−3}) (no growth)" failed for most (χ, α, c′), at k = 3–9. Cause: the
    shape S(X) = 1 + X^{2−2α}e^{−c′√log X} equals 2 at X = 1 for every c′ and then *decreases* towards 1 over the
-   whole range when c′√log X outgrows (2 − 2α) log X (for α = 0.95, c′ = 1 it decreases until log X = 100). So
+   whole range when c′√log X outgrows (2 − 2α) log X (for α = 0.95, c′ = 1 it decreases until log X = 25 and is back at 2 only at log X = 100). So
    Q = N/S rises even though N has converged: (N(1e11) − N(1e8))/N(∞) ≤ 4.6e-4 in every case. The item tested the
    shape, not N. **Amended** (criterion changed, logged here): it is replaced by "(N(X_last) − N(X_last/1e3))/N(∞) ≤
    1e-2", which tests what was meant: N no longer grows. The boundedness item max Q ≤ N(∞) is unchanged. It holds

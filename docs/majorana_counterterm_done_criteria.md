@@ -28,7 +28,7 @@ residue terms `d x^(-(1-beta)/2)`, while `N_T` grows like `|d|^2 T^(beta+1-2alph
 finite T* and diverges. One finite T with `Delta_T > 0` refutes GRH for chi; no finite T proves it.
 
 Lean (`lean/RiemannLab/Counterterm.lean`, proved, no sorry): `normF_eq_counterterm` (GRH => N_oo = C),
-`grh_iff_counterterm` (GRH <=> N_T(alpha) <= C(alpha) for all alpha in (3/4, 1) and all T >= 0),
+`grh_iff_counterterm` (chi primitive, chi != 1: GRH <=> N_T(alpha) <= C(alpha) for all alpha in (3/4, 1) and all T >= 0),
 `not_grh_of_cutoff_excess`, `truncF_mono`, `truncF_integrable`, `tower_bessel_le_counterterm` (Bessel for the tower
 given the named identification of the D+_alpha vector). Not proved: that an off-line zero forces Delta_T > 0 at an
 explicit T (needs the zero expansion), and the crossing cutoffs T* below, which are numerical.

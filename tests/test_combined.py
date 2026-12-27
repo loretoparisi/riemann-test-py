@@ -51,7 +51,7 @@ def test_moved_zero_model_vanishes_off_line():
         g1 = mp.zetazero(1).imag
         L = C.moved_zero_L(None, g1, 0.6)
         assert abs(L(mp.mpc(0.6, g1))) < 1e-20
-        assert abs(L(mp.mpc(0.5 + 1e-8, g1))) > 1e-3   # the old on-line zero is gone (removable point)
+        assert abs(L(mp.mpc(0.5 + 1e-8, g1))) > 1e-3   # the old on-line zero is gone (simple pole there)
 
 
 def test_coarse_space_blind_to_off_line_zero():

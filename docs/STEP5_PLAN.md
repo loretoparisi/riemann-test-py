@@ -1,11 +1,13 @@
 # Proving Σ μ(n)χ(n)/n = 1/L(1, χ) in Lean
 
+> **Status: done** (PR #8, `MuSum.lean`: `tendsto_sum_mu_div`, `tendsto_M_partial`).
+
 ## Done criteria (written before the work)
 
 1. Lean proves, with no `sorry` and only the three standard axioms, for a nontrivial Dirichlet
    character χ: `Tendsto (fun X => Σ_{n ≤ X} μ(n)χ(n)/n) atTop (𝓝 (1/L(1, χ)))`.
 2. Lean proves that the partial sums of the conditionally convergent series
-   `Σ μ(n)χ(n)/n · e^{-x/n²}` converge to the Lean `M χ x` for every `x ≥ 0`, so the
+   `Σ μ(n)χ(n)/n · e^{-x/n²}` converge to the Lean `M χ x` for every `x > 0`, so the
    definition `M = M̃ + 1/L(1, χ)` is a theorem about the classical series, not a convention.
 3. Full `lake build` and CI pass; the audit lists the new theorems as proved; pytest passes.
 4. README, docs/TESTS.md and the paper drop the "definition note / convention" caveat and say

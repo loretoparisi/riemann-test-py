@@ -77,3 +77,31 @@ def test_lean_audit():
 def test_parse_axioms_primed_name():
     ax = B.parse_axioms("'RiemannLab.grh_of_finiteNorms'' depends on axioms: [propext, Quot.sound]\n")
     assert ax["RiemannLab.grh_of_finiteNorms'"] == {"propext", "Quot.sound"}
+
+
+def _fake_run(monkeypatch, out, code=0):
+    import types
+    monkeypatch.setattr(B, "find_lake", lambda: "lake")
+    monkeypatch.setattr(B, "_run", lambda *a, **k: types.SimpleNamespace(returncode=code, stdout=out, stderr=""))
+
+
+def test_audit_fails_on_missing_unlisted_and_exit_code(monkeypatch):
+    good = "".join(f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]\n" for n in B.PROVED)
+    _fake_run(monkeypatch, good)
+    assert B.audit()["ok"]
+    _fake_run(monkeypatch, good, code=1)
+    assert not B.audit()["ok"]
+    _fake_run(monkeypatch, "")
+    assert not B.audit()["ok"]
+    _fake_run(monkeypatch, good.split("\n", 1)[1])                 # first name missing
+    assert not B.audit()["ok"]
+    _fake_run(monkeypatch, good + "'RiemannLab.stray' depends on axioms: [sorryAx]\n")
+    assert not B.audit()["ok"]
+
+
+def test_build_reports_sorry_warning(monkeypatch):
+    _fake_run(monkeypatch, "warning: RiemannLab/Foo.lean:3:8: declaration uses `sorry`\n")  # Lake's log format
+    b = B.build()
+    assert b["sorry_files"] == ["RiemannLab/Foo.lean"] and not b["ok"]
+    _fake_run(monkeypatch, "Build completed successfully.\n")
+    assert B.build()["ok"]

@@ -41,7 +41,7 @@ lemma one_le_norm_riemannZeta_mul_Z {w : ℂ} (hw : w.re = 4) :
   rwa [LFunction_modOne_eq] at h
 
 /-- **Polynomial bound for `1/ζ` under RH.** For `0 < d ≤ 1` there are `C, K ≥ 0` with
-`|1/ζ(w)| ≤ C (|Im w| + 8)^K` whenever `1/2 + d ≤ Re w ≤ 3` and `|Im w| ≥ 8`. -/
+`|1/ζ(w)| ≤ C (|Im w| + 8)^K` whenever `1/2 + d ≤ Re w ≤ 3` and `|Im w| ≥ T₀` (the proof takes `T₀ = 8`). -/
 theorem norm_inv_riemannZeta_le (hRH : RiemannHypothesis) {d : ℝ} (hd : 0 < d) (hd1 : d ≤ 1) :
     ∃ C K T₀ : ℝ, 0 ≤ C ∧ 0 ≤ K ∧ ∀ w : ℂ, 1 / 2 + d ≤ w.re → w.re ≤ 3 → T₀ ≤ |w.im| →
       ‖(riemannZeta w)⁻¹‖ ≤ C * (|w.im| + 8) ^ K := by

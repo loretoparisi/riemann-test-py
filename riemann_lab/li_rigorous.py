@@ -21,7 +21,7 @@ Backends
   series algebra. mpmath's interval special functions are not fully rigorous, so
   results are labelled ``certified=False``; use it to cross-check Arb.
 
-Under RH (Keiper 1992, Bombieri-Lagarias 1999),
+Under RH (conjectured by Keiper 1992, proved by Lagarias 2007),
     lambda_n = (n/2)(log n - 1 + gamma - log 2pi) + O(sqrt(n) log n),
 while a zero off the line would eventually make lambda_n oscillate with
 exponentially growing amplitude. ``asymptotic`` and ``summary`` check that trend.

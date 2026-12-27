@@ -336,7 +336,7 @@ section Blowup
 
 variable {N : ℕ} [NeZero N]
 
-/-- The residue of `Γ(s)/L(1 - 2s, χ)` at `s = (1 - ρ)/2`, for a simple zero `ρ`. -/
+/-- Minus the residue of `Γ(s)/L(1 - 2s, χ)` at `s = (1 - ρ)/2`, for a simple zero `ρ`. -/
 noncomputable def resCoef (χ : DirichletCharacter ℂ N) (ρ : ℂ) : ℂ :=
   Gamma ((1 - ρ) / 2) / (2 * deriv (DirichletCharacter.LFunction χ) ρ)
 
@@ -355,7 +355,8 @@ lemma summable_resCoef (χ : DirichletCharacter ℂ N)
 /-- **Named hypothesis: the explicit formula over the zeros.** For `x > 1`,
 `M_χ(x) = Σ_ρ c_ρ x^{-(1-ρ)/2} + r(x)` with `c_ρ = Γ((1-ρ)/2) / (2 L'(ρ, χ))` and a remainder `r` with
 `∫₁^∞ |r(x)|² x^{-1/2} dx < ∞`. This is what a contour shift past all the zeros gives when the zeros are simple
-and the sum converges (the trivial zeros contribute `O(x^{-1/2})`); it is assumed, not proved. -/
+and the sum converges (the trivial zeros contribute `O(x^{-1/2})`); it is a hypothesis in this file,
+proved under GRH and those assumptions in `ContourShift.lean` (`zeroExpansion_of_GRH`). -/
 def ZeroExpansion (χ : DirichletCharacter ℂ N) : Prop :=
   ∃ r : ℝ → ℂ, IntegrableOn (fun x : ℝ => ‖r x‖ ^ 2 * x ^ (-(1 / 2) : ℝ)) (Ioi 1) ∧
     ∀ x : ℝ, 1 < x → M χ x =

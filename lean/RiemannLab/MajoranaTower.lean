@@ -79,7 +79,7 @@ theorem tower_comm_Jp_Jm {k : ℝ} (hk : 0 ≤ k) (v : ℕ → ℝ) (n : ℕ) :
     push_cast at h1 h2 ⊢
     linear_combination (v (n + 1)) * h1 - (v (n + 1)) * h2
 
-/-- The Casimir of the tower is the constant `k(k-1)`: the tower is irreducible of Bargmann index `k`. -/
+/-- The Casimir of the tower is the constant `k(k-1)`. -/
 theorem tower_casimir {k : ℝ} (hk : 0 ≤ k) (v : ℕ → ℝ) (n : ℕ) :
     J0 k (J0 k v) n - J0 k v n - Jp k (Jm k v) n = k * (k - 1) * v n := by
   cases n with

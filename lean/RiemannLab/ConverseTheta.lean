@@ -90,7 +90,7 @@ lemma exists_re_ge_half (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
     rw [conj_re, sub_re, one_re]
     linarith
 
-/-- **The iff.** -/
+/-- **Two-sided criterion.** Two implications, not an iff: the case `Θ_χ = 2α - 1` is left open. -/
 theorem normFinite_iff (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {α : ℝ} :
     (Theta χ < 2 * α - 1 ∧ α < 1 → NormFinite χ α) ∧
     (NormFinite χ α → α < 1 ∧ ∀ ρ ∈ zeros χ, ρ.re ≤ 2 * α - 1) := by

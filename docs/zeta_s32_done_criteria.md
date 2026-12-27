@@ -28,16 +28,16 @@ For ζ there is no e^{−x} counterterm: f_ζ = M_ζ. H_ζ is analytic at s = 0 
 5. **Effective region.** With explicit inputs Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + 1 on (1, 3] (`vonMangoldt_sum_le_explicit`),
    |ζ(s)| ≤ 11(|Im s| + 3) on 1/4 ≤ Re s ≤ 4, |Im s| ≥ 1/4 (`norm_riemannZeta_strip_le_explicit`), Landau's lemma with
    constant 48 (`landau_logDeriv_48`) and ζ₁(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2 (`riemannZeta₁_ne_zero_low`): zeros with
-   |Im ρ| ≥ 1/2 satisfy Re ρ ≤ 1 − c/log(|Im ρ| + 3) with c = `cZetaZFR` = 10⁻¹⁰ (`riemannZeta_zeroFree_explicit`);
-   ζ(w) ≠ 0 and |1/ζ(w)| ≤ C log(|Im w| + 3) with C = `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³) on |Im w| ≥ 1,
+   |Im ρ| ≥ 1/2 satisfy Re ρ ≤ 1 − c/log(|Im ρ| + 3) with c = `cZetaZFR` = 5·10⁻⁵ (`riemannZeta_zeroFree_explicit`);
+   ζ(w) ≠ 0 and |1/ζ(w)| ≤ C log(|Im w| + 3) with C = `CZetaInv` = exp(1700/c) = exp(3.4·10⁷) on |Im w| ≥ 1,
    1 − (c/4)/log(|Im w| + 3) ≤ Re w ≤ 3 (`norm_inv_riemannZeta_le_explicit`); ζ(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2,
    w ≠ 1 (`riemannZeta_ne_zero_low_explicit`).
 6. **Effective decay.** With explicit inputs |Γ(z)| ≤ 100(1 + |Im z|)²e^{−π|Im z|/2} on −1/4 ≤ Re z ≤ 7/4, |z| ≥ 1/4
    (`norm_Gamma_upper_strip_explicit`), Re ζ₁′/ζ₁(σ) ≥ −2/3 on [1, 3] (`logDeriv_riemannZeta₁_ge_explicit`),
    |ζ₁(w)| ≥ 1/10 on 9/10 ≤ Re w ≤ 3, |Im w| ≤ 1 (`norm_riemannZeta₁_ge_box`) and ζ(w) ≠ 0 on |Im w| ≤ 1,
    Re w ≥ 1 − c/2, w ≠ 1 (`riemannZeta_ne_zero_strip_explicit`): H_ζ is holomorphic with |H_ζ(s)| ≤ K_H e^{−|Im s|} on
-   0 ≤ Re s ≤ (c/16)/log(|Im s| + 3), K_H = `KHzeta` = exp(2000/c) ≈ 10^(8.7·10¹²) (`Hzeta_bound_explicit`), and |M_ζ(x)| ≤ C_M exp(−c_M√log x)
-   for x ≥ 2, C_M = `CMzeta` = 100·K_H, c_M = `cMzeta` = c/100 = 10⁻¹² (`norm_Mzeta_le_explicit`).
+   0 ≤ Re s ≤ (c/16)/log(|Im s| + 3), K_H = `KHzeta` = exp(2000/c) ≈ 10^(1.7·10⁷) (`Hzeta_bound_explicit`), and |M_ζ(x)| ≤ C_M exp(−c_M√log x)
+   for x ≥ 2, C_M = `CMzeta` = 100·K_H, c_M = `cMzeta` = c/100 = 5·10⁻⁷ (`norm_Mzeta_le_explicit`).
 
 The numerics test these statements. They are numerical evidence, not proof. Items that use the zero expansion use the
 zeros of ζ below height 80, which are on the line by computation, so they test the identities, not RH.
@@ -68,15 +68,15 @@ zeros of ζ below height 80, which are on the line by computation, so they test 
 6. **A6, effective constants.** −ζ′/ζ(σ) − 1/(σ − 1) = Σ Λ(n)n^{−σ} − 1/(σ − 1) → −γ as σ → 1+ and stays negative on
    (1, 3], so the Lean bound +1 is loose. |ζ(s)|/(|t| + 3) is largest next to the pole (about 1/(|s − 1|·3.25) ≈ 1.2 at
    s = 1 + i/4), far below 11. ζ₁ is close to 1 + γ(w − 1) on the low strip, so min|ζ₁| ≈ 0.94 at w = 0.9. The zeros
-   below 1000 lie on Re = 1/2, trivially inside the explicit region. The proved constants are many orders of magnitude
-   weaker than the best published c = 1/R (R = 5.69693, Kadiri 2005; 5.573412, Mossinghoff–Trudgian 2015; 5.558691,
+   below 1000 lie on Re = 1/2, trivially inside the explicit region. The proved region constant is about 3.6·10³ times
+   smaller than the best published c = 1/R (R = 5.69693, Kadiri 2005; 5.573412, Mossinghoff–Trudgian 2015; 5.558691,
    Mossinghoff–Trudgian–Yang 2022; context only, not used), and `CZetaInv` is far above the observed
    max |1/ζ|/log(|t| + 3) ≈ 1.1.
 7. **A7, explicit H_ζ and M_ζ decay.** |Γ(z)|/((1 + |y|)²e^{−π|y|/2}) is largest at the left edge next to the pole,
    |Γ(−1/4)| ≈ 4.90, far below 100. Z₁′/Z₁(σ) = 1/(σ − 1) + ζ′/ζ(σ) = −(Σ Λ(n)n^{−σ} − 1/(σ − 1)) lies in
    [0.335, γ] on [1, 3], positive, far above −2/3. On the box 9/10 ≤ Re w ≤ 3, |Im w| ≤ 1, |Z₁| ≥ ~0.94 > 1/10, and ζ
    has no zero in the strip |Im w| ≤ 1, Re w ≥ 1 − c/2 (trivial, as 1 − c/2 > 9/10). On the thin region, which for
-   c = 10⁻¹⁰ is essentially the line Re s = 0, |H_ζ(s)|e^{|Im s|} is of order 2 (|H_ζ(0)| = 2) and decays like
+   c = 5·10⁻⁵ is essentially the line Re s = 0, |H_ζ(s)|e^{|Im s|} is of order 2 (|H_ζ(0)| = 2) and decays like
    e^{(1 − π/2)|t|}, so it is astronomically below `KHzeta`. |M_ζ| ≤ ~0.6 on [2, 10¹¹], so the explicit decay bound
    holds with a margin of the order of `CMzeta` itself.
 
@@ -120,18 +120,18 @@ one pass.
 | x side ∫\|M_ζ\|²dx/x | = 𝓒_ζ(1) | series 5.6·10⁻¹⁶, Möbius 4.4·10⁻¹⁶ relative |
 | tower at α = 1 | S_n ↑ 𝓒_ζ(1), gap = tail(2n) ~ n⁻³ | gap 6.3·10⁻⁵, 1.1·10⁻⁶, 1.7·10⁻⁸, 1.2·10⁻⁹, 1.5·10⁻¹⁰ at n = 50 … 4000; gap/tail(2n) 0.971 … 0.9998; slope −2.978 (law −2.980) |
 | tower at α = 0.8, 0.9, 0.95 | bounded by N(α), → N(α) | N(α) = 1.1205315, 0.9229653, 0.8488880; S_n < N(α), gap/tail(2n) 0.97–1.05 |
-| region c = 0.05, \|t\| ≤ 100 | ζ ≠ 0, \|1/ζ\| ≪ log t | min \|ζ\| = 0.317 (on the boundary at t = −14.12); \|1/ζ\|/log(\|t\| + 3) ≤ 1.11 |
+| region c = 0.05, \|t\| ≤ 100 | ζ ≠ 0, \|1/ζ\| ≪ log t | min \|ζ\| = 0.317 (on the boundary at t = −14.12); \|1/ζ\|/log(\|t\| + 3) ≤ 1.11; on the boundary curve it rises from 0.92 on [1, 10] to 1.11 on [10, 100], so the predicted "no growth" fails between these windows (the pass condition is only the bound 1.5) |
 | decay | \|M\| ≤ B ≤ majorant | contour reproduces M_ζ to 1.2·10⁻¹⁶; \|M\|/B, B/majorant ≤ 0.98; B/\|M\| up to 2·10⁷ (far from sharp) |
 | truncated norm | bounded ratio | max N_α(X)/shape ≤ 1.30 for α = 0.6, 0.8, 0.95, c′ ≤ 2 |
 | (a) Σ Λ(n)n^{−σ} − 1/(σ − 1) on (1, 3] | ≤ 1, → −γ | range [−0.577215, −0.335177], increasing; sieve vs mpmath 6.9·10⁻¹⁰ |
 | (b) \|ζ(s)\|/(\|t\| + 3) on the strip, \|t\| ≤ 1000 | ≤ 11 | max 1.2380 at s = 1 + 0.25i (8.9× below 11) |
 | (c) min\|ζ₁\| on 9/10 ≤ Re w ≤ 3, \|Im w\| ≤ 1/2 | > 0 | 0.943011 at w = 0.9 |
 | (d) zeros below 1000 vs the explicit region | inside | 649 zeros (= N(1000)), all on Re = 1/2, margin ≈ 0.5 |
-| (e) \|1/ζ\|/log(\|t\| + 3) on the `CZetaInv` boundary, \|t\| ≤ 1000 | ≤ `CZetaInv` = exp(1700/c) ≈ exp(1.7·10¹³) | max 1.0799 (min\|ζ\| 0.312) |
-| (e) `cZetaZFR` = 10⁻¹⁰ vs the literature | far below | 1/R ≈ 0.1755, 0.1794, 0.1799 for R = 5.69693, 5.573412, 5.558691 |
+| (e) \|1/ζ\|/log(\|t\| + 3) on the `CZetaInv` boundary, \|t\| ≤ 1000 | ≤ `CZetaInv` = exp(1700/c) = exp(3.4·10⁷) | max 1.0799 (min\|ζ\| 0.312) |
+| (e) `cZetaZFR` = 5·10⁻⁵ vs the literature | far below | 1/R ≈ 0.1755, 0.1794, 0.1799 for R = 5.69693, 5.573412, 5.558691 |
 | A7 (a) \|Γ(z)\|/((1 + \|y\|)²e^{−π\|y\|/2}) on the strip | ≤ 100 | max 4.901667 = \|Γ(−1/4)\| at z = −1/4 (20.4× below 100) |
 | A7 (b) Z₁′/Z₁(σ) on [1, 3] | ≥ −2/3 | range [0.335177, 0.577216], decreasing (γ₀ at σ = 1) |
 | A7 (c) min\|ζ₁\| on 9/10 ≤ Re w ≤ 3, \|Im w\| ≤ 1 | ≥ 1/10 | 0.943011 at w = 0.9 |
-| A7 (d) min\|ζ\| on the strip \|Im w\| ≤ 1, Re w ≥ 1 − c/2, \|w − 1\| ≥ 0.05 | > 0 | 1.094512 at w = 1 ± i |
-| A7 (e) \|H_ζ(s)\|e^{\|Im s\|} on the thin region, \|Im s\| ≤ 1000 | ≤ `KHzeta` = exp(2000/c) ≈ 10^(8.7·10¹²) | max 2.491758 at Im s = 0.465 |
+| A7 (d) min\|ζ\| on the strip \|Im w\| ≤ 1, Re w ≥ 1 − c/2, \|w − 1\| ≥ 0.05 | > 0 | 1.094497 at w = 0.999975 ± i |
+| A7 (e) \|H_ζ(s)\|e^{\|Im s\|} on the thin region, \|Im s\| ≤ 1000 | ≤ `KHzeta` = exp(2000/c) ≈ 10^(1.7·10⁷) | max 2.491762 at Im s = 0.465 |
 | A7 (f) \|M_ζ(x)\| vs `CMzeta` exp(−`cMzeta`√log x), x ∈ [2, 10¹¹] | holds | max \|M_ζ\| = 0.592741 at x = 2.248; max \|M_ζ\|exp(`cMzeta`√log x) = 10^{−0.227} vs `CMzeta` = 100·K_H |

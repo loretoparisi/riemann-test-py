@@ -19,7 +19,7 @@
             x^1/4 |M - trivial|: sup 6.6234e-03 <= A = 6.6645e-03; decade RMS/sqrt(B) 0.911..1.086; envelope slope of |M - trivial| -0.2510 (GRH: -1/4)
             Landau max_[T/10,T] |A(t)|/t at T = 1e+05: 5.16e-03, 1e+06: 1.50e-03, 1e+07: 3.31e-04
     M -> 0 for every function (unconditional); the x^(-1/4) envelope with x^1/4|M - trivial| <= A is the
-    GRH signature of zeros on the line (zeta: the trivial x^(-3/2) dominates until x ~ 1e9, A = 2.9e-5). 
+    GRH signature of zeros on the line (zeta: the trivial x^(-3/2) dominates until x ~ 4e4, A = 2.9e-5). 
 
 [tail] CONSISTENT  (7.0s)
     zeta    alpha = 1.1: I(oo) = 5.0310789178e-01 (X0 = 20/30/50 spread 0.0e+00); I(X) + tail(X) = I(oo) to 2.2e-16; int_Xi^Xi+1 vs tail(Xi) - tail(Xi+1) 6.7e-16; tail(X) X^(2alpha-2) at X = 1e+03: 6.50e-08, 1e+05: 1.93e-12, 1e+07: 1.85e-13, 1e+09: 1.95e-14, 1e+11: 1.99e-15; GRH ratio tail X^(2alpha-3/2)(2alpha-3/2)/B at 1e+11: 1.031

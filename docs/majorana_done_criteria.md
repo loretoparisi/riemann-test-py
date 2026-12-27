@@ -36,8 +36,8 @@ run again, until all eight are consistent in one pass. Then PR.
 
 1. Row 5, control. `Xi(t)(t^2 + 0.04)` was a wrong control: its extra zeros t = +-0.2i are real points w = 0.04 of
    F(w) = sum gamma(n) w^n/n! (w = -t^2), and Jensen hyperbolicity only detects non-real w. Replaced, before the
-   first run, by a quadruple of off-line zeros at s = 1/2 +- 0.4 +- 2i (t = +-2 +- 0.4i). Quadruples at height 1 and 3
-   are reported too; the one at height 3 is not detected for d <= 10, n <= 30.
+   first run, by a quadruple of off-line zeros at s = 1/2 +- 0.4 +- 2i (t = +-2 +- 0.4i). A quadruple at height 1 (offset 0.4) and
+   one at height 3 (offset 0.45) are reported too; the one at height 3 is not detected for d <= 10, n <= 30.
 2. Row 7, Mellin. The double-precision ODE is unstable beyond x ~ 50 (the mode x^lambda grows), and a fitted
    asymptotic tail limits a full-line ODE Mellin transform to ~1e-5. The criterion now compares the truncated
    transform Int_0^100 x^(s-1) phi dx at four points (tolerance 1e-6) against a 30-digit Taylor-series ODE solution;

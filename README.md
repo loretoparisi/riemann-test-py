@@ -73,7 +73,7 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 437 tests, all pass (the Lean audit test skips when lake is absent) |
+| Unit tests | `pytest -q` | 440 tests, all pass (the Lean audit test skips when lake is absent) |
 | Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (512 proved, 0 open) |
 | Original checks | `python -m riemann_lab report`; `python -m riemann_lab verify 1e5 1.03e5`; `python -m riemann_lab verify 1e6 1.002e6` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
@@ -104,7 +104,7 @@ the lowest state. That is the weight of Masullo's line Re z = k, so the combined
 harmonic oscillator, the boost is −(xp + px)/4 (Berry–Keating's xp), and M_χ(x²) is a Möbius sum of squeezed vacua.
 
 As k → 1/4 the Jacobi matrix of |Γ(k + iE)/L(1 − 2k − 2iE)|² dE (a finite symmetric matrix computed from values of L on
-a line, with no zeros as input) has eigenvalues that converge to −γ/2 for each zero 1/2 + iγ, with error ∝ 1/4 − k,
+a line; the known zeros enter only as refinement points of the quadrature mesh, which the quoted accuracy needs) has eigenvalues that converge to −γ/2 for each zero 1/2 + iγ, with error ∝ 1/4 − k,
 and (1/4 − k) × weight → |Γ((1−ρ)/2)|²/(8|L′(ρ)|²), each zero's share of the blow-up constant B_χ. Checked for ζ and
 χ mod 3, 4, 5 (weights to 0.2% or better, positions to 10⁻⁴ at 1/4 − k = 10⁻⁵). So the zeros on the critical line are the point spectrum of a
 renormalised Majorana boost: a Hilbert–Pólya-type construction.
@@ -124,7 +124,7 @@ Adding the Majorana tower to the combined norm as a regularisation, either as a 
 Tikhonov term ⟨v₀|(|L(1/2 − 2iK₁)|² + ε)⁻¹|v₀⟩, gives a quantity that is finite for every character at a fixed n or
 ε. A quantity that is finite with or without off-line zeros cannot detect them, so at a fixed parameter it is not a
 GRH criterion. In the limit it gives back the original criterion and nothing more. Lean proves both halves for the
-x-side cut-off at T: `truncNorm_integrable` (∫₀^T |M_χ|² x^{1−2α} < ∞ for every χ and every α < 1, unconditionally) and
+x-side cut-off at T: `truncNorm_integrable` (∫₀^T |M_χ|² x^{1−2α} < ∞ for every χ ≠ 1 and every α < 1, unconditionally) and
 `grh_iff_truncNorm_bounded` (for χ primitive, χ ≠ 1: GRH ⟺ these are bounded in T for every α ∈ (3/4, 1)). Numerically
 (`python -m riemann_lab majorana-reg`):
 
@@ -151,8 +151,8 @@ C(α) stays finite but stops matching the norm, and Δ_T turns positive at a fin
 Lean (`Counterterm.lean`, no `sorry`): `normF_eq_counterterm` (GRH ⇒ N_∞ = C) and `grh_iff_counterterm`: for χ primitive, χ ≠ 1, GRH(χ) ⟺
 N_T(α) ≤ C(α) for every α ∈ (3/4, 1) and every T ≥ 0. Each inequality compares two finite numbers at a fixed cutoff,
 and `not_grh_of_cutoff_excess` says that one violation refutes GRH. The Lean value `counterterm χ α` equals the
-true C(α) only when L has no zero on Re w = 2α − 1 (guaranteed under GRH); without that, `1/0 = 0` in Lean can make
-it a different finite number, so a computed C(α) is a refutation target only together with that check. `tower_bessel_le_counterterm` gives the same bound
+true C(α) only when L has no zero on Re w = 2α − 1 (guaranteed under GRH); without that, |H|² need not be integrable on the line and
+Lean's integral then returns 0, so a computed C(α) is a refutation target only together with that check. `tower_bessel_le_counterterm` gives the same bound
 for the Majorana tower sums Σ_{m<n}|c_m|² under GRH (Bessel), given a named identification of the D⁺_α vector.
 `CountertermPick.lean` adds a cutoff-free positivity test. Under GRH, every Pick matrix C((a_j + a_k)/2) with nodes
 in (3/4, 1) is positive semidefinite (`counterterm_pick_psd_of_grh`); in particular C((a+b)/2)² ≤ C(a)C(b). A single
@@ -204,7 +204,7 @@ These ψ_n are the functions whose coefficients the Python FFT computes: the two
   the ψ_n form a Hilbert basis of L²((0, ∞), x^{1−2α} dx). A vector orthogonal to all levels has all moments
   ∫ x^{(2α−1)/2} e^{−x} x^k g = 0 (triangular elimination: λ_m has degree m and a nonzero leading coefficient),
   and moment uniqueness applied to x^{(2α+1)/2} e^{−x} g gives g = 0.
-- `memLp_fVecFun_of_bounded`: the coefficients c_m = ∫ ψ_m f_χ x^{1−2α} dx exist for every χ (|f_χ| grows at
+- `memLp_fVecFun_of_bounded`: the coefficients c_m = ∫ ψ_m f_χ x^{1−2α} dx exist for every χ ≠ 1 (|f_χ| grows at
   most linearly). If sup_n Σ_{m<n} |c_m|² < ∞, Riesz–Fischer gives G = Σ c_m φ_m in L², and f_χ − G has every
   tower coefficient zero, so f_χ ∈ L²((0, ∞), x^{1−2α} dx).
 - `grh_iff_tower`: for primitive χ ≠ 1, **GRH(χ) ⟺ Σ_{m<n} |c_m(α)|² ≤ C(α) for every α ∈ (3/4, 1) and every
@@ -250,7 +250,8 @@ means the low zeros must be known. Criteria: [docs/majorana_cutoff_law_done_crit
 1. **Criteria before code.** Each run starts from a done-criteria file in [`docs/`](docs/) that fixes what
    "converged" means (agreement of two precisions, two truncations, two independent methods, or a closed form).
    When a criterion turns out to be wrong rather than the numbers, it is amended in that file with the reason.
-2. **Independent methods.** Each quantity is computed at least two ways that share no code path: power series
+2. **Independent methods.** The main quantities are computed by at least two different methods, which may share
+   character tables, L-function routines and zero lists: power series
    against Möbius sums against zero expansions; the x side of a norm against the Mellin side, which uses no zeros.
 3. **Exact inputs.** Character values come from one table of exact roots of unity, and every cancellation-prone
    step runs at a working precision chosen for it, because x³-type amplification turns 10^−16 into 10^−1.
@@ -319,7 +320,7 @@ short consequence with a proof sketch, conditional where marked), *numerical ext
 
 ```bash
 pip install -e ".[test,rigorous]"   # numpy, scipy, mpmath, matplotlib (+ pytest, python-flint)
-pytest -q                   # 437 tests (the Lean audit test skips without lake or an existing Lean build)
+pytest -q                   # 440 tests (the Lean audit test skips without lake or an existing Lean build)
 python -m riemann_lab report --quick      # original checks, ~10 s
 python -m riemann_lab report              # bigger ranges, ~1 min
 python -m riemann_lab extended --quick    # new criteria with convergence verdicts, ~1.5 min
@@ -398,4 +399,4 @@ python -m riemann_lab plots --out docs/plots
   shows what an off-line zero would do to that identity.
 * Dirichlet L-functions are in `hecke` (Hecke characters of other number fields are not).
 * Not implemented: the large-x (asymptotic) half of a de Bruijn–Newman upper bound;
-  interval arithmetic outside `li_rigorous`.
+  interval arithmetic outside `li_rigorous` and `t3_arb` (the finite Pick certificates).

@@ -14,7 +14,8 @@ Detailed tables are in [`results/track3/`](../../results/track3/):
 - `kernel2.md`: the second-kernel search
 - `crosscheck.md`: an independent mpmath computation
 
-Every number is reproduced by a driver in `riemann_lab/t3_*.py` and checked by `tests/test_t3_*.py`.
+The numbers come from the drivers in `riemann_lab/t3_*.py`. `tests/test_t3_*.py` recompute a sample and check the main verdicts
+in the stored results, not every number.
 
 ## Error model
 

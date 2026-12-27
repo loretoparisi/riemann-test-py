@@ -170,7 +170,8 @@ def laplace_weighted(v: float, ser: hlr.Series, zexp: hlr.ZeroExpansion, X0: flo
 # ------------------------------------------------------------------ model L with an off-line pair
 def moved_zero_L(chi, gamma: float, beta: float):
     """L(w) R(w): the on-line zeros 1/2 +- i gamma (gamma of a real character) replaced by beta +- i gamma and
-    1 - beta +- i gamma (functional-equation symmetric). A model only: it has no Euler product and no M."""
+    1 - beta +- i gamma (functional-equation symmetric). A model only: it has no Euler product and no M.
+    At the old zeros the model has simple poles, so 1/L vanishes there."""
     Lf = hlr.L_of(chi)
     r1, r1b = mp.mpc(0.5, gamma), mp.mpc(0.5, -gamma)
     new = [mp.mpc(beta, gamma), mp.mpc(1 - beta, gamma), mp.mpc(beta, -gamma), mp.mpc(1 - beta, -gamma)]

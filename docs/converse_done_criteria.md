@@ -107,5 +107,5 @@ Full pass 2: 8/8 in 34 s (`--quick`: 7/7 in 13 s, without `dh-mellin`, tower n �
 | (S_{2n} − S_n)/(c² log 2), α* = 0.9, n = 200 … 3200 | 1 | 0.99852, 0.99887, 0.99952, 1.00015, 0.99950 |
 | DH ratio at c − σ = 0.01, 0.003, 0.001 | → 1 | 0.9132, 0.9728, 0.9908; linear extrapolation 0.99982 |
 
-All tower FFT sizes (2^15 vs 2^16) agree to 5e-14. The residual oscillation of the dyadic ratios (±6e-4) comes from
+All tower FFT sizes (2^15 vs 2^16) agree to 5e-14. The residual oscillation of the dyadic ratios (up to 8e-4) comes from
 the on-line zero terms and the log 4 ripple, which a factor-2 window does not average out.

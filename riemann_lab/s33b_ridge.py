@@ -3,7 +3,7 @@
 Numerical evidence only; nothing here bears on GRH beyond checking finite-dimensional linear algebra and the
 already-known boundary pole of the counterterm.
 
-Step 3 (Pillar 3 of docs/plans/s33b-laguerre-diffusion-semigroup-bridge.md).
+Step 3 (Pillar 3 of the S3.3b plan, an internal note not included here).
     Nyman-Beurling G_N (Vasyunin closed form, float64 here, checked against nyman_beurling.gram_entry in mpmath and
     against nyman_beurling.distances), b_k = (log k + 1 - gamma)/k, ||chi||^2 = 1.
 

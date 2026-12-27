@@ -5,7 +5,7 @@ import RiemannLab.ZeroCount
 
 If `f` is analytic on `closedBall z₀ R`, `f z₀ ≠ 0` and `‖f z‖ ≤ e^M ‖f z₀‖` on that disc, then on
 `closedBall z₀ (R/4)` the logarithmic derivative `f'/f` equals the sum of `m_u / (z - u)` over the
-zeros `u` of `f` in `closedBall z₀ (R/2)` (with multiplicities), up to an error `K M / R` with an
+zeros `u` of `f` in `closedBall z₀ (R/2)` (with integer weights `m_u ≥ 1`), up to an error `K (M + 1) / R` with an
 absolute constant `K`.
 
 Proof: factor `f = P · g` on the closed disc, `P = ∏_{u ∈ S} (z - u)^{m_u}` over the zeros in the

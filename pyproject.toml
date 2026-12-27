@@ -11,7 +11,7 @@ dependencies = ["numpy", "scipy", "mpmath", "matplotlib"]
 
 [project.optional-dependencies]
 test = ["pytest"]
-rigorous = ["python-flint"]   # Arb ball arithmetic for li_rigorous (falls back to mpmath.iv)
+rigorous = ["python-flint"]   # Arb ball arithmetic: li_rigorous (falls back to mpmath.iv); required by ramanujan.tau, t3_arb, t3_crosscheck
 
 [tool.setuptools]
 packages = ["riemann_lab"]
