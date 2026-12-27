@@ -464,3 +464,15 @@ import RiemannLab.Cert.M21ZetaThin93
 import RiemannLab.Cert.M21ZetaBig94
 import RiemannLab.Cert.M21ZetaThin94
 import RiemannLab.Cert.M21
+import RiemannLab.Cert.M22Chi4Data
+import RiemannLab.Cert.M22Chi4Big41
+import RiemannLab.Cert.M22Chi4Thin41
+import RiemannLab.Cert.M22Chi4Big42
+import RiemannLab.Cert.M22Chi4Thin42
+import RiemannLab.Cert.M22Chi4Big43
+import RiemannLab.Cert.M22Chi4Thin43
+import RiemannLab.Cert.M22Chi4Big44
+import RiemannLab.Cert.M22Chi4Thin44
+import RiemannLab.Cert.M22
+import RiemannLab.Cert.M23ZetaData
+import RiemannLab.Cert.M23

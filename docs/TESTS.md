@@ -4,7 +4,8 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state: 512 theorems proved on the standard axioms, 0 open. The counts quoted in
+Current Lean state: 516 theorems in `lean/Audit.lean`, 0 open; the `#print axioms` run of this merged state is pending (last
+complete run on this branch: 508 of 508, fifth pass below). The counts quoted in
 each section below are the counts at the time of that run.
 
 * [Lean 4 formalisation](#lean-4-formalisation-seventh-to-ninth-runs)
@@ -1388,6 +1389,43 @@ The chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`. Abo
 parallel jobs (peak about 8.7 GB in use). The next zeros γ₉₅ ≈ 227.421, γ₉₆ ≈ 229.337 need further rectangles above
 the budget of this stage.
 Tests: `test_m21_certificates`, `test_generated_m21_files_are_current`.
+
+**Step 4, Track 2 vicies: N(91) = 44 for L(s, χ₋₄)** (`Cert/M22*`, `Cert/M22`, generated).
+`LFunction_chi4_zeros_im_le_91`: there is a strictly increasing γ : Fin 44 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`chi4Win91`: the forty windows of `chi4Win84`, then 84.731, 86.577, 87.629, 89.801) such that
+{s | L(s, χ₋₄) = 0, 0 < Im s ≤ 91} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_91_ncard`:
+N(91) = 44. These are certified finite zero counts up to height 91; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_84`, then the M20 chain with four big rectangles [84, 85.6], [85.5, 87.1],
+[87, 88.8], [88.7, 91.1] and chain heights 85.5, 87, 88.7, 91, each strictly between two consecutive zeros (the first
+rectangle starts in the gap 83.67 < y < 84.73, inside the last M20 rectangle [82.4, 84.1]; γ₄₅ ≈ 91.350 lies above, and
+91 is at least 0.2 from γ₄₄ ≈ 89.801 and γ₄₅; height 90 is within 0.2 of γ₄₄). All windows are on the 10⁻³ grid. Zeros
+from mpmath. Euler–Maclaurin N = 46 (the φ-series check at the top corner 91.1 fails for N = 45), `exp` scaling 2⁻⁹,
+`exp` Taylor degree 9 and φ order 4 (degree 8 fails the thin covers with order 5, 6, 8; order 3 fails the thin covers;
+scaling 2⁻⁸ fails the range check), the smallest values the generator accepts; 505 leaves in 8 certificates. About
+70 min of kernel time summed (68.7 min for the certificates, 0.7 min for the data file, 0.6 min for `Cert/M22`), built
+one file at a time (peak about 11.5 GB resident). Height 92 (a fifth rectangle around γ₄₅ ≈ 91.350, below
+γ₄₆ ≈ 92.237) needs N = 47 and about 120 more leaves, above the budget of this stage.
+Tests: `test_m22_certificates`, `test_generated_m22_files_are_current`.
+
+**Step 4, Track 2 unvicies: N(235) = 99 for ζ** (`Cert/M23*`, `Cert/M23`, generated).
+`riemannZeta_zeros_im_le_235`: there is a strictly increasing γ : Fin 99 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin235`: the ninety-four windows of `zetaWin225`, then 227.421, 229.337, 231.2495, 231.9865, 233.693) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 235} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_235_ncard`:
+N(235) = 99. These are certified finite zero counts up to height 235; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_225`, then the M21 chain with five big rectangles [225, 228.5], [228.4, 230.4],
+[230.3, 231.7], [231.6, 232.9], [232.8, 235.1] and chain heights 228.4, 230.3, 231.6, 232.8, 235, each strictly between
+two consecutive zeros (the first rectangle starts in the gap 224.98 < y < 227.42, inside the last M21 rectangle
+[224.5, 225.1]; γ₁₀₀ ≈ 236.524 lies above). γ₉₇ ≈ 231.250189 and γ₉₈ ≈ 231.987235 lie within 2.4·10⁻⁴ of a point of
+the 10⁻³ grid, so their windows are shifted by 5·10⁻⁴. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 64 with `exp`
+scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 63 fails the thin covers around γ₉₈ with degree 11 or 12 and around γ₉₇
+with degree 11; N ≤ 62 fails both; degree 10 fails the same thin covers; 2⁻⁹ fails the range check of the scaled
+exponent), the smallest values the generator accepts; 651 leaves in 10 certificates. The chain theorem uses
+`linarith only` and `set_option maxRecDepth 2048 in`. About 61 min of kernel time summed (57.5 min for the certificates,
+0.6 min for the data file, 2.2 min for `Cert/M23`), about 40 min of wall time with 2 parallel jobs (peak resident size
+about 9.5 GB per certificate job, 12.3 GB for `Cert/M23`). Height 237 (a sixth rectangle [235, 237.2] around
+γ₁₀₀ ≈ 236.524, window shifted to 236.5235) passes the generator with the same parameters (114 more leaves) but adds
+about 8.5 min of kernel time, above the budget of this stage.
+Tests: `test_m23_certificates`, `test_generated_m23_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
@@ -1407,6 +1445,16 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Ridge monotonicity.** For Nyman–Beurling G_N (N ≤ 200, κ ≈ 3.8N²), J_N(λ) = 1 − bᵀ(G+λ)⁻¹b is strictly increasing in λ with derivative ‖w_λ‖², and R_N is increasing. Also 0 ≤ J − d_N² ≤ λbᵀG⁻²b, tight.
   - **Solvers.** For λ ≤ 10⁻⁴ Jacobi-PCG needs the fewest matrix–vector products (at λ = 10⁻⁶: 31 at N = 25, 173 at N = 200); at λ = 10⁻² plain CG is as good or better for N ≥ 50.
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
+
+## Pre-freeze check of 27 Dec 2026, eighth pass (`main` at `9dc2d31`, after PR #97)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* The box was restored without its Lean build output and Python environment, so every module is being rebuilt from
+  scratch. Full `lake build`: **pending**. `Audit.lean`: 516 entries (the 495 of `main` and 21 of this branch); the
+  `#print axioms` run is **pending** on that build, and so is `test_lean_audit`.
+* The seventh pass (commit `d9b7436`: about 150 corrected statements, 439 of 440 tests) also ended before its full build and
+  audit, so the last complete audit on this branch is the fifth pass.
 
 ## Pre-freeze check of 27 Dec 2026, sixth pass (`main` at `97bddcd`, after PR #95)
 
