@@ -52,7 +52,7 @@ The floor is needed because double precision loses about 1e-13–1e-12 relative 
 | chi13_6 | 10 | 1.23e-12 (3.6e-13) | 10 / 0 / 0 | yes |
 
 - **No Pick matrix is negative beyond error** (152 node sets in total).
-- **Inconclusive sets are ill-conditioned:** every inconclusive set has condition number ≥ 2e12. These are n = 8–10 sets, where the true λ_min is far below the double-precision floor. For zeta, mpmath gives +1.2e-18 to +3e-22 on such sets.
+- **Inconclusive sets are ill-conditioned:** every inconclusive set has condition number ≥ 2e12. These are n = 6–10 sets, where the true λ_min is far below the double-precision floor. For zeta, mpmath gives +3.3e-22 to +2.5e-18 on such sets.
 - **CM signs** for k = 1..4 hold at every tested point, and every two-node pair defect is positive (min 2.8e-5).
 
 The chi8b–chi13_6 batch used lo ∈ {0.751, 0.76, 0.82} and n ≤ 8. Its error floor also includes the mpmath deviation.
@@ -61,17 +61,17 @@ The chi8b–chi13_6 batch used lo ∈ {0.751, 0.76, 0.82} and n ≤ 8. Its error
 
 Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.6, 0.7, 0.8, 0.9} and γ ∈ {0, 5, 10, 13, 16.3, 18.3, 20}.
 
-- **Positivity margin:** every plant with β₀ − 1/2 ≥ 0.01 and γ ≤ 20 is **negative beyond error** on some straddling node set, for all three labels. At γ = 0, λ_min ranges from about −5.5 (β₀ = 0.52) to −200 (β₀ = 0.9), with error about 1e-12.
+- **Positivity margin:** every plant with β₀ − 1/2 ≥ 0.01 and γ ≤ 20 is **negative beyond error** on some straddling node set, for all three labels. At γ = 0, λ_min ranges from about −5.5 (β₀ = 0.52) to −200 (β₀ = 0.9), with error at most 8e-12.
 - **One-sided node sets are blind,** as the theory predicts. There are 0 negative results among 196 one-sided sets per label, and 0 among the 320 checks of the main chi4 grid.
 - **Minimal detectable β₀ − 1/2** depends on the node span (chi4 fine scan, γ ≤ 10). It is set by the straddling condition α* > lo, that is β₀ − 1/2 > 2(lo − 3/4):
 
 | lo | 0.751 | 0.76 | 0.8 | 0.9 |
 |---|---|---|---|---|
 | bound 2(lo − 3/4) | 0.002 | 0.02 | 0.1 | 0.3 |
-| detected | 0.003 | 0.022 | 0.102 | 0.302 |
+| detected | 0.003 | 0.022 | 0.102–0.104 | 0.302 |
 
   With n = 8, zeta and chi3_1 give the same results on the coarse grid. With n = 4, detection is lost from γ ≈ 10–13.
-- **Height dependence:** on fixed node sets, the negative λ_min decays like `e^{−πγ/2}` (fitted slope/π between −0.51 and −0.66). The γ ≈ 18 cutoff on fixed nodes is **not intrinsic**: node sets placed within 1e-4 of α* still detect β₀ − 1/2 = 0.01 at γ = 20, with λ between −3e-10 and −2e-9 against an error of about 1e-13.
+- **Height dependence:** on fixed node sets, the negative λ_min decays like `e^{−πγ/2}` (fitted slope/π between −0.51 and −0.66). The γ ≈ 18 cutoff on fixed nodes is **not intrinsic**: node sets placed within 4e-4 of α* still detect β₀ − 1/2 = 0.01 at γ = 20, with λ between −3e-10 and −2e-9 against an error of about 1e-13.
 - **CM sign failures** occur only for planted models, and only on windows left of or straddling α*. For example, β₀ = 0.9 at γ = 0 fails 48 of 87 tests. With h = 0.002, the failures disappear for γ ≥ 13–16.3.
 - **Precision:** mpmath and double agree to 2e-16–4e-15 relative, and changing Y from 45 to 55 moves C by 4e-16.
 
@@ -79,7 +79,7 @@ Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.
 
 No candidate is both unconditional and able to detect the plants (details in `results/track3/kernel2.md`).
 - **Unconditional candidates are blind:** K1-local (the Pick matrix of the cutoff N_T), K3a/K3b (cluster Hankel and Gram matrices) and K5b (the Euler-product kernel) all miss the plants. K5b fails on the plants, but its on-line control also fails, so it really detects "not an Euler product".
-- **Candidates that do detect are all implied by GRH:**
+- **Candidates that do detect are implied by GRH, except K1-remote, which needs extra assumptions:**
   - **K2** (the Pick matrix of C − N_T, for all T) is equivalent to GRH; its 1×1 case is `grh_iff_counterterm`. On true chi4 it is PSD (+1.4e-5) up to T = 1e9. It catches the real-zero plants on one-sided nodes from T = 10–1e3, but misses the χ₋₄ (0.55, 10) pair up to T = 1e12.
   - **K5a** (the Lagarias–Loewner kernel) is also equivalent to GRH, and also catches the planted real zeros.
   - **K1-remote** (`Re f ≥ −K x^{−1/4}`) would follow from GRH together with simple zeros and `Σ_ρ |Γ((1−ρ)/2)/L′(ρ)| < ∞` (open; `g1_report.md` B5). It is not known to follow from GRH alone. It catches pairs, but a real zero with the physical sign makes `f → +∞`, so it is blind to physical real-zero plants.

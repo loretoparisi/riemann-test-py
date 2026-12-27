@@ -14,7 +14,7 @@ Notation: c_m(α) = `towerCoeff χ α m`, T_n = Σ_{m≥n} |c_m|², GRH rate T_n
 | 12 cross-checks, 10 controls, 5 edge runs have JSON results | 12 (+8 sensitivity) in `wave2`, 10 in `wave3`, 7 in `wave4` |
 | Harness reproduces `results/s33_tower_report.txt` to 1e-9 | tower 6e-13; tails 2e-8 (the zero list now has both signs and a finer search) |
 | Cross-validation: exact `towerCoeff_eq_alt` (60 digits) vs FFT ≤ 1e-8 on sampled m | met against the local scale of c_m in 12/12 jobs; pointwise 10/12 (chi4 α = 1: 2.3e-8 at m = 32768; chi3_1 α = 0.8: 1.9e-8 at a near-zero of c_m) |
-| γ_fit vs 2α − 3/2 and Θ̂ vs 1/2 for every cell | expansion fit within 2e-3 of the prediction in 55/60 cells; the outlier is chi7_3 (up to 0.011, ripple not resolved on [2^10, 2^19]); Θ̂ in 0.45–0.57 |
+| γ_fit vs 2α − 3/2 and Θ̂ vs 1/2 for every cell | expansion fit within 2e-3 of the prediction in 50/60 cells; the exceptions are chi7_3 (4 cells, up to 0.011, ripple not resolved on [2^10, 2^19]), chi7_2 (4 cells, up to 0.0053) and chi13_1 (2 cells, up to 0.0034); Θ̂ in 0.45–0.57 |
 | Detection-power table for planted zeros | `wave3`: β₀ ∈ {0.51, …, 0.8}, converse model and k-th zero moved (k = 1, 2, 5, 10, 20) |
 | Empirical constants table C_emp(α, α′) | `wave5/constants_<label>.json` |
 | Lean target list mapped to the Python results | `results/s34/wave5/lean_targets.md` |

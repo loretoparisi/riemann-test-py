@@ -254,7 +254,7 @@ means the low zeros must be known. Criteria: [docs/majorana_cutoff_law_done_crit
    against Möbius sums against zero expansions; the x side of a norm against the Mellin side, which uses no zeros.
 3. **Exact inputs.** Character values come from one table of exact roots of unity, and every cancellation-prone
    step runs at a working precision chosen for it, because x³-type amplification turns 10^−16 into 10^−1.
-4. **Controls.** The explicit-formula, Weil-positivity, Hardy–Littlewood–Ramanujan, combined-norm and Majorana-norm criteria are also run on a model with an injected off-line zero, to show they would fail.
+4. **Controls.** The explicit-formula, Weil-positivity, Hardy–Littlewood–Ramanujan, combined-norm and Majorana-norm criteria are also run on a model with an injected off-line zero, to show which off-line zeros they detect and which they miss.
    The visibility estimate (weight e^{−π|γ|/4}) records which zeros a check can see at all.
 5. **Full run, fix, re-run until converged**, with each failure and its fix logged.
 6. **Formal layer.** Statements that can be proved from Mathlib are proved in Lean; anything else is a named

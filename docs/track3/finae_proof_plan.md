@@ -41,7 +41,7 @@ over the zeros `ρ` of `L` with `Re ρ > 0`, and `U_n` is a union of `O(log n)` 
 | # | Input | Classical reference | Status in Lean |
 |---|---|---|---|
 | I1 | `|L(s,χ)| ≤ N|s|/Re s` for `Re s > 0`, `χ ≠ 1` (Abel summation, `|Σ_{k≤x} χ(k)| ≤ N`) | Davenport ch. 12 ("convexity", trivial bound); Montgomery–Vaughan §10.1 | **repo**: `LGrowth.lean`, `norm_LFunction_le` |
-| I2 | `|L(4+it)| ≥ 1/ζ(4)` (Dirichlet series of `1/L`) | trivial | **repo**: `CountertermPickF.lean`/`InvLBound.lean`, `one_le_norm_LFunction_mul_Z` (with `Z(3/2)`) |
+| I2 | `|L(4+it)| ≥ 1/ζ(4)` (Dirichlet series of `1/L`) | trivial | **repo**: `InvLBound.lean`, `one_le_norm_LFunction_mul_Z` (with `Z(3/2)`) |
 | I3 | Jensen's inequality: number of zeros in `B̄(c,r)` ≤ `log(M/|f(c)|)/log(R/r)` | Titchmarsh, *Theory of Functions* §3.61; Titchmarsh, *Zeta* §9.2 | **Mathlib**: `AnalyticOnNhd.sum_divisor_le` (`Analysis/Complex/JensenFormula.lean`) |
 | I4 | Borel–Carathéodory | Titchmarsh, *Theory of Functions* §5.5 | **Mathlib**: `Complex.borelCaratheodory` (`Analysis/Complex/BorelCaratheodory.lean`) |
 | I5 | Extracting finitely many zeros: `f = ∏(z−ρ)^{ord}·g`, with `g` analytic and zero-free | — | **Mathlib**: `MeromorphicOn.extract_zeros_poles` (`Analysis/Meromorphic/FactorizedRational.lean`); finiteness on compacts from `divisor` API |

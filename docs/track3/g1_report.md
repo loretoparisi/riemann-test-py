@@ -23,10 +23,10 @@ None was found. What we have: (i) the forward direction (GRH ⇒ Pick PSD) is in
 certificates; (ii) Pick PSD of `C` holds *unconditionally* on node sets inside any zero-free band, so finite Pick tests
 are blind unless the nodes straddle a pole line `α* = (1+β)/2`; (iii) the converse "Pick PSD ⇒ GRH" can be stated
 without junk values and without assuming integrability on every line, and in that form it is equivalent to GRH under an
-a.e.-finiteness hypothesis `FinAE` that is believed unconditional (sketch only). That equivalence is a reformulation.
+a.e.-finiteness hypothesis `FinAE` that is proved on paper (not refereed, not in Lean). That equivalence is a reformulation.
 It is the one concrete, checkable claim we propose for the 28–29 Dec Lean reduction. Numerically, all 77 Pick matrices for
-the 12 true L-functions have no eigenvalue below the noise floor, every planted control with straddling nodes is
-detected, every one-sided node set is blind, and detection of a moved zero pair dies at height `γ ≈ 16–18` for `χ₋₄`.
+the 12 true L-functions have no eigenvalue below the noise floor, every planted control is
+detected by some straddling node set, every one-sided node set is blind, and detection of a moved zero pair dies at height `γ ≈ 16–18` for `χ₋₄`.
 This matches the predicted `e^{−πγ/2}` horizon. Of the four second-kernel candidates, K2 is a true equivalence with
 GRH that adds nothing new logically, K1 needs extra inputs and its Pick form K1′ is numerically weak, and K3 is false in
 the form stated.
@@ -258,7 +258,7 @@ that note's §2.2 against the definitions on `main`. The interval for `j₀` is 
 calls `PickConverse := GuardedPick → GRH` "the named hypothesis". Under B3 it is a *theorem* given `QuasiGRH ∧ LineDense`.
 Under B2 together with the `FinAE` sketch it is an unconditional theorem. So the converse-of-Pick implication is not
 where the difficulty lies. The difficulty is `GuardedPick` itself, which is equivalent to GRH. B2 is preferable to B3:
-`QuasiGRH` is a famous open problem, while `FinAE` is expected to be unconditional. Also, `FinAE ⇒ LineDense`.
+`QuasiGRH` is a famous open problem, while `FinAE` has a paper proof (not refereed, not in Lean). Also, `FinAE ⇒ LineDense`.
 
 **B4. K2.** GRH ⇔ for all `T ≥ 0` and all node sets in `(3/4,1)`, `[C(m_jk) − N_T(m_jk)]_{jk} ⪰ 0`. ⇒: under GRH the
 matrix is the Pick matrix of `∫_T^∞ |f|² x^{1−2α}`. ⇐: the `1×1` case is `grh_iff_counterterm`. [proved] from Lean rows 4
@@ -341,12 +341,12 @@ end RiemannLab
 ```
 
 Honest reading of `grh_iff_pickHyp`: `PickHyp` is equivalent to GRH. The theorem renames the gap; it does not close it.
-`FinAE` is a non-Pick conjunct that is believed unconditional, so in that sense the remaining content of the gap is
-`GuardedPickE`. Formalising `FinAE` would need the local zero-sum formula for `log|L|`, which is not in Mathlib, so it
-is out of scope for 29 Dec. The main Lean risks at the time of G1 were `measurable_countertermE` (joint measurability of `H` along
+`FinAE` is a non-Pick conjunct with a paper proof (not refereed, not in Lean), so in that sense the remaining content of the gap is
+`GuardedPickE`. At G1, formalising `FinAE` was put out of scope for 29 Dec; the inputs of its paper proof are
+listed in `finae_proof_plan.md`. The main Lean risks at the time of G1 were `measurable_countertermE` (joint measurability of `H` along
 lines), the pole lower bound behind `countertermE_ge_near_zero`, and the measure count in B2. All three have since been
 proved in Lean: `measurable_countertermE` (`CountertermMeasurable.lean`, for `χ ≠ 1`), `countertermE_blowup`
-(`CountertermBlowup.lean`) and `exists_pick_violation` (`PickMeasure.lean`), used in `grh_of_pickHypF_finAE`. The size estimate is 400–600 lines. This is an
+(`CountertermBlowup.lean`) and `exists_pick_violation` (`PickMeasure.lean`), used in `grh_of_pickHypF_finAE`. The size estimate at G1 was 400–600 lines. This was an
 estimate, not a commitment. If B2's measure theory stalls, B3 is the fallback; it needs F2 from `norm_H_le_of_zeroFree`.
 
 ## 5. Negative results
@@ -356,7 +356,7 @@ estimate, not a commitment. If B2's measure theory stalls, B3 is the fallback; i
 2. **CM is not implied by GRH by any known argument.** Under GRH, `C` is a *two-sided* Laplace transform
    (exponentially convex), not a one-sided one. CM holds at all 144 true-L points (§3.5), which is evidence only.
    Using `Mon` or CM as a hypothesis would mean assuming more than GRH, with Conrey–Li risk.
-3. **One-sided node sets are blind:** proved (A1, row 15), and confirmed on 56 sets with 0 negatives (§3.3). The same
+3. **One-sided node sets are blind:** proved to the right of a zero-free abscissa (A1, row 15), sketched for other zero-free bands, and confirmed on 56 sets with 0 negatives (§3.3). The same
    holds for K2 on right-only sets (§3.7). The fixed-cutoff `N_T` is PSD for every `χ` (row 9), so no fixed-`T`
    positivity can force GRH.
 4. **K1′ is weak** (§3.7): its finite Pick forms miss K1 violations that occur at `x ≈ 3e9`.

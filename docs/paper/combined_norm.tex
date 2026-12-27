@@ -136,7 +136,7 @@ stated in \cite{HL,Dixit,GM,DRZ}; it is elementary and may be known elsewhere.
 \item The unconditional results (Section~\ref{sec:uncond}): a bracketed expansion of $f_\chi$ over the zeros, with multiplicity,
 for primitive $\chi$ and no GRH (Theorem~\ref{thm:bracket}); the equivalence of a finite norm at some exponent with quasi-GRH
 (Theorem~\ref{thm:quasi}); the finite norm of $f_\chi$ at the endpoint $\alpha=1$ and Parseval for the tower there (Theorem~\ref{thm:alpha1});
-a Lean proof of the classical zero-free region with the bound $1/L\ll\log(|\Im w|+3)$ (Theorem~\ref{thm:zfrholds}) and from it the decay
+a Lean proof of the classical zero-free region with the bound $1/L\ll\log(|\Im w|+3)$ for $|\Im w|\ge1$ (Theorem~\ref{thm:zfrholds}) and from it the decay
 $\exp(-c'\sqrt{\log x})$ (Theorem~\ref{thm:zfr}); and RH $\Leftrightarrow$ finite norms of $M_\zeta$ (Theorem~\ref{thm:zeta}), with the endpoint,
 the tower, the zero-free region and the decay for $\zeta$, the last two also with explicit constants (Theorems~\ref{thm:zetauncond} and~\ref{thm:zetaeff}).
 All of these are unconditional Lean theorems. The inputs are classical (the functional equation, the $3$-$4$-$1$ inequality, Landau's lemma) and the arguments
@@ -638,7 +638,7 @@ no GRH, no bound on multiplicities and no unproved named hypothesis as an argume
 \subsection*{U1. A bracketed expansion with multiplicity}
 
 For $\rho\in\C$ the zero term $\mathrm{zeroTerm}_\rho(x)=x^{-(1-\rho)/2}\sum_{j<m_\rho}a_j(\rho)(\log x)^j$ of Section~\ref{sec:multiplicity} is a sum over $j<m_\rho$, so it is empty when
-$L(\rho,\chi)\ne0$. For $\rho=0$ it is minus the residue of $x^{-s}H(s)$ at $s=1/2$, coming from the trivial zero $w=0$ of $L(w,\chi)$, which is present only for even $\chi$; for odd primitive $\chi$ it is zero (\lean{zeroTerm_zero_eq_zero_of_odd}).
+$L(\rho,\chi)\ne0$. For $\rho=0$ it is minus the residue of $x^{-s}H(s)$ at $s=1/2$, coming from the trivial zero $w=0$ of $L(w,\chi)$, which for primitive $\chi$ is present only when $\chi$ is even; for odd primitive $\chi$ the term is zero (\lean{zeroTerm_zero_eq_zero_of_odd}).
 
 \begin{theorem}[Bracketed expansion without GRH]\label{thm:bracket}\status{Lean: \lean{fM_eq_bracketed_zeroSum}; inputs \lean{fM_eq_mellinInv_left}, \lean{inv_LFunction_left}, \lean{integrable_H_right_line}, \lean{norm_H_right_line_le}}
 Let $\chi\ne1$ be primitive. There are sequences $\tau_1(k)\to-\infty$ and $\tau_2(k)\to+\infty$, depending only on $\chi$, such that for every $x>1$
@@ -1207,14 +1207,14 @@ Let $\chi\ne1$ satisfy GRH. Then $C^{\mathrm E}=C<\infty$ on $(3/4,1)$, every Pi
 a single negative Pick form, evaluated by certified arithmetic, would refute GRH for $\chi$. No such certificate has been produced, and none is expected.
 
 \subsection*{(D) Numerical evidence}
-Two campaigns with separate quadrature and $L$-function code (both take the characters from \path{riemann_lab/hecke.py}, $1/L(1,\chi)$ from \path{riemann_lab/hlr.py}, and the zero ordinates that place the quadrature panels from the same cached list) computed $C$, its Pick matrices and planted controls: PR~\#74 (\path{riemann_lab/s4_track3_pick.py}, \path{s4_track3_kernels.py},
+Two campaigns with separate quadrature and $L$-function code (both take the characters from \path{riemann_lab/hecke.py}, $1/L(1,\chi)$ from \path{riemann_lab/hlr.py}, and the zero ordinates that place the quadrature panels from the same cached list; \path{s4_track3_kernels.py} and \path{t3_pick.py} also share the Hurwitz-zeta routine of \path{riemann_lab/s33_gram.py}) computed $C$, its Pick matrices and planted controls: PR~\#74 (\path{riemann_lab/s4_track3_pick.py}, \path{s4_track3_kernels.py},
 \path{docs/track3/g1_report.md}) and PR~\#76 (\path{riemann_lab/t3_pick.py}, \path{t3_chars.py}, \path{t3_chars_c.py}, \path{t3_planted.py}, \path{t3_kernel2.py}, \path{t3_crosscheck.py}, \path{results/track3/}, \path{docs/track3/numerics.md}); a third, by Hexley with Arb
 (python-flint), shares no code with either. Every item is \status{numerical}, none is used in a Lean proof, and \emph{none bears on GRH beyond the zeros
 already known to lie on the line}. None certifies the untruncated $C$. PR~\#81 (\path{docs/track3/arb_evidence.md}) certifies in Arb ball arithmetic, not in Lean, that 12 Pick matrices of the \emph{truncated} integral over $|y|\le16$ are
 positive definite; its tail is only estimated in double precision.
 
 Nodes are mostly uniform in $u=-\log(\alpha-\frac34)$ on $[\alpha_{\mathrm{lo}},0.99]$, and Pick matrices are diagonally rescaled. ``Negative'' means $\lambda_{\min}<0$ beyond an error bound: in PR~\#76, for the true $L$-functions, a Weyl bound
-from two quadratures, a $y$-cutoff change and an mpmath-calibrated floor of about $10^{-12}$, and, for the planted runs, a Weyl bound from two quadratures plus a relative floor of $10^{-14}$ per value (the $y$-cutoff and mpmath were spot-checked separately); in PR~\#74 a bound from two quadratures plus rounding. ``Planted $\beta_0$'' means that $L(w,\chi)$ is multiplied by a factor
+from two quadratures, a $y$-cutoff change and an mpmath-calibrated floor of about $10^{-12}$, and, for the planted runs, a Weyl bound from two quadratures plus a relative floor of $10^{-14}$ per value (the $y$-cutoff and mpmath were spot-checked separately); in PR~\#74 a bound from two quadratures plus rounding (for the margin scans, one quadrature and a fixed floor of $10^{-10}$). ``Planted $\beta_0$'' means that $L(w,\chi)$ is multiplied by a factor
 with zeros on $\Re w=\beta_0$, so that $\alpha^*=(1+\beta_0)/2$: $1-2^{\beta_0-w}$ in PR~\#74, and in PR~\#76 a rational factor with zeros at $\beta_0\pm i\gamma$ (one zero if $\gamma=0$) and poles on
 $\Re w=3$. ``Moved $k$'' multiplies $L(w,\chi_{-4})$ by a rational factor that replaces its $k$-th zero pair by an off-line quadruple (the factor has double poles at $\frac12\pm i\gamma_k$, so the model has simple poles there). The characters are the 12 primitive $L$-functions of S3.4 ($\zeta$ included
 numerically only; the Lean statements assume $\chi\ne1$).
@@ -1582,7 +1582,7 @@ Declaration & Status & \#print axioms \\
 \end{tabular}
 \end{center}
 \Needspace{36\baselineskip}
-\noindent Part 4: the results of Step~2 (unconditional unless RH is listed as an argument).
+\noindent Part 4: the results of Step~2 (unconditional unless a hypothesis is listed).
 \begin{center}
 \small\begin{tabular}{@{}p{0.47\textwidth}p{0.17\textwidth}p{0.26\textwidth}@{}}
 \toprule

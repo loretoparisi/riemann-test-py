@@ -917,8 +917,8 @@ Python only, no Lean changes. Numerical evidence, not proof. `riemann_lab/s34_de
 criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests: `tests/test_s34_*.py` (36 tests).
 
 * Grid: 12 primitive characters (ζ, χ₋₄, χ₃, χ₅ ×2, χ₇ ×2, χ₈ ×2, χ₁₁, χ₁₃ ×2; 4 complex) × α ∈ {0.80, …, 1.00}, tower to
-  n = 2^18 (FFT K = 2^21). The tail exponent of the nontrivial-zero part matches 2α − 3/2 within 2·10⁻³ in 55 of 60
-  cells (chi7_3 up to 0.011, ripple not resolved), and T_n n^{2α−3/2}/A₀ stays within 1 ± 0.03 on average.
+  n = 2^18 (FFT K = 2^21). The tail exponent of the nontrivial-zero part matches 2α − 3/2 within 2·10⁻³ in 50 of 60
+  cells (exceptions: chi7_3 up to 0.011, ripple not resolved; chi7_2 up to 0.0053; chi13_1 up to 0.0034), and T_n n^{2α−3/2}/A₀ stays within 1 ± 0.03 on average.
 * Exact `towerCoeff_eq_alt` at 60 digits against the FFT route: ≤ 1e-8 relative to the local scale of c_m in all 12
   jobs, up to m = 32768.
 * Planted off-line zeros, near-3/4 edges, α = 1 Parseval (9·10⁻¹¹), counterterm certificate scan, empirical
