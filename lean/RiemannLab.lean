@@ -502,3 +502,13 @@ import RiemannLab.Cert.M25ZetaThin106
 import RiemannLab.Cert.M25ZetaBig107
 import RiemannLab.Cert.M25ZetaThin107
 import RiemannLab.Cert.M25
+import RiemannLab.Cert.M26Chi4Data
+import RiemannLab.Cert.M26Chi4Big48
+import RiemannLab.Cert.M26Chi4Thin48
+import RiemannLab.Cert.M26Chi4Big49
+import RiemannLab.Cert.M26Chi4Thin49
+import RiemannLab.Cert.M26Chi4Big50
+import RiemannLab.Cert.M26Chi4Thin50
+import RiemannLab.Cert.M26Chi4Big51
+import RiemannLab.Cert.M26Chi4Thin51
+import RiemannLab.Cert.M26
