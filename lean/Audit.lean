@@ -500,3 +500,5 @@ import RiemannLab
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_235_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_95
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_95_ncard
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_249
+#print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_249_ncard

@@ -965,6 +965,10 @@ PROVED = {
         "the zeros of L(s, chi_-4) with 0 < Im s <= 95 are exactly forty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_95_ncard":
         "N(95) = 47 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_249":
+        "the zeros of zeta with 0 < Im s <= 249 are exactly one hundred and seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_249_ncard":
+        "N(249) = 107 for zeta",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
