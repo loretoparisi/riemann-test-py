@@ -522,11 +522,12 @@ FINDINGS = """## Findings (numerical evidence only; nothing here proves GRH)
    reported "inconclusive", not PSD.
 2. Every planted zero with beta0 - 1/2 >= 0.01 and gamma <= 20 is detected (negative beyond error) by some
    straddling set, for all three labels. Fixed u-node sets on [0.751, 0.99] stop detecting small beta0 - 1/2
-   (0.01-0.05) from gamma ~ 13-16.3 on (chi3_1: 13); larger beta0 (>= 0.6) persists to gamma 18.3-20. Local straddling sets
-   with spacing h = 1e-4 .. 1e-2 around alpha* recover all (lambda -3e-10 .. -2e-9 at gamma = 20, err ~ 1e-13).
+   (0.01-0.05) from gamma ~ 13-16.3 on (zeta 0.05: 20); larger beta0 (>= 0.6) persists to gamma 16.3-20. Local
+   straddling sets with spacing h = 1e-4 .. 1e-2 around alpha* recover all (lambda -2e-10 .. -2e-9 at gamma = 20,
+   err ~ 1e-13).
 3. Straddling is necessary: no set lying on one side of alpha* is ever negative (one-sided controls: 0 NEG for all
    labels) and no fine-scan plant with alpha* < lo is detected. The minimal detectable beta0 - 1/2 tracks the
-   straddling bound 2 (lo - 3/4): chi4 fine scan 0.003 / 0.022 / 0.102 / 0.302 at lo = 0.751 / 0.76 / 0.8 / 0.9
+   straddling bound 2 (lo - 3/4): chi4 fine scan 0.003 / 0.022 / 0.102-0.104 / 0.302 at lo = 0.751 / 0.76 / 0.8 / 0.9
    (bounds 0.002 / 0.02 / 0.1 / 0.3) for gamma <= 10, slightly higher or lost at gamma = 15 (see 4b).
 4. Height dependence: at fixed nodes the negative lambda_min decays like e^{c gamma} with c/pi = -0.51 .. -0.66,
    consistent with the e^{-pi gamma/2} size of the residue |Gamma((1 - rho)/2)|^2. The detection distance d_max
@@ -537,7 +538,7 @@ FINDINGS = """## Findings (numerical evidence only; nothing here proves GRH)
    gamma >= 13-16.3 at this h (the CM test is much weaker than the Pick test at large gamma).
 
 Comparison with the remote Claude (independent code): minimal detectable beta0 - 1/2 at lo = 0.751 / 0.76 / 0.8 /
-0.9 was 0.005-0.002 / 0.03-0.02 / 0.15-0.1 / 0.45-0.3; ours 0.003 / 0.022 / 0.102 / 0.302 (fine scan): agreement,
+0.9 was 0.005-0.002 / 0.03-0.02 / 0.15-0.1 / 0.45-0.3; ours 0.003 / 0.022 / 0.102-0.104 / 0.302 (fine scan): agreement,
 ours at the lower end of each range (both are the straddling bound plus a grid step). Pair plants: remote detected
 from beta0 - 1/2 = 0.025 for gamma <= 13, partially at 16.3, nothing for gamma >= 18.3. With fixed u-node sets we
 agree (small beta0 - 1/2 detected up to gamma ~ 13, partial at 16.3-18.3, absent at 20 except large beta0). We

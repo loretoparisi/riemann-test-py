@@ -1446,6 +1446,22 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** For λ ≤ 10⁻⁴ Jacobi-PCG needs the fewest matrix–vector products (at λ = 10⁻⁶: 31 at N = 25, 173 at N = 200); at λ = 10⁻² plain CG is as good or better for N ≥ 50.
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 28 Dec 2026, tenth pass (`main` at `20d33bd`, PR #98, not yet merged into this branch)
+
+* The three items left by the ninth pass were recomputed independently, and the text now follows the recomputation:
+  * K5a, `results/track3/kernel2.md`: the chi4 (0.7, 6) pair plant is genuinely negative on 8 and 12 real nodes,
+    λ_min = −6.697e-13 and −1.142e-12, identical at mpmath dps 40, 60 and 80 with an exact L′ (double: −4.9e-13 and
+    −8.6e-13, which depend on the difference step). The (0.55, 10) pair and the unplanted chi4 are PSD on 8 nodes in mpmath
+    (+1.2e-19, +1.1e-19); (0.55, 10) turns negative only from 20 nodes, at about −5e-48. Pinned by a new test,
+    `test_k5a_pair_plant_07_6_negative_at_8_nodes_mpmath` (447 tests collected).
+  * K2 for ζ, same file: min Δ_T/C falls from 1.1e-7 (T = 1e3) to 1.7e-12 (T = 1e12), above the 2e-13 relative error of C;
+    what falls below its error is λ_min (error 1.5e-5 to 0.93). The verdict "inconclusive at every T" is unchanged.
+  * `FINDINGS` of `t3_planted.py` (and `planted.md`, regenerated identically by `write_md`): large β₀ persists to γ 16.3–20
+    (chi4 β₀ = 0.8 is lost at 18.3); the local-set λ range is −2e-10 .. −2e-9 (ζ β₀ = 0.8: −2.09e-10); the chi4 fine-scan
+    threshold at lo = 0.8 is 0.102–0.104; the zeta β₀ − 1/2 = 0.05 exception (still detected at γ = 18.3) replaces "(chi3_1: 13)".
+    `docs/track3/numerics.md` had the same λ range and is fixed.
+* `pytest tests/test_t3_kernel2.py tests/test_t3_planted.py`: 20 passed. Lean: no change in this pass.
+
 ## Pre-freeze check of 28 Dec 2026, ninth pass (`main` still at `9dc2d31`; PR #98 to be merged after the build)
 
 It has to be repeated on the final commit of 30 Dec.

@@ -72,7 +72,7 @@ Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.
 | detected | 0.003 | 0.022 | 0.102–0.104 | 0.302 |
 
   With n = 8, zeta and chi3_1 give the same results on the coarse grid. With n = 4, detection is lost from γ ≈ 10–16.
-- **Height dependence:** on fixed node sets, the negative λ_min decays like `e^{−πγ/2}` (fitted slope/π between −0.51 and −0.66). The γ ≈ 18 cutoff on fixed nodes is **not intrinsic**: node sets placed within 4e-4 of α* still detect β₀ − 1/2 = 0.01 at γ = 20, with λ between −3e-10 and −2e-9 against an error of about 1e-13.
+- **Height dependence:** on fixed node sets, the negative λ_min decays like `e^{−πγ/2}` (fitted slope/π between −0.51 and −0.66). The γ ≈ 18 cutoff on fixed nodes is **not intrinsic**: node sets placed within 4e-4 of α* still detect β₀ − 1/2 = 0.01 at γ = 20, with λ between −2e-10 and −2e-9 against an error of about 1e-13.
 - **CM sign failures** occur only for planted models, and only on windows left of or straddling α*. For example, β₀ = 0.9 at γ = 0 fails 48 of 87 tests. With h = 0.002, the failures disappear for γ ≥ 13–16.3.
 - **Precision:** mpmath and double agree to 2e-16–4e-15 relative, and changing Y from 45 to 55 moves C by 4e-16.
 
@@ -82,7 +82,7 @@ No candidate is both unconditional and able to detect the plants (details in `re
 - **Unconditional candidates are blind or not specific:** K1-local (the Pick matrix of the cutoff N_T) and K3a/K3b (cluster Hankel and Gram matrices) miss the plants. K5b (the Euler-product kernel) fails on the plants, but its on-line control also fails, so it really detects "not an Euler product".
 - **Candidates that do detect are implied by GRH, except K1-remote, which needs extra assumptions:**
   - **K2** (the Pick matrix of C − N_T, for all T) is equivalent to GRH; its 1×1 case is `grh_iff_counterterm`. On true chi4 it is PSD (+1.4e-5) up to T = 1e9. It catches the real-zero plants on one-sided nodes from T = 10–1e3, but misses the χ₋₄ (0.55, 10) pair up to T = 1e12.
-  - **K5a** (the Lagarias–Loewner kernel) is also equivalent to GRH, and also catches the planted real zeros.
+  - **K5a** (the Lagarias–Loewner kernel) is also equivalent to GRH, and also catches the planted real zeros. Of the pairs it catches only χ₋₄ (0.7, 6), and only at the 1e-12 level (λ_min −6.7e-13 on 8 nodes in 40-digit mpmath); the (0.55, 10) pair is PSD on 8 nodes (+1.2e-19).
   - **K1-remote** (`Re f ≥ −K x^{−1/4}`) would follow from GRH together with simple zeros and `Σ_ρ |Γ((1−ρ)/2)/L′(ρ)| < ∞` (open; `g1_report.md` B5). It is not known to follow from GRH alone. It catches pairs, but a real zero with the physical sign makes `f → +∞`, so it is blind to physical real-zero plants.
 - **K3-remote is refuted:** "number of negative eigenvalues = number of crossed lines" fails.
 

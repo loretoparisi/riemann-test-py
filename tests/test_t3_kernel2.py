@@ -133,3 +133,44 @@ def test_recompute_K1_onesided_sign_convention():
     r = K.k1_onesided(m, xmax=1e8, n=400)
     assert r["planted_real_residue_signs"] == [1.0]
     assert r["sup_neg"] > 100 * r["A"] and r["sup_neg_for_minus_D"] < 0
+
+
+# ------------------------------------------------------------------ K5a pair plant in high precision
+def _k5a_F(planted, x):
+    """F(z) = xi'/xi(1/2 + z, chi4) at real z, exact L' (Hurwitz zeta derivative), plus the planted 1/(s - rho)."""
+    import mpmath as mp
+    s = mp.mpf(1) / 2 + x
+    q1, q3 = mp.mpf(1) / 4, mp.mpf(3) / 4
+    LpL = -mp.log(4) + (mp.zeta(s, q1, 1) - mp.zeta(s, q3, 1)) / (mp.zeta(s, q1) - mp.zeta(s, q3))
+    F = mp.log(4 / mp.pi) / 2 + mp.digamma((s + 1) / 2) / 2 + LpL
+    for b, g in planted:
+        for rho in {mp.mpc(b, g), mp.mpc(b, -g), mp.mpc(1 - b, g), mp.mpc(1 - b, -g)}:
+            F += mp.re(1 / (s - rho))
+    return F
+
+
+def _k5a_lmin(planted, n, dps):
+    import mpmath as mp
+    with mp.workdps(dps):
+        xs = [mp.mpf(repr(float(v))) for v in np.linspace(0.55, 3.0, n)]   # the K5a real node set of t3_kernel2
+        Fv = [_k5a_F(planted, x) for x in xs]
+        L = mp.matrix(n, n)
+        for j in range(n):
+            for k in range(n):
+                L[j, k] = (Fv[j] + Fv[k]) / (xs[j] + xs[k])
+        d = [1 / mp.sqrt(L[j, j]) for j in range(n)]
+        for j in range(n):
+            for k in range(n):
+                L[j, k] *= d[j] * d[k]
+        return min(mp.eigsy(L, eigvals_only=True))
+
+
+def test_k5a_pair_plant_07_6_negative_at_8_nodes_mpmath():
+    """K5a Loewner matrix, 8 real nodes (results/track3/kernel2.md): chi4 + (0.7,6) has lambda_min = -6.697e-13,
+    the same at dps 40 and 60, so it is not round-off; the unplanted chi4 and chi4 + (0.55,10) are PSD
+    (+1.1e-19, +1.2e-19)."""
+    l70 = [_k5a_lmin([(0.7, 6.0)], 8, dps) for dps in (40, 60)]
+    assert all(-7.0e-13 < v < -6.4e-13 for v in l70)
+    assert abs(l70[0] - l70[1]) < 1e-25
+    assert 5e-20 < _k5a_lmin([], 8, 40) < 5e-19
+    assert 5e-20 < _k5a_lmin([(0.55, 10.0)], 8, 40) < 5e-19

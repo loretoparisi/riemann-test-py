@@ -372,7 +372,9 @@ def run():
 
 
 def run_small():
-    """Well-conditioned (few-node) versions of K1, K3a, K5a, whose 6-8 node lambda_min sit at round-off for every model:
+    """Well-conditioned (few-node) versions of K1, K3a, K5a, whose 6-8 node lambda_min sit at round-off in double
+    for every model (in mpmath the K5a pair plant chi4 + (0.7,6) is genuinely negative, -6.7e-13 at 8 nodes; see
+    tests/test_t3_kernel2.py):
     4 straddling nodes for N_T, 3-node clusters for C, 4 real nodes for the Loewner matrix."""
     res = {}
     for name, m in models().items():

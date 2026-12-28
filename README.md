@@ -77,7 +77,7 @@ theorem listed as open stops needing it.
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 446 tests; all but the Lean audit test (pending a full build) pass (the Lean audit test skips when lake is absent) |
+| Unit tests | `pytest -q` | 447 tests; all but the Lean audit test (pending a full build) pass (the Lean audit test skips when lake is absent) |
 | Lean build + audit + numerics | `python -m riemann_lab lean` | 516 audited, 0 open (axiom run of this branch pending) |
 | Original checks | `python -m riemann_lab report`; `python -m riemann_lab verify 1e5 1.03e5`; `python -m riemann_lab verify 1e6 1.002e6` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
@@ -324,7 +324,7 @@ short consequence with a proof sketch, conditional where marked), *numerical ext
 
 ```bash
 pip install -e ".[test,rigorous]"   # numpy, scipy, mpmath, matplotlib (+ pytest, python-flint)
-pytest -q                   # 446 tests (the Lean audit test skips without lake or an existing Lean build)
+pytest -q                   # 447 tests (the Lean audit test skips without lake or an existing Lean build)
 python -m riemann_lab report --quick      # original checks, ~10 s
 python -m riemann_lab report              # bigger ranges, ~1 min
 python -m riemann_lab extended --quick    # new criteria with convergence verdicts, ~1.5 min
