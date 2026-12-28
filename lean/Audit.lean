@@ -506,3 +506,5 @@ import RiemannLab
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_101_ncard
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_266
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_266_ncard
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_112
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_112_ncard
