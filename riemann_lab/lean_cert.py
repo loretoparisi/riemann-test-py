@@ -1217,15 +1217,81 @@ def _chain_theorem(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win
 
 
 
+def _chain_windows_parts(m, n, ks, zs, gvars, vec, win, prev_win, aux, opts, cuts):
+    """The windows lemma `{aux}_windows` of `_chain_theorem_split`, split at the indices `cuts`."""
+    L = []
+    bounds = [0] + list(cuts) + [n]
+    assert all(a < b for a, b in zip(bounds, bounds[1:]))
+    lows = {k: z[0] for k, z in zip(ks, zs)}
+    concl = (f"    ∀ j : Fin {n}, {{lo}} ≤ j.val → j.val < {{hi}} → {win} j < {vec} j ∧\n"
+             f"      {vec} j < {win} j + 1 / 1000 := by")
+
+    def hyps(a, b):
+        out = []
+        if a < m:
+            out.append(f"(hw : ∀ j, {prev_win} j < γ j ∧ γ j < {prev_win} j + 1 / 1000)")
+        for k in ks:
+            if a < k <= b:
+                out.append(f"(a{k} : {_win(lows[k])} < g{k}) (b{k} : g{k} < {_win(lows[k] + 1)})")
+        return out
+
+    for p, (a, b) in enumerate(zip(bounds, bounds[1:]), 1):
+        L += opts
+        L.append(f"/-- The points of `{aux}_windows` with index in `[{a}, {b})` lie in their windows. -/")
+        L.append(f"theorem {aux}_windows{p} {{γ : Fin {m} → ℝ}} {{{gvars} : ℝ}}")
+        for h in hyps(a, b):
+            L.append(f"    {h}")
+        L.append(concl.format(lo=a, hi=b).replace("    ∀", "    : ∀", 1))
+        old = list(range(a, min(b, m)))
+        for j in old:
+            L.append(f"  obtain ⟨a{j + 1}, b{j + 1}⟩ := hw {j}")
+        if old:
+            L.append(f"  norm_num [{prev_win}] at " + " ".join(f"a{j + 1} b{j + 1}" for j in old))
+        L.append("  intro j hj0 hj1")
+        L.append("  fin_cases j")
+        for j in range(n):
+            if j < a:
+                L.append("  · simp at hj0")
+            elif j >= b:
+                L.append("  · simp at hj1")
+            else:
+                L.append(f"  · simp [{win}]; constructor <;> linarith only [a{j + 1}, b{j + 1}]")
+        L.append("")
+    L += opts
+    L.append(f"/-- The first {m} points in the windows `{prev_win}` and {n - m} more points in their windows")
+    L.append(f"lie in the windows `{win}`. -/")
+    L.append(f"theorem {aux}_windows {{γ : Fin {m} → ℝ}} {{{gvars} : ℝ}}")
+    L.append(f"    (hw : ∀ j, {prev_win} j < γ j ∧ γ j < {prev_win} j + 1 / 1000)")
+    for k in ks:
+        L.append(f"    (a{k} : {_win(lows[k])} < g{k}) (b{k} : g{k} < {_win(lows[k] + 1)})")
+    L.append(f"    : ∀ j, {win} j < {vec} j ∧")
+    L.append(f"      {vec} j < {win} j + 1 / 1000 := by")
+    L.append("  intro j")
+    for p, (a, b) in enumerate(zip(bounds, bounds[1:]), 1):
+        args = (["hw"] if a < m else []) + [f"a{k} b{k}" for k in ks if a < k <= b]
+        lo = "(Nat.zero_le _)" if a == 0 else "(by omega)"
+        call = f"{aux}_windows{p} {' '.join(args)} j {lo}"
+        if b < n:
+            L.append(f"  by_cases h{p} : j.val < {b}")
+            L.append(f"  · exact {call} h{p}")
+        else:
+            L.append(f"  exact {call} j.isLt")
+    L.append("")
+    return L
+
+
 def _chain_theorem_split(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win, aux,
-                         rec_depth=2048):
+                         rec_depth=2048, win_cuts=None):
     """`_chain_theorem(..., only=True, rec_depth=...)` with the parts whose size grows with the
     number `n` of zeros moved out of the chain theorem into lemmas of their own (`{aux}_gap`,
     `{aux}_strictMono`, `{aux}_windows`, `{aux}_range`, `{aux}_order`), stated for arbitrary
     points; the chain theorem keeps only the rectangle steps and applies them. Lean's peak memory
     grows within one declaration (in `Cert/M27` about 2 GB for each of the strict monotonicity,
     the windows and the set equality), so one declaration per part keeps the module light.
-    `prev` is a chained theorem with windows `prev_win`."""
+    `prev` is a chained theorem with windows `prev_win`. With `win_cuts` (increasing indices
+    `0 < c₁ < … < n`) the windows lemma is split further into one lemma `{aux}_windows{p}` per range
+    `[cₚ₋₁, cₚ)` of indices, each with the hypotheses of its range only; the per-case cost grows
+    with the index, so one lemma for all cases exceeds the heartbeat limit past about 140 zeros."""
     Z = "riemannZeta" if kind == "zeta" else "LFunction chi4"
     Zp = "riemannZeta" if kind == "zeta" else "(LFunction chi4)"
     uniq = "riemannZeta_unique_zero_of_cert" if kind == "zeta" else "LFunction_chi4_unique_zero_of_cert"
@@ -1264,24 +1330,27 @@ def _chain_theorem_split(kind, ns, prev, prev_lows, zs, T0, first, win, name, pr
     L.append(f"  linarith only [(h i.castSucc).2, (h i.succ).1, {aux}_gap i]")
     L.append("")
     # the windows of the extended family
-    L += opts
-    L.append(f"/-- The first {m} points in the windows `{prev_win}` and {new} more points in their windows")
-    L.append(f"lie in the windows `{win}`. -/")
-    L.append(f"theorem {aux}_windows {{γ : Fin {m} → ℝ}} {{{gvars} : ℝ}}")
-    L.append(f"    (hw : ∀ j, {prev_win} j < γ j ∧ γ j < {prev_win} j + 1 / 1000)")
-    for k, z in zip(ks, zs):
-        L.append(f"    (a{k} : {_win(z[0])} < g{k}) (b{k} : g{k} < {_win(z[0] + 1)})")
-    L.append(f"    : ∀ j, {win} j < {vec} j ∧")
-    L.append(f"      {vec} j < {win} j + 1 / 1000 := by")
-    for j in range(m):
-        L.append(f"  obtain ⟨a{j + 1}, b{j + 1}⟩ := hw {j}")
-    ab = " ".join(f"a{j + 1} b{j + 1}" for j in range(m))
-    L.append(f"  norm_num [{prev_win}] at {ab}")
-    L.append("  intro j")
-    L.append("  fin_cases j")
-    for j in range(1, n + 1):
-        L.append(f"  · simp [{win}]; constructor <;> linarith only [a{j}, b{j}]")
-    L.append("")
+    if win_cuts is None:
+        L += opts
+        L.append(f"/-- The first {m} points in the windows `{prev_win}` and {new} more points in their windows")
+        L.append(f"lie in the windows `{win}`. -/")
+        L.append(f"theorem {aux}_windows {{γ : Fin {m} → ℝ}} {{{gvars} : ℝ}}")
+        L.append(f"    (hw : ∀ j, {prev_win} j < γ j ∧ γ j < {prev_win} j + 1 / 1000)")
+        for k, z in zip(ks, zs):
+            L.append(f"    (a{k} : {_win(z[0])} < g{k}) (b{k} : g{k} < {_win(z[0] + 1)})")
+        L.append(f"    : ∀ j, {win} j < {vec} j ∧")
+        L.append(f"      {vec} j < {win} j + 1 / 1000 := by")
+        for j in range(m):
+            L.append(f"  obtain ⟨a{j + 1}, b{j + 1}⟩ := hw {j}")
+        ab = " ".join(f"a{j + 1} b{j + 1}" for j in range(m))
+        L.append(f"  norm_num [{prev_win}] at {ab}")
+        L.append("  intro j")
+        L.append("  fin_cases j")
+        for j in range(1, n + 1):
+            L.append(f"  · simp [{win}]; constructor <;> linarith only [a{j}, b{j}]")
+        L.append("")
+    else:
+        L += _chain_windows_parts(m, n, ks, zs, gvars, vec, win, prev_win, aux, opts, win_cuts)
     # the zero set
     ins = "Set.range (fun j => (1 / 2 : ℂ) + (γ j : ℂ) * I)"
     for k in ks:
@@ -3746,6 +3815,120 @@ M30_FILES = _m30_files()
 M30_FILES.append(("M30", emit_m30_main))
 
 
+# ---------------------------------------------------------------- M31 = Track 2 novovicies (N(T) for ζ above 293)
+#
+# The ζ chain of M29 continued from `riemannZeta_zeros_im_le_293` (thirteen more zeros, heights 293
+# to 313; the first big rectangle starts at 293 inside the gap 291.85 < y < 293.56, inside the last
+# M29 rectangle [290.7, 293.1]; γ₁₄₇ ≈ 313.985 lies above 313.05). Consecutive big rectangles overlap
+# by 0.05, each chain height lies strictly between two consecutive zeros; 313 is at least 0.2 from
+# γ₁₄₆ ≈ 312.428 and γ₁₄₇. The rectangle ends are the ones with the fewest leaves on the grid 0.05
+# (bottoms on the grid 0.1, tops 0.05 above the next bottom). γ₁₄₂, γ₁₄₅ and γ₁₄₆ lie within
+# 2.5·10^-4 of a point of the grid 10^-3, so their windows are shifted by 5·10^-4 (to 305.7285,
+# 311.1645, 312.4275); the other windows are on the grid. Euler–Maclaurin with N = 84, `exp`
+# scaling 2^-11 (k = 11) and `exp` Taylor degree m = 10: k = 10 fails the `exp` range check, N = 83
+# fails the thin cover around γ₁₄₅ (N = 77 already fails around γ₁₃₅, N = 82 around γ₁₄₅ and γ₁₄₆),
+# m = 9 fails the thin covers around γ₁₃₅, γ₁₃₆ and γ₁₃₉ to γ₁₄₆ except γ₁₄₃; these are the
+# smallest values the generator accepts. As in M29 the chain theorem is `_chain_theorem_split`
+# and the leaf checks are grouped in chunks of at most M31_CHUNK_CAP = 6 leaves; the windows lemma
+# is split at the indices M31_WIN_CUTS (one lemma for all 146 cases exceeds the heartbeat limit).
+# 1621 leaves in 26 certificates, about 75 min of kernel time summed (72.5 min certificates,
+# 0.4 min data, 1.9 min `Cert/M31`), built one file at a time, about 78 min wall time; peak
+# resident size at most 9.09 GB per module (`Cert/M31`; at most 8.53 GB for a certificate, about
+# 6.9 GB of it the imports). Height 315 (a fourteenth rectangle around γ₁₄₇, 1752 leaves) is
+# estimated at about 80 min of kernel time, above the budget of this stage.
+
+ZETA_M31_ZEROS = [(293558, "293", "294.35", "294.3"),
+                  (294965, "294.3", "295.25", "295.2"),
+                  (295573, "295.2", "297.15", "297.1"),
+                  (297979, "297.1", "298.85", "298.8"),
+                  (299840, "298.8", "300.75", "300.7"),
+                  (301649, "300.7", "302.15", "302.1"),
+                  (302696, "302.1", "304.05", "304"),
+                  (304864, "304", "305.25", "305.2"),
+                  (Fraction(611457, 2), "305.2", "306.75", "306.7"),
+                  (307219, "306.7", "307.95", "307.9"),
+                  (310109, "307.9", "310.7", "310.6"),
+                  (Fraction(622329, 2), "310.6", "311.85", "311.8"),
+                  (Fraction(624855, 2), "311.8", "313.05", "313")]
+M31_GAMMAS = dict(zeta=[293.5584341393563, 294.9653696192655, 295.57325487895827, 297.97927706194344,
+                        299.8403260537213, 301.64932546219416, 302.6967495896069, 304.8643713408573,
+                        305.7289126020368, 307.2194961281701, 310.1094631467019, 311.165141530356,
+                        312.4278011806009])
+M31_FIRST = dict(zeta=134)
+M31_CHUNK_CAP = 6
+M31_WIN_CUTS = (70, 100, 125)
+ZETA_M31_CFG = _chain_cfg(dict(N=84, K=8, m=10, k=11), ZETA_M31_ZEROS, M31_GAMMAS["zeta"], 134)
+
+
+def _m31(kind, which):
+    return lambda: emit_m2_rect(kind, which, ZETA_M31_CFG, "M31", "novovicies", which[0].upper() + which[1:],
+                                chunk_cap=M31_CHUNK_CAP)
+
+
+def _m31_files():
+    out = [("M31ZetaData", (lambda: (emit_m2_data("zeta", ZETA_M31_CFG, "M31", "novovicies"), 0, None)))]
+    for i in range(len(ZETA_M31_ZEROS)):
+        j = M31_FIRST["zeta"] + i
+        for w in (f"big{j}", f"thin{j}"):
+            out.append((f"M31Zeta{w[0].upper() + w[1:]}", _m31("zeta", w)))
+    return out
+
+
+M31_HEAD = """import RiemannLab.Cert.M29
+{imports}
+
+/-!
+# Track 2 novovicies: `N(313) = 146` for `ζ` (Step 4)
+
+**Generated by `python -m riemann_lab.lean_cert`; do not edit.**
+
+* `riemannZeta_zeros_im_le_313`: the zeros of `ζ` with `0 < Im s ≤ 313` are exactly
+  one hundred and forty-six points `1/2 + iγⱼ`, `γ` strictly increasing, each in its window
+  `(w, w + 10^-3)` (`zetaWin313`), all simple; `riemannZeta_zeros_im_le_313_ncard`: `N(313) = 146`.
+
+These are certified finite zero counts; they say nothing about zeros above this height.
+
+**Route.** Up to height `293` this is `riemannZeta_zeros_im_le_293`. Above it the chain of
+`Cert/M29` continues: one big rectangle `[0, 1] × [y₀, y₁]` per further zero (label sum `8`),
+each with a thin rectangle in the window, consecutive big rectangles overlapping; `big_thin_zero`
+locates each zero, `extend_zero_set` extends the zero set by one point per rectangle. Certificates
+in `Cert/M31*.lean` (Euler–Maclaurin `N = 84`, `exp` scaling `2^-11`, `exp` degree `10`).
+
+**Proved here (no `sorry`).**
+-/
+
+namespace RiemannLab.Cert
+
+open Complex Set RiemannLab.Arg DirichletCharacter RiemannLab.EM
+"""
+
+
+def _m31_theorem():
+    prev_lows = ([14134, 21022, 25010] + [z[0] for z in ZETA_M4_ZEROS]
+                 + [z[0] for z in ZETA_M5_ZEROS] + [z[0] for z in ZETA_M6_ZEROS]
+                 + [z[0] for z in ZETA_M8_ZEROS] + [z[0] for z in ZETA_M9_ZEROS]
+                 + [z[0] for z in ZETA_M10_ZEROS] + [z[0] for z in ZETA_M12_ZEROS]
+                 + [z[0] for z in ZETA_M13_ZEROS] + [z[0] for z in ZETA_M15_ZEROS]
+                 + [z[0] for z in ZETA_M17_ZEROS] + [z[0] for z in ZETA_M19_ZEROS]
+                 + [z[0] for z in ZETA_M21_ZEROS] + [z[0] for z in ZETA_M23_ZEROS]
+                 + [z[0] for z in ZETA_M25_ZEROS] + [z[0] for z in ZETA_M27_ZEROS]
+                 + [z[0] for z in ZETA_M29_ZEROS])
+    return _chain_theorem_split("zeta", "M31Zeta", "riemannZeta_zeros_im_le_293", prev_lows,
+                                ZETA_M31_ZEROS, "293", 134, "zetaWin313", "riemannZeta_zeros_im_le_313",
+                                "zetaWin293", "zetaChain313", rec_depth=2048, win_cuts=M31_WIN_CUTS)
+
+
+def emit_m31_main():
+    imps = [f"import RiemannLab.Cert.{name}" for name, _ in M31_FILES if "Data" not in name and name != "M31"]
+    src = M31_HEAD.replace("{imports}", "\n".join(imps))
+    src += "\n" + _m31_theorem() + "\n\nend RiemannLab.Cert\n"
+    return src, 0, None
+
+
+M31_FILES = _m31_files()
+M31_FILES.append(("M31", emit_m31_main))
+
+
 def main():
     files = ((("ZetaCover", emit_zeta), ("LChi4Cover", emit_chi4)) + tuple(M2_FILES) + tuple(M3_FILES)
              + tuple(M4_FILES) + tuple(M5_FILES) + tuple(M6_FILES) + tuple(M7_FILES)
@@ -3754,7 +3937,7 @@ def main():
              + tuple(M16_FILES) + tuple(M17_FILES) + tuple(M18_FILES) + tuple(M19_FILES)
              + tuple(M20_FILES) + tuple(M21_FILES) + tuple(M22_FILES) + tuple(M23_FILES)
              + tuple(M24_FILES) + tuple(M25_FILES) + tuple(M26_FILES) + tuple(M27_FILES)
-             + tuple(M28_FILES) + tuple(M29_FILES) + tuple(M30_FILES))
+             + tuple(M28_FILES) + tuple(M29_FILES) + tuple(M30_FILES) + tuple(M31_FILES))
     for name, fn in files:
         src, n, _ = fn()
         (LEAN_DIR / f"{name}.lean").write_text(src)
