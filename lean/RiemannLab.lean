@@ -628,3 +628,15 @@ import RiemannLab.Cert.M31ZetaThin145
 import RiemannLab.Cert.M31ZetaBig146
 import RiemannLab.Cert.M31ZetaThin146
 import RiemannLab.Cert.M31
+import RiemannLab.Cert.M32Chi4Data
+import RiemannLab.Cert.M32Chi4Big66
+import RiemannLab.Cert.M32Chi4Thin66
+import RiemannLab.Cert.M32Chi4Big67
+import RiemannLab.Cert.M32Chi4Thin67
+import RiemannLab.Cert.M32Chi4Big68
+import RiemannLab.Cert.M32Chi4Thin68
+import RiemannLab.Cert.M32Chi4Big69
+import RiemannLab.Cert.M32Chi4Thin69
+import RiemannLab.Cert.M32Chi4Big70
+import RiemannLab.Cert.M32Chi4Thin70
+import RiemannLab.Cert.M32

@@ -1734,3 +1734,71 @@ def test_generated_m31_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M32 = Track 2 tricies (N(129) for χ₋₄)
+
+
+def test_m32_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.CHI4_M32_CFG, C.CHI4_M32_ZEROS, C.lchi4_mp
+    g = [mp.im(mp.findroot(C.lchi4_mp, mp.mpc(0.5, t)))
+         for t in (120.7313, 122.4475, 123.7945, 125.7685, 126.2988, 127.9594, 129.8856)]
+    prev_T, prev_F, first, k0 = mp.mpf(122), C.Fraction(122), 1, 66
+    m30_last = C.CHI4_M30_CFG["big65"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M30 one
+    assert abs(g[0] - C.M30_GAMMAS["chi4"][-1]) < 1e-9
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M32_GAMMAS["chi4"], g[first:]))
+    assert len(C.M32_GAMMAS["chi4"]) == len(zs) == 5
+    assert cfg[f"big{k0}"][0] <= C.Fraction(122) * D and cfg[f"big{k0}"][0] < m30_last[1]
+    assert C.CHI4_M30_ZEROS[-1][3] == "122"
+    # γ₆₉ lies within 2.5·10^-4 of the grid point 126.299; its window (126.2983, 126.2993) has width
+    # 10^-3 with the zero at least 4.5·10^-4 from either end
+    lo = zs[3][0]
+    assert lo == C.Fraction(1262983, 10) and abs(float(g[first + 3]) - 126.299) < 2.5e-4
+    assert float(g[first + 3]) - float(lo / 1000) > 4.5e-4 and float((lo + 1) / 1000) - float(g[first + 3]) > 4.5e-4
+    # every thin rectangle spans its whole window (the margin 10^-3, clipped to the window)
+    assert C.M32_MARGINS == {k: C.Fraction(1, 1000) for k in range(k0, k0 + len(zs))}
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        if isinstance(lo, int):
+            # windows on the grid 10^-3, no zero within 2.5·10^-4 of a grid point
+            assert 2.5e-4 < float(gam) - lo / 1000 < 1e-3 - 2.5e-4
+        assert lo / 1000 <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / 1000
+        assert thin[1] - thin[0] > (C.Fraction(1, 1000) - C.Fraction(1, 10 ** 5)) * D
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        # exact rational chain heights
+        assert big[0] <= prev_F * D and C.Fraction(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T, prev_F = mp.mpf(Tk), C.Fraction(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("chi4", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            # the chunks cover the pieces in order, each with at most M32_CHUNK_CAP leaves
+            # (or a single piece)
+            ch = C._chunks_max(rc, C.M32_CHUNK_CAP)
+            assert [c[0] for c in ch] == [0] + [a + n for a, n, _ in ch[:-1]]
+            assert sum(n for _, n, _ in ch) == len(rc["trees"])
+            assert all(lv <= C.M32_CHUNK_CAP or n == 1 for _, n, lv in ch)
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_F == 129
+    # the final height lies at least 0.2 below the next zero and 0.2 above the last one
+    assert g[-1] - 129 >= 0.2 and 129 - g[-2] >= 0.2
+    # the φ-series condition |log((N + 1/4)/(N + 3/4))| (|1 - σ| + |t|) ≤ 1 on the top corner
+    N, top = cfg["N"], cfg[f"big{k0 + len(zs) - 1}"][1] / mp.mpf(D)
+    assert abs(mp.log((N + mp.mpf(1) / 4) / (N + mp.mpf(3) / 4))) * (1 + top) <= 1
+
+
+def test_generated_m32_files_are_current():
+    for name, fn in C.M32_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
