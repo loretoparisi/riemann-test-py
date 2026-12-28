@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, Track 2 undecies, N(175) = 66, Track 2 duodecies, N(60) = 25 for L(s, χ₋₄), Track 2 terdecies, N(190) = 74, Track 2 quattuordecies, N(68) = 30 for L(s, χ₋₄), Track 2 quindecies, N(203) = 81, Track 2 sexdecies, N(76) = 35 for L(s, χ₋₄), Track 2 septendecies, N(214) = 87, Track 2 octodecies, N(84) = 40 for L(s, χ₋₄), Track 2 novodecies, N(225) = 94, Track 2 vicies, N(91) = 44 for L(s, χ₋₄), Track 2 unvicies, N(235) = 99, Track 2 duovicies, N(95) = 47 for L(s, χ₋₄), Track 2 tervicies, N(249) = 107, Track 2 quattuorvicies, N(101) = 51 for L(s, χ₋₄), Track 2 quinvicies, N(266) = 117, Track 2 sexvicies, N(112) = 58 for L(s, χ₋₄), Track 2 septemvicies, N(293) = 133, and Track 2 octovicies, N(122) = 65 for L(s, χ₋₄), Track 2 novovicies, N(313) = 146, and Track 2 tricies, N(129) = 70 for L(s, χ₋₄)): 513 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, Track 2 undecies, N(175) = 66, Track 2 duodecies, N(60) = 25 for L(s, χ₋₄), Track 2 terdecies, N(190) = 74, Track 2 quattuordecies, N(68) = 30 for L(s, χ₋₄), Track 2 quindecies, N(203) = 81, Track 2 sexdecies, N(76) = 35 for L(s, χ₋₄), Track 2 septendecies, N(214) = 87, Track 2 octodecies, N(84) = 40 for L(s, χ₋₄), Track 2 novodecies, N(225) = 94, Track 2 vicies, N(91) = 44 for L(s, χ₋₄), Track 2 unvicies, N(235) = 99, Track 2 duovicies, N(95) = 47 for L(s, χ₋₄), Track 2 tervicies, N(249) = 107, Track 2 quattuorvicies, N(101) = 51 for L(s, χ₋₄), Track 2 quinvicies, N(266) = 117, Track 2 sexvicies, N(112) = 58 for L(s, χ₋₄), Track 2 septemvicies, N(293) = 133, and Track 2 octovicies, N(122) = 65 for L(s, χ₋₄), Track 2 novovicies, N(313) = 146, Track 2 tricies, N(129) = 70 for L(s, χ₋₄), and Track 2 untricies, N(334) = 159): 515 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1623,6 +1623,33 @@ of M27 (`chi4Chain129_*`). About 64 min of kernel time summed (62.9 min certific
 γ₇₃ ≈ 132.144; height 133 (three more rectangles, N = 67, 921 leaves in 16 certificates) certifies, built and checked,
 but took about 85 min of kernel time, above the budget of this stage.
 Tests: `test_m32_certificates`, `test_generated_m32_files_are_current`.
+
+**Step 4, Track 2 untricies: N(334) = 159 for ζ** (`Cert/M33*`, `Cert/M33`, generated).
+`riemannZeta_zeros_im_le_334`: there is a strictly increasing γ : Fin 159 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin334`: the one hundred and forty-six windows of `zetaWin313`, then 313.9848, 315.475, 317.7342, 318.8525,
+321.1596, 322.144, 323.4664, 324.8625, 327.4435, 329.0326, 329.9527, 331.474, 333.6449) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 334} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_334_ncard`:
+N(334) = 159. These are certified finite zero counts up to height 334; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_313`, then the M31 chain with thirteen big rectangles [313, 314.95], [314.9, 316.55],
+[316.5, 318.2], [318.15, 319.75], [319.7, 321.5], [321.45, 323.15], [323.1, 324.45], [324.4, 326.15], [326.1, 327.9],
+[327.85, 329.4], [329.35, 330.9], [330.85, 332.35], [332.3, 334.05] and chain heights 314.9, 316.5, 318.15, 319.7,
+321.45, 323.1, 324.4, 326.1, 327.85, 329.35, 330.85, 332.3, 334, each strictly between two consecutive zeros (the first
+rectangle starts in the gap 312.43 < y < 313.99, inside the last M31 rectangle [311.8, 313.05]; γ₁₆₀ ≈ 334.211 lies
+above 334.05, and 334 is at least 0.2 from γ₁₅₉ ≈ 333.645 and γ₁₆₀). Consecutive big rectangles overlap by 0.05; the
+rectangle ends are the ones with the fewest leaves on the grid 0.05. As in M32 each thin rectangle spans its whole
+window (`M33_MARGINS`); each window is the one with the fewest leaves among the windows of width 10⁻³ with lower end on
+the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 87
+with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (N = 86 fails the thin cover around γ₁₅₉ in every such window;
+scaling 2⁻¹⁰ fails the `exp` range check; degree 9 fails the thin cover around γ₁₅₉ in every such window, also with
+N = 92), the smallest values the generator accepts; 1521 leaves in 26 certificates, in chunks of at most 6 leaves
+(`M33_CHUNK_CAP`) with the split chain theorem of M27 (`zetaChain334_*`); the windows lemma is split at the indices
+70, 100, 125, 145 (`M33_WIN_CUTS`, `zetaChain334_windows1` to `5`). About 77 min of kernel time summed (74.2 min
+certificates, 0.4 min data, 2.3 min `Cert/M33`), built one file at a time, about 80 min wall time; peak resident size
+at most 9.50 GB per module (`Cert/M33`; at most 8.56 GB for a certificate, about 6.9 GB of it the imports). The kernel
+time per leaf grows with the height (about 2.6 s near 315, about 3.2 s near 330). Height 335 (a fourteenth rectangle
+around γ₁₆₀, other rectangle ends, about 1634 leaves) is estimated at about 82 min of kernel time, above the budget of
+this stage.
+Tests: `test_m33_certificates`, `test_generated_m33_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la
