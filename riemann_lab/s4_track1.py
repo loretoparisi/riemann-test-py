@@ -29,7 +29,7 @@ n = 2^(K/2) and 2^K, K = 10^5, gives the closed form's asymptotic exponent e_far
     the closed form diverges where e* <= 0): the data window [2^10, 2^17] is below the crossover where the
     Theta-term dominates (moved zeros with small residue ~ e^(-pi gamma/4)), so the miss is a finite-n effect;
   * unexplained otherwise (counted as FAIL).
-Cells whose stored tail is infinite (alpha <= alpha*) pass when e* <= 0 (divergence predicted and observed).
+Cells whose stored tail is infinite (alpha <= alpha*) pass when e* <= 0 (divergence read off the model's residue terms, not observed in the tower).
 
 Run:  python -m riemann_lab s4-track1 [--no-lead]   (writes results/s4_track1.json)
 """

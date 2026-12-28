@@ -108,7 +108,7 @@ and that they cannot prove this even under the Riemann hypothesis.
 Dixit, Roy and Zaharescu \cite{DRZ} proved a one-variable generalisation of these (their Theorem~1.2, $\alpha\beta=1$, with a Gauss
 sum) in which a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$ of a residue-type quantity, so that
 simplicity is no longer assumed; the zero sum is bracketed over close pairs of zeros. The same residue mechanism gives our
-multiplicity expansions (Section~\ref{sec:multiplicity}).
+multiplicity expansions (Section~\ref{sec:multiplicity}). They also gave a Riesz-type criterion for primitive $\chi$ modulo $q\ge3$ (their Theorem~4.2 with $z=0$): GRH for $\chi$ holds if and only if a series $Q_0(y,\chi)$ is $O(y^{-1/4+\delta})$ for every $\delta>0$; numerically, $Q_0(y,\chi)=xM_\chi'(x)$ at $x=\pi y/q$.
 \item Garg and Maji \cite{GM} proved that GRH for primitive $\chi$ holds if and only if
 \[\textstyle\sum\chi(n)\mu(n)n^{-k}e^{-x/n^\ell}=O(x^{-k/\ell+1/(2\ell)+\varepsilon})\qquad(k\ge1,\ \ell>0),\]
 and $k=1$, $\ell=2$ is $M_\chi$.
@@ -207,7 +207,8 @@ evidence says nothing about high zeros. Nothing in this paper proves GRH or the 
 
 \medskip\noindent\textbf{Announced proofs of GRH.} On 20 November 2026, while this work was in progress, L.~Alp\"oge announced a proof, found with Claude and formalised in Lean, of the Riemann hypothesis and of GRH for all Dirichlet $L$-functions \cite{Alpoge}.
 The Lean FRO and the Mathlib Initiative certified the statement and the proof of the Riemann hypothesis \cite{LeanFRO}; an independent machine check covers the GRH theorems as well \cite{Rubinstein}, and there are a shorter version \cite{Sernau} and an exposition \cite{Banks}.
-We have not checked this proof, and no statement below uses it. Where this paper calls GRH, or a statement equivalent to it, a hypothesis or not proved, that describes what is proved \emph{here}.
+A second proof, by a different method and also with a Lean formalisation, was released by OpenAI on 12 December 2026 \cite{OpenAIERH}; it covers Dedekind zeta functions of number fields and primitive Dirichlet $L$-functions.
+We have not checked these proofs, and no statement below uses them. Where this paper calls GRH, or a statement equivalent to it, a hypothesis or not proved, that describes what is proved \emph{here}.
 If GRH holds for all Dirichlet $L$-functions, then for primitive $\chi\ne1$ the norms are finite for every $\alpha\in(3/4,1)$, and \lean{PickHypF} and \lean{FinAE} hold (\lean{pickHypF_of_grh}, \lean{finAE_of_grh}); simplicity of the zeros and lower bounds for $|L'(\rho,\chi)|$ do not follow.
 
 \section{The function $M_\chi$ and its Mellin transform}
@@ -275,7 +276,7 @@ Let $c=1-\alpha$ and $F_\chi(w)=\sum_n\mu(n)\chi(n)\,n/(1-in^2w)$, the Laplace t
 Laplace transform $\Phi$ of $\Mt$ in the weighted Bergman realisation of the discrete series $D^+_\alpha$ of
 $SL(2,\R)$ (the internal space of Majorana's infinite-component equation in $2+1$ dimensions), up to the constant
 $2\pi\,\Gamma(2\alpha-1)2^{1-2\alpha}$ coming from the Paley--Wiener isometry.
-\item \status{classical \cite{HL,GM}; the equivalence in Lean (\lean{grh_iff_finite_norm}); both sides open} For primitive
+\item \status{classical \cite{HL,GM}; the equivalence in Lean (\lean{grh_iff_finite_norm}); neither side is proved here} For primitive
 nonprincipal $\chi$: GRH for $\chi$ holds if and only if $\int_0^\infty|M_\chi(x)|^2x^{1-2\alpha}dx<\infty$ for every
 $\alpha\in(3/4,1)$; then the same identity holds with $M_\chi$ in place of $\Mt$, i.e.\ $\|F_\chi\|^2_{D^+_\alpha}$
 equals the line integral up to the constant in (ii).
@@ -349,8 +350,7 @@ they cannot see a zero whose real part is below $2\alpha-1$, and only the finest
 off-line zero near the critical line; membership there \emph{is} GRH. This locates where \emph{our} criterion carries
 its content: at the fine end of the scale, not at the coarse end.
 
-We do not claim that this refutes Masullo's proposal that GRH is a ``topological phenomenon of a coarse enough Hilbert
-space'' \cite{Masullo}, nor his trace formula, and the two settings are not comparable. Our norm diverges for every zero
+We do not claim that this refutes Masullo's proposal that ``GRH is a topological phenomenon'' \cite[\S1.4.8]{Masullo}, which we read as saying that it can be obtained by computing the trace formula inside a coarse enough Hilbert space, nor his trace formula, and the two settings are not comparable. Our norm diverges for every zero
 to the right of, or on, the line $\Re w=2\alpha-1$. As we read the draft, Masullo's Hardy--Sobolev completion is built so that
 the spectral side of his trace formula only sums over zeros in a strip around the critical line, so zeros outside the strip are
 dropped by construction rather than detected, and his test functions are compactly supported, whereas $M_\chi$ is not.
@@ -595,8 +595,8 @@ $(\alpha-\frac34)^{2K-1}\|M_\chi\|_\alpha^2\to B_{\chi,K}$ as $\alpha\downarrow3
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-By Theorem~\ref{thm:tail}(iii),(iv) it is enough to show \lean{ZeroTailSmallOn}$\;\chi\,K\,\{1\}$ (\lean{zeroTailSmallOne_of_L2Log}). This is done on the Mellin side: the line $\Re s=1/4-h$ is cut into blocks between good heights $t_n\in[n-\frac14,n+\frac14]$
-that stay $\gtrsim1/\log n$ away from the zeros; on a block $H$ is the sum of the principal parts of its poles plus a holomorphic remainder, which the maximum principle bounds by its boundary values. This bounds $h^{2K-1}\int_{\mathrm{block}}|H|^2$ uniformly in $h$ by quantities whose
+By Theorem~\ref{thm:tail}(iii),(iv) it is enough to show \lean{ZeroTailSmallOn}$\;\chi\,K\,\{1\}$ (\lean{zeroTailSmallOne_of_L2Log}). This is done on the Mellin side: the line $\Re s=1/4-h$ is cut into blocks between good heights $t_n\in[n-\frac14,n+\frac14]$, $n\in\mathbb Z$,
+that stay $\gtrsim1/\log(|n|+2)$ away from the ordinates of the poles $(1-\rho)/2$ of $H$; on a block $H$ is the sum of the principal parts of its poles plus a holomorphic remainder, which the maximum principle bounds by its boundary values. This bounds $h^{2K-1}\int_{\mathrm{block}}|H|^2$ uniformly in $h$ by quantities whose
 sum over the blocks is finite under \lean{ZeroL2Log} (\lean{mellin_tail_small}), and Plancherel on the tail $x>1$ (\lean{block_plancherel}, \lean{tail_le_mellin}) turns this into the tail estimate.
 \end{proof}
 
@@ -663,7 +663,7 @@ The proof under GRH (Section~\ref{sec:multiplicity}) uses GRH in three places: M
 (1) Mellin inversion is done on $\Re s=-1/4$, where $\Re(1-2s)=3/2$ and the Euler product bounds $1/L$ (\lean{fM_eq_mellinInv_left}).
 (2) The right line is $\Re s=3/4$, where $w=1-2s$ has $\Re w=-1/2$. The functional equation and $L(s,\chi^{-1})=\overline{L(\bar s,\chi)}$ give, for $-1/2\le\Re w\le1/4$ and $|w|\ge1/2$,
 $|1/L(w,\chi)|\le C(1+|\Im w|)^3\,|1/L(1-\bar w,\chi)|$ with $\Re(1-\bar w)\in[3/4,3/2]$, whenever $L(1-\bar w,\chi)\ne0$ (\lean{inv_LFunction_left}). This is polynomial growth, which $\Gamma(s+1)$ absorbs.
-(3) In the rectangle $[-1/4,3/4]\times[\tau_1,\tau_2]$ the function $x^{-s}H(s)$ has poles only at $(1-\rho)/2$ for the nontrivial zeros $\rho$, and at $s=1/2$ when $L(0,\chi)=0$ (for $-1/2\le\Re w\le0$ the only possible zero of $L(w,\chi)$ is $w=0$, by Mathlib).
+(3) In the rectangle $-1/4\le\Re s\le3/4$, $-\tau_2/2\le\Im s\le-\tau_1/2$ (the image of $\tau_1<\Im w<\tau_2$ under $w=1-2s$), the function $x^{-s}H(s)$ has poles only at $(1-\rho)/2$ for the nontrivial zeros $\rho$, and at $s=1/2$ when $L(0,\chi)=0$ (for $-1/2\le\Re w\le0$ the only possible zero of $L(w,\chi)$ is $w=0$, by Mathlib).
 The principal parts are those of Section~\ref{sec:multiplicity}, which need only $\Re\rho<1$. Each zero has finite multiplicity, so no bound $K$ is needed.
 (4) The horizontal sides are controlled at good heights, where $|1/L(\sigma+i\tau)|$ is bounded for $\sigma\in[1/4,3]$; the functional-equation bound carries this to $\sigma\in[-1/2,1/4]$ at the cost of a factor $(1+|\tau|)^3$, absorbed by $\Gamma$.
 The residue theorem on the rectangle then gives the finite sum.
@@ -686,7 +686,7 @@ is $<1$. Item (iii) is (ii) with $T=0$: the real zeros lie in $(0,1)$. For (iv),
 \end{proof}
 
 \noindent By (i), a finite-norm statement at an exponent $\alpha<1$ cannot be an unconditional theorem unless one proves $\Theta_\chi<1$, that is, that the zeros stay a fixed distance from $\Re s=1$. We do not prove that: the classical zero-free region of U3
-only gives $\Re\rho\le1-c/\log(|\Im\rho|+3)$ for $|\Im\rho|\ge1/2$. A zero-free half-plane $\Re s>7/8$ for $\zeta$ and all Dirichlet $L$-functions was announced on 30 September 2026 in a preprint with a Lean proof \cite{OpenAIQRH} (see also \cite{Liu}). If it holds, then $\Theta_\chi\le7/8$ for every $\chi\ne1$, and by Theorem~\ref{thm:theta} the norm of $M_\chi$ is finite for $15/16<\alpha<1$. The later announcement of GRH itself \cite{Alpoge} would give $\Theta_\chi=1/2$ and every $\alpha\in(3/4,1)$. We have checked neither, and nothing here uses them. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
+only gives $\Re\rho\le1-c/\log(|\Im\rho|+3)$ for $|\Im\rho|\ge1/2$. A zero-free half-plane $\Re s>7/8$ for $\zeta$ and all Dirichlet $L$-functions was announced by OpenAI in a preprint dated 30 September 2026 and released on 6 October with a Lean proof \cite{OpenAIQRH} (see also \cite{Liu}). If it holds, then $\Theta_\chi\le7/8$ for every $\chi\ne1$, and by Theorem~\ref{thm:theta} the norm of $M_\chi$ is finite for $15/16<\alpha<1$. The later announcement of GRH itself \cite{Alpoge} would give $\Theta_\chi=1/2$ and every $\alpha\in(3/4,1)$. We have checked neither, and nothing here uses them. The values $\theta$ in (ii) and (iii) are \emph{not explicit}: they are maxima over finitely many zeros and are not given by a formula. Item (iii) concerns the real zeros, the slot in which a Siegel zero would sit.
 
 \subsection*{U2. The endpoint $\alpha=1$}
 
@@ -1029,8 +1029,8 @@ Let $\chi\ne1$. Then $0$ is a rate at $\alpha=1$ (Parseval, Theorem~\ref{thm:alp
 
 \noindent An unconditional improvement of the exponent at any single $\alpha$ would therefore be a zero-free strip, and the GRH exponent $2\alpha-3/2$ at one $\alpha$ is GRH.
 We do not prove the uncapped statement at $\alpha=1$: the transfer error $n^{-1/2}$ hides rates beyond $1/2$. On the S3.4 data (151 cells with $0.76\le\alpha\le1$: 67 for $\zeta$ and 11 primitive characters,
-84 for models with planted or moved zeros) the fitted exponent agrees with $2\alpha-1-\Theta$ within $\max(3\sigma,10^{-4})$ in 76 cells, and in 16 more the tail diverges, as predicted; the other 59 are pre-asymptotic, and the leading-order closed form reproduces them.
-Neither group is a failure (Section~\ref{sec:numerics}).
+84 for models with planted or moved zeros) the fitted exponent agrees with $2\alpha-1-\Theta$ within $\max(3\sigma,10^{-4})$ in 76 of the 131 cells with $2\alpha-1-\Theta>0$; the other 55 are pre-asymptotic, and the leading-order closed form reproduces them. In the remaining 20 cells $2\alpha-1-\Theta\le0$, so the tail of the model diverges; this is read off its known residue terms, not observed in the computed tower, and these cells do not test the exponent.
+The 55 pre-asymptotic cells are not failures (Section~\ref{sec:numerics}).
 
 \subsection*{Track 2: certified zeros}
 The second group of results evaluates $\zeta$ and $L(s,\chi_{-4})$ inside Lean, by computations that the kernel checks, and counts their zeros with the argument principle. No step uses
@@ -1232,8 +1232,8 @@ Check & Result \\
 \midrule
 Pick matrices of $C$, 12 true $L$-functions, PR~\#76 (152 node sets, $n\le10$) & 127 positive within error, 25 inconclusive, 0 negative; the inconclusive sets all have condition number $\ge2\cdot10^{12}$ (for $\zeta$, mpmath on 3 of its 6 gives $+3.3\cdot10^{-22}$ to $+2.5\cdot10^{-18}$) \\
 Same, PR~\#74 (77 matrices, $n\in\{4,8,12,16\}$, $\alpha_{\mathrm{lo}}\in\{0.751,0.755,0.9\}$) & 49 positive, 28 below the floor, 0 negative \\
-Independent checks of $C$ & mpmath tanh-sinh vs.\ double: rel.\ $\le2.5\cdot10^{-13}$ over 39 values; $C_{\chi_{-4}}(0.9)=0.089046392708292560583$; Arb: $C_{\chi_{-4}}(0.87)=0.09454870140947198$; $\lambda_{\min}$ on 8 linear nodes $[0.755,0.985]$: $+6.4529\cdot10^{-11}$ (Arb) vs.\ $+6.4523\cdot10^{-11}$ \\
-Planted $\beta_0\in[0.51,0.9]$, $\gamma\le20$, for $\chi_{-4}$, $\zeta$, $\chi_{3}$ & every plant with $\beta_0-\frac12\ge0.01$ is negative on some straddling node set, for small $\beta_0-\frac12$ or large $\gamma$ only on sets placed close to $\alpha^*$; on the 8 linear nodes $-3.88,-11.5,-31.9,-32.2$ (PR~\#74 model) for $\beta_0=0.55,0.6,0.7,0.8$ \\
+Independent checks of $C$ & mpmath tanh-sinh vs.\ double: rel.\ $\le2.5\cdot10^{-13}$ over 39 values; $C_{\chi_{-4}}(0.9)=0.089046392708292560583$ (at the double nearest $0.9$); Arb: $C_{\chi_{-4}}(0.87)=0.09454870140947198$; $\lambda_{\min}$ on 8 linear nodes $[0.755,0.985]$: $+6.4529\cdot10^{-11}$ (Arb) vs.\ $+6.4523\cdot10^{-11}$ \\
+Planted $\beta_0\in[0.51,0.9]$, $\gamma\le20$, for $\chi_{-4}$, $\zeta$, $\chi_{3}$ & every plant with $\beta_0-\frac12\ge0.01$ is negative on some straddling node set, for some plants with $\gamma\ge13$ only on sets placed close to $\alpha^*$; on the 8 linear nodes $-3.88,-11.5,-31.9,-32.2$ (PR~\#74 model) for $\beta_0=0.55,0.6,0.7,0.8$ \\
 \bottomrule
 \end{tabular}
 \caption{Numerical evidence for Track~3: values of $C$ and detection of planted zeros. Sources as in Table~\ref{tab:t3numb}.}\label{tab:t3num}
@@ -1262,9 +1262,9 @@ Truncated Pick matrices ($|y|\le16$), Arb balls, PR~\#81: 12 (character, node se
 seen once its pole line lies inside the span, $\alpha^*>\alpha_{\mathrm{lo}}$, that is $\beta_0-\frac12>2(\alpha_{\mathrm{lo}}-\frac34)$; with few nodes or at larger $\gamma$ the threshold is somewhat higher.
 Second, the \emph{height horizon}: near $s_0=(1-\rho)/2$ the residue of $H$ is $-\Gamma(s_0)/(2L'(\rho,\chi))$ for a simple zero, and $|\Gamma(s_0)|^2\asymp|\gamma|^{-\Re\rho}e^{-\pi|\gamma|/2}$ since $\Im s_0=-\gamma/2$.
 The spike of Theorem~\ref{thm:t3pole}(ii) therefore has weight of order $e^{-\pi|\gamma|/2}|L'(\rho,\chi)|^{-2}$ against entries of order $1$, and $e^{-\pi\gamma/2}$ reaches a floor of
-$10^{-12}$ at $\gamma\approx17.6$, which matches the observed horizon $\gamma\approx16$--$18$ on fixed nodes. This is a heuristic (the rate $C=|\mathrm{Res}\,H|^2/(2|\alpha-\alpha^*|)+O(1)$ is
-sketched, not proved). The horizon is not intrinsic, since nodes placed within $4\cdot10^{-4}$ of $\alpha^*$ still see a zero at $\gamma=20$, but it means that placing nodes requires
-knowing $\alpha^*$ to that precision. Finite Pick tests at these heights on true $L$-functions test the machinery and cannot be
+$10^{-12}$ at $\gamma\approx17.6$, which matches the observed horizon $\gamma\approx16$--$18$ for the moved pair on the fixed nodes of Table~\ref{tab:t3numb}. This is a heuristic (the rate $C=|\mathrm{Res}\,H|^2/(2|\alpha-\alpha^*|)+O(1)$ is
+sketched, not proved). The horizon is not intrinsic: some plants with $\beta_0-\frac12\ge0.1$ are still seen at $\gamma=20$ on fixed grids, and nodes placed within $4\cdot10^{-4}$ of $\alpha^*$ see one with $\beta_0-\frac12=0.01$; but for such small $\beta_0-\frac12$ placing the nodes requires
+knowing $\alpha^*$ to about that precision. Finite Pick tests at these heights on true $L$-functions test the machinery and cannot be
 expected to find zeros; this is the analogue for $C$ of the visibility estimate of Section~\ref{sec:numerics}.
 
 \subsection*{(E) What is not proved here}
@@ -1722,8 +1722,8 @@ in \lean{combined_norm_identity_unconditional} both sides are in fact finite, si
 Plancherel for an $L^1\cap L^2$ function. Second, $M_\chi$ is defined in Lean as $\Mt+1/L(1,\chi)$ rather than as a
 \texttt{tsum}, because a Lean \texttt{tsum} of the conditionally convergent series $\sum\mu\chi(n)n^{-1}e^{-x/n^2}$
 would be $0$; \lean{tendsto_M_partial} proves that this $M_\chi$ is the limit of the partial sums, so nothing is
-assumed. Third, \lean{grh_iff_finite_norm} is an equivalence between two open
-statements: it proves neither GRH nor the finiteness of any norm on $(3/4,1)$.
+assumed. Third, \lean{grh_iff_finite_norm} is an equivalence between two statements, neither of which is proved
+here: it proves neither GRH nor the finiteness of any norm on $(3/4,1)$.
 Fourth, a result marked \status{Lean, given H} takes a named hypothesis $H$ as an argument and proves nothing without it; those not proved in Lean are \lean{ZeroL2Log},
 \lean{ZeroTailSmall} and \lean{ZeroTailSmallOn}, which concern the tail of the zero expansion, and \lean{FinAE}, \lean{PickHypF} and its variant \lean{FinPropHypE}, which concern the counterterm (Table~\ref{tab:hyp}). \lean{ZeroFreeRegion} is no longer assumed: it is proved by \lean{zeroFreeRegion_holds}. Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
 over a nonempty set, and \lean{isGLB_normFinite} assumes that a nontrivial zero exists: this is classical but not in Mathlib. Sixth, the numerical checks in Section~\ref{sec:numerics} cover the identity, the blow-up
@@ -1732,8 +1732,8 @@ the margins of the explicit $\zeta$ constants, the tower tail, the Pick matrices
 The results of Sections~\ref{sec:converse}--\ref{sec:multiplicity} are Lean theorems; the numerical checks here cover them only in part (planted zeros and the growth of the tower).
 Seventh, \lean{fM_eq_bracketed_zeroSum} is a limit of finite sums along special heights; it asserts neither convergence of the zero series nor any bound on $R_\chi$ beyond its definition.
 Eighth, \lean{Mzeta} is \lean{Mt} for the trivial character modulo~$1$, because Mathlib's value of \lean{riemannZeta} at $1$ is a junk value; its identification with the series
-$\sum\mu(n)n^{-1}e^{-x/n^2}$ uses $\sum\mu(n)/n=0$, which is classical and is not part of the Lean development. Ninth, the constants in Theorem~\ref{thm:zfr} are existential and not explicit; those of Theorem~\ref{thm:zetaeff} are explicit numerals but very large.
-Tenth, \lean{grh_iff_tower_tail} and \lean{riemannHypothesis_iff_towerZeta_bounded} are, like \lean{grh_iff_finite_norm}, equivalences between open statements, and
+$\sum\mu(n)n^{-1}e^{-x/n^2}$ uses $\sum\mu(n)/n=0$, which is classical and is not part of the Lean development. Ninth, the constants in Theorem~\ref{thm:zfr} are existential and not explicit; those of Theorem~\ref{thm:zetaeff} are explicit numerals but poor: the multiplicative constants are very large, and $c_0$ and $c_M$ are very small.
+Tenth, \lean{grh_iff_tower_tail} and \lean{riemannHypothesis_iff_towerZeta_bounded} are, like \lean{grh_iff_finite_norm}, equivalences between statements not proved here, and
 \lean{not_grh_of_counterterm_midpoint} and \lean{not_grh_of_counterterm_pick_neg} are refutation criteria whose hypotheses nobody has verified; none of them proves or disproves GRH.
 Eleventh, \lean{counterterm} is a Bochner integral, hence $0$ when $|H|^2$ is not integrable on the line; under GRH it is finite on $(3/4,1)$ and equals the norm of $f_\chi$
 (\lean{normF_eq_counterterm}), and Theorem~\ref{thm:pick}(ii) is stated for this Lean value.
@@ -1799,8 +1799,8 @@ Pick positivity (Theorem~\ref{thm:pick}), two-node defect $1-C(\frac{a+b}2)^2/(C
 \lean{ZeroL2Log} sums $\sum_{|\gamma|\le T}|c_\rho|^2\log(|\gamma|+8)^{2K+1}$, $K=0..3$; $\zeta$ (341 zeros, $\gamma\le600$; an analogue, since Lean needs $\chi\ne1$) and $\chi_{-4}$ (64 zeros, $\gamma\le120.3$) & stable to double precision by $T\approx40$; $K=0$: $1.3254358\cdot10^{-9}$ ($\zeta$), $2.1828927\cdot10^{-4}$ ($\chi_{-4}$) \\
 Inputs of Theorem~\ref{thm:l2suff}(iv) on the same zeros & all simple; $\min|L'(\rho)|=0.7932$ ($\zeta$), $1.3093$ ($\chi_{-4}$); empirical $\theta=1.64\cdot10^{-2}$ and $0$, against the threshold $\pi/4$ \\
 Model of the explicit $\zeta$ chain (Theorem~\ref{thm:zetaeff}), Landau constant $32/7$, $D=2700$ & feasible with $c=5\cdot10^{-5}$ (value before rounding down $5.534\cdot10^{-5}$) \\
-Abel norm $A(t)=\sum_ne^{-2nt}|c_n|^2$ of the tower & bounds by partial sums: $0$ violations in $320$ checks; summation identity to $6.7\cdot10^{-16}$ \\
-Tail exponent (Theorem~\ref{thm:tailexp}) on the stored S3.4 fits: $\zeta$ and 11 primitive characters (67 cells, $0.76\le\alpha\le1$) and models with planted or moved zeros (84 cells), tower to at least $n=2^{18}$, fitted exponent vs.\ $2\alpha-1-\Theta$ & 151 cells: 76 agree within $\max(3\sigma,10^{-4})$, 16 diverge as predicted ($2\alpha-1-\Theta\le0$); 59 pre-asymptotic (8 of them true $L$-functions), reproduced by the leading-order closed form; 0 fail \\
+Abel norm $A(t)=\sum_ne^{-2nt}|c_n|^2$ of the tower & lower and upper bounds by partial sums: $0$ violations at $320$ pairs $(t,N)$ for each of two towers; summation identity to $6.7\cdot10^{-16}$ \\
+Tail exponent (Theorem~\ref{thm:tailexp}) on the stored S3.4 fits: $\zeta$ and 11 primitive characters (67 cells, $0.76\le\alpha\le1$) and models with planted or moved zeros (84 cells), tower to at least $n=2^{18}$, fitted exponent vs.\ $2\alpha-1-\Theta$ & 151 cells: 76 agree within $\max(3\sigma,10^{-4})$, 20 have $2\alpha-1-\Theta\le0$, where the model tail diverges (known from its residue terms, not tested); 55 pre-asymptotic (8 of them true $L$-functions), reproduced by the leading-order closed form; 0 fail \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1815,7 +1815,7 @@ about high zeros, and none of the numbers above bear on GRH beyond the zeros alr
 The Hardy--Littlewood--Ramanujan criterion has a natural Hilbert-scale form in which Ramanujan's Master Theorem,
 Majorana's discrete-series norm and Masullo's line seminorms compute the same number, up to an explicit constant. Its unconditional half is now a
 Lean theorem with no hypothesis, and so is the equivalence, for primitive $\chi\ne1$, between GRH and finiteness of the norms on $(3/4,1)$.
-Both sides of that equivalence remain open. The converse also holds at a single exponent: for $\chi\ne1$ a finite norm at $\alpha<1$ forces
+Neither side of that equivalence is proved here. The converse also holds at a single exponent: for $\chi\ne1$ a finite norm at $\alpha<1$ forces
 $\Re\rho<2\alpha-1$ for every nontrivial zero, for primitive $\chi\ne1$ with a nontrivial zero the exponents with finite norm are those in $((1+\Theta_\chi)/2,1)$ (the endpoint
 being excluded when $\Theta_\chi$ is attained by a zero), and for $0<\alpha<1$ the partial sums of Majorana's tower are bounded exactly when the norm is finite,
 with no assumption on the zeros. For primitive $\chi\ne1$, under GRH, simple zeros and absolute convergence the blow-up constant $B_\chi$ is a Lean theorem too; it extends to zeros of any multiplicity,
@@ -1875,6 +1875,7 @@ with a Lean formalisation, \url{https://github.com/openai/math}.
 \bibitem{LeanFRO} Lean FRO and Mathlib Initiative, \emph{Lean verification of the Riemann Hypothesis}, 21 November 2026, \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
 \bibitem{Rubinstein} M.~Rubinstein, \emph{GRH Lean Check}, November 2026, \url{https://mrubinst.github.io/grh-lean-verification/}.
 \bibitem{Sernau} L.~Sernau et al., \emph{GRH for Dirichlet L-functions, in Lean 4}, 25 November 2026, \url{https://github.com/lsernau/grh-lean}.
+\bibitem{OpenAIERH} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, preprint, 11 December 2026, with a Lean formalisation, \url{https://github.com/openai/math}.
 \bibitem{Banks} W.~D.~Banks, \emph{The Alp\"oge--Claude proof of the Riemann hypothesis}, preprint, 2026. arXiv:2612.09198.
 \bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381.
 \end{thebibliography}

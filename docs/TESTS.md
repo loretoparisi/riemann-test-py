@@ -2,7 +2,7 @@
 
 Every section below follows the same protocol (see [Methodology](../README.md#methodology)): done criteria written
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
-not certificates; the Lean section is the only part that is machine-checked proof.
+not certificates; the Lean sections are the only machine-checked proofs.
 
 Current Lean state: 516 theorems in `lean/Audit.lean`, 0 open; the `#print axioms` run of this merged state is pending (last
 complete run on this branch: 508 of 508, fifth pass below). The counts quoted in
@@ -18,12 +18,12 @@ each section below are the counts at the time of that run.
 ## Lean 4 formalisation (seventh to ninth runs)
 
 `python -m riemann_lab lean` (and the `Lean` GitHub Actions workflow on every PR touching `lean/`). It runs
-`lake build`, then `lake env lean Audit.lean`, which prints `#print axioms` for each of the 512 theorems listed there (not every auxiliary lemma), and then mpmath
+`lake build`, then `lake env lean Audit.lean`, which prints `#print axioms` for each of the 516 theorems listed there (not every auxiliary lemma), and then mpmath
 checks of the same statements. A theorem counts as proved only if its axioms are exactly Lean's standard three
-(`propext`, `Classical.choice`, `Quot.sound`); a theorem using `sorryAx` is open. Raw output:
+(`propext`, `Classical.choice`, `Quot.sound`); a theorem using `sorryAx` is open. Raw output of the last stored run (13 Dec 2026, 220 theorems; to be regenerated at the freeze):
 [`results/lean_report.txt`](../results/lean_report.txt).
 
-The table is a selection; the full list is `lean/Audit.lean`.
+The table is a selection; the full list is `lean/Audit.lean`. Rows about a character χ assume χ ≠ 1 unless they say otherwise, and rows with K assume K ≥ 1.
 
 | Status | Lean name | Statement |
 | --- | --- | --- |
@@ -73,9 +73,9 @@ The table is a selection; the full list is `lean/Audit.lean`.
 | proved | `counterterm_blowup_mult`, `tower_blowup_mult`, `tower_partial_blowup_mult` | the same rate and constant for C(α), Σ_m\|c_m(α)\|² and sup_n Σ_{m<n}\|c_m(α)\|² |
 | proved | `integral_Ioi_log_pow_cpow`, `sum_choose_div_eq_expTrunc` | ∫_X^∞ (log x)^m x^w dx = X^{w+1}Σ_{j≤m} C(m,j) j! (log X)^{m−j}/(−(w+1))^{j+1}; on the top diagonal this is X^{−2h}(m!/(2h)^{m+1}) e_m(2h log X) |
 | proved | `abs_tailL_sub_le`, `tendsto_meanErrL` | phase-uniform relative tail law: \|h^{2K−1}X^{2h}∫_X^∞\|P\|² x^{1−2α}/e_{2K−2}(2h log X) − ((2K−2)!/2^{2K−1})Σ_{n_a=K−1}\|c_a\|²\| ≤ meanErrL(α) → 0, for all X ≥ 1 |
-| proved | `xcutoff_law_mult` | h^{2K−1}X^{2h}∫_X^∞\|f_χ\|² x^{1−2α} dx / e_{2K−2}(2h log X) → blowupConst χ K uniformly in X ≥ 1, multiplicities ≤ K |
-| proved | `integral_x2_fM_le_mult`, `integral_opT_hcut_le_of_moment` | ∫₁^L x^{3−2α}\|f_χ\|² ≤ K_c(1 + log L)^{2K−2}L^{7/2−2α}; the Chebyshev numerator from any such moment bound |
-| proved | `towerTailComparisonMult_of_GRH`, `tower_cutoff_law_mult` | h^{2K−1}(2n)^{2h}(C(α) − Σ_{m<n}\|c_m(α)\|²) ≤ (blowupConst χ K + ε) e_{2K−2}(2h log 2n) for all n ≥ 1, α near 3/4 |
+| proved | `xcutoff_law_mult` | given GRH, multiplicities ≤ K, absolute convergence, χ primitive, χ ≠ 1: h^{2K−1}X^{2h}∫_X^∞\|f_χ\|² x^{1−2α} dx / e_{2K−2}(2h log X) → blowupConst χ K uniformly in X ≥ 1, multiplicities ≤ K |
+| proved | `integral_x2_fM_le_mult`, `integral_opT_hcut_le_of_moment` | given GRH, multiplicities ≤ K, absolute convergence, χ primitive, χ ≠ 1: ∫₁^L x^{3−2α}\|f_χ\|² ≤ K_c(1 + log L)^{2K−2}L^{7/2−2α}; the Chebyshev numerator from any such moment bound |
+| proved | `towerTailComparisonMult_of_GRH`, `tower_cutoff_law_mult` | given GRH, multiplicities ≤ K, absolute convergence, χ primitive, χ ≠ 1: h^{2K−1}(2n)^{2h}(C(α) − Σ_{m<n}\|c_m(α)\|²) ≤ (blowupConst χ K + ε) e_{2K−2}(2h log 2n) for all n ≥ 1, α near 3/4 |
 | proved | `zeroCoef_zero_of_mult_one`, `blowupConst_one`, `blowup_limit_of_mult` | K = 1: blowupConst χ 1 = (1/8)Σ_ρ\|Γ((1−ρ)/2)/L′(ρ)\|² for simple zeros, and `blowup_limit_mult` at K = 1 gives `blowup_limit` back |
 | proved (GRH only) | `counterterm_lower_mult`, `tower_lower_mult` | for every finite set S of zeros of multiplicity K: liminf (α − 3/4)^{2K−1} 𝓒(α) ≥ topConst K Σ_{ρ∈S}\|zeroCoef χ ρ (K−1)\|², with no summability hypothesis |
 | proved (GRH only) | `summable_zeroCoef_of_bounded` | if (α − 3/4)^{2K−1} 𝓒(α) ≤ B near 3/4, then Σ_{mult ρ = K}\|zeroCoef χ ρ (K−1)\|² < ∞ and blowupConst χ K ≤ B |
@@ -85,10 +85,10 @@ The table is a selection; the full list is `lean/Audit.lean`.
 | proved (named hyp.) | `xcutoff_law_of_tailSmallOn` | the law of `xcutoff_law_of_tailSmall` from `ZeroTailSmallOn χ K S` for any S ⊆ [1, ∞) with 1 ∈ S, uniformly on S |
 | proved | `pair_data` | under GRH, for Re p = 1/4: ∫₁^∞ f_χ(x)(log x)^j x^{−p̄+1−2α} dx = (1/2π)∫ H(1−α+iy)·j!/conj(p−s)^{j+1} dy (Fubini with Mellin inversion), and the integrand is integrable |
 | proved | `tendsto_pair_kernel` | under GRH, multiplicities ≤ K and a bound on h^{2K−1}∫\|H\|²: h^{2K−1}∫H(s)·j!/conj(p−s)^{j+1}dy → Ipow K·(K−1)!·(−1)^K ψ_ρ for the top term (mult ρ = K, j = K−1) and → 0 otherwise |
-| proved | `tendsto_cross_term` | the cross term h^{2K−1}∫₁^∞ f_χ conj(P_T) x^{1−2α} tends to topConst K·Σ\|top coefficients of P_T\|², P_T = zeros with \|Im ρ\| ≤ T |
+| proved | `tendsto_cross_term` | under GRH, multiplicities ≤ K and a bound on h^{2K−1}∫\|H\|² near 3/4: the cross term h^{2K−1}∫₁^∞ f_χ conj(P_T) x^{1−2α} tends to topConst K·Σ\|top coefficients of P_T\|², P_T = zeros with \|Im ρ\| ≤ T |
 | proved | `zeroTailSmallOne_of_tendsto` | normTail(f_χ, X = 1) → blowupConst χ K implies `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K) |
 | proved | `tendsto_iff_zeroTailSmallOne` | under GRH and multiplicities ≤ K: normTail(f_χ, 1) → blowupConst χ K ⇔ `ZeroTailSmallOn χ K {1}` |
-| proved | `block_plancherel`, `tail_le_mellin` | for a finite set B of zeros, Plancherel for Σ_B zeroTerm against the principal parts ppH of H at (1−ρ)/2, and ∫₁^∞\|f_χ − Σ_B zeroTerm\|²x^{1−2α} ≤ (1/2π)∫\|H − Σ_B ppH\|² on Re s = 1 − α |
+| proved | `block_plancherel`, `tail_le_mellin` | under GRH, multiplicities ≤ K, 3/4 < α < 1, for a finite set B of zeros, Plancherel for Σ_B zeroTerm against the principal parts ppH of H at (1−ρ)/2, and ∫₁^∞\|f_χ − Σ_B zeroTerm\|²x^{1−2α} ≤ (1/2π)∫\|H − Σ_B ppH\|² on Re s = 1 − α |
 | proved (named hyp.) | `mellin_tail_small` | under GRH, multiplicities ≤ K, χ primitive and `ZeroL2Log χ K` (Σ_ρ(Σ_j\|zeroCoef_j\|²)·log(\|Im ρ\| + 8)^{2K+1} < ∞): h^{2K−1}∫\|H − Σ_{\|Im ρ\| ≤ T} ppH\|² ≤ ε for T ≥ T₀ and α near 3/4 |
 | proved (named hyp.) | `zeroTailSmallOne_of_L2Log` | `ZeroL2Log χ K` implies `ZeroTailSmallOn χ K {1}` (GRH, multiplicities ≤ K, χ primitive) |
 | proved | `normSq_blowup_of_normTail` | under GRH, normTail(f_χ, 1) → B implies (α − 3/4)^{2K−1}‖M_χ‖²_α → B |
@@ -103,12 +103,12 @@ The table is a selection; the full list is `lean/Audit.lean`.
 | proved | `not_normFinite_of_zero_le`, `not_normFinite_of_zero_reflect_le`, `re_lt_of_normFinite` | strict endpoint: a zero ρ makes the norm infinite for every α ≤ (1 + Re ρ)/2 (and, χ primitive, α ≤ (2 − Re ρ)/2); a finite norm forces Re ρ < 2α − 1. Proof: near p = (1 − ρ)/2 the pointwise Cauchy–Schwarz bound \|I₁(p − t²)\| = O(1/t) (`norm_I1_le_of_normFinite`) makes \|Γ(s+1)\| = \|K(s)\|·\|L(1 − 2s)\| = O(t), against Γ(p + 1) ≠ 0 |
 | proved | `tower_not_bounded_of_zero`, `tower_tendsto_atTop_of_zero` | a zero ρ: Σ_{m<n}\|c_m(α)\|² → ∞ for 0 < α ≤ (1 + Re ρ)/2 |
 | proved | `tower_bounded_iff_normFinite`, `tower_bounded_of_normFinite`, `normFinite_of_tower_bounded`, `tower_tendsto_atTop_of_not_normFinite` | 0 < α < 1, no GRH: the tower sums Σ_{m<n}\|c_m(α)\|² are bounded iff ∫₀^∞\|M_χ\|²x^{1−2α} < ∞ (Bessel one way, completeness of the level basis the other), and diverge to ∞ otherwise |
-| proved | `normFinite_iff_strict`, `not_normFinite_Theta_of_attained` | the iff of `normFinite_iff` with Re ρ < 2α − 1 strict; if Θ_χ is attained by a zero, the endpoint (1 + Θ_χ)/2 has infinite norm |
+| proved | `normFinite_iff_strict`, `not_normFinite_Theta_of_attained` | the two implications of `normFinite_iff` with Re ρ < 2α − 1 strict (not an iff: Θ_χ = 2α − 1 is left open when Θ_χ is not attained); if Θ_χ is attained by a zero, the endpoint (1 + Θ_χ)/2 has infinite norm |
 | proved | `truncNormSq_isBigO`, `truncNormSq_not_isBigO` | N_α(X) = ∫₀^X\|M_χ\|²x^{1−2α}: O(X^{1+Θ+ε−2α}) when Θ_χ + ε < 1 and α ≤ (1 + Θ_χ + ε)/2; for α < 1, a zero ρ forbids N_α(X) = O(X^η) for η < 1 + Re ρ − 2α (dyadic blocks) |
 | proved | `normFinite_nonempty_iff` | unconditional: some α has a finite norm ⇔ quasi-GRH (Θ_χ < 1); so a finite-norm statement at any α is unconditional only with a proof of quasi-GRH, which is not proved here |
 | proved | `exists_Theta_lowHeight_lt_one`, `exists_max_real_zero_lt_one` | unconditional, ineffective: the zeros with \|Im ρ\| ≤ T, and the real zeros, lie in Re ρ ≤ θ for some θ < 1 |
 | proved | `tendsto_M_atTop`, `integrableOn_M_tail_of_one_lt` | unconditional: M_χ(x) → 0 as x → ∞ (summation by parts against Σ_{n≤X} μχ(n)/n → 1/L(1, χ), the weight e^{−x/n²} increasing in n), and ∫₁^∞\|M_χ\|²x^{1−2α} < ∞ for α > 1 |
-| proved | `fM_eq_bracketed_zeroSum` | χ primitive, no GRH, no multiplicity bound, no summability: along good heights τ₁(k) → −∞, τ₂(k) → ∞ (independent of x), Σ_{τ₁<Im ρ<τ₂} zeroTerm(ρ, x) → f_χ(x) − R(x) for x > 1, with R the absolutely convergent integral on Re s = 3/4 plus the residue at s = 1/2 from the trivial zero w = 0 (even χ). Inputs: Mellin inversion on Re s = −1/4 (Euler product, `fM_eq_mellinInv_left`), \|1/L(w)\| ≤ C(1 + \|Im w\|)³\|1/L(1 − w̄)\| on −1/2 ≤ Re w ≤ 1/4 (functional equation, `inv_LFunction_left`), good heights extended to −1/2 ≤ σ ≤ 3 |
+| proved | `fM_eq_bracketed_zeroSum` | χ primitive, no GRH, no multiplicity bound, no summability: along good heights τ₁(k) → −∞, τ₂(k) → ∞ (independent of x), Σ_{τ₁<Im ρ<τ₂} zeroTerm(ρ, x) → f_χ(x) − R(x) for x > 1, with R the absolutely convergent integral on Re s = 3/4 plus the residue at s = 1/2 from the trivial zero w = 0 (even χ). Inputs: Mellin inversion on Re s = −1/4 (Euler product, `fM_eq_mellinInv_left`), \|1/L(w)\| ≤ C(1 + \|Im w\|)³\|1/L(1 − w̄)\| on −1/2 ≤ Re w ≤ 1/4, \|w\| ≥ 1/2, where L(1 − w̄) ≠ 0 (functional equation, `inv_LFunction_left`), good heights extended to −1/2 ≤ σ ≤ 3 |
 | proved | `invLLineBound` | χ ≠ 1, unconditional: \|1/L(w, χ)\| ≤ C(\|Im w\| + 2)⁴ on 1 ≤ Re w ≤ 3. Proof: the 3-4-1 inequality (`norm_LFunction_product_ge_one`) with \|L(1 + x, χ₀)\| ≤ D/x and \|L(1 + x + 2iy, χ²)\| ≤ D(\|y\| + 2) (`norm_riemannZeta_le`: \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s, for χ² = 1) gives \|L(1 + x + iy)\|⁴ ≥ c x³/T; a mean value step with \|L′\| ≤ BT (Cauchy, `exists_norm_deriv_LFunction_le`) at x₀ = c/(16B⁴T⁵) reaches Re w = 1; the Dirichlet series of 1/L for Re w ≥ 3/2 and compactness for \|Im w\| ≤ 1 |
 | proved | `norm_H_le_endpoint`, `fM_eq_mellinInv_zero` | given the 1/L bound: \|H(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0, and f_χ is the inverse Mellin transform of H on Re s = 0 (contour shift from Re s = −1/2; L ≠ 0 on Re w ≥ 1) |
 | proved | `integrableOn_fM_endpoint'`, `normF_eq_counterterm_one'`, `tower_hasSum_counterterm_one'` | χ ≠ 1, unconditional, the α = 1 endpoint: ∫₀^∞\|f_χ\|²x⁻¹dx < ∞ and equals C(1) = (1/2π)∫\|H(iy)\|²dy (Plancherel on Re s = 0), and Σ_m\|c_m(1)\|² = C(1) (Parseval in Majorana's level basis) |
@@ -121,7 +121,7 @@ The table is a selection; the full list is `lean/Audit.lean`.
 | proved | `exists_norm_logDeriv_LFunction_le_log`, `zeroFreeRegion_holds` | χ ≠ 1, unconditional: on \|Im w\| ≥ 1, 1 − c/log(\|Im w\| + 3) ≤ Re w ≤ 3, L(w, χ) ≠ 0 and \|L′/L(w, χ)\| ≤ K log(\|Im w\| + 3) (Landau's lemma at s₁ = 1 + η/log + it, with the zeros of the disc kept at distance ≫ 1/log by `exists_zeroFree_LFunction`); then Gronwall along x ↦ L(x + it) from Re w to Re s₁ gives \|1/L(w)\| ≤ e^{O(1)}(1 + log/η) ≪ log(\|Im w\| + 3): `ZeroFreeRegion χ c 1` |
 | proved | `exists_H_bound_uncond`, `norm_fM_le_uncond`, `norm_M_le_uncond`, `truncNormSq_le_uncond` | χ ≠ 1, unconditional (the region discharged): \|H(s)\| ≤ K e^{−\|Im s\|} on the thin region, \|f_χ(x)\|, \|M_χ(x)\| ≤ C exp(−c′√log x) for x ≥ 2, and ∫₀^X\|M_χ\|²x^{1−2α} ≤ C(1 + X^{2−2α} exp(−c′√log X)) for α < 1; constants ineffective (Siegel) |
 | proved | `Hzeta_zero`, `Hzeta_eq_of_ne`, `differentiableAt_Hzeta`, `mellin_Mzeta`, `Mzeta_eq_mellinInv_left` | ζ case: M_ζ(x) = Σμ(n)/n·e^{−x/n²} (`Mt` for the trivial character mod 1, no constant term: Mathlib's ζ(1) is a junk value); its Mellin transform on −1 < Re s < 0 is Γ(s)/ζ(1 − 2s) = H_ζ(s) = −2Γ(s+1)/ζ₁(1 − 2s), ζ₁(w) = (w − 1)ζ(w), analytic at s = 0 with H_ζ(0) = −2 (the poles of Γ and ζ cancel; no counterterm); inversion on Re s = −1/4 unconditionally |
-| proved | `norm_riemannZeta_le_of_re_pos`, `norm_inv_riemannZeta_le` | \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s on Re s > 0 (Abel summation for ζ₁ continued by the identity theorem); under RH, \|1/ζ(w)\| ≤ C(\|Im w\| + 8)^K on 1/2 + d ≤ Re w ≤ 3, \|Im w\| ≥ 8 (holomorphic log + Borel–Carathéodory on discs avoiding the pole) |
+| proved | `norm_riemannZeta_le_of_re_pos`, `norm_inv_riemannZeta_le` | \|ζ(s)\| ≤ \|s\|/\|s − 1\| + \|s\|/Re s on Re s > 0 (Abel summation for ζ₁ continued by the identity theorem); under RH, \|1/ζ(w)\| ≤ C(\|Im w\| + 8)^K on 1/2 + d ≤ Re w ≤ 3, \|Im w\| ≥ T₀ for some T₀ (the proof takes 8) (holomorphic log + Borel–Carathéodory on discs avoiding the pole) |
 | proved | `riemannZeta_ne_zero_of_normFiniteZeta`, `riemannHypothesis_iff_finite_norm_zeta` | Step 1 threshold for ζ: a finite norm of M_ζ at α < 1 excludes zeros with Re w > 2α − 1; and RH (Mathlib's `RiemannHypothesis`) ⇔ ∫₀^∞\|M_ζ\|²x^{1−2α} < ∞ for every α ∈ (3/4, 1), the L² form of Hardy–Littlewood 1918 |
 | proved | `invZeta₁LineBound`, `differentiableOn_Hzeta_endpoint`, `norm_Hzeta_le_endpoint`, `Mzeta_eq_mellinInv_zero` | ζ, unconditional: ζ₁(w) ≠ 0 and \|1/ζ₁(w)\| ≤ C(\|Im w\| + 2)^K on 1 ≤ Re w ≤ 3 (ζ₁(w) = (w − 1)ζ(w)); H_ζ is holomorphic with \|H_ζ(s)\| ≤ E(1 + Im²s)⁻¹ on −1/2 ≤ Re s ≤ 0; M_ζ is the inverse Mellin transform of H_ζ on Re s = 0 |
 | proved | `integrableOn_Mzeta_endpoint`, `normMzeta_eq_countertermZeta_one` | ζ, unconditional, the α = 1 endpoint: ∫₀^∞\|M_ζ\|²x⁻¹dx < ∞ and equals 𝓒_ζ(1) = (1/2π)∫\|H_ζ(iy)\|²dy (`countertermZeta`; no e^{−x} counterterm, since M_ζ(0+) = 0) |
@@ -234,7 +234,7 @@ Raw output: [`../results/extended_report.txt`](../results/extended_report.txt). 
 with known theory. All 7 are consistent. Two needed fixes on the first full pass (see "Convergence log").
 
 These are numerical experiments. They are evidence about RH, not proof of it. The Li coefficients
-are the one exception: each Arb enclosure is a proof that that λ_n > 0, but that is a known
+are the one exception: each Arb enclosure is a proof that λ_n > 0, but that is a known
 fact for small n and says nothing about all n.
 
 * **Turing's method.** All zeros are on the critical line in four windows: 165 zeros near 10^3,
@@ -258,7 +258,7 @@ fact for small n and says nothing about all n.
   The smallest are 1.1·10^−8, 1.0·10^−4 and 2.0·10^−3. Putting a hypothetical zero at
   0.6 + 20i or 0.55 + 30i makes the matrix indefinite, so this family would detect such a zero.
 * **Li coefficients, certified.** λ_1 … λ_10000 are all positive, as Arb balls at 11,128 bits.
-  The largest relative radius is about 10^−300. λ_10000 = 34736.58 is within 0.03% of
+  The largest relative radius is about 10^−300. λ_10000 = 34736.58 is within 0.04% of
   (n/2)(log n − 1 + γ − log 2π). The deviation, divided by √n log n, stays bounded at 0.02–0.035 in every quarter of the range,
   which is what RH predicts.
 * **Riesz.** R(x)/x^{1/4} stays bounded by about 2·10^−4 for 10^4 < x ≤ 10^10. It matches the
@@ -457,7 +457,7 @@ what kind, is listed in [Prior art and what is new](../README.md#prior-art-and-w
    rigorous Taylor remainder plus a floating-point estimate) agrees with the zero expansion within a budget of
    2.5·10^−10 x^{−1/4} for 10² ≤ x ≤ 10^11; the measured differences are ~10^−13.
 4. `reciprocity`: M_χ(α²) = ε̄√(π/q)/α (M_χ̄(β²) − 1/L(1,χ̄)) + Z_χ(α²) + √π/(2αL′(0,χ)) (even χ) and the
-   √x Σμχ/n² e^{−x/n²} version (odd χ), α β = π/q, hold to ≤ 3·10^−14 for all 33 functions.
+   √x Σμχ/n² e^{−x/n²} version (odd χ), α β = π/q, hold to ≤ 4·10^−14 for all 33 functions.
 5. `amplitude`: A_χ = Σ|Γ((1−ρ)/2)/(2L′(ρ))|; zeros with |γ| ≤ 20 carry > 99.7% of it; sup of x^{1/4}|M − trivial| over
    log x ≤ 10^5 is 0.998–0.99999 A (Kronecker-type).
 6. `sensitivity`: an injected off-line quadruple (β = ½ ± 0.2) is detected at x ≤ 10^11 only for γ ≤ 35. Seeing one at the
@@ -578,8 +578,8 @@ L ≠ 0 on 1/2 < Re s < 1, which is GRH; Majorana's representation theory suppli
 4. `tikhonov-critical`: N_ε is finite for every ε. √ε N_ε (Richardson) equals S = Σ|Γ((1−ρ)/2)|²/(4|L′(ρ)|) to
    2·10^−15 (ζ) and 3·10^−12 (χ4). For the model, the moved pair gives no ε^{−1/2} term: S drops from 3.4·10^−10 to
    3.9·10^−15, the sum over the remaining on-line zeros.
-5. `verdict`: neither regularisation is a GRH criterion at a fixed parameter, and in the limit each is the old
-   criterion. The term is rejected.
+5. `verdict`: neither regularisation is a GRH criterion at a fixed parameter; in the limit the cut-off is the old
+   criterion, and the Tikhonov term diverges with or without off-line zeros. The term is rejected.
 
 ### Convergence log (regularisation run)
 
@@ -1015,7 +1015,7 @@ criteria and outcome in [s34_done_criteria.md](s34_done_criteria.md). Fast tests
   (`tail_exponent_eq_theta_one'`). Not proved: the uncapped statement at α = 1 (the transfer error n^{−1/2} hides
   rates beyond 1/2).
 * `python -m riemann_lab s4-track1`: S3.4 fitted exponents against 2α − 1 − Θ (151 cells, 67 of true L-functions and 84 of planted or
-  moved models; 76 direct within 3σ, 16 divergent as predicted, 59 pre-asymptotic cells reproduced by the leading-order closed form, 0 fail).
+  moved models; 76 direct within 3σ of the 131 cells with 2α − 1 − Θ > 0, 55 pre-asymptotic cells reproduced by the leading-order closed form, 0 fail; in the other 20 cells 2α − 1 − Θ ≤ 0 and the model tail diverges, which is read off its residue terms and not tested).
 
 **Step 4, Track 2, PR 1: verified interval arithmetic** (`Interval/Basic`, `Interval/Exp`, `Interval/Cpow`, `Interval/Demo`).
 Rational intervals and complex boxes with computable operations and soundness lemmas (outward rounding to 2^−p);
@@ -1446,6 +1446,29 @@ Python only, no Lean changes. Two modules, each with a fast test file and a repo
   - **Solvers.** For λ ≤ 10⁻⁴ Jacobi-PCG needs the fewest matrix–vector products (at λ = 10⁻⁶: 31 at N = 25, 173 at N = 200); at λ = 10⁻² plain CG is as good or better for N ≥ 50.
   - **Log-barrier coordinate.** In u = −log(α − 3/4), h(u) = C(3/4+e^{−u}) satisfies |h″| ≤ |h′| on u ∈ [1.4, 14] (peak ratio 0.692 before h″ changes sign). The boundary constant ε·C(3/4+ε) → Σ|R_ρ|²/2 = 4.133182·10⁻⁵.
 
+## Pre-freeze check of 28 Dec 2026, ninth pass (`main` still at `9dc2d31`; PR #98 to be merged after the build)
+
+It has to be repeated on the final commit of 30 Dec.
+
+* Full `lake build` and the `#print axioms` run on 516 entries: still **pending** (the from-scratch certificate rebuild
+  was at 53 of 286 modules, with no failure, at 01:06 on 28 Dec).
+* **Cold read** (13 readers, each reading whole sections against the Lean statements and stored results, not diffs;
+  one checker of the November 2026 sources; one read-only scoping of the shorter GRH proof). No Lean statement and no
+  stored verdict was wrong. Corrected here:
+  * S3.4 cell counts: the 16 "divergent" cells are infinite by the model's residue terms, not observed in the computed
+    tower, and 4 further cells also have 2α − 1 − Θ ≤ 0. The split is 76 agree + 55 pre-asymptotic (131 cells with
+    2α − 1 − Θ > 0) + 20 with 2α − 1 − Θ ≤ 0, not 76 + 16 + 59.
+  * a quotation of Masullo that is not in his draft (only "GRH is a topological phenomenon", §1.4.8, is his);
+  * Dixit–Roy–Zaharescu's GRH criterion (their Theorem 4.2, z = 0) is now cited; the second announced Lean proof
+    (OpenAI, 12 Dec 2026) is cited; the 7/8 result was released on 6 Oct, not announced on 30 Sep;
+  * "both sides open" and similar phrases now say "not proved here";
+  * dropped hypotheses restored in six rows of the Lean table (GRH, multiplicities ≤ K, |w| ≥ 1/2, χ primitive);
+  * the Arb tail columns of `docs/track3/arb_evidence.md` are recomputed from the JSON with upward rounding;
+  * about 35 smaller corrections in the paper, README, literature review and Track 3 notes.
+* Left for the next pass (need a recomputation): the K5a pair-plant verdict and the tail sentence in
+  `results/track3/kernel2.md`, and three ranges in the FINDINGS text of `t3_planted.py` / `planted.md`.
+* Paper: compiles, 49 pages, no overfull boxes or undefined references.
+
 ## Pre-freeze check of 27 Dec 2026, eighth pass (`main` at `9dc2d31`, after PR #97)
 
 It has to be repeated on the final commit of 30 Dec.
@@ -1584,7 +1607,7 @@ A second pass of the 30 Dec freeze audit (the first was at `0e3f35d`); it has to
   table row turned out false. One printed statement was false and is corrected: the "count of 1" clause of the
   argument-principle theorem needs the rectangle to lie in Im s ≥ 0, as Lean assumes. The other corrections restore
   hypotheses lost in summaries, status labels, proof-sketch slips and rounding.
-* The S3.4 line "92 of 151 cells within 3σ" mixed two things: 76 fits agree, and 16 tails diverge as predicted. Of the
+* The S3.4 line "92 of 151 cells within 3σ" mixed two things: 76 fits agree, and 16 tails are infinite by the model's residue terms (not observed in the tower; ninth pass: 20 cells have 2α − 1 − Θ ≤ 0, and 55, not 59, are pre-asymptotic with 2α − 1 − Θ > 0). Of the
   151 cells, 84 are planted or moved-zero models.
 * **Track 3 numerics rerun from scratch** (every stored JSON in `results/track3/` and `results/s4_track3/`, code of
   `0e3f35d`). No sign, verdict or certificate changed.
@@ -1668,7 +1691,7 @@ The counterterm is taken `[0, ∞]`-valued, 𝓒ᴱ(α) = (1/2π) ∫⁻ |H(1−
   * `measurable_countertermE`, using `measurable_complex_Gamma`, which Mathlib lacks.
   * `exists_pick_violation`: a Steinhaus lemma for any measurable f: ℝ → [0, ∞] that is finite a.e. and blows up
     like c/|a − a₀|.
-  * `grh_iff_countertermE_lt_top`: GRH ⇔ 𝓒ᴱ < ∞ on all of (3/4, 1).
+  * `grh_iff_countertermE_lt_top`: for primitive χ ≠ 1, GRH(χ) ⇔ 𝓒ᴱ < ∞ on all of (3/4, 1) (an equivalence; neither side is proved).
 * **The reduction (an equivalence, a reformulation of GRH, not a proof).** `grh_iff_pickHypF_finAE`: for primitive
   χ ≠ 1, GRH χ ⇔ PickHypF χ ∧ FinAE χ.
   * `PickHypF`, the single named gap, is the two-node inequality 𝓒ᴱ((a+b)/2)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(b) on nodes in (3/4, 1)
@@ -1725,7 +1748,7 @@ tail of the Majorana tower, Σ_{m≥n}|c_m(α)|² ≪ n^{2α′−2α} (plan: Le
 * `bb_pos`, `bb_le_one`, `dd_nonneg`, `sum_dd_eq`: for 0 < a ≤ 1 the weights are positive, at most 1, decreasing in i,
   and Σ_{k=1}^m dd_k = 1 − bb_m.
 * `factorial_div_Gamma_le`, `levelNorm_sq_le`: m!/Γ(m+a+1) ≤ (m+a)^{−a} for 0 < a ≤ 1 (log-convexity of Γ), hence
-  (N_m m!/Γ(m+2α))² ≤ 2^{2α}(m + 2α − 1)^{−(2α−1)} for 1/2 < α ≤ 1.
+  N_m² ≤ 2^{2α}(m + 2α − 1)^{−(2α−1)} for 1/2 < α ≤ 1, where N_m = K_m m!/Γ(m+2α) and K_m = `levelNorm`.
 * `abel_alt_bound`: for nondecreasing weights 0 ≤ d_k ≤ 1/(m−k+1) and increments ‖v_k − v_{k+1}‖ ≤ B k^{−1/2} with
   v_{m+1} = 0, ‖Σ_{k=1}^m d_k(−1)^k v_k‖ ≤ 2B(1 + log m) m^{−1/2}. Random tests (m ≤ 300) give ratios up to 0.94 of the
   bound B(1 + log m)m^{−1/2}.

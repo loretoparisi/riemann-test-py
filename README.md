@@ -110,7 +110,7 @@ harmonic oscillator, the boost is −(xp + px)/4 (Berry–Keating's xp), and M_�
 As k → 1/4 the Jacobi matrix of |Γ(k + iE)/L(1 − 2k − 2iE)|² dE (a finite symmetric matrix computed from values of L on
 a line; the known zeros are used only to set numerical parameters: the refinement points of the quadrature mesh, the energy window and the matrix size) has eigenvalues that converge to −γ/2 for each zero 1/2 + iγ, with error ∝ 1/4 − k,
 and (1/4 − k) × weight → |Γ((1−ρ)/2)|²/(8|L′(ρ)|²), each zero's share of the blow-up constant B_χ. Checked for ζ and
-χ mod 3, 4, 5 (weights to 0.2% or better, positions to 10⁻⁴ at 1/4 − k = 10⁻⁵). So the zeros on the critical line are the point spectrum of a
+χ mod 3, 4, 5 (weights to 0.25% or better, positions to 10⁻⁴ at 1/4 − k = 10⁻⁵). So the zeros on the critical line are the point spectrum of a
 renormalised Majorana boost: a Hilbert–Pólya-type construction.
 
 It is not a proof route on its own. The operator is built from L, so a zero β + iγ off the line would show up only in
@@ -127,7 +127,7 @@ form in Majorana's representations and its link to the Lean blow-up constant. Cr
 Adding the Majorana tower to the combined norm as a regularisation, either as a cut-off at n tower levels or as a
 Tikhonov term ⟨v₀|(|L(1/2 − 2iK₁)|² + ε)⁻¹|v₀⟩, gives a quantity that is finite for every character at a fixed n or
 ε. A quantity that is finite with or without off-line zeros cannot detect them, so at a fixed parameter it is not a
-GRH criterion. In the limit it gives back the original criterion and nothing more. Lean proves both halves for the
+GRH criterion. In the limit the cut-off gives back the original criterion and nothing more, while the Tikhonov term diverges with or without off-line zeros. Lean proves both halves for the
 x-side cut-off at T: `truncNorm_integrable` (∫₀^T |M_χ|² x^{1−2α} < ∞ for every χ ≠ 1 and every α < 1, unconditionally) and
 `grh_iff_truncNorm_bounded` (for χ primitive, χ ≠ 1: GRH ⟺ these are bounded in T for every α ∈ (3/4, 1)). Numerically
 (`python -m riemann_lab majorana-reg`):
@@ -165,12 +165,12 @@ The same caveat about the zeros of L on the node lines applies.
 
 Numerically (`python -m riemann_lab majorana-ct`, χ4 and χ3_1, T up to 10⁸):
 
-- C(α) equals the full x-side norm to 10⁻¹⁴. For the true L, Δ_T < 0 at every T and rises to 0 like T^{−(2α−3/2)}.
+- C(α) equals the full x-side norm (Möbius sum to 10⁶, zero expansion beyond) to 3·10⁻¹⁴. For the true L, Δ_T < 0 at every T and rises to 0 like T^{−(2α−3/2)}.
 - With χ4's first zero pair moved off the line, Δ_T > 0 from T = 10³ (β = 0.8, α = 0.8) or 10⁴ (β = 0.8 at α = 0.85,
-  β = 0.7 at α = 0.8, β = 0.6 at α = 0.76). After that it grows like T^{β+1−2α}. With no crossed zero (β = 0.8,
+  β = 0.7 at α = 0.8, β = 0.6 at α = 0.76). After that it keeps growing; the predicted rate is T^{β+1−2α}, and the fitted exponents up to T = 10⁸ are still below it (0.189 against 0.200 for β = α = 0.8, but 0.029 against 0.080 for β = 0.6). With no crossed zero (β = 0.8,
   α = 0.95) it stays negative.
 - With the same counterterm, the Majorana tower changes sign for the model by level n = 256 (α = 0.8) and
-  n = 4096 (α = 0.85), and never for the true L. The plain tower cut-off could not separate the two at any n.
+  n = 4096 (α = 0.85), and never for the true L. The plain tower cut-off did not separate the two at any n tested (n ≤ 4096, α = 0.8).
 
 Limits: a finite T with Δ_T ≤ 0 never proves GRH, it only fails to refute it. The crossing cutoff grows without
 bound as β → 1/2 or α → (1+β)/2: (β, α) = (0.6, 0.79) has not crossed by T = 10⁸. That an off-line zero forces
@@ -243,8 +243,8 @@ Numerically (`python -m riemann_lab majorana-cl`, χ4 and χ3_1, α ∈ {0.76, 0
   excess S_n − C crosses zero only at 256, 4096, 2048 and 4096. There is no false alarm for the true L or for the
   uncrossed model.
 - **Without B_χ, partly.** Richardson extrapolation with the rate 2h alone, judged against the true χ4's own
-  oscillation level at the same α, fires by n = 512 for three of the four models. That is earlier than the raw
-  excess there, but later for (0.8, 0.8), and the level is calibrated on the true L itself.
+  oscillation level at the same α, fires at n = 512 for all four models. That is earlier than the raw
+  excess for three of them, but later for (0.8, 0.8), and the level is calibrated on the true L itself.
 
 Limits: the law comes from the zero expansion, so it is derived under GRH, simple zeros and Σ_ρ|Γ/L′| < ∞ (Lean proves the upper bound as α ↓ 3/4, `tower_cutoff_law`), and the earlier detection needs B_χ, which
 means the low zeros must be known. Criteria: [docs/majorana_cutoff_law_done_criteria.md](docs/majorana_cutoff_law_done_criteria.md).
@@ -306,7 +306,7 @@ short consequence with a proof sketch, conditional where marked), *numerical ext
    N_χ(α²) = ε̄ √(π/q)/α · N_χ̄(β²) + Z^odd_χ(α²), with N_χ(x) = √x Σ μχ(n)/n² e^{−x/n²}. Here ε is the root number.
    It is derived here independently, by a contour shift, with the constant 1/L(1, χ̄) and the trivial-zero term at
    s = 1/2 shown explicitly. We have not checked whether Dixit's normalisation absorbs them. The new part is the
-   test: it holds to ≤ 3·10^−14 for ζ and all 32 primitive characters mod 3, 4, 5, 7, 8, 11, 13, at three α and two
+   test: it holds to ≤ 4·10^−14 for ζ and all 32 primitive characters mod 3, 4, 5, 7, 8, 11, 13, at three α and two
    zero heights.
 4. **Large-x evidence**, beyond all three (*numerical extension*). Möbius sums to N = 10^7, with exact character
    values and order-3 tails (rigorous Taylor remainder), match the zero expansion up to x = 10^11 for 33
@@ -403,4 +403,4 @@ python -m riemann_lab plots --out docs/plots
   shows what an off-line zero would do to that identity.
 * Dirichlet L-functions are in `hecke` (Hecke characters of other number fields are not).
 * Not implemented: the large-x (asymptotic) half of a de Bruijn–Newman upper bound;
-  interval arithmetic outside `li_rigorous` and `t3_arb` (the finite Pick certificates).
+  interval arithmetic outside `li_rigorous`, `t3_arb` (the finite Pick certificates) and the Lean zero-count certificates (`lean_cert`).

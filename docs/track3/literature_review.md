@@ -67,7 +67,7 @@ Weil (1952) wrote the explicit formula as an identity of distributions. For an e
 ```
 
 with `ρ = 1/2 + iγ_ρ` and an archimedean term `W_∞`. The same holds for Hecke L-functions, with
-`χ(n)Λ(n)` and the matching archimedean term. Call the right-hand side `W(g)`, the "Weil functional".
+`χ(n)Λ(n)` on `g(log n)`, `χ̄(n)Λ(n)` on `g(−log n)`, the matching archimedean term, and no `ĝ(±i/2)` terms when `χ` is nontrivial. Call the right-hand side `W(g)`, the "Weil functional".
 
 **Weil's criterion [equivalent to RH; equivalent to GRH for `L(s,χ)`].** RH holds iff
 `W(g * g̃) ≥ 0` for every `g ∈ C_c^∞(ℝ)`, where `g̃(u) = \overline{g(−u)}`.
@@ -128,7 +128,7 @@ That is where the analogy ends.
 |---|---|---|
 | test functions | `g ∈ C_c^∞(ℝ)`, an infinite-dimensional, translation-invariant family | finite real-exponential sums `φ_ξ(u) = Σ ξ_j e^{(1/2−a_j)u}`, `u = log x`, with `a_j` in a 1-parameter family |
 | kernel | `W` is a distribution in the convolution variable (Fourier/Bochner) | `C` is a function of `α`; PSD of `C((a_j+a_k)/2)` is exponential convexity (Laplace/Bernstein, §3.3) |
-| where zeros sit | the zeros **are** the spectral measure `Σ δ_γ` | the representing measure `|f(e^u)|² e^{2u} du` exists on every zero-free strip. Zeros appear as **singularities of `C`** (boundaries of strips of convergence), not as atoms |
+| where zeros sit | the zeros **are** the spectral measure `Σ δ_γ` | a representing measure `|f_J(e^u)|² e^{2u} du` exists on every zero-free open strip (`f_J` = residue-corrected `f`, §6.2). Zeros appear as **singularities of `C`** (boundaries of strips of convergence), not as atoms |
 | arithmetic side | prime sum, with signs: positivity is a non-trivial arithmetic statement | `C` is computed from `L` inside the critical strip. There is no prime-side expression with a sign structure |
 | fixed-support barrier | small support ⇒ no primes ⇒ positivity unconditional (Yoshida, Connes–Consani) | fixed cutoff `T` ⇒ `N_T(α)` is a Laplace transform of a positive density for **every** `χ` ⇒ Pick PSD unconditional (§7) |
 
@@ -324,13 +324,12 @@ and norm `∫ |F(t)/E(t)|² dt`. Its reproducing kernel is
 ### 4.4 Map to `C(α)`
 
 The line `Re w = 2α − 1 = 1/2 + h` gives `h = 2α − 3/2 ∈ (0, 1/2)` for `α ∈ (3/4,1)`. This is
-**exactly** Lagarias' conditional range: unconditional for `h ≥ 1/2` (our `α ≥ 1`, where `1/L` is
-bounded and everything is unconditional), and RH-dependent for `0 < h < 1/2`. The repo's `α`-range is
+**exactly** Lagarias' conditional range: unconditional for `h ≥ 1/2` (our `α ≥ 1`, where `L` has no zeros and `1/L` grows at most like a power of `log|t|`, and everything is unconditional), and RH-dependent for `0 < h < 1/2`. The repo's `α`-range is
 the de Branges `h`-range in disguise. Positivity statements:
 
 | Condition | Status | Relevance |
 |---|---|---|
-| de Branges 1986/1992 positivity | **false** for ζ and Dirichlet L (Conrey–Li) | warning: do not build on it |
+| de Branges 1986/1992 positivity | **false** for ζ and `L(s,χ₄)` (Conrey–Li) | warning: do not build on it |
 | `E_h` Hermite–Biehler for all `h ∈ (0,1/2)` | [equivalent to RH] | same strip as `C` on `(3/4,1)` |
 | `H(s)` analytic in `0 < Re s < 1/4` | [equivalent to GRH] (`grh_iff_finite_norm`) | the Paley–Wiener form of Pick PSD |
 
@@ -450,7 +449,7 @@ sharpened.
 `{Re w ∈ 2J − 1}` contains no zero of `L`. Then on `J`
 
 ```
-C(α) = ∫₀^∞ |f_J(x)|² x^{1−2α} dx,   f_J(x) = f(x) − Σ_{ρ : α*(ρ) > sup J} R_ρ x^{−s_ρ},
+C(α) = ∫₀^∞ |f_J(x)|² x^{1−2α} dx,   f_J(x) = f(x) − Σ_{ρ : α*(ρ) ≥ sup J} R_ρ x^{−s_ρ},
 ```
 
 with `R_ρ = Γ(s_ρ)/(2L'(ρ))` for simple zeros, i.e. `−Res_{s_ρ} H`. Multiple zeros give polynomial-in-`log x`
@@ -459,7 +458,7 @@ terms. Hence Pick PSD and midpoint log-convexity hold for node sets in `J`, unco
 *Proof sketch.*
 1. *Bounds on `J`.* For `α` in a compact `K ⊂ J`, the line `Re w = 2α−1` has distance `≥ δ_K > 0` from
    every zero. The standard local formula
-   `log|L(w)| = Σ_{|γ−t|<1} log|w−ρ| + O(log q(|t|+2))` for `−1 ≤ Re w ≤ 2` (Davenport, Ch. 16;
+   `log|L(w)| = Σ_{|γ−t|<1} log|w−ρ| + O(log q(|t|+2))` for `1/2 ≤ Re w ≤ 2` (Davenport, Ch. 16;
    Titchmarsh §9.6 for ζ), with `≪ log q|t|` zeros in each window, gives
    `|1/L(w)| ≪ (q|t|)^{A(δ_K)}`. Since `|Γ(s)| ≍ |y|^{c−1/2} e^{−π|y|/2}`, `H ∈ L¹ ∩ L²` on each line,
    uniformly on `K`.
@@ -476,9 +475,9 @@ Consequences.
   **left** of an `α*`, the honest norm of `f` is `+∞`: `|f|² x^{1−2α} ~ x^{β_0 − 2α}` at `∞`, with
   `β_0 − 2α > −1` iff `α < α*`. Yet `C` is finite there and equals the norm of `f` corrected by the
   residue terms. The residue term `x^{−s_0}` moves the mass to `x → 0`.
-- **One-sided blindness [proved].** If all pairwise midpoints `(a_j+a_k)/2` (in particular all nodes) lie
+- **One-sided blindness [proved, sketch].** If all pairwise midpoints `(a_j+a_k)/2` (in particular all nodes) lie
   in one zero-free open interval, the Pick matrix is PSD. A negative Pick form requires
-  `[min a_j, max a_j]` to contain some `α*`.
+  `[min a_j, max a_j]` to contain some `α*` or a limit point of the `α*`.
 - This is consistent with Hexley's numerics (ML review §5): 8 nodes on `[0.755, 0.985]` give scaled
   `λ_min = +6.2·10^{−11}` for χ₋₄, and `−32.2, −11.5, −3.88` for the planted models with
   `β_0 = 0.8, 0.6, 0.55`. Node sets entirely to the right of `α*` stay PSD for the planted models.
@@ -592,8 +591,8 @@ in the paper.
 measure (§3.3), `C` is **not** a one-sided Laplace transform. Whether `(−1)^n C^{(n)} ≥ 0` holds on
 `(3/4,1)` depends on the relative sizes of `C_±`. The draft line "under GRH … C completely monotone" and
 the ML review's "`C` is a Laplace transform of a positive density exactly when it is CM" should read:
-GRH ⇒ **exponentially convex** (two-sided Laplace, Bernstein–Widder). CM is a strictly stronger,
-unproved property **[conjectural/open]**. Heuristics: for large `n`, the `x > 1` part dominates, since
+GRH ⇒ **exponentially convex** (two-sided Laplace, Bernstein–Widder). CM is a further property,
+not known to follow from GRH **[conjectural/open]**. Heuristics: for large `n`, the `x > 1` part dominates, since
 `|f|² x^{1−2α}` decays like `x^{1/2−2α+ε}` at `∞` versus `x^{3−2α}` at `0`. Hexley's check of the first
 three signs at 12 points for χ₋₄ passes. Both are numerical evidence only.
 
@@ -608,8 +607,8 @@ above `α* = 0.9`, and `β_0 = 0.55` fails only at `α = 0.76 < α* = 0.775`. So
 **Consequence.** Let `Mon(χ)`: `C` is nonincreasing on its finiteness domain. Then `Mon ∧ Fin ⇒ GRH`
 [proved, sketch]. Take `a < b < α*` both finite with `C(a) < C(b)`, which exists by blow-up and `Fin`.
 But `GRH ⇒ Mon` is **not known**: it would need `∫₀^∞ log x |f(x)|² x^{1−2α} dx ≥ 0` for all
-`α ∈ (3/4,1)`. So `Mon` and CM are hypotheses **stronger than GRH** (GRH plus an extra inequality). They
-are not equivalences, and they carry the Conrey–Li risk (§4.2) of being simply false for some `χ`. They
+`α ∈ (3/4,1)`. So `Mon` and CM are hypotheses **at least as strong as GRH** (given `Fin`). They
+are not known to be equivalences, and they carry the Conrey–Li risk (§4.2) of being simply false for some `χ`. They
 must be tested on many true characters before being used. Under GRH, `C(α) → ∞` as `α ↓ 3/4`, which is
 compatible with decrease.
 
@@ -663,13 +662,15 @@ compatible with decrease.
 5. **GRH announced as proved (November 2026).** L. Alpöge, with Claude, announced a Lean proof of RH and of GRH for all Dirichlet
    L-functions on 20 November 2026 (https://alpo.ge/remark.pdf). The Lean FRO and the Mathlib Initiative certified the RH statement and
    proof; M. Rubinstein's machine check covers the GRH theorems too; a shorter version is github.com/lsernau/grh-lean and an
-   exposition is arXiv 2612.09198. A human audit is under way (arXiv 2612.08225). We have not checked it and do not use it. If it
-   stands, `GRH`, `PickHypF` and `FinAE` all hold for primitive `χ ≠ 1`, and the reduction in item 4 has only expository value.
+   exposition is arXiv 2612.09198. A human audit of the shorter version, targeting RH first, is under way (arXiv 2612.08225; 3 of 803
+   units had met its two-approval threshold on 18 December 2026). OpenAI released a second Lean proof, by a different method, on
+   12 December 2026 (github.com/openai/math). We have not checked these proofs and do not use them. If they
+   stand, `GRH`, `PickHypF` and `FinAE` all hold for primitive `χ ≠ 1`, and the reduction in item 4 has only expository value.
 
 ### 7.3 No-go warnings
 
 - **Conrey–Li (2000).** A natural de Branges positivity condition that implies RH is false for ζ and for
-  Dirichlet L. Positivity hypotheses stronger than GRH (CM, `Mon`) must be tested on true L-functions
+  `L(s,χ₄)`. Positivity hypotheses stronger than GRH (CM, `Mon`) must be tested on true L-functions
   first.
 - **Fixed-cutoff barrier [proved].** For every `χ` and every fixed `T`,
   `N_T(α) = ∫₀^T |f|² x^{1−2α} dx` is a Laplace transform of a positive density, so all its Pick

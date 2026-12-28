@@ -10,7 +10,7 @@ This document does not repeat them.
 **Conclusion: no transfer found.** None of the three frameworks (Weil, de Branges, Bernstein–Widder/moment problems)
 gives Pick positivity of `C` on `(3/4,1)` from arithmetic input without GRH. In all three the same thing happens:
 positivity is free at every *finite* level (fixed `α`, fixed cutoff, finite Dirichlet truncation, small support), and
-what is missing is a limit or cross-line statement. Each such statement is equivalent to GRH. §4 states this
+what is missing is a limit or cross-line statement. Each such statement is equivalent to GRH (for `C_N → C`, given `FinAE`). §4 states this
 obstruction precisely.
 
 Notation as in LR §0: `H(s) = Γ(s)(1/L(1−2s) − 1/L(1))`, `w = 1−2s`, the line `Re s = 1−α` is `Re w = σ := 2α−1`,
@@ -123,7 +123,7 @@ Hermite–Biehler property on `(0,1/2)` is GRH. The Pick kernel of `C` lives in 
 **3.1 Correction to the question's premise.** "Laplace transform of a positive measure ⇔ completely monotone" is
 Bernstein's theorem for *one-sided* transforms on a half-line. `C` is (under GRH) a **two-sided** Laplace transform with
 density `w > 0` on both half-lines. The right characterisation is **exponential convexity** (Bernstein–Widder,
-LR §3.3), which is exactly Pick PSD. CM is not implied by GRH (LR §6.5). On equally spaced nodes the moment-problem
+LR §3.3), which is exactly Pick PSD. CM is not known to follow from GRH (LR §6.5). On equally spaced nodes the moment-problem
 form is Hamburger (Hankel PSD). Stieltjes positivity of the variable is automatic.
 
 **3.2 The arithmetic density is signed at the linear level.**
@@ -180,8 +180,8 @@ Let `f_N = Σ_{n≤N} a_n e^{−x/n²}` and `C_N(α) = ∫₀^∞ |f_N|² x^{1�
 
 Hence **`C_N → C` a.e. on `(3/4,1)` is [equivalent to GRH, given `FinAE`]**. The positivity coming from arithmetic is always that of
 the *honest* norm `N = lim C_N`. `N` is exponentially convex on its finiteness interval unconditionally, and that
-interval contains `(3/4,1)` iff GRH (`grh_iff_finite_norm`). `C` is the analytic continuation of `N` across line
-integrals. It coincides with `N` to the right of every `α*` and differs from it (by residue terms `R_ρ x^{−s_ρ}`)
+interval contains `(3/4,1)` iff GRH (`grh_iff_finite_norm`). `C` extends `N` to the left of `α*` through the line
+integrals of `|H|²`; this is not analytic continuation. It coincides with `N` to the right of every `α*` and differs from it (by residue terms `R_ρ x^{−s_ρ}`)
 to the left. **Arithmetic positivity transfers to `N`, never to `C`. The identification `N = C` is the whole of GRH.**
 This is the `μχ`-side version of the fixed-cutoff barrier (LR §7.3) and of Weil's small-support barrier.
 

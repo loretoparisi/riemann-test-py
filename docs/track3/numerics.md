@@ -21,7 +21,7 @@ in the stored results, not every number.
 
 Every verdict is one of three: "PSD within error", "negative beyond error" or "inconclusive".
 
-**The eigenvalue bound is a Weyl bound:** `|δλ| ≤ n·max|δP_jk| + 2n·ε·λ_max`, computed on the diagonally scaled matrix. The per-entry error δP_jk is the largest of:
+**The eigenvalue bound is a Weyl bound:** `|δλ| ≤ n·max|δP_jk| + 2n·ε·λ_max`, computed on the diagonally scaled matrix. For the true data (§1), the per-entry error δP_jk is the sum of the terms below. The planted and kernel2 runs use the simpler models stated in `planted.md` and `kernel2.md`.
 - the change from 24 to 32 Gauss–Legendre points;
 - the change in the y-cutoff Y;
 - a floor calibrated against mpmath at α = 0.751, 0.78, 0.9 and 0.99.
@@ -30,7 +30,7 @@ The floor is needed because double precision loses about 1e-13–1e-12 relative 
 
 **Independent cross-check (`t3_crosscheck.py`):** this shares no code with `t3_pick`. It uses `mp.zeta`/`mp.dirichlet`, tanh-sinh quadrature and its own zero search, and its L values were checked against Arb.
 - Over 39 values (zeta, χ₋₄, χ₃) it agrees with `t3_pick.counterterm` to **2.5e-13 relative at worst** (χ₋₄ at α = 0.751), and about 1e-14 elsewhere.
-- Sanity value: χ₋₄ C(0.9) = 0.089046392708292560583.
+- Sanity value: χ₋₄ C(0.9) = 0.089046392708292560583 (α = the double nearest 0.9).
 - On 6 straddling nodes for χ₋₄, the scaled λ_min is 1.38133339877e-5 in mpmath (dps 25) and in double precision, a relative difference of 5e-10.
 
 **Bug found and fixed:** `t3_pick.pick` used to look up midpoints by `round(m, 13)`. The resulting shift in α of up to 5e-14 is a systematic error of about 1e-12 per entry. It produced false "negative" eigenvalues for zeta, for example −1.878e-13 at n = 10 on [0.78, 0.99]. With exact midpoints in double that eigenvalue becomes −3.7e-16, and in mpmath it is +1.2e-18. Exact midpoints are now used everywhere, and the nodes are dyadic, so `(a+b)/2` is exact in double. A regression test reproduces the artefact.
@@ -71,7 +71,7 @@ Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.
 | bound 2(lo − 3/4) | 0.002 | 0.02 | 0.1 | 0.3 |
 | detected | 0.003 | 0.022 | 0.102–0.104 | 0.302 |
 
-  With n = 8, zeta and chi3_1 give the same results on the coarse grid. With n = 4, detection is lost from γ ≈ 10–13.
+  With n = 8, zeta and chi3_1 give the same results on the coarse grid. With n = 4, detection is lost from γ ≈ 10–16.
 - **Height dependence:** on fixed node sets, the negative λ_min decays like `e^{−πγ/2}` (fitted slope/π between −0.51 and −0.66). The γ ≈ 18 cutoff on fixed nodes is **not intrinsic**: node sets placed within 4e-4 of α* still detect β₀ − 1/2 = 0.01 at γ = 20, with λ between −3e-10 and −2e-9 against an error of about 1e-13.
 - **CM sign failures** occur only for planted models, and only on windows left of or straddling α*. For example, β₀ = 0.9 at γ = 0 fails 48 of 87 tests. With h = 0.002, the failures disappear for γ ≥ 13–16.3.
 - **Precision:** mpmath and double agree to 2e-16–4e-15 relative, and changing Y from 45 to 55 moves C by 4e-16.
@@ -79,7 +79,7 @@ Plants were made for chi4, zeta and chi3_1, with β₀ ∈ {0.51, 0.52, 0.55, 0.
 ## 3. Search for a second positive kernel
 
 No candidate is both unconditional and able to detect the plants (details in `results/track3/kernel2.md`).
-- **Unconditional candidates are blind:** K1-local (the Pick matrix of the cutoff N_T), K3a/K3b (cluster Hankel and Gram matrices) and K5b (the Euler-product kernel) all miss the plants. K5b fails on the plants, but its on-line control also fails, so it really detects "not an Euler product".
+- **Unconditional candidates are blind or not specific:** K1-local (the Pick matrix of the cutoff N_T) and K3a/K3b (cluster Hankel and Gram matrices) miss the plants. K5b (the Euler-product kernel) fails on the plants, but its on-line control also fails, so it really detects "not an Euler product".
 - **Candidates that do detect are implied by GRH, except K1-remote, which needs extra assumptions:**
   - **K2** (the Pick matrix of C − N_T, for all T) is equivalent to GRH; its 1×1 case is `grh_iff_counterterm`. On true chi4 it is PSD (+1.4e-5) up to T = 1e9. It catches the real-zero plants on one-sided nodes from T = 10–1e3, but misses the χ₋₄ (0.55, 10) pair up to T = 1e12.
   - **K5a** (the Lagarias–Loewner kernel) is also equivalent to GRH, and also catches the planted real zeros.

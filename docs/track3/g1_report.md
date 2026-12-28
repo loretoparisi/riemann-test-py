@@ -20,7 +20,7 @@ Labels: **[Lean]** proved in Lean on `main` (no `sorry`); **[proved]** complete 
 Nothing in this report proves GRH, RH, or any new zero-free region. Track 3 looked for a positivity property of the
 counterterm `C(α) = (1/2π)∫|H(1−α+iy)|² dy`, `H(s) = Γ(s)(1/L(1−2s) − 1/L(1))`, that holds without GRH and forces GRH.
 None was found. What we have: (i) the forward direction (GRH ⇒ Pick PSD) is in Lean, together with refutation
-certificates; (ii) Pick PSD of `C` holds *unconditionally* on node sets inside any zero-free band, so finite Pick tests
+certificates; (ii) Pick PSD of `C` holds *unconditionally* on node sets to the right of a zero-free abscissa (in Lean) and, by a sketch, inside any zero-free band, so finite Pick tests
 are blind unless the nodes straddle a pole line `α* = (1+β)/2`; (iii) the converse "Pick PSD ⇒ GRH" can be stated
 without junk values and without assuming integrability on every line, and in that form it is equivalent to GRH under an
 a.e.-finiteness hypothesis `FinAE` that is proved on paper (not refereed, not in Lean). That equivalence is a reformulation.
@@ -195,7 +195,7 @@ CM detects from the **left** of `α*`, which fits blow-up from below (lit. revie
   `1e3`. A band check confirms that `C` equals the residue-corrected x-side norm `‖f − crossed‖²` to `3e−14` – `3e−13`
   at `α = 0.80, 0.85, 0.88`. Verdict: it is a true equivalence (row 20) and gives earlier certificates. It adds nothing
   logically new.
-- **K3, eigenvalue count.** Over 50 planted configurations with 1–3 lines, the number of negative eigenvalues equals
+- **K3, eigenvalue count.** Over 50 Pick matrices (5 planted configurations with 1–3 lines, several node sets each), the number of negative eigenvalues equals
   the number of crossed lines in only 13 cases. It equals `Σ_lines min(#left, #right)` in 32. For one line
   (`β₀ = 0.8`) it grows with `n`: 1, 2, 3, 4, 5 negatives for `n = 4, 6, 8, 10, 12`. mpmath at 25 digits confirms two
   rows. Verdict: false as stated.
@@ -363,7 +363,7 @@ estimate, not a commitment. If B2's measure theory stalls, B3 is the fallback; i
    positivity can force GRH.
 4. **K1′ is weak** (§3.7): its finite Pick forms miss K1 violations that occur at `x ≈ 3e9`.
 5. **K1 misses real zeros** (§3.7): that case needs a separate certified real-zero check.
-6. **Detection horizon** `≈ e^{−π|γ|/2}·|L′(ρ)|^{−2}` (§3.4): no detection beyond `γ ≈ 16–18` in double precision. GRH is
+6. **Detection horizon** `≈ e^{−π|γ|/2}·|L′(ρ)|^{−2}` (§3.4): on fixed node sets, no detection of small `β₀ − 1/2` beyond `γ ≈ 16–18` in double precision (§1). GRH is
    verified far higher for small moduli, so finite certificates on true L-functions can only test the machinery and
    cannot be expected to find zeros.
 7. **Vacuity traps:** global integrability (A2), the junk value `0` (row 10) and Hyp_PickE (finiteness propagation only)

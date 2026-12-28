@@ -127,8 +127,8 @@ Proof plan (literature review §6.4; each step is elementary):
    `κ²/(2d²)` over `|y−y₀| ≤ d`. This is remote (F3), in ENNReal.
 2. **Measurability** (new, technical): `Measurable (fun α => countertermE χ α)` on `I₀`. Use joint measurability of
    `(α,y) ↦ ‖H χ (1−α+yI)‖ₑ²` and `Measurable.lintegral_prod_right'`. On `Re s ∈ (0,1/4)`,
-   `H = Γ·(phi − Cχ)` (`H_eq`), with `Γ` continuous there and `phi` measurable as `inv ∘ L ∘ affine`. The repository has
-   no `measurable_H` today.
+   `H = Γ·(phi − Cχ)` (`H_eq`), with `Γ` continuous there and `phi` measurable as `inv ∘ L ∘ affine`. On 25 Dec the repository had
+   no `measurable_H`; it has since been added (`CountertermMeasurable.lean`).
    Step 3 needs this: `vol{α ∈ I₀ : K < 𝓒ᴱ α} → 0` is continuity from above, which can fail for non-measurable sets. Do
    not replace this step with a strengthened `Fin` hypothesis.
 3. **Main argument.**
