@@ -12,9 +12,9 @@ nodes in `(3/4, 1)` where `𝓒ᴱ` is finite at both nodes **and at their midpo
 `GRH χ ↔ PickHypF χ ∧ FinAE χ` (`grh_iff_pickHypF_finAE`).
 
 This is an equivalence, a reformulation of GRH, not a proof of it. `PickHypF` is the single named
-gap. `FinAE` (finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)`) is believed to hold
-unconditionally but is not proved here; `docs/track3/finae_proof_plan.md` gives a paper proof (Jensen
-lower bound for `|L|` in unit windows plus Borel–Cantelli) and a formalisation plan.
+gap. `FinAE` (finiteness of `𝓒ᴱ` for almost every `α ∈ (3/4, 1)`) is proved unconditionally for
+`χ ≠ 1` in `FinAEUncond.lean` (`finAE_of_ne_one`; Jensen lower bound for `|L|` in unit windows plus
+Borel–Cantelli, plan in `docs/track3/finae_proof_plan.md`), which gives `grh_iff_pickHypF`.
 
 Unlike `FinPropHypE` (`CountertermConverse.lean`), whose endpoint-only guard makes the
 inequality propagate finiteness (`∞² ≤ finite` is false), the midpoint guard of `PickHypF` makes
@@ -64,7 +64,7 @@ theorem grh_of_pickHypF_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrim
   exact (not_le.mpr hlt) (hP a b (hJ ha) (hJ hb) hfa hfb hfm)
 
 /-- **GRH ⇔ guarded Pick hypothesis + almost-everywhere finiteness** (primitive nontrivial `χ`).
-A reformulation of GRH: `PickHypF` is the named gap, `FinAE` is not proved. -/
+A reformulation of GRH: `PickHypF` is the named gap; `FinAE` is proved separately (`finAE_of_ne_one`). -/
 theorem grh_iff_pickHypF_finAE (χ : DirichletCharacter ℂ N) (hprim : χ.IsPrimitive)
     (hχ : χ ≠ 1) : GRH χ ↔ PickHypF χ ∧ FinAE χ :=
   ⟨fun hG => ⟨pickHypF_of_grh χ hχ hG, finAE_of_grh χ hχ hG⟩,

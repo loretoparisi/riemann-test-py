@@ -23,7 +23,7 @@ None was found. What we have: (i) the forward direction (GRH ⇒ Pick PSD) is in
 certificates; (ii) Pick PSD of `C` holds *unconditionally* on node sets to the right of a zero-free abscissa (in Lean) and, by a sketch, inside any zero-free band, so finite Pick tests
 are blind unless the nodes straddle a pole line `α* = (1+β)/2`; (iii) the converse "Pick PSD ⇒ GRH" can be stated
 without junk values and without assuming integrability on every line, and in that form it is equivalent to GRH under an
-a.e.-finiteness hypothesis `FinAE` that is proved on paper (not refereed, not in Lean). That equivalence is a reformulation.
+a.e.-finiteness hypothesis `FinAE` that was proved on paper at G1 (now proved in Lean for every `χ ≠ 1`: `finAE_of_ne_one`, PR #84, so for primitive `χ ≠ 1` GRH ⇔ `PickHypF` alone, `grh_iff_pickHypF`; `PickHypF` is open). That equivalence is a reformulation.
 It is the one concrete, checkable claim we propose for the 28–29 Dec Lean reduction. Numerically, none of the 77 Pick matrices for
 the 12 true L-functions has a negative eigenvalue beyond the noise floor (28 are undecided), each of the 7 planted or moved
 `χ₋₄` control models of §3.3 (real zeros, or a pair at `γ = 6.02`) is detected by some straddling node set, none of the 56 one-sided node sets
@@ -56,15 +56,15 @@ integrand is integrable; elsewhere `C_E ∈ [0,∞]` denotes the `lintegral` ver
 | 14 | rate `C(α) = |Res H|²/(2|α−α*|) + O(1)` (simple zero, isolated line) | [sketch] | lit. review §6.3 |
 | 15 | Pick PSD on `((1+θ)/2, 1)` given `ZeroFreeRe χ θ`, `θ < 1` | [proved, sketch] | converse note (F1) |
 | 16 | `P − G =` residue sum (§4, A3) | [sketch]; [num] to `1e−14` | [R1] §4 |
-| 17 | `FinAE`: `C_E(α) < ∞` for a.e. `α ∈ (3/4,1)` | [proved] on paper, unconditional, not refereed, not in Lean (`finae_proof_plan.md`) | lit. review §6.4; `finae_proof_plan.md` |
-| 18 | GRH ⇔ `FinAE ∧ GuardedPick` | [equiv], [sketch] | §4 B2 |
+| 17 | `FinAE`: `C_E(α) < ∞` for a.e. `α ∈ (3/4,1)` | [proved] unconditional; paper proof at G1, now in Lean (`finAE_of_ne_one`, `FinAEUncond.lean`, PR #84) | lit. review §6.4; `finae_proof_plan.md` |
+| 18 | GRH ⇔ `FinAE ∧ GuardedPick` | [equiv], [sketch] at G1; two-node form now in Lean (`grh_iff_pickHypF_finAE`) | §4 B2 |
 | 19 | GRH ⇔ `QuasiGRH ∧ LineDense ∧ GuardedPick` | [equiv], [sketch] | §4 B3; `QuasiGRH` on `main` (`ConverseTheta.lean`) |
 | 20 | K2: GRH ⇔ `P − P^T ⪰ 0` for all `T` and node sets | [equiv]; ⇐ by row 5 | §4 B4 |
 | 21 | K1: one-sided bound ⇒ GRH, given no real zeros in `(1/2,1)` | [sketch]; converse needs simple zeros and `Σ|Γ/L′| < ∞` [open] | Pick/Nevanlinna note |
 | 22 | GRH ⇒ complete monotonicity of `C` | [open]; not implied by the Laplace representation | lit. review §6.5 |
 | 23 | K3: number of negative eigenvalues = fixed function of crossed lines | **false** on the planted test bed [num] | [R2] K3 |
 
-At the time of G1, nothing beyond rows 1–8 (and the finiteness half of row 9) was in Lean. Since then rows 11–13 and 15 and the two-node form of row 18 (`grh_iff_pickHypF_finAE`, with `FinAE` a hypothesis) are in Lean; see `docs/TESTS.md`.
+At the time of G1, nothing beyond rows 1–8 (and the finiteness half of row 9) was in Lean. Since then rows 11–13 and 15 and the two-node form of row 18 (`grh_iff_pickHypF_finAE`, with `FinAE` a hypothesis) are in Lean, and since PR #84 so is row 17 (`finAE_of_ne_one`), which removes that hypothesis: `grh_iff_pickHypF : GRH χ ↔ PickHypF χ` for primitive `χ ≠ 1`; see `docs/TESTS.md`.
 
 ## 3. Numerical results
 
@@ -258,9 +258,9 @@ choose `a < α* < m_n ↓ α*`, `b_n = 2m_n − a ∈ [b₀,1)`. Then `C(m_n)² 
 that note's §2.2 against the definitions on `main`. The interval for `j₀` is nonempty because `Θ > 1/2` gives
 `θ* = (1+Θ)/2 > 3/4`. I find no gap beyond the stated new lemmas (F2, F3, the pole bound). **Precision:** that note
 calls `PickConverse := GuardedPick → GRH` "the named hypothesis". Under B3 it is a *theorem* given `QuasiGRH ∧ LineDense`.
-Under B2 together with the `FinAE` sketch it is an unconditional theorem. So the converse-of-Pick implication is not
+Under B2 together with `FinAE` (a sketch at G1, now in Lean: `finAE_of_ne_one`) it is an unconditional theorem. So the converse-of-Pick implication is not
 where the difficulty lies. The difficulty is `GuardedPick` itself, which is equivalent to GRH. B2 is preferable to B3:
-`QuasiGRH` is not proved here (proofs of it, and in November 2026 of GRH itself, have been announced by others; not checked and not used here, see the introduction of the paper), while `FinAE` has a paper proof (not refereed, not in Lean). Also, `FinAE ⇒ LineDense`.
+`QuasiGRH` is not proved here (proofs of it, and in November 2026 of GRH itself, have been announced by others; not checked and not used here, see the introduction of the paper), while `FinAE` is proved (a paper proof at G1; in Lean since PR #84, `finAE_of_ne_one`). Also, `FinAE ⇒ LineDense`.
 
 **B4. K2.** GRH ⇔ for all `T ≥ 0` and all node sets in `(3/4,1)`, `[C(m_jk) − N_T(m_jk)]_{jk} ⪰ 0`. ⇒: under GRH the
 matrix is the Pick matrix of `∫_T^∞ |f|² x^{1−2α}`. ⇐: the `1×1` case is `grh_iff_counterterm`. [proved] from Lean rows 4
@@ -295,7 +295,7 @@ noncomputable def countertermE (χ : DirichletCharacter ℂ N) (α : ℝ) : ℝ�
   ENNReal.ofReal (1 / (2 * Real.pi)) *
     ∫⁻ y : ℝ, ENNReal.ofReal (‖H χ ((1 - α : ℝ) + y * I)‖ ^ 2)
 
-/-- Finiteness for almost every exponent in `(3/4, 1)`. Unconditional on paper (`finae_proof_plan.md`), not refereed, not proved in Lean. -/
+/-- Finiteness for almost every exponent in `(3/4, 1)`. Unconditional on paper (`finae_proof_plan.md`) at G1; now proved in Lean (`finAE_of_ne_one`). -/
 def FinAE (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ᵐ α ∂(volume.restrict (Ioo (3 / 4 : ℝ) 1)), countertermE χ α < ∞
 
@@ -343,9 +343,9 @@ end RiemannLab
 ```
 
 Honest reading of `grh_iff_pickHyp`: `PickHyp` is equivalent to GRH. The theorem renames the gap; it does not close it.
-`FinAE` is a non-Pick conjunct with a paper proof (not refereed, not in Lean), so in that sense the remaining content of the gap is
+`FinAE` is a non-Pick conjunct, proved unconditionally (paper proof at G1; in Lean since PR #84, `finAE_of_ne_one`), so in that sense the remaining content of the gap is
 `GuardedPickE`. At G1, formalising `FinAE` was put out of scope for 29 Dec; the inputs of its paper proof are
-listed in `finae_proof_plan.md`. The main Lean risks at the time of G1 were `measurable_countertermE` (joint measurability of `H` along
+listed in `finae_proof_plan.md` (it has since been formalised: `FinAEUncond.lean`, PR #84). The main Lean risks at the time of G1 were `measurable_countertermE` (joint measurability of `H` along
 lines), the pole lower bound behind `countertermE_ge_near_zero`, and the measure count in B2. All three have since been
 proved in Lean: `measurable_countertermE` (`CountertermMeasurable.lean`, for `χ ≠ 1`), `countertermE_blowup`
 (`CountertermBlowup.lean`) and `exists_pick_violation` (`PickMeasure.lean`), used in `grh_of_pickHypF_finAE`. The size estimate at G1 was 400–600 lines. This was an

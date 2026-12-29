@@ -102,4 +102,4 @@ No candidate is both unconditional and able to detect the plants (details in `re
 See [`lean_converse_audit.md`](lean_converse_audit.md).
 - **`FinPropHypE` is idle** (called `PickHypE` on the audited branch): in `grh_of_finPropHypE_finAE` (`grh_of_pickHypE_finAE` there), the proof uses only finiteness propagation, never the Pick inequality.
 - **Recommended replacement:** the named hypothesis `PickHypF`, the two-node Pick inequality restricted to triples whose values are all finite, together with an explicit `FinAE`. Its proof must use the inequality (the blow-up `𝓒ᴱ ≥ c/|α − α*|` plus measurability).
-- **Outcome:** the replacement is in Lean as `grh_iff_pickHypF_finAE`.
+- **Outcome:** the replacement is in Lean as `grh_iff_pickHypF_finAE`. Since `FinAE` is now proved in Lean (`finAE_of_ne_one`, PR #84), this becomes `grh_iff_pickHypF : GRH χ ↔ PickHypF χ` for primitive `χ ≠ 1`; `PickHypF` is open.

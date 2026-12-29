@@ -30,15 +30,15 @@
 %   grep -c '^#print axioms' lean/Audit.lean
 %   find lean/RiemannLab -name '*.lean' | wc -l
 %   find lean/RiemannLab lean/RiemannLab.lean -name '*.lean' -print0 | xargs -0 cat | wc -l
-% The names riemannZeta_zeros_im_le_235 and LFunction_chi4_zeros_im_le_91 (two places) go with the heights.
-\newcommand{\LeanDecls}{516}
-\newcommand{\LeanModules}{492}
-\newcommand{\LeanLines}{83\,007}
-\newcommand{\LeanLinesRounded}{83\,000}
-\newcommand{\ZetaHeight}{235}
-\newcommand{\ZetaZeros}{99}
-\newcommand{\ChiHeight}{91}
-\newcommand{\ChiZeros}{44}
+% The names riemannZeta_zeros_im_le_375 and LFunction_chi4_zeros_im_le_153 (two places) go with the heights.
+\newcommand{\LeanDecls}{563}
+\newcommand{\LeanModules}{796}
+\newcommand{\LeanLines}{140\,455}
+\newcommand{\LeanLinesRounded}{140\,000}
+\newcommand{\ZetaHeight}{375}
+\newcommand{\ZetaZeros}{185}
+\newcommand{\ChiHeight}{153}
+\newcommand{\ChiZeros}{87}
 \newcommand{\Mt}{\widetilde{M}_\chi}
 \newcommand{\Mel}{\mathcal{M}}
 \newcommand{\R}{\mathbb{R}}
@@ -70,7 +70,7 @@ $L^2$ norms of $M_\chi$, indexed by $\alpha$, and verify the following in Lean~4
 $\alpha\in(3/4,1)$; neither side is proved. For $\chi\ne1$, a finite norm at a single $\alpha<1$ gives $\Re\rho<2\alpha-1$ for every nontrivial zero $\rho$. Unconditionally,
 the norm of $M_\chi$ is finite exactly when the partial sums of $|c_m|^2$, with $c_m$ the coefficients of $M_\chi-e^{-x}/L(1,\chi)$ in Majorana's Laguerre tower, are bounded ($\chi\ne1$, $0<\alpha<1$), and the classical zero-free
 region holds for every Dirichlet character, with $M_\chi(x)=O(\exp(-c'\sqrt{\log x}))$ for $\chi\ne1$. We give two further reformulations of GRH, by the decay rate
-of the tower tail at one exponent and by a two-node Pick inequality together with almost-everywhere finiteness, and under GRH and stated conditions on the zeros the blow-up
+of the tower tail at one exponent and by a two-node Pick inequality for the counterterm, whose finiteness at almost every exponent we prove unconditionally, and under GRH and stated conditions on the zeros the blow-up
 constant at $\alpha=3/4$. Kernel-checked interval arithmetic and the argument principle prove that $\zeta$ has exactly $\ZetaZeros$ zeros with
 $0<\Im s\le\ZetaHeight$ and $L(s,\chi_{-4})$ exactly $\ChiZeros$ with $0<\Im s\le\ChiHeight$, all simple and on the critical line. The development has \LeanDecls{} audited
 declarations, which depend only on Lean's three standard axioms. Nothing in this paper proves GRH or the Riemann hypothesis; a Lean proof of both, by other authors, was announced in November 2026 and is not used here.
@@ -147,7 +147,7 @@ finite certificates that would refute GRH (Theorem~\ref{thm:pick}); sufficient c
 formula for the tower coefficients, a GRH rate for the tower tail and its converse at a single exponent (Theorems~\ref{thm:towerexact}--\ref{thm:towertailiff}).
 The last is a further \emph{reformulation} of GRH.
 \item Two groups of Lean results of S3.4 and Step~4 (Section~\ref{sec:step4}): an unconditional transfer between the tower tail and the $x$-side, which gives the exact tail exponent $2\alpha-1-\Theta_\chi$ when $\Theta_\chi<2\alpha-1$ (for primitive $\chi\ne1$ with a nontrivial zero) and a capped version at $\alpha=1$ (Theorems~\ref{thm:tailexp} and~\ref{thm:tailexpone}); and certified zeros, which prove $N_\zeta(30)=3$ and $N_{\chi_{-4}}(15)=3$ (the numbers of zeros with $0<\Im s\le30$ and $0<\Im s\le15$) with every zero simple and on the line (Theorem~\ref{thm:firstzeros}). The first is a further \emph{reformulation}; the second is a formal verification of known numerics.
-\item A guarded converse of Pick positivity (Section~\ref{sec:track3}): GRH $\Leftrightarrow$ \lean{PickHypF} $\wedge$ \lean{FinAE} for primitive $\chi\ne1$ (Theorem~\ref{thm:t3pickf}), with the unconditional blow-up of the counterterm at the exponent of a zero (Theorem~\ref{thm:t3pole}). It is a further \emph{reformulation} of GRH and proves no positivity.
+\item A guarded converse of Pick positivity (Section~\ref{sec:track3}): GRH $\Leftrightarrow$ \lean{PickHypF} for primitive $\chi\ne1$ (Theorem~\ref{thm:t3pickf}), with the unconditional finiteness of the counterterm at almost every exponent (\lean{FinAE}, Theorem~\ref{thm:finae}) and the unconditional blow-up of the counterterm at the exponent of a zero (Theorem~\ref{thm:t3pole}). It is a further \emph{reformulation} of GRH and proves no positivity.
 \item Numerical tests to $x=10^{11}$ for 33 $L$-functions, exploratory numerics for Step~3, and a visibility estimate (Section~\ref{sec:numerics}).
 \end{enumerate}
 
@@ -196,11 +196,11 @@ lower bound $|L'(\rho,\chi)|\ge A^{-1}e^{-\theta|\Im\rho|}$, $\theta<\pi/4$, nei
 coefficients gives, for primitive $\chi\ne1$ and any single $\alpha\in(3/4,1]$, that GRH holds if and only if
 $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{2\alpha'-2\alpha})$ for every $\alpha'\in(3/4,\alpha)$: an equivalence, not a proof.
 The tower tail is also quantitative without assuming GRH: for primitive $\chi\ne1$ with a nontrivial zero and $3/4<\alpha<1$ the supremum of the exponents $e$ with $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{-e})$ is exactly $2\alpha-1-\Theta_\chi$ whenever $\Theta_\chi<2\alpha-1$, so any unconditional improvement of the exponent is a zero-free strip. Finally, with Euler--Maclaurin evaluated in kernel-checked interval arithmetic and the argument principle, we prove in Lean that $\zeta$ has exactly three zeros with $0<\Im s\le30$ and $L(s,\chi_{-4})$ exactly three with $0<\Im s\le15$, all simple, on $\Re s=1/2$ and located to $10^{-3}$; later stages reach heights $\ZetaHeight$ and $\ChiHeight$.
-A guarded converse of Pick positivity reformulates GRH as a two-node inequality for the $[0,\infty]$-valued counterterm, not proved, together with the finiteness of the counterterm for almost every $\alpha\in(3/4,1)$, which is not proved in Lean either; this is for primitive $\chi\ne1$.
+A guarded converse of Pick positivity reformulates GRH as a two-node inequality for the $[0,\infty]$-valued counterterm, not proved; this is for primitive $\chi\ne1$. The inequality is guarded by the finiteness of the counterterm for almost every $\alpha\in(3/4,1)$, which we prove in Lean for every $\chi\ne1$.
 
 Apart from the equivalence of GRH with the pointwise bound $M_\chi(x)=O(x^{-1/4+\varepsilon})$ (quoted from the literature), the discrete-series reading of the norm, the line-integral formula for the norm of $M_\chi$ itself on $c\in(0,1/4)$ (Lean proves, under GRH, its analogue for $M_\chi-e^{-x}/L(1,\chi)$) and the classical fact $\sum\mu(n)/n=0$ used for $\zeta$, all of this is checked in Lean: \LeanDecls{} audited declarations in \LeanModules{} modules and about \LeanLinesRounded{} lines depend only on Lean's
 standard axioms (a statement that takes a named hypothesis as an argument is labelled as such). Of the eleven named hypotheses
-(Table~\ref{tab:hyp}), five are not proved in Lean and six are now theorems: the zero-free region and Mellin--Plancherel outright, the other four under GRH and conditions on the zeros. We report numerical
+(Table~\ref{tab:hyp}), four are not proved in Lean and seven are now theorems: \lean{FinAE}, the zero-free region and Mellin--Plancherel outright, the other four under GRH and conditions on the zeros. We report numerical
 evidence for the identity, the blow-up constant and the zero expansion, exploratory numerics for the tower tail, the Pick matrices and
 \texttt{ZeroL2Log}, and a visibility estimate showing why such
 evidence says nothing about high zeros. Nothing in this paper proves GRH or the Riemann hypothesis.
@@ -1079,8 +1079,8 @@ The boundary certificates use Euler--Maclaurin with $N=5$, $K=8$ up to height $2
 
 \noindent Theorem~\ref{thm:firstzeros} is a verification of known facts: the first zeros of $\zeta$ have been computed to far greater height and precision, and RH is known up to $3\cdot10^{12}$ \cite{PT}.
 What is new is that the statements, including ``exactly on the line'' and ``simple'', are Lean theorems whose numerics are checked by the kernel, with no trusted floating point.
-They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. The same method, in stages that extend the zero list, now gives $N_\zeta(\ZetaHeight)=\ZetaZeros$ (\lean{riemannZeta_zeros_im_le_235}, \lean{riemannZeta_zeros_im_le_235_ncard}) and
-$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_91}, \lean{LFunction_chi4_zeros_im_le_91_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
+They are the first instances of GRH for $L(\cdot,\chi_{-4})$ and of RH proved in this development, for finitely many zeros. The same method, in stages that extend the zero list, now gives $N_\zeta(\ZetaHeight)=\ZetaZeros$ (\lean{riemannZeta_zeros_im_le_375}, \lean{riemannZeta_zeros_im_le_375_ncard}) and
+$N_{\chi_{-4}}(\ChiHeight)=\ChiZeros$ (\lean{LFunction_chi4_zeros_im_le_153}, \lean{LFunction_chi4_zeros_im_le_153_ncard}), again with every zero simple, on the line and located to $10^{-3}$. For Theorem~\ref{thm:firstzeros}, kernel time is about $1$ minute for (i) and about $11$ minutes for (ii) and (iii) in total.
 
 \section{Pick positivity and its converse (Step 4, Track 3)}\label{sec:track3}
 
@@ -1089,7 +1089,7 @@ Bernstein and Widder \cite{Widder}, not the Nevanlinna--Pick interpolation condi
 positivity property of $C$ holds without GRH and forces GRH. None was found. This section records what was proved instead, sorted into four kinds of
 statement: (A) unconditional Lean theorems; (B) a Lean equivalence that isolates the gap in one named hypothesis; (C) consequences of GRH or of a zero-free half-plane; and
 (D) numerical evidence. Section~(E) lists what is not proved here. \emph{Nothing in this section proves GRH or RH}. The equivalence of part~(B) is a reformulation: its
-named hypothesis is, granted a paper proof that is not part of the Lean development described here, as strong as GRH itself.
+named hypothesis is as strong as GRH itself.
 
 \subsection*{The counterterm with values in $[0,\infty]$}
 The Lean \lean{counterterm} is a real number. On a line where $y\mapsto|H(1-\alpha+iy)|^2$ is not integrable it takes the junk value $0$, because the Bochner integral of a
@@ -1150,24 +1150,24 @@ the trap that a converse of Pick must avoid: any hypothesis that cheaply implies
 
 \subsection*{(B) The guarded converse: an equivalence with one named gap}
 
-\begin{hypothesis}[\texttt{FinAE}]\label{hyp:finae}\status{named hypothesis; proved on paper, not in the Lean development described here}
-\lean{FinAE}$\;\chi$: $C^{\mathrm E}(\alpha)<\infty$ for almost every $\alpha\in(3/4,1)$.
-\end{hypothesis}
+\begin{theorem}[\texttt{FinAE} holds]\label{thm:finae}\status{Lean: \lean{finAE_of_ne_one}}
+Let $\chi\ne1$ (primitive or not). Then \lean{FinAE}$\;\chi$ holds: $C^{\mathrm E}(\alpha)<\infty$ for almost every $\alpha\in(3/4,1)$.
+\end{theorem}
 
-\begin{hypothesis}[\texttt{PickHypF}]\label{hyp:pickf}\status{named hypothesis; not proved; equivalent to GRH for primitive $\chi\ne1$ given \texttt{FinAE}}
+\begin{hypothesis}[\texttt{PickHypF}]\label{hyp:pickf}\status{named hypothesis; not proved; equivalent to GRH for primitive $\chi\ne1$}
 \lean{PickHypF}$\;\chi$: for all $a,b\in(3/4,1)$ such that $C^{\mathrm E}(a)$, $C^{\mathrm E}(b)$ \emph{and} $C^{\mathrm E}(\frac{a+b}2)$ are finite,
 \[C^{\mathrm E}\bigl(\tfrac{a+b}2\bigr)^2\le C^{\mathrm E}(a)\,C^{\mathrm E}(b).\]
 \end{hypothesis}
 
-\begin{theorem}[GRH $\Leftrightarrow$ \texttt{PickHypF} $\wedge$ \texttt{FinAE}]\label{thm:t3pickf}\status{Lean: \lean{grh_iff_pickHypF_finAE}, \lean{grh_of_pickHypF_finAE}, \lean{pickHypF_of_grh}, \lean{finAE_of_grh}}
-Let $\chi\ne1$ be primitive. Then GRH holds for $\chi$ if and only if \lean{PickHypF}$\;\chi$ and \lean{FinAE}$\;\chi$ both hold.
+\begin{theorem}[GRH $\Leftrightarrow$ \texttt{PickHypF}]\label{thm:t3pickf}\status{Lean: \lean{grh_iff_pickHypF}, \lean{grh_iff_pickHypF_finAE}, \lean{grh_of_pickHypF_finAE}, \lean{pickHypF_of_grh}, \lean{finAE_of_grh}}
+Let $\chi\ne1$ be primitive. Then GRH holds for $\chi$ if and only if \lean{PickHypF}$\;\chi$ and \lean{FinAE}$\;\chi$ both hold. Since \lean{FinAE}$\;\chi$ holds (Theorem~\ref{thm:finae}), GRH holds for $\chi$ if and only if \lean{PickHypF}$\;\chi$ holds.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
 ($\Rightarrow$) Under GRH, $C^{\mathrm E}=C<\infty$ on $(3/4,1)$ (\lean{countertermE_eq_ofReal_of_grh}), which gives \lean{FinAE}, and \lean{PickHypF} is
 \lean{counterterm_midpoint_sq_le_of_grh} (Theorem~\ref{thm:pick}). ($\Leftarrow$) If GRH fails, take a zero with $1/2<\Re\rho<1$ and $a_0=\alpha^*(\rho)\in(3/4,1)$. By
 Theorem~\ref{thm:t3pole}(ii), Lemma~\ref{lem:t3meas} and \lean{FinAE} restricted to a neighbourhood of $a_0$ inside $(3/4,1)$, Lemma~\ref{lem:t3steinhaus} applies to
-$f=C^{\mathrm E}$ and gives nodes $a,b$ with all three values finite and $C^{\mathrm E}(a)C^{\mathrm E}(b)<C^{\mathrm E}(\frac{a+b}2)^2$, contradicting \lean{PickHypF}.
+$f=C^{\mathrm E}$ and gives nodes $a,b$ with all three values finite and $C^{\mathrm E}(a)C^{\mathrm E}(b)<C^{\mathrm E}(\frac{a+b}2)^2$, contradicting \lean{PickHypF}. The second statement follows with \lean{finAE_of_ne_one} (\lean{grh_iff_pickHypF}).
 \end{proof}
 
 \noindent The direction ($\Leftarrow$) uses the size of the Pick inequality: the blow-up of Theorem~\ref{thm:t3pole}(ii) near $a_0$ is played against a bound $M$ at two finite nodes on
@@ -1175,21 +1175,21 @@ either side of $a_0$, whose midpoint $a_0+t/2$ is close to $a_0$ but different f
 $C^{\mathrm E}$, the guarded inequality holds vacuously if the function is $\equiv\infty$, and \lean{FinAE} allows a null set of infinite values. That set contains every $\alpha^*(\rho)\in(3/4,1)$;
 whether it can contain other points if GRH fails is not settled.
 
-\begin{remark}[Why the endpoint-guarded variant is idle]\label{rem:t3idle}\status{Lean: \lean{grh_iff_finPropHypE_finAE}, \lean{grh_of_finPropHypE_finAE}, \lean{finPropHypE_of_grh}}
+\begin{remark}[Why the endpoint-guarded variant is idle]\label{rem:t3idle}\status{Lean: \lean{grh_iff_finPropHypE_finAE}, \lean{grh_iff_finPropHypE}, \lean{grh_of_finPropHypE_finAE}, \lean{finPropHypE_of_grh}}
 A first version guards only the two nodes: \lean{FinPropHypE}$\;\chi$ asks $C^{\mathrm E}(\frac{a+b}2)^2\le C^{\mathrm E}(a)C^{\mathrm E}(b)$ whenever $C^{\mathrm E}(a)$ and
 $C^{\mathrm E}(b)$ are finite. Since $\infty^2\le(\text{finite})$ is false in $[0,\infty]$, this forces $C^{\mathrm E}(\frac{a+b}2)<\infty$: the finiteness set is midpoint-convex. A
 midpoint-convex set of full measure in an interval is the whole interval (for each $x$, the sets $D$ and $2x-D$ meet), so \lean{FinPropHypE}$\;\wedge\;$\lean{FinAE} gives
 finiteness on every line, and GRH follows from Theorem~\ref{thm:t3finite}. The Lean proof of \lean{grh_of_finPropHypE_finAE} needs this only at $a_0=\alpha^*(\rho)$, where it contradicts Theorem~\ref{thm:t3pole}(i); it uses
-the reflection $a\mapsto2a_0-a$ and \texttt{ENNReal.mul\_lt\_top}, and log-convexity plays no role. For primitive $\chi\ne1$ the equivalence GRH $\Leftrightarrow$ \lean{FinPropHypE}$\;\wedge\;$\lean{FinAE} is
+the reflection $a\mapsto2a_0-a$ and \texttt{ENNReal.mul\_lt\_top}, and log-convexity plays no role. For primitive $\chi\ne1$ the equivalence GRH $\Leftrightarrow$ \lean{FinPropHypE}$\;\wedge\;$\lean{FinAE}, hence GRH $\Leftrightarrow$ \lean{FinPropHypE} (\lean{grh_iff_finPropHypE}), is
 correct, but it is Theorem~\ref{thm:t3finite} up to a null set, not a converse of Pick. Guarding the midpoint as well, as in \lean{PickHypF}, removes the propagation:
 the inequality is then never evaluated at the pole itself, and the proof has to use its size at finite nodes near the pole.
 \end{remark}
 
-\noindent\emph{Honest reading.} Theorem~\ref{thm:t3pickf} renames the gap; it does not close it. \lean{FinAE} has a paper proof (checked line by line but not refereed) for every $\chi\ne1$
-(\path{docs/track3/finae_proof_plan.md}), which is not part of the Lean development described here, so it is kept as an explicit hypothesis. In outline, Jensen's inequality and Borel--Carath\'eodory
+\noindent\emph{Honest reading.} Theorem~\ref{thm:t3pickf} renames the gap; it does not close it. \lean{FinAE} is a Lean theorem for every $\chi\ne1$ (Theorem~\ref{thm:finae}; plan in
+\path{docs/track3/finae_proof_plan.md}); it uses neither GRH nor the functional equation, Hadamard products or $N(T)$, and its inputs about $L$ are the growth bound $|L(s,\chi)|\le N|s|/\Re s$ on $\Re s>0$ (\lean{norm_LFunction_le}) and $|L(4+it,\chi)|\ge1/2$. In outline, Jensen's inequality and Borel--Carath\'eodory
 bound $1/|L(w,\chi)|$ in the $n$-th window $y\in[n/4,(n+1)/4]$ by a power of $|n|+2$ times $\prod_\rho|w-\rho|^{-1}$ over the $O(\log(|n|+2))$ zeros nearby, repeated with multiplicity. The zeros are countable, so almost every line meets none, and by Borel--Cantelli almost every line
 keeps distance at least $(|n|+2)^{-3}$ from those zeros for all but finitely many $n$, so that $1/|L|\le e^{O(\log^2|t|)}$ on it, which the exponential decay of $|\Gamma|^2$ beats.
-Granted that proof, for primitive $\chi\ne1$ \lean{PickHypF} alone is equivalent to GRH: the whole difficulty sits in a two-node log-convexity statement about $C^{\mathrm E}$ on finite triples.
+So for primitive $\chi\ne1$ \lean{PickHypF} alone is equivalent to GRH (\lean{grh_iff_pickHypF}), and proving it would prove GRH: the whole difficulty sits in a two-node log-convexity statement about $C^{\mathrm E}$ on finite triples.
 
 \subsection*{(C) Conditional results}
 
@@ -1269,10 +1269,9 @@ expected to find zeros; this is the analogue for $C$ of the visibility estimate 
 
 \subsection*{(E) What is not proved here}
 \begin{itemize}[leftmargin=1.5em]
-\item \lean{PickHypF} (Hypothesis~\ref{hyp:pickf}). For primitive $\chi\ne1$, together with \lean{FinAE} it is equivalent to GRH (Theorem~\ref{thm:t3pickf}), and, granted the paper proof of \lean{FinAE}, it is
-equivalent to GRH alone. Proving it would prove GRH, given \lean{FinAE}, which is a hypothesis in Lean and has only a paper proof; any proof would need arithmetic input that yields positivity for $C$, such as Weil-type positivity of the explicit formula \cite{Weil}. The
+\item \lean{PickHypF} (Hypothesis~\ref{hyp:pickf}). For primitive $\chi\ne1$ it is equivalent to GRH (Theorem~\ref{thm:t3pickf}, \lean{grh_iff_pickHypF}), since \lean{FinAE} is proved (Theorem~\ref{thm:finae}).
+Proving it would prove GRH; any proof would need arithmetic input that yields positivity for $C$, such as Weil-type positivity of the explicit formula \cite{Weil}. The
 literature review and the transfer assessment (\path{docs/track3/literature_review.md}, \path{docs/track3/transfer_assessment.md}) found no such transfer.
-\item \lean{FinAE} (Hypothesis~\ref{hyp:finae}): an explicit hypothesis of the Lean theorems, not proved in Lean; a paper proof, checked line by line but not refereed, is in \path{docs/track3/finae_proof_plan.md}.
 \item The band version in Remark~\ref{rem:t3blind}, the asymptotic $C=|\mathrm{Res}\,H|^2/(2|\alpha-\alpha^*|)+O(1)$ and the residue identity for the Gram matrix (\path{docs/track3/g1_report.md}, A3) are sketches, not Lean
 theorems. Complete monotonicity of $C$ under GRH is open.
 \end{itemize}
@@ -1324,7 +1323,7 @@ The later modules are as follows.
 \path{RiemannLab/TowerConverse.lean} (the converse at one exponent).
 \emph{S3.4 and Step~4, Track~1} (Section~\ref{sec:step4}): \path{RiemannLab/TowerDetect.lean}, \path{RiemannLab/TowerTransfer.lean} and \path{RiemannLab/TowerExplicit.lean} (detection, the transfer and the explicit constant), the Laplace-mixture modules \path{LaplaceMix*}, \path{Mix*}, \path{MeasMix*}, \path{TowerSys}, \path{Sys*}, \path{ModelDs*}, \path{DirSeq*} and \path{Planted*}, and \path{RiemannLab/TowerTheta.lean}, \path{RiemannLab/TowerRateZeros.lean}, \path{RiemannLab/TailExponent.lean} and \path{RiemannLab/TailExponentOne.lean} (the tail exponent), and \path{RiemannLab/ZetaTailExplicit.lean} (the explicit tail of the $\zeta$ tower at $\alpha=1$).
 \emph{Step~4, Track~2}: \path{RiemannLab/Interval/} (rational interval arithmetic), \path{RiemannLab/EM/} (Euler--Maclaurin and its evaluators), \path{RiemannLab/Cert/} (fixed-point balls and Taylor models, the zero-free covers, the segment covers and the generated certificates) and \path{RiemannLab/Arg/} (the argument principle, direction labels, symmetry and zero counts).
-\emph{Step~4, Track~3} (Section~\ref{sec:track3}): \path{RiemannLab/CountertermConverse.lean} (the $[0,\infty]$-valued counterterm and finiteness), \path{RiemannLab/CountertermBlowup.lean}, \path{RiemannLab/CountertermMeasurable.lean}, \path{RiemannLab/PickMeasure.lean} (the Steinhaus lemma), \path{RiemannLab/CountertermPickF.lean} (the guarded converse) and \path{RiemannLab/CountertermPickZeroFree.lean}.
+\emph{Step~4, Track~3} (Section~\ref{sec:track3}): \path{RiemannLab/CountertermConverse.lean} (the $[0,\infty]$-valued counterterm and finiteness), \path{RiemannLab/CountertermBlowup.lean}, \path{RiemannLab/CountertermMeasurable.lean}, \path{RiemannLab/PickMeasure.lean} (the Steinhaus lemma), \path{RiemannLab/CountertermPickF.lean} (the guarded converse), \path{RiemannLab/CountertermPickZeroFree.lean}, \path{RiemannLab/FinAEUncond.lean} (\lean{FinAE} for $\chi\ne1$ and GRH $\Leftrightarrow$ \lean{PickHypF}) and \path{RiemannLab/FinAE/}: \path{Interface} (the statements of the sub-lemmas), \path{J1} (zero factorisation on a disc), \path{J2} (Jensen's inequality in product form), \path{J3Alt} (the Borel--Carath\'eodory lower bound), \path{LocalInv} (the local lower bound for $|f|$), \path{LWindow} (its application to $L$ on unit windows), \path{HBound} (the bound for $H$ by $1/L$ on a line), \path{SumLemma} (two summability facts) and \path{Assembly} (Borel--Cantelli and the assembly).
 The main statements of the first part, verbatim up to notation (\texttt{nhds} and \texttt{nhdsWithin} are written out; the namespace \texttt{DirichletCharacter}, some coercions and the binders of \texttt{N} are omitted):
 
 \begin{Verbatim}
@@ -1667,7 +1666,7 @@ Declaration & Status & \#print axioms \\
 \lean{winding_eq_count}, \lean{sum_segInt_logDeriv_eq}, \lean{eq_half_and_simple_of_count_eq_one} & proved & standard three \\
 \lean{riemannZeta_zeros_im_le_20}, \lean{LFunction_chi4_zeros_im_le_8} & proved, kernel-checked numerics & standard three \\
 \lean{riemannZeta_zeros_im_le_30}, \lean{LFunction_chi4_zeros_im_le_15} and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
-\lean{riemannZeta_zeros_im_le_235}, \lean{LFunction_chi4_zeros_im_le_91}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
+\lean{riemannZeta_zeros_im_le_375}, \lean{LFunction_chi4_zeros_im_le_153}, the intermediate stages and their \texttt{\_ncard} versions & proved, kernel-checked numerics & standard three \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1683,7 +1682,8 @@ Declaration & Status & \#print axioms \\
 \lean{grh_iff_countertermE_lt_top} & proved (an equivalence) & standard three \\
 \lean{pickHypF_of_grh}, \lean{finPropHypE_of_grh}, \lean{finAE_of_grh} & proved, GRH as an argument & standard three \\
 \lean{grh_of_pickHypF_finAE}, \lean{grh_of_finPropHypE_finAE} & proved, given the two hypotheses & standard three \\
-\lean{grh_iff_pickHypF_finAE}, \lean{grh_iff_finPropHypE_finAE} & proved (equivalences) & standard three \\
+\lean{grh_iff_pickHypF_finAE}, \lean{grh_iff_finPropHypE_finAE}, \lean{grh_iff_pickHypF}, \lean{grh_iff_finPropHypE} & proved (equivalences) & standard three \\
+\lean{finAE_of_ne_one} & proved & standard three \\
 \lean{normF_eq_counterterm_of_zeroFree}, \lean{counterterm_pick_psd_of_zeroFree}, \lean{counterterm_pick_psd_of_zeroFree'} & proved, zero-free half-plane as an argument & standard three \\
 \lean{not_zeroFree_of_counterterm_pick_neg} & proved & standard three \\
 \bottomrule
@@ -1706,15 +1706,15 @@ Name & Content & Status \\
 \lean{ZeroL2Log} & weighted $\ell^2$ bound on the zero coefficients (Hypothesis~\ref{hyp:l2log}) & \textbf{unproved hypothesis}; with GRH, primitive $\chi\ne1$ and $m_\rho\le K$ gives the blow-up limit (\lean{blowup_limit_of_L2Log}); implied by GRH with unproved inputs on the zeros (\lean{zeroL2Log_of_coef_exp}, \lean{zeroL2Log_of_deriv_lower}) \\
 \lean{ZeroTailSmall} & the zeros of large height carry little tail mass, uniformly in $X\ge1$ (Hypothesis~\ref{hyp:tail}) & \textbf{unproved hypothesis}; under GRH with $\chi\ne1$ and $m_\rho\le K$, implied for primitive $\chi$ by absolute summability (\lean{zeroTailSmall_of_summable}) and implies $B_{\chi,K}<\infty$ \\
 \lean{ZeroTailSmallOn} & the same with $X$ restricted to a set $S$ & \textbf{unproved hypothesis}; under GRH with $\chi\ne1$ and $m_\rho\le K$, for $S=\{1\}$ equivalent to the blow-up law at $X=1$ (\lean{tendsto_iff_zeroTailSmallOne}) and, for primitive $\chi$, implied by \lean{ZeroL2Log} \\
-\lean{FinAE} & $C^{\mathrm E}(\alpha)<\infty$ for almost every $\alpha\in(3/4,1)$ (Hypothesis~\ref{hyp:finae}) & \textbf{not proved in Lean here}; paper proof for $\chi\ne1$; implied by GRH (\lean{finAE_of_grh}) \\
-\lean{PickHypF} & guarded two-node Pick inequality for $C^{\mathrm E}$ (Hypothesis~\ref{hyp:pickf}) & \textbf{unproved hypothesis}; with \lean{FinAE} equivalent to GRH for primitive $\chi\ne1$ (\lean{grh_iff_pickHypF_finAE}) \\
+\lean{FinAE} & $C^{\mathrm E}(\alpha)<\infty$ for almost every $\alpha\in(3/4,1)$ (Theorem~\ref{thm:finae}) & discharged: \lean{finAE_of_ne_one} (every $\chi\ne1$, unconditional); also implied by GRH (\lean{finAE_of_grh}) \\
+\lean{PickHypF} & guarded two-node Pick inequality for $C^{\mathrm E}$ (Hypothesis~\ref{hyp:pickf}) & \textbf{unproved hypothesis}; equivalent to GRH for primitive $\chi\ne1$ (\lean{grh_iff_pickHypF}; with \lean{FinAE}, \lean{grh_iff_pickHypF_finAE}) \\
 \lean{ZeroFreeRegion} & the classical zero-free region with a $\log$-power bound for $1/L$ inside it (Definition~\ref{hyp:zfr}) & discharged: \lean{zeroFreeRegion_holds} ($A=1$, $\chi\ne1$) and \lean{zeroFreeRegion_holds_gen} (every $\chi$); used in \lean{norm_M_le_uncond} \\
 \lean{ZeroExpansion}, \lean{ZeroExpansionMult} & expansion of $M_\chi$ over the zeros with $L^2$ remainder & discharged: \lean{zeroExpansion_of_GRH}, \lean{zeroExpansionMult_of_GRH} (GRH, primitive $\chi\ne1$, summability, and simple zeros or $m_\rho\le K$) \\
 \lean{TowerTailComparison}, \lean{TowerTailComparisonMult} & Laguerre tail against the $x$-tail & discharged: \lean{towerTailComparison_of_GRH}, \lean{towerTailComparisonMult_of_GRH} (same hypotheses) \\
 \lean{MellinPlancherel} & Mellin--Plancherel on a line & discharged: \lean{mellin_plancherel}, \lean{combined_norm_identity_unconditional} \\
 \bottomrule
 \end{tabular}
-\caption{The eleven named hypotheses of the Lean development. The first three are unproved statements about the zeros whose truth is open. \texttt{FinAE} has a paper proof but no Lean proof here, and \texttt{PickHypF} is not proved here. The other six were hypotheses in earlier versions and are now theorems, four of them under GRH and conditions on the zeros; the last of them to be discharged is \texttt{ZeroFreeRegion}, the classical zero-free region. \texttt{TowerTailRate} (Definition~\ref{def:towertail}) is not a named hypothesis: it is equivalent to GRH (Theorem~\ref{thm:towertailiff}). \texttt{FinPropHypE} (Remark~\ref{rem:t3idle}), a discarded variant of \texttt{PickHypF}, is also unproved and is not counted; \texttt{InvLLineBound}, an intermediate bound proved for every $\chi\ne1$ by \texttt{invLLineBound}, is not counted either.}\label{tab:hyp}
+\caption{The eleven named hypotheses of the Lean development. The first three are unproved statements about the zeros whose truth is open. \texttt{PickHypF} is not proved here; it is equivalent to GRH for primitive $\chi\ne1$. The other seven were hypotheses in earlier versions and are now theorems, four of them under GRH and conditions on the zeros; the last of them to be discharged is \texttt{FinAE}, proved unconditionally for every $\chi\ne1$. \texttt{TowerTailRate} (Definition~\ref{def:towertail}) is not a named hypothesis: it is equivalent to GRH (Theorem~\ref{thm:towertailiff}). \texttt{FinPropHypE} (Remark~\ref{rem:t3idle}), a discarded variant of \texttt{PickHypF}, is also unproved and is not counted; \texttt{InvLLineBound}, an intermediate bound proved for every $\chi\ne1$ by \texttt{invLLineBound}, is not counted either.}\label{tab:hyp}
 \end{table}
 
 
@@ -1727,7 +1727,7 @@ would be $0$; \lean{tendsto_M_partial} proves that this $M_\chi$ is the limit of
 assumed. Third, \lean{grh_iff_finite_norm} is an equivalence between two statements, neither of which is proved
 here: it proves neither GRH nor the finiteness of any norm on $(3/4,1)$.
 Fourth, a result marked \status{Lean, given H} takes a named hypothesis $H$ as an argument and proves nothing without it; those not proved in Lean are \lean{ZeroL2Log},
-\lean{ZeroTailSmall} and \lean{ZeroTailSmallOn}, which concern the tail of the zero expansion, and \lean{FinAE}, \lean{PickHypF} and its variant \lean{FinPropHypE}, which concern the counterterm (Table~\ref{tab:hyp}). \lean{ZeroFreeRegion} is no longer assumed: it is proved by \lean{zeroFreeRegion_holds}. Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
+\lean{ZeroTailSmall} and \lean{ZeroTailSmallOn}, which concern the tail of the zero expansion, and \lean{PickHypF} and its variant \lean{FinPropHypE}, which concern the counterterm (Table~\ref{tab:hyp}). \lean{ZeroFreeRegion} and \lean{FinAE} are no longer assumed: they are proved by \lean{zeroFreeRegion_holds} and \lean{finAE_of_ne_one}. Fifth, \lean{Theta} adjoins $1/2$ to the set of real parts of the zeros so that the supremum is
 over a nonempty set, and \lean{isGLB_normFinite} assumes that a nontrivial zero exists: this is classical but not in Mathlib. Sixth, the numerical checks in Section~\ref{sec:numerics} cover the identity, the blow-up
 constant, the zero expansion and, for Steps~2 and~3, the quantities that can be computed (the endpoint counterterm, the M\"obius sums, a finite scan of the zero-free region, $H_\zeta$,
 the margins of the explicit $\zeta$ constants, the tower tail, the Pick matrices and the sums in \lean{ZeroL2Log}); they are evidence, not proof, and the Lean theorems do not depend on them.
@@ -1830,11 +1830,11 @@ Step~3 adds three statements about GRH that do not prove it: Pick positivity of 
 sufficient conditions for \texttt{ZeroL2Log} (GRH together with simple zeros and a lower bound for $|L'(\rho,\chi)|$, the last two not known even under GRH); and, through an exact formula for the tower
 coefficients, the equivalence, for primitive $\chi\ne1$, of GRH with the rate $\sum_{m\ge n}|c_m(\alpha)|^2=O(n^{2\alpha'-2\alpha})$, $\alpha'\in(3/4,\alpha)$, at a single exponent $\alpha\in(3/4,1]$.
 What is not proved here: the hypotheses \texttt{ZeroL2Log}, \texttt{ZeroTailSmall} and \texttt{ZeroTailSmallOn}
-(about the tail of the zero expansion), \texttt{PickHypF}, \texttt{FinAE} (in Lean), GRH and RH themselves, and quasi-GRH (on a recent announcement of the last, see the remark after Theorem~\ref{thm:quasi}).
+(about the tail of the zero expansion), \texttt{PickHypF}, GRH and RH themselves, and quasi-GRH (on a recent announcement of the last, see the remark after Theorem~\ref{thm:quasi}).
 S3.4 and Step~4 make the tower tail quantitative and add the first certified zeros. The transfer between the tower and the $x$-side identifies the supremum of the tail exponents at $\alpha\in(3/4,1)$ as $2\alpha-1-\Theta_\chi$, for primitive $\chi\ne1$ with a nontrivial zero and whenever $\Theta_\chi<2\alpha-1$, so an unconditional improvement at one exponent would be a zero-free strip.
 Kernel-checked Euler--Maclaurin evaluation and the argument principle prove that $\zeta$ has exactly three zeros up to height $30$ and $L(s,\chi_{-4})$ exactly three up to height $15$, all simple and on the critical line: finitely many instances of RH and GRH, which the numerics had long established, now as Lean theorems; later certificates reach height $\ZetaHeight$ ($\ZetaZeros$ zeros) and $\ChiHeight$ ($\ChiZeros$ zeros).
-Track~3 looked for a positivity property of the counterterm that holds without GRH and implies it, and found none. It gives a reformulation: for primitive $\chi\ne1$, GRH is equivalent to the guarded two-node inequality \texttt{PickHypF}
-together with finiteness at almost every exponent (\texttt{FinAE}, proved on paper but not in Lean here). The Lean development has \LeanDecls{} audited
+Track~3 looked for a positivity property of the counterterm that holds without GRH and implies it, and found none. It gives a reformulation: for primitive $\chi\ne1$, GRH is equivalent to the guarded two-node inequality \texttt{PickHypF}, which is not proved;
+the finiteness at almost every exponent that guards it (\texttt{FinAE}) is a Lean theorem for every $\chi\ne1$. The Lean development has \LeanDecls{} audited
 declarations, all depending only on the standard axioms, with no \texttt{sorry}.
 
 The coarse/fine analysis shows where our criterion carries its content: finiteness at a coarse exponent only excludes zeros with real part at least $2\alpha-1$, and the

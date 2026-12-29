@@ -30,7 +30,8 @@ whenever `|H|²` is integrable on the line (`countertermE_eq_ofReal`).
 covers only `a` and `b`, the inequality `𝓒ᴱ(m)² ≤ 𝓒ᴱ(a) 𝓒ᴱ(b) < ∞` forces `𝓒ᴱ(m) < ∞` at the
 midpoint; with `FinAE` this gives finiteness on every line, i.e. `grh_iff_countertermE_lt_top`.
 The proof never uses the size of the Pick inequality. The named gap is the midpoint-guarded
-`PickHypF` (`CountertermPickF.lean`, `grh_iff_pickHypF_finAE`). Neither is proved; these are
+`PickHypF` (`CountertermPickF.lean`, `grh_iff_pickHypF_finAE`). Neither `FinPropHypE` nor `PickHypF` is proved
+(`FinAE` is: `finAE_of_ne_one`); these are
 reductions, not proofs of GRH.
 -/
 

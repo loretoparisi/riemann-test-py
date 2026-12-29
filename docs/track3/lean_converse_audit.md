@@ -38,7 +38,7 @@ Running hypotheses: `{N} [NeZero N]`, `χ : DirichletCharacter ℂ N`. Notation:
 | 11 | `lemma countertermE_lt_top_of_grh` | same hypotheses ⇒ `countertermE χ α < ⊤` | OK. |
 | 12 | `theorem grh_iff_countertermE_lt_top` | `IsPrimitive`, `χ ≠ 1` ⇒ `GRH χ ↔ ∀ α ∈ I₀, countertermE χ α < ⊤` | Correct. This is the vacuous form, now proved, so anything that implies `∀α, 𝓒ᴱ<⊤` cheaply is GRH in disguise. |
 | 13 | `def PickHypE χ` | `∀ a b ∈ I₀, 𝓒ᴱ a < ⊤ → 𝓒ᴱ b < ⊤ → 𝓒ᴱ((a+b)/2)^2 ≤ 𝓒ᴱ a * 𝓒ᴱ b` | **Not acceptable as the named gap.** This is literature review Hyp_PickE, which §6.4 itself labels "Pick content idle". See §2. |
-| 14 | `def FinAE χ` | `∀ᵐ α ∂(volume.restrict I₀), 𝓒ᴱ α < ⊤` | OK. It is weaker than GRH (see §2.2). Keep it as an explicit hypothesis. |
+| 14 | `def FinAE χ` | `∀ᵐ α ∂(volume.restrict I₀), 𝓒ᴱ α < ⊤` | OK. It is weaker than GRH (see §2.2). Keep it as an explicit hypothesis (now proved: `finAE_of_ne_one`, PR #84). |
 | 15 | `theorem grh_of_pickHypE_finAE` | `IsPrimitive`, `χ ≠ 1`, `PickHypE`, `FinAE` ⇒ `GRH χ` | Proof correct. **Fails Hexley's constraint**: it uses only finiteness propagation (`ENNReal.mul_lt_top` against `⊤`). The inequality's quantitative content is never used. |
 | 16 | `theorem pickHypE_of_grh` | `χ ≠ 1`, `GRH` ⇒ `PickHypE` | OK, from `counterterm_midpoint_sq_le_of_grh`. |
 | 17 | `theorem finAE_of_grh` | `χ ≠ 1`, `GRH` ⇒ `FinAE` | OK. |
@@ -71,7 +71,7 @@ Only #9 assumes finiteness on every line of `I₀` (it is also the right-hand si
   `|Γ|² ≍ e^{−π|t|/2}`. The finitely many remaining zeros are at positive distance from the line.
   The review uses `e^{−√γ}`. Either choice works.
 - So `FinAE` is very likely a theorem, but it is not formalisable now: the local `log|L|` formula is not in Mathlib.
-  (Superseded: `finae_proof_plan.md` §5 gives a route from existing inputs.)
+  (Superseded: `finae_proof_plan.md` gives a route from existing inputs, now formalised: `finAE_of_ne_one`, PR #84.)
   Keep it explicit, as Hexley said. Consequence: modulo `FinAE`, the named gap alone carries all of GRH. That is what we want.
 
 ### 2.3 Other constraints
@@ -94,7 +94,7 @@ Only #9 assumes finiteness on every line of `I₀` (it is also the right-hand si
   conditions are not. `QuasiGRH` (`Θ < 1`) is not proved here, and it is used only to get a finite far node via (F2).
   The `FinAE` route below needs neither `QuasiGRH` nor (F2), and `FinAE ⇒ LineDense` is immediate. So
   "GRH ⇔ QuasiGRH ∧ LineDense ∧ GuardedPick" is honest, but it brings in a hypothesis (`QuasiGRH`) that is not needed once `FinAE` is assumed
-  (`FinAE` is a hypothesis in Lean, with an unrefereed paper proof only).
+  (`FinAE` was then a hypothesis in Lean; it is now proved, `finAE_of_ne_one`, PR #84).
 
 ### Recommended single named hypothesis (literature review Hyp_PickF, in ENNReal form)
 
@@ -117,7 +117,8 @@ Why this is non-vacuous:
 - `FinAE` gives no information at `α*` itself.
 - The proof must use the quantitative inequality, with a blow-up near `α*` on one side and a bound `K₀` on the two
   symmetric nodes on the other. Neither hypothesis gives integrability on every line
-  formally by itself (granted the paper proof of `FinAE`, `PickHypF` alone is equivalent to GRH for primitive `χ ≠ 1`).
+  by finiteness propagation; the proof needs the blow-up. (Since `FinAE` is now proved in Lean, `finAE_of_ne_one`, `PickHypF`
+  alone is equivalent to GRH, hence to finiteness on every line, for primitive `χ ≠ 1`: `grh_iff_pickHypF`.)
 - On all-finite triples, `PickHypF` is equivalent to the real-valued guarded 2-node Pick inequality (remote `GuardedPick`
   for `n = 2`), via #2.
 
@@ -147,4 +148,4 @@ Housekeeping for the 28–29 Dec PR, only after G1 is reviewed:
   example `FinMidConvex`. Do not call them "the named hypothesis".
 - Make `PickHypF` the headline.
 - In the paper and the docstring, label the result as an equivalence-type reduction (GRH ⇔ `PickHypF` ∧ `FinAE`), with
-  `FinAE` believed unconditional (Borel–Cantelli sketch). It is not a proof of GRH.
+  `FinAE` believed unconditional (Borel–Cantelli sketch; now proved: `finAE_of_ne_one`, PR #84, giving `grh_iff_pickHypF`). It is not a proof of GRH.

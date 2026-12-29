@@ -46,7 +46,7 @@ What Lean has (no `sorry`), in `lean/RiemannLab/`:
 | `counterterm_midpoint_sq_le_of_grh` | `CountertermPick.lean` | GRH ⇒ `C((a+b)/2)² ≤ C(a)C(b)` | [conditional on GRH] |
 | `not_grh_of_counterterm_pick_neg`, `not_grh_of_counterterm_midpoint` | `CountertermPick.lean` | a negative Pick form (or a failed midpoint inequality) ⇒ ¬GRH | [proved] |
 
-When this was written the converse "Pick PSD ⇒ GRH" was not in Lean; the guarded form, with `FinAE` as a hypothesis, now is (`grh_iff_pickHypF_finAE`). §6 analyses which forms of it are meaningful.
+When this was written the converse "Pick PSD ⇒ GRH" was not in Lean; the guarded form, with `FinAE` as a hypothesis, now is (`grh_iff_pickHypF_finAE`), and since `FinAE` is now proved in Lean (`finAE_of_ne_one`), so is `grh_iff_pickHypF : GRH χ ↔ PickHypF χ` for primitive `χ ≠ 1`. §6 analyses which forms of it are meaningful.
 
 **Lean caveat.** `counterterm` is a Bochner integral. In Mathlib the Bochner integral of a
 non-integrable function is `0` (`MeasureTheory.integral_undef`). So on a line through a zero,
@@ -529,7 +529,7 @@ Let `Fin(χ)`: `C(α) < ∞` for almost every `α ∈ (3/4,1)`.
 **Draft hypothesis Hyp_PickE(χ):** for all `a, b ∈ (3/4,1)` with `C(a), C(b) < ∞`:
 `C((a+b)/2)² ≤ C(a) C(b)` in `[0,∞]`.
 
-**Claim (draft) [proved; in Lean with `Fin` as a hypothesis: `grh_of_finPropHypE_finAE`].** `Hyp_PickE ∧ Fin ⇒ GRH`. *Proof.* Given `α*`, the set `Fin ∩ (2α* − Fin)` has
+**Claim (draft) [proved; in Lean with `Fin` as a hypothesis: `grh_of_finPropHypE_finAE`; `Fin` is now proved, `finAE_of_ne_one`].** `Hyp_PickE ∧ Fin ⇒ GRH`. *Proof.* Given `α*`, the set `Fin ∩ (2α* − Fin)` has
 full measure near `α*`, so it contains some `a`. Then `C(α*)² ≤ C(a) C(2α*−a) < ∞`, contradicting
 `C(α*) = ∞` (§6.3.1). Then the functional equation finishes as in §6.1. ∎ **Correct.**
 
@@ -543,7 +543,7 @@ midpoints. It is not vacuous in the §6.1 sense, but its Pick content is idle.
 **Proposed replacement: Hyp_PickF(χ)** (all three values finite): for all `a, b ∈ (3/4,1)` with
 `C(a), C(b), C((a+b)/2) < ∞`: `C((a+b)/2)² ≤ C(a) C(b)`.
 
-**Claim [proved; in Lean with `Fin` as a hypothesis: `grh_of_pickHypF_finAE`].** `Hyp_PickF ∧ Fin ⇒ GRH`, and this uses the quantitative inequality together
+**Claim [proved; in Lean with `Fin` as a hypothesis: `grh_of_pickHypF_finAE`; `Fin` is now proved, `finAE_of_ne_one`].** `Hyp_PickF ∧ Fin ⇒ GRH`, and this uses the quantitative inequality together
 with the blow-up §6.3.2.
 
 *Proof.* Take an off-line zero with `α*`. Fix `r_0 > 0` with `[α*−2r_0, α*+2r_0] ⊂ (3/4,1)`, and put
@@ -553,10 +553,10 @@ with the blow-up §6.3.2.
 `m ∈ Fin` with `|m−α*| < r_0` and `K_0 < C(m) < ∞`. Then `C(m)² > K_0² ≥ C(m−h) C(m+h)`, with all three
 values finite, contradicting Hyp_PickF. ∎
 
-Conversely GRH ⇒ `C < ∞` on `(3/4,1)` ⇒ Hyp_PickF (`pickHypF_of_grh`; for primitive `χ` the equivalence is `grh_iff_pickHypF_finAE`). Conceptually
+Conversely GRH ⇒ `C < ∞` on `(3/4,1)` ⇒ Hyp_PickF (`pickHypF_of_grh`; for primitive `χ` the equivalence is `grh_iff_pickHypF_finAE`, and `grh_iff_pickHypF` once `Fin` is discharged by `finAE_of_ne_one`). Conceptually
 the proof says: a log-convex function cannot spike to `+∞` at an interior point (§3.3, remark 2).
 
-**Is `Fin` weaker than GRH? Yes. I claim it is unconditional [proved, sketch; not formalised].**
+**Is `Fin` weaker than GRH? Yes. I claim it is unconditional [proved, sketch; now proved in Lean by another route: `finAE_of_ne_one`, see `finae_proof_plan.md`].**
 - GRH ⇒ `C < ∞` everywhere on `(3/4,1)` (`H_line_mem`).
 - *Unconditionally.* Zeros are countable, so all but countably many lines avoid them. That alone is not
   enough: as the draft notes, `1/L(σ+it)` has no unconditional polynomial bound on a fixed line, because
@@ -568,10 +568,11 @@ the proof says: a log-convex function cannot spike to `+∞` at an interior poin
   `|1/L(σ+it)| ≤ (q|t|)^{A} exp(O(√|t| · log q|t|))` for large `|t|`. That is sub-exponential, so it is
   integrable against `|Γ(s)|² ≍ e^{−π|t|/2}` in `w`-height. Finitely many exceptional zeros are at
   positive distance from the line. Hence `C(α) < ∞` for a.e. `α`.
-- So, granted this sketch, **Hyp_PickF alone ⇔ GRH** and **Hyp_PickE alone ⇔ GRH**. Both are
+- So **Hyp_PickF alone ⇔ GRH** and **Hyp_PickE alone ⇔ GRH** (in Lean: `grh_iff_pickHypF`, `grh_iff_finPropHypE`). Both are
   **[equivalent to GRH]**.
 - *For Lean*, `Fin` should still be stated as an explicit named hypothesis. The local zero-sum formula
-  for `log|L|` is not in Mathlib, and formalising it is a project of its own.
+  for `log|L|` is not in Mathlib, and formalising it is a project of its own. (Superseded: the Lean proof `finAE_of_ne_one`
+  avoids that formula; it uses Jensen and Borel–Carathéodory on unit windows, `finae_proof_plan.md`.)
 
 **Variant with two symmetric nodes.** Replace `Fin` by `Sym`: for every `α ∈ (3/4,1)` there is `h > 0`
 with `C(α ± h) < ∞`. Then `Hyp_PickE ∧ Sym ⇒ C < ∞` everywhere ⇒ GRH by §6.1. This again uses only
@@ -619,9 +620,9 @@ compatible with decrease.
 | a | integrability of `|H|²` on every line ⇒ GRH | makes "Pick PSD + integrable at all nodes ⇒ GRH" vacuous; Lean junk `0` makes the real-valued version vacuous too | [proved]; the hypothesis is [equivalent to GRH] | §6.1; `GRHIff.lean`, `H_line_mem` |
 | b | Pick PSD on node sets inside a zero-free open interval | `C = ` norm of `f_J` (residue-corrected `f`) there | [proved, sketch] | §6.2; Paley–Wiener 1934; ML review §5 |
 | c | `C(α*) = ∞`, `C → ∞` at `α*`, rate `|Res|²/(2|α−α*|)` | the off-line signal; window width `~e^{−π|γ|/2}` | [proved] (rate: sketch) | §6.3; `s33_gram.py` |
-| d1 | Hyp_PickE ∧ Fin ⇒ GRH | uses only midpoint-convexity of `{C<∞}` | [Lean, `Fin` as hypothesis] (`grh_of_finPropHypE_finAE`); Hyp_PickE [equivalent to GRH] | §6.4 |
-| d2 | Hyp_PickF ∧ Fin ⇒ GRH | uses the quantitative midpoint inequality plus blow-up; GRH ⇒ Hyp_PickF is `pickHypF_of_grh` | [Lean, `Fin` as hypothesis] (`grh_of_pickHypF_finAE`); Hyp_PickF [equivalent to GRH] | §6.4 |
-| d3 | Fin (a.e. finiteness) | needed by d1/d2; implied by GRH | [proved, sketch] unconditionally; state as hypothesis in Lean | §6.4 |
+| d1 | Hyp_PickE ∧ Fin ⇒ GRH | uses only midpoint-convexity of `{C<∞}` | [Lean, `Fin` as hypothesis] (`grh_of_finPropHypE_finAE`); with `Fin` discharged, `grh_iff_finPropHypE`; Hyp_PickE [equivalent to GRH] | §6.4 |
+| d2 | Hyp_PickF ∧ Fin ⇒ GRH | uses the quantitative midpoint inequality plus blow-up; GRH ⇒ Hyp_PickF is `pickHypF_of_grh` | [Lean, `Fin` as hypothesis] (`grh_of_pickHypF_finAE`); with `Fin` discharged, `grh_iff_pickHypF`; Hyp_PickF [equivalent to GRH] | §6.4 |
+| d3 | Fin (a.e. finiteness) | needed by d1/d2; implied by GRH | [proved] unconditionally, in Lean (`finAE_of_ne_one`, `FinAEUncond.lean`) | §6.4 |
 | e1 | exponential convexity of `C` on `(3/4,1)` | = `counterterm_pick_psd_of_grh` | [conditional on GRH]; converse = d2 | `CountertermPick.lean`; Bernstein–Widder |
 | e2 | CM / monotonicity of `C` | detects `α*` from the left; GRH ⇒ CM unknown | [conjectural/open]; Mon ∧ Fin ⇒ GRH [proved, sketch] | §6.5; ML review §5 |
 | — | Weil positivity | same "quadratic form on a cone" shape; Bochner vs Bernstein | [equivalent to RH/GRH] | Weil 1952 |
@@ -657,7 +658,8 @@ compatible with decrease.
 3. **Characters where CM/Mon holds or fails.** If `Mon` failed for some true `χ` (with GRH verified
    numerically to the relevant height), that would show that the "second kernel" is a Conrey–Li-type
    dead end. If it held robustly, it would be a new conjecture **stronger** than GRH, not a proof.
-4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`). We know of
+4. **Formalisation**: Hyp_PickF ∧ Fin ⇒ GRH (primitive `χ ≠ 1`) is now in Lean with `lintegral` (`grh_of_pickHypF_finAE`, `CountertermPickF.lean`), and with `Fin` proved (`finAE_of_ne_one`) so is
+   `grh_iff_pickHypF : GRH χ ↔ PickHypF χ`; `PickHypF` is open. We know of
    no earlier formalisation of this particular reduction; it is not new mathematics.
 5. **GRH announced as proved (November 2026).** L. Alpöge, with Claude, announced a Lean proof of RH and of GRH for all Dirichlet
    L-functions on 20 November 2026 (https://alpo.ge/remark.pdf). The Lean FRO and the Mathlib Initiative certified the RH statement and
@@ -665,7 +667,7 @@ compatible with decrease.
    exposition is arXiv 2612.09198. A human audit of the shorter version, targeting RH first, is under way (arXiv 2612.08225; 3 of 803
    units had met its two-approval threshold on 18 December 2026). OpenAI released a second Lean proof, by a different method, on
    12 December 2026 (github.com/openai/math). We have not checked these proofs and do not use them. If they
-   stand, `GRH`, `PickHypF` and `FinAE` all hold for primitive `χ ≠ 1`, and the reduction in item 4 has only expository value.
+   stand, `GRH` and `PickHypF` hold for primitive `χ ≠ 1` (`FinAE` holds regardless, `finAE_of_ne_one`), and the reduction in item 4 has only expository value.
 
 ### 7.3 No-go warnings
 

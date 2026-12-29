@@ -1,9 +1,8 @@
 # `FinAE` holds unconditionally: proof and Lean plan
 
-Status: written 2026-12-26 (Track 3, Step 4). Labels as in [`g1_report.md`](g1_report.md):
-**[proved]** means a complete argument on paper, not part of the Lean development on `main`. The proof was checked line
-by line on 2026-12-26 (every step read twice, independently, both times by Claude); the slips found are corrected below and none affects the
-theorem. It has not been refereed by a person. Nothing here touches GRH. It removes the
+Status: written 2026-12-26 (Track 3, Step 4). **Formalised 2026-12-26**: `lean/RiemannLab/FinAEUncond.lean` (`finAE_of_ne_one`, `grh_iff_pickHypF`), 0 `sorry`. In Lean, Lemma A carries the extra hypothesis `M ≥ 1` (true for `L`, where `M = 5N(|t₀|+8)`).
+**[proved]** below labels the paper argument that the Lean proof follows. It was checked line by line on 2026-12-26 (every step read twice, independently,
+both times by Claude); the slips found are corrected below and none affects the theorem. It has not been refereed by a person. Nothing here touches GRH. It removes the
 second hypothesis of the reduction `GRH ⇔ PickHypF ∧ FinAE` (`CountertermPickF.lean`,
 `grh_iff_pickHypF_finAE`), which leaves `PickHypF` as the only gap.
 
@@ -194,7 +193,7 @@ No measurability of `α ↦ 𝓒ᴱ(α)` is needed: `∀ᵐ` only asks that the 
    near zeros close to the line) is exactly what the exceptional sets `U_n` remove. Their total measure
    is finite, so Borel–Cantelli applies.
 
-## 5. Lean formalisation cost
+## 5. Lean formalisation
 
 Grep of `lean/.lake/packages/mathlib/Mathlib`, 2026-12-26:
 
@@ -214,19 +213,27 @@ Grep of `lean/.lake/packages/mathlib/Mathlib`, 2026-12-26:
   has I1 (`LGrowth.lean`), I2, I8 and a Borel–Carathéodory template (`InvLBound.lean`).
 * **Borel–Cantelli**: `measure_limsup_cofinite_eq_zero`, `measure_limsup_atTop_eq_zero`.
 
-Planned files and estimated size (0 `sorry`, no new axioms):
+What was formalised (0 `sorry`, no new axioms; `#print axioms` in `lean/Audit.lean`). Each sub-lemma is
+stated as a `Prop` in `FinAE/Interface.lean` and proved in its own file, all in `lean/RiemannLab/`:
 
-| File | Content | Est. lines |
+| File | Content | Lines |
 |---|---|---|
-| `LocalJensen.lean` | Lemma A: zero split `P·g` (I5 plus the polynomial `Q`), max modulus, log on the disc, B–C, assembly. Main risk: the `finsum`/`divisor` bookkeeping and moving the codiscrete equality to pointwise equality. | 400–600 |
-| `InvLLocal.lean` | Lemma B for `L`: disc geometry, `M = 5N(|t₀|+8)`, `|L(c)| ≥ 1/Z`, explicit `A`, `B`; finiteness of `Z(t₀)` | 150–250 |
-| `FinAE.lean` | (C), covering `I_n`, `U_n` and their measure, `c_n` bound, summability (`log²` vs linear: `Real.isLittleO_log_rpow_atTop` or an explicit `exp` estimate), Borel–Cantelli on `ℤ`, `lintegral` over the cover (`lintegral_iUnion_le`), the small-`n` case, final `FinAE χ` | 350–550 |
-| `CountertermPickF.lean` (edit) | `grh_iff_pickHypF (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) : GRH χ ↔ PickHypF χ` from `grh_iff_pickHypF_finAE` and `finAE_of_ne_one` | 10 |
+| `FinAE/Interface.lean` | the statements `J1`, `J2`, `J3`, `LocalInvBound` (Lemma A), `LBoundAt` (Lemma B), `HBound`, `SumLemma` | 96 |
+| `FinAE/J1.lean` | `j1`: zero extraction on a closed disc, `f = ∏(z−ρ)^{D ρ}·g` with `g` entire and zero-free there (I5, proved directly rather than via `extract_zeros_poles`) | 146 |
+| `FinAE/J2.lean` | `j2`: Jensen's inequality in product form, via Blaschke factors and maximum modulus (I3 + I6; gives the zero count `m`) | 77 |
+| `FinAE/J3Alt.lean` | `j3'`: Borel–Carathéodory lower bound for a zero-free function (I4 + I7, `Complex.borelCaratheodory_zero`, `exists_log_on_ball`) | 113 |
+| `FinAE/LocalInv.lean` | `localInvBound_of`: Lemma A (Step 1) from J1–J3, with the hypotheses `‖f c‖ ≥ 1/2` and `M ≥ 1` | 173 |
+| `FinAE/LWindow.lean` | `lBoundAt_of`: Lemma B (Step 2) for `L(·,χ)`, `χ ≠ 1`, with `c = 4+it₀`, `M = 5N(|t₀|+8)` | 121 |
+| `FinAE/HBound.lean` | `hBound`: the `Γ` factor (Step 3, I8) | 72 |
+| `FinAE/SumLemma.lean` | `sumLemma`: the two summability facts (Step 5) | 105 |
+| `FinAE/Assembly.lean` | `finAE_of`: windows, exceptional sets `|2α−1−Re ρ| < (|n|+2)^{−3}` (the `δ_n` of Step 4 in `w`-coordinates), Borel–Cantelli (`measure_limsup_cofinite_eq_zero`), countable abscissae, `lintegral_iUnion_le` (Steps 4–6) | 287 |
+| `FinAEUncond.lean` | `finAE_of_ne_one : χ ≠ 1 → FinAE χ`; `grh_iff_pickHypF` and `grh_iff_finPropHypE` (primitive `χ ≠ 1`) from `grh_iff_pickHypF_finAE`, `grh_iff_finPropHypE_finAE` | 50 |
 
-Total: about **900–1400 lines**. Every analytic input is already in Mathlib or in the repo; nothing deep
-(Hadamard, functional equation, Gauss sums) has to be built. A simplification for Lean: take
-`δ_n = (|n|+2)^{−3}/2`, as above, rather than `e^{−n/m_n}`. Then the measure sum is a `p`-series, and the
-only non-trivial comparison left is `log²|n| = o(|n|)`.
+Total: about 1240 lines, within the 900–1400 estimated on 2026-12-26 (the plan then named three files,
+`LocalJensen.lean`, `InvLLocal.lean`, `FinAE.lean`, and an edit of `CountertermPickF.lean`; the split above
+replaced it, and `grh_iff_pickHypF` lives in `FinAEUncond.lean`). As planned, nothing deep (Hadamard,
+functional equation, Gauss sums) was built, and the measure sum is a `p`-series. `PickHypF` itself is not
+proved: `grh_iff_pickHypF` is a reformulation of GRH with one named hypothesis.
 
 ## 6. Numerics
 
