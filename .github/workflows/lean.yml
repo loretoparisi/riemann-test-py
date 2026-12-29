@@ -11,12 +11,53 @@ on:
 jobs:
   lean:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      # installs elan + the toolchain in lean/lean-toolchain, fetches the Mathlib cache, runs lake build
+      # the cache that lean-action itself wrote on earlier runs (Mathlib packages and the package build);
+      # the package build cache restored below is newer and is extracted over it
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean/.lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}-
+      # installs elan + the toolchain in lean/lean-toolchain and fetches the Mathlib cache; the build runs below
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      # build products of this package; restored from the newest earlier run and saved even after a
+      # failed or timed-out build, so a re-run resumes where the previous run stopped
+      - uses: actions/cache/restore@v4
+        with:
+          path: lean/.lake/build
+          key: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+      # each certificate module can peak above 10 GB, so lake's default parallel build runs the 16 GB
+      # runner out of memory; build the certificate and assembly modules one at a time first
+      # (certificates before the assembly modules that import them); a module restored from the cache is skipped here
+      - name: Build certificate modules one at a time
+        working-directory: lean
+        run: |
+          mods=$(ls RiemannLab/Cert | sed -n 's/\.lean$//p' | sort -V)
+          for m in $(echo "$mods" | grep -E 'Zeta|Chi4') $(echo "$mods" | grep -vE 'Zeta|Chi4'); do
+            # restored from the cache: the final `lake build` still checks it is current
+            [ -f ".lake/build/lib/lean/RiemannLab/Cert/$m.olean" ] && continue
+            echo "::group::RiemannLab.Cert.$m"
+            lake build "RiemannLab.Cert.$m"
+            echo "::endgroup::"
+          done
+      - name: Build everything else
+        working-directory: lean
+        run: lake build
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: lean/.lake/build
+          key: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_attempt }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

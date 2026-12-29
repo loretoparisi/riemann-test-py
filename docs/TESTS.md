@@ -4,7 +4,7 @@ Every section below follows the same protocol (see [Methodology](../README.md#me
 before the code, one full run, fixes, and re-runs until every check converges. Floating-point checks are evidence,
 not certificates; the Lean section is the only part that is machine-checked proof.
 
-Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, and Track 2 octies, N(145) = 50): 469 theorems proved on the standard
+Current Lean state (after the effective ζ zero-free region and the explicit M_ζ decay, Step 3 S3.2, constant c = 5·10⁻⁵ counterterm Pick positivity, `ZeroL2Log` sufficiency the exact tower-coefficient formula and GRH ⇔ the tower tail rate at one α in S3.3, the tower-tail detection lemma, the two-sided transfer and the explicit GRH tail constant and the Laplace-mixture tower machinery and the two-sided model rates (discrete and x^{−s}(1 − e^{−x})) and the explicit unconditional ζ tail and the general-K model rate on Re s < 1/2 and the planted-zero detection and the sharp model upper rate on Re s < 1 and the trivial-zero model bound of S3.4 Phase B, Step 4 Track 1, the tail exponent 2α − 1 − Θ_χ, and the Track 2 interval core, Euler–Maclaurin, M1 zero-free certificates, the argument principle, M2, N(30) = 3, N(15) = 3, Track 2 bis, N(50) = 10, N(25) = 7, Track 2 ter, N(75) = 18, N(35) = 12, Track 2 quater, N(100) = 29, Track 2 quinquies, N(45) = 17 for L(s, χ₋₄), Track 2 sexies, N(120) = 38, Track 2 septies, N(135) = 46, Track 2 octies, N(145) = 50, Track 2 nonies, N(50) = 20 for L(s, χ₋₄), Track 2 decies, N(160) = 58, Track 2 undecies, N(175) = 66, Track 2 duodecies, N(60) = 25 for L(s, χ₋₄), Track 2 terdecies, N(190) = 74, Track 2 quattuordecies, N(68) = 30 for L(s, χ₋₄), Track 2 quindecies, N(203) = 81, Track 2 sexdecies, N(76) = 35 for L(s, χ₋₄), Track 2 septendecies, N(214) = 87, Track 2 octodecies, N(84) = 40 for L(s, χ₋₄), Track 2 novodecies, N(225) = 94, Track 2 vicies, N(91) = 44 for L(s, χ₋₄), Track 2 unvicies, N(235) = 99, Track 2 duovicies, N(95) = 47 for L(s, χ₋₄), Track 2 tervicies, N(249) = 107, Track 2 quattuorvicies, N(101) = 51 for L(s, χ₋₄), Track 2 quinvicies, N(266) = 117, Track 2 sexvicies, N(112) = 58 for L(s, χ₋₄), Track 2 septemvicies, N(293) = 133, and Track 2 octovicies, N(122) = 65 for L(s, χ₋₄), Track 2 novovicies, N(313) = 146, Track 2 tricies, N(129) = 70 for L(s, χ₋₄), Track 2 untricies, N(334) = 159, Track 2 duotricies, N(138) = 76 for L(s, χ₋₄), Track 2 tertricies, N(353) = 171, Track 2 quattuortricies, N(143) = 80 for L(s, χ₋₄), Track 2 quintricies, N(367) = 180, Track 2 sextricies, N(147) = 83 for L(s, χ₋₄), Track 2 septentricies, N(375) = 185, Track 2 octotricies, N(150) = 85 for L(s, χ₋₄), and Track 2 novotricies, N(153) = 87 for L(s, χ₋₄)): 531 theorems proved on the standard
 axioms, 0 open. The counts quoted in
 each section below are the counts at the time of that run.
 
@@ -1176,6 +1176,696 @@ and `exp` Taylor degree 9 (2⁻⁹ fails the range check of the scaled exponent 
 the thin covers around γ₄₈, γ₄₉, γ₅₀, degree 8 fails the thin covers); 454 leaves in 8 certificates; about 19 min of
 kernel time summed (15.7 min for the certificates, 3.3 min for `Cert/M10`), 8 min of wall time with 4 parallel jobs.
 Tests: `test_m10_certificates`, `test_generated_m10_files_are_current`.
+
+**Step 4, Track 2 nonies: N(50) = 20 for L(s, χ₋₄)** (`Cert/M11*`, `Cert/M11`, generated).
+`LFunction_chi4_zeros_im_le_50`: there is a strictly increasing γ : Fin 20 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win50`: the seventeen windows of `chi4Win45`, then 45.599, 47.741, 49.723) such that
+{s | L(s, χ₋₄) = 0, 0 < Im s ≤ 50} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_50_ncard`:
+N(50) = 20. These are certified finite zero counts up to height 50; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_45`, then the M7 chain with three big rectangles [44.9, 46.6], [46.5, 48.6],
+[48.5, 50.2] and chain heights 46.5, 48.5, 50, each strictly between two consecutive zeros (the first rectangle starts
+in the gap 44.62 < y < 45.60, inside the last M7 rectangle [43.15, 45.15]; γ₂₁ ≈ 51.69 lies above). All three windows
+are on the 10⁻³ grid. Euler–Maclaurin N = 26 (N = 25 fails the φ-series check at the top corner 50.2), `exp` scaling 2⁻⁸
+(2⁻⁷ fails the range check of the scaled exponent), `exp` Taylor degree 8 and φ order 5 (degree 7 and order 4 fail the
+covers), the smallest values the generator accepts; 306 leaves in 6 certificates; about 21 min of kernel time summed
+(20 min for the certificates and the data file, 1 min for `Cert/M11`), 9 min of wall time with 4 parallel jobs.
+Tests: `test_m11_certificates`, `test_generated_m11_files_are_current`.
+
+**Step 4, Track 2 decies: N(160) = 58 for ζ** (`Cert/M12*`, `Cert/M12`, generated).
+`riemannZeta_zeros_im_le_160`: there is a strictly increasing γ : Fin 58 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin160`: the fifty windows of `zetaWin145`, then 146.0005, 147.422, 150.053, 150.925, 153.024, 156.1125, 157.597,
+158.8495) such that {s | ζ(s) = 0, 0 < Im s ≤ 160} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_160_ncard`: N(160) = 58. These are certified finite zero counts up to height 160; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_145`, then the M10 chain with eight big rectangles
+[145, 146.7], [146.6, 149.1], [149, 150.6], [150.5, 152.1], [152, 155.1], [155, 156.9], [156.8, 158.3], [158.2, 160.2] and
+chain heights 146.6, 149, 150.5, 152, 155, 156.8, 158.2, 160, each strictly between two consecutive zeros (the first
+rectangle starts in the gap 143.11 < y < 146.00, inside the last M10 rectangle [142.1, 145.2]; γ₅₉ ≈ 161.19 lies above).
+γ₅₁ ≈ 146.000982, γ₅₆ ≈ 156.112909 and γ₅₈ ≈ 158.849988 lie within 10⁻⁴ of a point of the 10⁻³ grid, so their windows
+are shifted by 5·10⁻⁴ (lower ends 292001/2000, 312225/2000, 317699/2000), still of width 10⁻³, each zero near the centre.
+Euler–Maclaurin N = 43 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 9 (N = 42 fails the thin covers around γ₅₇ and
+γ₅₈, 2⁻⁹ fails the range check of the scaled exponent, degree 8 fails the thin covers); 894 leaves in 16 certificates.
+With 58 window bounds in the context the final `linarith` steps of the chain theorem run out of heartbeats, so the
+generator emits `linarith only` with the two bounds each step needs (`_chain_theorem(..., only=True)`; the earlier
+chain files are unchanged). About 40 min of kernel time summed (38.5 min for the certificates, 0.4 min for the data
+file, 0.7 min for `Cert/M12`), about 12 min of wall time with 4 parallel jobs.
+Tests: `test_m12_certificates`, `test_generated_m12_files_are_current`.
+
+**Step 4, Track 2 undecies: N(175) = 66 for ζ** (`Cert/M13*`, `Cert/M13`, generated).
+`riemannZeta_zeros_im_le_175`: there is a strictly increasing γ : Fin 66 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin175`: the fifty-eight windows of `zetaWin160`, then 161.1885, 163.030, 165.5365, 167.184, 169.094, 169.9115,
+173.411, 174.754) such that {s | ζ(s) = 0, 0 < Im s ≤ 175} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_175_ncard`: N(175) = 66. These are certified finite zero counts up to height 175; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_160`, then the M12 chain with eight big rectangles
+[160, 162.2], [162.1, 164.4], [164.3, 166.5], [166.4, 168.2], [168.1, 169.6], [169.5, 171.1], [171, 174.2], [174.1, 175.2]
+and chain heights 162.1, 164.3, 166.4, 168.1, 169.5, 171, 174.1, 175, each strictly between two consecutive zeros (the
+first rectangle starts in the gap 158.85 < y < 161.19, inside the last M12 rectangle [158.2, 160.2]; γ₆₇ ≈ 176.44 lies
+above). γ₅₉ ≈ 161.188964, γ₆₁ ≈ 165.537069 and γ₆₄ ≈ 169.911976 lie within 10⁻⁴ of a point of the 10⁻³ grid, so their
+windows are shifted by 5·10⁻⁴ (lower ends 322377/2000, 331073/2000, 339823/2000), still of width 10⁻³, each zero near
+the centre. Euler–Maclaurin N = 47 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 46 fails the thin cover
+around γ₆₆ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9 fails the
+thin cover around γ₆₆); 868 leaves in 16 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`), as in M12. About 43 min of kernel time summed (41.4 min for the certificates,
+0.4 min for the data file, 1.1 min for `Cert/M13`), about 12 min of wall time with 4 parallel jobs.
+Tests: `test_m13_certificates`, `test_generated_m13_files_are_current`.
+
+**Step 4, Track 2 duodecies: N(60) = 25 for L(s, χ₋₄)** (`Cert/M14*`, `Cert/M14`, generated).
+`LFunction_chi4_zeros_im_le_60`: there is a strictly increasing γ : Fin 25 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win60`: the twenty windows of `chi4Win50`, then 51.6855, 52.768, 55.267, 56.934, 58.116) such
+that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 60} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_60_ncard`:
+N(60) = 25. These are certified finite zero counts up to height 60; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_50`, then the M11 chain with five big rectangles [50, 52.2], [52.1, 54.1],
+[54, 56.2], [56.1, 57.6], [57.5, 60.2] and chain heights 52.1, 54, 56.1, 57.5, 60, each strictly between two consecutive
+zeros (the first rectangle starts in the gap 49.72 < y < 51.69, inside the last M11 rectangle [48.5, 50.2]; γ₂₆ ≈ 60.42
+lies above). γ₂₁ ≈ 51.686093 lies within 10⁻⁴ of a point of the 10⁻³ grid, so its window is shifted by 5·10⁻⁴ (lower
+end 103371/2000), still of width 10⁻³, the zero near the centre. Zeros computed with mpmath in (0, 65]; the twenty
+below 50 agree with the earlier windows. Euler–Maclaurin N = 31 (N = 30 fails the φ-series check at the top corner
+60.2), `exp` scaling 2⁻⁸ (2⁻⁷ fails the range check of the scaled exponent), `exp` Taylor degree 9 and φ order 5
+(degree 8 and order 4 fail the thin covers), the smallest values the generator accepts; 578 leaves in 10 certificates.
+The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`). About 45 min of kernel time summed
+(44.8 min for the certificates, 0.1 min for the data file, 0.4 min for `Cert/M14`), about 14 min of wall time with 4
+parallel jobs. Tests: `test_m14_certificates`, `test_generated_m14_files_are_current`.
+
+**Step 4, Track 2 terdecies: N(190) = 74 for ζ** (`Cert/M15*`, `Cert/M15`, generated).
+`riemannZeta_zeros_im_le_190`: there is a strictly increasing γ : Fin 74 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin190`: the sixty-six windows of `zetaWin175`, then 176.441, 178.377, 179.916, 182.2065, 184.874, 185.598,
+187.2285, 189.416) such that {s | ζ(s) = 0, 0 < Im s ≤ 190} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_190_ncard`: N(190) = 74. These are certified finite zero counts up to height 190; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_175`, then the M13 chain with eight big rectangles
+[175, 177.5], [177.4, 179.2], [179.1, 181.1], [181, 183.6], [183.5, 185.3], [185.2, 186.5], [186.4, 188.4],
+[188.3, 190.2] and chain heights 177.4, 179.1, 181, 183.5, 185.2, 186.4, 188.3, 190, each strictly between two
+consecutive zeros (the first rectangle starts in the gap 174.75 < y < 176.44, inside the last M13 rectangle
+[174.1, 175.2]; γ₇₅ ≈ 192.03 lies above). γ₇₀ ≈ 182.207078 and γ₇₃ ≈ 187.228923 lie within 10⁻⁴ of a point of the
+10⁻³ grid, so their windows are shifted by 5·10⁻⁴ (lower ends 364413/2000, 374457/2000), still of width 10⁻³, each zero
+near the centre. Euler–Maclaurin N = 52 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 10 (N = 51 fails the thin
+cover around γ₇₂ even with degree and scaling up to 12, 2⁻⁹ fails the range check of the scaled exponent, degree 9
+fails the thin covers around γ₇₁ and γ₇₂); 975 leaves in 16 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`); with 74 zeros the elaboration of the final `![…]` and membership terms exceeds the
+default recursion depth, so the generator emits `set_option maxRecDepth 2048 in` before the theorem
+(`rec_depth=2048`; the earlier chain files are unchanged). About 55 min of kernel time summed (53.7 min for the
+certificates, 0.5 min for the data file, 1.3 min for `Cert/M15`), about 18 min of wall time with 4 parallel jobs.
+Tests: `test_m15_certificates`, `test_generated_m15_files_are_current`.
+
+**Step 4, Track 2 quattuordecies: N(68) = 30 for L(s, χ₋₄)** (`Cert/M16*`, `Cert/M16`, generated).
+`LFunction_chi4_zeros_im_le_68`: there is a strictly increasing γ : Fin 30 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win68`: the twenty-five windows of `chi4Win60`, then 60.421, 62.008, 63.714, 64.976, 67.6365)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 68} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_68_ncard`: N(68) = 30. These are certified finite zero counts up to height 68; they are not
+evidence for GRH above that height. Route: `LFunction_chi4_zeros_im_le_60`, then the M14 chain with five big rectangles
+[60, 61.3], [61.2, 62.9], [62.8, 64.4], [64.3, 66.4], [66.3, 68.1] and chain heights 61.2, 62.8, 64.3, 66.3, 68, each
+strictly between two consecutive zeros (the first rectangle starts in the gap 58.12 < y < 60.42, inside the last M14
+rectangle [57.5, 60.2]; γ₃₁ ≈ 68.366 lies above). γ₃₀ ≈ 67.636921 lies within 10⁻⁴ of a point of the 10⁻³ grid, so its
+window is shifted by 5·10⁻⁴ (lower end 135273/2000), still of width 10⁻³, the zero near the centre. Zeros computed with
+mpmath in (57, 76]; the one below 60 agrees with the M14 window. Euler–Maclaurin N = 35 (N = 34 fails the φ-series
+check at the top corner 68.1), `exp` scaling 2⁻⁸ (2⁻⁷ fails the range check of the scaled exponent), `exp` Taylor
+degree 10 and φ order 5 (degree 9 and order 4 fail the thin covers around γ₂₉ and γ₃₀), the smallest values the
+generator accepts; 524 leaves in 10 certificates. The chain theorem uses `linarith only`
+(`_chain_theorem(..., only=True)`). About 40 min of kernel time summed (39.8 min for the certificates, 0.1 min for the
+data file, 0.3 min for `Cert/M16`), about 42 min of wall time built one file at a time (four parallel jobs run out of
+memory). Height 70 (a sixth rectangle [68, 70.1] around γ₃₁, below γ₃₂ ≈ 70.186, with N = 36 for the top corner 70.1)
+passes the generator (668 leaves), but its certificates take about 55–65 min of kernel time summed, above the budget of
+this stage.
+Tests: `test_m16_certificates`, `test_generated_m16_files_are_current`.
+
+**Step 4, Track 2 quindecies: N(203) = 81 for ζ** (`Cert/M17*`, `Cert/M17`, generated).
+`riemannZeta_zeros_im_le_203`: there is a strictly increasing γ : Fin 81 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin203`: the seventy-four windows of `zetaWin190`, then 192.026, 193.079, 195.265, 196.876, 198.015, 201.264,
+202.493) such that {s | ζ(s) = 0, 0 < Im s ≤ 203} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_203_ncard`: N(203) = 81. These are certified finite zero counts up to height 203; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_190`, then the M15 chain with seven big rectangles
+[190, 192.6], [192.5, 194.6], [194.5, 196.1], [196, 197.5], [197.4, 200.1], [200, 202.1], [202, 203.1] and chain
+heights 192.5, 194.5, 196, 197.4, 200, 202, 203, each strictly between two consecutive zeros (the first rectangle starts
+in the gap 189.42 < y < 192.03, inside the last M15 rectangle [188.3, 190.2]; γ₈₂ ≈ 204.19 lies above). No zero lies
+within 10⁻⁴ of a point of the 10⁻³ grid, so no window is shifted. Zeros from mpmath `zetazero`. Euler–Maclaurin
+N = 54 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 53 fails the thin cover around γ₈₁ even with degree and
+scaling up to 12, though N = 53 with degree 10 suffices up to height 202; 2⁻⁹ fails the range check of the scaled
+exponent; degree 10 fails the thin cover around γ₈₁, degree 9 the thin covers around γ₇₅, …, γ₈₁); 806 leaves in 14
+certificates. The chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`
+(`_chain_theorem(..., only=True, rec_depth=2048)`). About 47 min of kernel time summed (45.2 min for the
+certificates, 0.2 min for the data file, 1.9 min for `Cert/M17`), about 26 min of wall time with 2 parallel jobs (peak
+about 7.5 GB in use). Height 205 (an eighth rectangle [203, 205.1] around γ₈₂, below γ₈₃ ≈ 205.39) passes the
+generator with the same parameters, but would take about 55 min of kernel time summed, at the limit of the budget of
+this stage.
+Tests: `test_m17_certificates`, `test_generated_m17_files_are_current`.
+
+**Step 4, Track 2 sexdecies: N(76) = 35 for L(s, χ₋₄)** (`Cert/M18*`, `Cert/M18`, generated).
+`LFunction_chi4_zeros_im_le_76`: there is a strictly increasing γ : Fin 35 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win76`: the thirty windows of `chi4Win68`, then 68.365, 70.185, 72.155, 73.767, 75.143) such
+that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 76} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_76_ncard`: N(76) = 35. These are certified finite zero counts up to height 76; they are
+not evidence for GRH above that height. Route: `LFunction_chi4_zeros_im_le_68`, then the M16 chain with five big
+rectangles [68, 69.3], [69.2, 71.2], [71.1, 73], [72.9, 74.5], [74.4, 76.1] and chain heights 69.2, 71.1, 72.9, 74.4,
+76, each strictly between two consecutive zeros (the first rectangle starts in the gap 67.64 < y < 68.37, inside the
+last M16 rectangle [66.3, 68.1]; γ₃₆ ≈ 76.696 lies above). No zero lies within 10⁻⁴ of a point of the 10⁻³ grid, so
+no window is shifted. Zeros from mpmath (`findroot` from a scan of \|L(1/2 + it, χ₋₄)\| on (68, 80)).
+Euler–Maclaurin N = 39 with `exp` scaling 2⁻⁹, `exp` Taylor degree 8 and φ order 5 (N = 38 fails the φ-series check
+at the top corner 76.1; 2⁻⁸ fails the range check of the scaled exponent; degree 7 fails the thin covers around
+γ₃₁, …, γ₃₅; order 4 fails the thin covers around γ₃₁, γ₃₂, γ₃₅); 544 leaves in 10 certificates. The chain theorem
+uses `linarith only` (`_chain_theorem(..., only=True)`). About 56 min of kernel time summed
+(54.8 min for the certificates, 0.5 min for the data file, 0.4 min for `Cert/M18`), about 58 min of wall time built
+one file at a time (peak about 10.2 GB resident). Height 78 (a sixth rectangle around γ₃₆ ≈ 76.696, below
+γ₃₇ ≈ 78.810) would need N = 40 (the φ-series check at 78.1)
+and, estimated from about 6 s per leaf, about 67 min of kernel time summed, above the budget of this stage.
+Tests: `test_m18_certificates`, `test_generated_m18_files_are_current`.
+
+**Step 4, Track 2 septendecies: N(214) = 87 for ζ** (`Cert/M19*`, `Cert/M19`, generated).
+`riemannZeta_zeros_im_le_214`: there is a strictly increasing γ : Fin 87 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin214`: the eighty-one windows of `zetaWin203`, then 204.189, 205.394, 207.906, 209.576, 211.690, 213.347) such
+that {s | ζ(s) = 0, 0 < Im s ≤ 214} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_214_ncard`: N(214) = 87. These are certified finite zero counts up to height 214; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_203`, then the M17 chain with six big rectangles
+[203, 204.9], [204.8, 206.7], [206.6, 208.8], [208.7, 210.7], [210.6, 212.6], [212.5, 214.1] and chain heights 204.8,
+206.6, 208.7, 210.6, 212.5, 214, each strictly between two consecutive zeros (the first rectangle starts in the gap
+202.49 < y < 204.19, inside the last M17 rectangle [202, 203.1]; γ₈₈ ≈ 214.547 lies above). No zero lies within 10⁻⁴
+of a point of the 10⁻³ grid, so no window is shifted. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 62 with `exp`
+scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 61 fails the thin cover around γ₈₇ with degree 11 or 12, and with degree 13
+and scaling 2⁻¹¹; degree 10 fails the thin cover around γ₈₇; 2⁻⁹ fails the range check of the scaled exponent), the smallest values
+the generator accepts; 705 leaves in 12 certificates. The chain theorem uses `linarith only` and
+`set_option maxRecDepth 2048 in` (`_chain_theorem(..., only=True, rec_depth=2048)`). About 46 min of kernel time summed
+(44.4 min for the certificates, 0.1 min for the data file, 1.7 min for `Cert/M19`), about 29 min of wall time with 2
+parallel jobs (peak about 8.7 GB in use). Height 215 (a seventh rectangle [213.9, 215.1] around γ₈₈, below
+γ₈₉ ≈ 216.170) needs N = 63 and degree 12 (N = 62 fails the thin cover around γ₈₈); it was built: 821 leaves in 14
+certificates, about 61.5 min of kernel time summed, above the budget of this stage.
+Tests: `test_m19_certificates`, `test_generated_m19_files_are_current`.
+
+**Step 4, Track 2 octodecies: N(84) = 40 for L(s, χ₋₄)** (`Cert/M20*`, `Cert/M20`, generated).
+`LFunction_chi4_zeros_im_le_84`: there is a strictly increasing γ : Fin 40 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win84`: the thirty-five windows of `chi4Win76`, then 76.696, 78.8095, 80.2095, 81.2135, 83.666)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 84} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_84_ncard`: N(84) = 40. These are certified finite zero counts up to height 84; they are
+not evidence for GRH above that height. Route: `LFunction_chi4_zeros_im_le_76`, then the M18 chain with five big
+rectangles [76, 78.1], [78, 79.6], [79.5, 80.8], [80.7, 82.5], [82.4, 84.1] and chain heights 78, 79.5, 80.7, 82.4, 84,
+each strictly between two consecutive zeros (the first rectangle starts in the gap 75.15 < y < 76.69, inside the last
+M18 rectangle [74.4, 76.1]; γ₄₁ ≈ 84.732 lies above). γ₃₇ ≈ 78.809998, γ₃₈ ≈ 80.210131 and γ₃₉ ≈ 81.213952 lie within
+1.4·10⁻⁴ of a point of the 10⁻³ grid (the thin covers on the grid fail), so their windows are shifted by 5·10⁻⁴.
+Zeros from mpmath (`findroot` from a scan of \|L(1/2 + it, χ₋₄)\| on (76, 88)). Euler–Maclaurin N = 43 with `exp`
+scaling 2⁻⁹, `exp` Taylor degree 8 and φ order 5 (N = 42 fails the φ-series check at the top corner 84.1; 2⁻⁸ fails
+the range check of the scaled exponent; degree 7 and order 4 fail the thin covers), the smallest values the generator
+accepts; 593 leaves in 10 certificates. The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`).
+About 72 min of kernel time summed (70.3 min for the certificates, 0.8 min for the data file, 0.5 min for `Cert/M20`),
+built one file at a time (peak about 5.8 GB in use). Height 85 (a sixth rectangle [84, 85.1] around γ₄₁, below
+γ₄₂ ≈ 86.578) keeps N = 43 but its thin cover fails with degree 8 and order 5 (it passes with order 6); about 118 more
+leaves, estimated at about 85 min of kernel time summed, above the budget of this stage.
+Tests: `test_m20_certificates`, `test_generated_m20_files_are_current`.
+
+**Step 4, Track 2 novodecies: N(225) = 94 for ζ** (`Cert/M21*`, `Cert/M21`, generated).
+`riemannZeta_zeros_im_le_225`: there is a strictly increasing γ : Fin 94 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin225`: the eighty-seven windows of `zetaWin214`, then 214.5465, 216.169, 219.067, 220.7145, 221.430, 224.0065,
+224.983) such that {s | ζ(s) = 0, 0 < Im s ≤ 225} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_225_ncard`: N(225) = 94. These are certified finite zero counts up to height 225; they are not
+evidence for RH above that height. Route: `riemannZeta_zeros_im_le_214`, then the M19 chain with seven big rectangles
+[214, 215.6], [215.5, 217.6], [217.5, 220], [219.9, 221.1], [221, 222.1], [222, 224.6], [224.5, 225.1] and chain heights
+215.5, 217.5, 219.9, 221, 222, 224.5, 225, each strictly between two consecutive zeros (the first rectangle starts in the
+gap 213.35 < y < 214.55, inside the last M19 rectangle [212.5, 214.1]; γ₉₅ ≈ 227.421 lies above). γ₈₈ ≈ 214.547045,
+γ₉₁ ≈ 220.714919 and γ₉₃ ≈ 224.007000 lie within 2.6·10⁻⁴ of a point of the 10⁻³ grid (the thin covers on the grid
+fail there), so their windows are shifted by 5·10⁻⁴; this is why M19 needed N = 63 for height 215. Zeros from mpmath
+`zetazero`. Euler–Maclaurin N = 61 with `exp` scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 60 fails the thin covers
+around γ₉₁ and γ₉₂ with degree 11 or 12, and with degree 13 and scaling 2⁻¹¹; degree 10 fails the same thin covers; 2⁻⁹
+fails the range check of the scaled exponent), the smallest values the generator accepts; 832 leaves in 14 certificates.
+The chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`. About 50.5 min of kernel time summed
+(47.7 min for the certificates, 0.4 min for the data file, 2.4 min for `Cert/M21`), about 28 min of wall time with 2
+parallel jobs (peak about 8.7 GB in use). The next zeros γ₉₅ ≈ 227.421, γ₉₆ ≈ 229.337 need further rectangles above
+the budget of this stage.
+Tests: `test_m21_certificates`, `test_generated_m21_files_are_current`.
+
+**Step 4, Track 2 vicies: N(91) = 44 for L(s, χ₋₄)** (`Cert/M22*`, `Cert/M22`, generated).
+`LFunction_chi4_zeros_im_le_91`: there is a strictly increasing γ : Fin 44 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`chi4Win91`: the forty windows of `chi4Win84`, then 84.731, 86.577, 87.629, 89.801) such that
+{s | L(s, χ₋₄) = 0, 0 < Im s ≤ 91} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_91_ncard`:
+N(91) = 44. These are certified finite zero counts up to height 91; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_84`, then the M20 chain with four big rectangles [84, 85.6], [85.5, 87.1],
+[87, 88.8], [88.7, 91.1] and chain heights 85.5, 87, 88.7, 91, each strictly between two consecutive zeros (the first
+rectangle starts in the gap 83.67 < y < 84.73, inside the last M20 rectangle [82.4, 84.1]; γ₄₅ ≈ 91.350 lies above, and
+91 is at least 0.2 from γ₄₄ ≈ 89.801 and γ₄₅; height 90 is within 0.2 of γ₄₄). All windows are on the 10⁻³ grid. Zeros
+from mpmath. Euler–Maclaurin N = 46 (the φ-series check at the top corner 91.1 fails for N = 45), `exp` scaling 2⁻⁹,
+`exp` Taylor degree 9 and φ order 4 (degree 8 fails the thin covers with order 5, 6, 8; order 3 fails the thin covers;
+scaling 2⁻⁸ fails the range check), the smallest values the generator accepts; 505 leaves in 8 certificates. About
+70 min of kernel time summed (68.7 min for the certificates, 0.7 min for the data file, 0.6 min for `Cert/M22`), built
+one file at a time (peak about 11.5 GB resident). Height 92 (a fifth rectangle around γ₄₅ ≈ 91.350, below
+γ₄₆ ≈ 92.237) needs N = 47 and about 120 more leaves, above the budget of this stage.
+Tests: `test_m22_certificates`, `test_generated_m22_files_are_current`.
+
+**Step 4, Track 2 unvicies: N(235) = 99 for ζ** (`Cert/M23*`, `Cert/M23`, generated).
+`riemannZeta_zeros_im_le_235`: there is a strictly increasing γ : Fin 99 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin235`: the ninety-four windows of `zetaWin225`, then 227.421, 229.337, 231.2495, 231.9865, 233.693) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 235} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_235_ncard`:
+N(235) = 99. These are certified finite zero counts up to height 235; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_225`, then the M21 chain with five big rectangles [225, 228.5], [228.4, 230.4],
+[230.3, 231.7], [231.6, 232.9], [232.8, 235.1] and chain heights 228.4, 230.3, 231.6, 232.8, 235, each strictly between
+two consecutive zeros (the first rectangle starts in the gap 224.98 < y < 227.42, inside the last M21 rectangle
+[224.5, 225.1]; γ₁₀₀ ≈ 236.524 lies above). γ₉₇ ≈ 231.250189 and γ₉₈ ≈ 231.987235 lie within 2.4·10⁻⁴ of a point of
+the 10⁻³ grid, so their windows are shifted by 5·10⁻⁴. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 64 with `exp`
+scaling 2⁻¹⁰ and `exp` Taylor degree 11 (N = 63 fails the thin covers around γ₉₈ with degree 11 or 12 and around γ₉₇
+with degree 11; N ≤ 62 fails both; degree 10 fails the same thin covers; 2⁻⁹ fails the range check of the scaled
+exponent), the smallest values the generator accepts; 651 leaves in 10 certificates. The chain theorem uses
+`linarith only` and `set_option maxRecDepth 2048 in`. About 61 min of kernel time summed (57.5 min for the certificates,
+0.6 min for the data file, 2.2 min for `Cert/M23`), about 40 min of wall time with 2 parallel jobs (peak resident size
+about 9.5 GB per certificate job, 12.3 GB for `Cert/M23`). Height 237 (a sixth rectangle [235, 237.2] around
+γ₁₀₀ ≈ 236.524, window shifted to 236.5235) passes the generator with the same parameters (114 more leaves) but adds
+about 8.5 min of kernel time, above the budget of this stage.
+Tests: `test_m23_certificates`, `test_generated_m23_files_are_current`.
+
+**Step 4, Track 2 duovicies: N(95) = 47 for L(s, χ₋₄)** (`Cert/M24*`, `Cert/M24`, generated).
+`LFunction_chi4_zeros_im_le_95`: there is a strictly increasing γ : Fin 47 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`chi4Win95`: the forty-four windows of `chi4Win91`, then 91.349, 92.237, 94.166) such that
+{s | L(s, χ₋₄) = 0, 0 < Im s ≤ 95} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_95_ncard`:
+N(95) = 47. These are certified finite zero counts up to height 95; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_91`, then the M22 chain with three big rectangles [91, 91.8], [91.7, 93.2],
+[93.1, 95.1] and chain heights 91.7, 93.1, 95, each strictly between two consecutive zeros (the first rectangle starts
+in the gap 89.80 < y < 91.35, inside the last M22 rectangle [88.7, 91.1]; γ₄₈ ≈ 96.136 lies above, and 95 is at least
+0.2 from γ₄₇ ≈ 94.167 and γ₄₈). All windows are on the 10⁻³ grid. Zeros from mpmath. Euler–Maclaurin N = 48 (the
+φ-series check at the top corner 95.1 fails for N = 47), `exp` scaling 2⁻⁹, `exp` Taylor degree 9 and φ order 5
+(degree 8 fails the thin covers with order 5, 6, 8; order 4 fails the thin covers around γ₄₅ and γ₄₆ with N = 48, 49,
+50; scaling 2⁻⁸ fails the range check), the smallest values the generator accepts; 343 leaves in 6 certificates. The
+chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`). About 47 min of kernel time summed (46.1 min
+for the certificates, 0.6 min for the data file, 0.4 min for `Cert/M24`), built one file at a time (peak about
+11.5 GB resident). Height 98 (two more rectangles around γ₄₈ ≈ 96.136, window shifted to 96.1355, and γ₄₉ ≈ 96.962,
+below γ₅₀ ≈ 98.755; no integer lies between γ₄₈ and γ₄₉, and 96 is within 0.2 of γ₄₈) passes the generator with
+N = 50 (597 leaves), estimated at about 85 min of kernel time summed, above the budget of this stage.
+Tests: `test_m24_certificates`, `test_generated_m24_files_are_current`.
+
+**Step 4, Track 2 tervicies: N(249) = 107 for ζ** (`Cert/M25*`, `Cert/M25`, generated).
+`riemannZeta_zeros_im_le_249`: there is a strictly increasing γ : Fin 107 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin249`: the ninety-nine windows of `zetaWin235`, then 236.5235, 237.7695, 239.555, 241.0485, 242.823, 244.0705,
+247.1365, 248.1015) such that {s | ζ(s) = 0, 0 < Im s ≤ 249} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_249_ncard`: N(249) = 107. These are certified finite zero counts up to height 249; they are
+not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_235`, then the M23 chain with eight big rectangles [235, 237.2], [237.1, 238.5],
+[238.4, 240.4], [240.3, 241.9], [241.8, 243.1], [243, 245.6], [245.5, 247.7], [247.6, 249.1] and chain heights 237.1,
+238.4, 240.3, 241.8, 243, 245.5, 247.6, 249, each strictly between two consecutive zeros (the first rectangle starts in
+the gap 233.69 < y < 236.52, inside the last M23 rectangle [232.8, 235.1]; γ₁₀₈ ≈ 249.574 lies above). γ₁₀₀, γ₁₀₁,
+γ₁₀₃, γ₁₀₅, γ₁₀₆ and γ₁₀₇ lie within 2.3·10⁻⁴ of a point of the 10⁻³ grid, so their windows are shifted by 5·10⁻⁴.
+Zeros from mpmath `zetazero`. Euler–Maclaurin N = 66 with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (scaling 2⁻¹⁰
+fails the big cover around γ₁₀₅ near y = 244.3 to 245.3 with N = 63, 64; N = 65 fails the thin cover around γ₁₀₇ with
+degree 10, 11, 12; degree 9 fails the same thin cover), the smallest values the generator accepts; 977 leaves in 16
+certificates. Height 243 alone (five rectangles) passes with N = 63, scaling 2⁻¹⁰ and degree 11 (624 leaves). The
+chain theorem uses `linarith only` and `set_option maxRecDepth 2048 in`. About 64 min of kernel time summed (61.1 min
+for the certificates, 0.5 min for the data file, 2.5 min for `Cert/M25`), built one file at a time, so about the same
+wall time (peak resident size about 10.7 GB per certificate job, 13.1 GB for `Cert/M25`). Height 250 (a ninth
+rectangle [249, 250.1] around γ₁₀₈) and 252 (a tenth [250, 252.1] around γ₁₀₉ ≈ 251.015) pass the generator with the
+same parameters (121 and 260 more leaves) but exceed the budget of this stage.
+Tests: `test_m25_certificates`, `test_generated_m25_files_are_current`.
+
+**Step 4, Track 2 quattuorvicies: N(101) = 51 for L(s, χ₋₄)** (`Cert/M26*`, `Cert/M26`, generated).
+`LFunction_chi4_zeros_im_le_101`: there is a strictly increasing γ : Fin 51 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`chi4Win101`: the forty-seven windows of `chi4Win95`, then 96.1355, 96.961, 98.755, 100.134) such that
+{s | L(s, χ₋₄) = 0, 0 < Im s ≤ 101} = {1/2 + iγ_j} and every zero is simple; `LFunction_chi4_zeros_im_le_101_ncard`:
+N(101) = 51. These are certified finite zero counts up to height 101; they are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_95`, then the M24 chain with four big rectangles [95, 96.6], [96.5, 97.9],
+[97.8, 99.5], [99.4, 101.1] and chain heights 96.5, 97.8, 99.4, 101, each strictly between two consecutive zeros (the
+first rectangle starts in the gap 94.17 < y < 96.14, inside the last M24 rectangle [93.1, 95.1]; γ₅₂ ≈ 102.141 lies
+above, and 101 is at least 0.2 from γ₅₁ ≈ 100.135 and γ₅₂; 96, 97 and 100 are within 0.2 of a zero). γ₄₈ ≈ 96.136011
+lies within 1.2·10⁻⁵ of a point of the 10⁻³ grid, so its window is shifted by 5·10⁻⁴; the other windows are on the
+grid. Zeros from mpmath. Euler–Maclaurin N = 51 (the φ-series check at the top corner 101.1 fails for N = 50),
+`exp` scaling 2⁻⁹, `exp` Taylor degree 9 and φ order 5 (degree 8 fails the thin covers; order 4 fails the thin covers
+around γ₄₈, γ₄₉ and γ₅₁; scaling 2⁻⁸ fails the range check), the smallest values the generator accepts; 484 leaves in
+8 certificates. The chain theorem uses `linarith only` (`_chain_theorem(..., only=True)`). About 92 min of kernel
+time summed (90.4 min for the certificates, 0.2 min for the data file, 1.1 min for `Cert/M26`), built one file at a
+time, so about the same wall time (peak resident size about 11.8 GB). Height 103 (two more rectangles around
+γ₅₂ and γ₅₃ ≈ 103.288; 102 is within 0.2 of γ₅₂) passes the generator with N = 52 (748 leaves), estimated at about
+110 min of kernel time summed, above the budget of this stage.
+Tests: `test_m26_certificates`, `test_generated_m26_files_are_current`.
+
+**Step 4, Track 2 quinvicies: N(266) = 117 for ζ** (`Cert/M27*`, `Cert/M27`, generated).
+`riemannZeta_zeros_im_le_266`: there is a strictly increasing γ : Fin 117 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin266`: the one hundred and seven windows of `zetaWin249`, then 249.573, 251.0145, 253.0695, 255.306, 256.38,
+258.61, 259.874, 260.8045, 263.5735, 265.5575) such that {s | ζ(s) = 0, 0 < Im s ≤ 266} = {1/2 + iγ_j} and every zero
+is simple; `riemannZeta_zeros_im_le_266_ncard`: N(266) = 117. These are certified finite zero counts up to height 266;
+they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_249`, then the M25 chain with ten big rectangles [249, 250.4], [250.3, 252.1],
+[252, 254.3], [254.2, 255.9], [255.8, 257.6], [257.5, 259.3], [259.2, 260.4], [260.3, 262.3], [262.2, 264.7],
+[264.6, 266.1] and chain heights 250.3, 252, 254.2, 255.8, 257.5, 259.2, 260.3, 262.2, 264.6, 266, each strictly between
+two consecutive zeros (the first rectangle starts in the gap 248.10 < y < 249.57, inside the last M25 rectangle
+[247.6, 249.1]; γ₁₁₈ ≈ 266.615 lies above 266.1, and 266 is at least 0.2 from γ₁₁₇ ≈ 265.558 and γ₁₁₈). γ₁₀₉, γ₁₁₀,
+γ₁₁₅, γ₁₁₆ and γ₁₁₇ lie within 2.5·10⁻⁴ of a point of the 10⁻³ grid, so their windows are shifted by 5·10⁻⁴. Zeros
+from mpmath `zetazero`. Euler–Maclaurin N = 71 with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (scaling 2⁻¹⁰ fails
+the `exp` range check; N = 70 fails the thin cover around γ₁₁₇ with degree 10, 11, 12; degree 9 fails the thin cover
+around γ₁₁₄), the smallest values the generator accepts; 1190 leaves in 20 certificates. Memory: the kernel's peak
+grows with the leaves of one `decide +kernel`, so the leaf checks are grouped in chunks of at most 8 leaves
+(`M27_CHUNK_CAP`, `_chunks_max`; earlier stages use about 16), and the parts of the chain theorem that grow with the
+number of zeros (gaps of the windows, strict monotonicity, windows, set equality, orders) are separate lemmas
+`zetaChain266_*` (`_chain_theorem_split`); in one declaration they took `Cert/M27` to 13.0 GB. About 63 min of kernel
+time summed (60.9 min for the certificates, 0.4 min for the data file, 2.2 min for `Cert/M27`), built one file at a
+time, about 66 min wall time; peak resident size at most 8.3 GB per module (about 6.7 GB of it the imports).
+Heights 267 (an eleventh rectangle [266.1, 267.1] around γ₁₁₈, 149 more leaves) and 271 (thirteen rectangles, 1597
+leaves) pass the generator with the same parameters but exceed the budget of this stage.
+Tests: `test_m27_certificates`, `test_generated_m27_files_are_current`.
+
+**Step 4, Track 2 sexvicies: N(112) = 58 for L(s, χ₋₄)** (`Cert/M28*`, `Cert/M28`, generated).
+`LFunction_chi4_zeros_im_le_112`: there is a strictly increasing γ : Fin 58 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win112`: the fifty-one windows of `chi4Win101`, then 102.141, 103.2875, 104.333, 106.694,
+107.6895, 109.2595, 110.499) such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 112} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_112_ncard`: N(112) = 58. These are certified finite zero counts up to height 112; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_101`, then the M26 chain with seven big rectangles [101, 102.8], [102.7, 103.9],
+[103.8, 105.6], [105.5, 107.3], [107.2, 108.6], [108.5, 110], [109.9, 112.1] and chain heights 102.7, 103.8, 105.5,
+107.2, 108.5, 109.9, 112, each strictly between two consecutive zeros (the first rectangle starts in the gap
+100.13 < y < 102.14, inside the last M26 rectangle [99.4, 101.1]; γ₅₉ ≈ 112.368 lies above 112.1, and 112 is at
+least 0.2 from γ₅₈ ≈ 110.500 and γ₅₉). γ₅₃, γ₅₆ and γ₅₇ lie within 2.5·10⁻⁴ of a point of the 10⁻³ grid, so their
+windows are shifted by 5·10⁻⁴. Zeros from mpmath `findroot`. Euler–Maclaurin N = 57 (N = 56 fails the φ-series
+check at the top corner 112.1), `exp` scaling 2⁻⁹ (2⁻⁸ fails the `exp` range check), `exp` Taylor degree 10 (9 fails
+the thin covers) and φ order 4 (3 fails the thin covers), the smallest values the generator accepts; 887 leaves in 14
+certificates, in chunks of at most 6 leaves (`M28_CHUNK_CAP`) with the split chain theorem of M27. About 80 min of
+kernel time summed (79.1 min certificates, 0.5 min data, 0.4 min `Cert/M28`), built one file at a time, about 82 min
+wall time; peak resident size at most 9.11 GB per module (about 7.0 GB of it the imports; single pieces of 8 leaves
+cannot be split by the chunking). Height 113 (an eighth rectangle around γ₅₉) is estimated above the budget.
+Tests: `test_m28_certificates`, `test_generated_m28_files_are_current`.
+
+**Step 4, Track 2 septemvicies: N(293) = 133 for ζ** (`Cert/M29*`, `Cert/M29`, generated).
+`riemannZeta_zeros_im_le_293`: there is a strictly increasing γ : Fin 133 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin293`: the one hundred and seventeen windows of `zetaWin266`, then 266.6145, 267.9215, 269.97, 271.4935,
+273.459, 275.587, 276.4515, 278.25, 279.229, 282.4645, 283.2105, 284.8355, 286.667, 287.9115, 289.5795, 291.846) such
+that {s | ζ(s) = 0, 0 < Im s ≤ 293} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_293_ncard`:
+N(293) = 133. These are certified finite zero counts up to height 293; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_266`, then the M27 chain with sixteen big rectangles [266, 267.3], [267.2, 269],
+[268.9, 270.8], [270.7, 272.5], [272.4, 274.6], [274.5, 276.1], [276, 277.4], [277.3, 278.8], [278.7, 280.9],
+[280.8, 282.9], [282.8, 284.1], [284, 285.8], [285.7, 287.3], [287.2, 288.8], [288.7, 290.8], [290.7, 293.1] and chain
+heights 267.2, 268.9, 270.7, 272.4, 274.5, 276, 277.3, 278.7, 280.8, 282.8, 284, 285.7, 287.2, 288.7, 290.7, 293, each
+strictly between two consecutive zeros (the first rectangle starts in the gap 265.56 < y < 266.61, inside the last M27
+rectangle [264.6, 266.1]; γ₁₃₄ ≈ 293.558 lies above 293.1, and 293 is at least 0.2 from γ₁₃₃ ≈ 291.846 and γ₁₃₄).
+γ₁₁₈, γ₁₁₉, γ₁₂₁, γ₁₂₄, γ₁₂₇, γ₁₂₈, γ₁₂₉, γ₁₃₁ and γ₁₃₂ lie within 2.5·10⁻⁴ of a point of the 10⁻³ grid, so their
+windows are shifted by 5·10⁻⁴. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 76 with `exp` scaling 2⁻¹¹ and `exp`
+Taylor degree 10 (scaling 2⁻¹⁰ fails the `exp` range check; N = 75 fails the thin cover around γ₁₂₈; degree 9 fails the
+thin covers around γ₁₂₄ and γ₁₂₈), the smallest values the generator accepts; 1951 leaves in 32 certificates, in chunks
+of at most 6 leaves (`M29_CHUNK_CAP`) with the split chain theorem of M27 (`zetaChain293_*`). About 74 min of kernel
+time summed (72.3 min certificates, 0.4 min data, 1.8 min `Cert/M29`), built one file at a time, about 78 min wall
+time; peak resident size at most 8.75 GB per module (`Cert/M29`; at most 8.36 GB for a certificate, about 6.9 GB of it
+the imports). Height 294 (a seventeenth rectangle around γ₁₃₄) fails the thin cover with N = 76; with N = 77 every
+certificate changes, estimated above the budget of this stage.
+Tests: `test_m29_certificates`, `test_generated_m29_files_are_current`.
+
+**Step 4, Track 2 octovicies: N(122) = 65 for L(s, χ₋₄)** (`Cert/M30*`, `Cert/M30`, generated).
+`LFunction_chi4_zeros_im_le_122`: there is a strictly increasing γ : Fin 65 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win122`: the fifty-eight windows of `chi4Win112`, then 112.3675, 113.8145, 115.142, 116.1925,
+118.537, 119.4525, 120.731) such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 122} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_122_ncard`: N(122) = 65. These are certified finite zero counts up to height 122; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_112`, then the M28 chain with seven big rectangles [112, 113.2], [113.1, 114.6],
+[114.5, 115.8], [115.7, 117.5], [117.4, 119.1], [119, 120.2], [120.1, 122.1] and chain heights 113.1, 114.5, 115.7,
+117.4, 119, 120.1, 122, each strictly between two consecutive zeros (the first rectangle starts in the gap
+110.50 < y < 112.37, inside the last M28 rectangle [109.9, 112.1]; γ₆₆ ≈ 122.447 lies above 122.1, and 122 is at
+least 0.2 from γ₆₅ ≈ 120.731 and γ₆₆). γ₅₉, γ₆₀, γ₆₂ and γ₆₄ lie within 2.5·10⁻⁴ of a point of the 10⁻³ grid, so
+their windows are shifted by 5·10⁻⁴. Zeros from mpmath `findroot`. Euler–Maclaurin N = 62 (N = 61 fails the φ-series
+check at the top corner 122.1), `exp` scaling 2⁻¹⁰ with `exp` Taylor degree 8 (7 fails every thin cover; with scaling
+2⁻⁹ the degree must be 10) and φ order 5 (4 fails the thin covers around γ₆₁, γ₆₄ and γ₆₅); 848 leaves in 14
+certificates, in chunks of at most 6 leaves (`M30_CHUNK_CAP`) with the split chain theorem of M27 (`chi4Chain122_*`).
+About 78 min of kernel time summed (77.8 min certificates, 0.1 min data, 0.5 min `Cert/M30`), built one file at a
+time, about 81 min wall time; peak resident size at most 9.05 GB per module (about 7.1 GB of it the imports).
+Height 123 (an eighth rectangle around γ₆₆) certifies with the same parameters (949 leaves) but took about 89 min of
+kernel time, above the budget; heights 124 and 125 need N = 63, which changes every certificate.
+Tests: `test_m30_certificates`, `test_generated_m30_files_are_current`.
+
+**Step 4, Track 2 novovicies: N(313) = 146 for ζ** (`Cert/M31*`, `Cert/M31`, generated).
+`riemannZeta_zeros_im_le_313`: there is a strictly increasing γ : Fin 146 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin313`: the one hundred and thirty-three windows of `zetaWin293`, then 293.558, 294.965, 295.573, 297.979,
+299.84, 301.649, 302.696, 304.864, 305.7285, 307.219, 310.109, 311.1645, 312.4275) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 313} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_313_ncard`:
+N(313) = 146. These are certified finite zero counts up to height 313; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_293`, then the M29 chain with thirteen big rectangles [293, 294.35], [294.3, 295.25],
+[295.2, 297.15], [297.1, 298.85], [298.8, 300.75], [300.7, 302.15], [302.1, 304.05], [304, 305.25], [305.2, 306.75],
+[306.7, 307.95], [307.9, 310.7], [310.6, 311.85], [311.8, 313.05] and chain heights 294.3, 295.2, 297.1, 298.8, 300.7,
+302.1, 304, 305.2, 306.7, 307.9, 310.6, 311.8, 313, each strictly between two consecutive zeros (the first rectangle
+starts in the gap 291.85 < y < 293.56, inside the last M29 rectangle [290.7, 293.1]; γ₁₄₇ ≈ 313.985 lies above
+313.05, and 313 is at least 0.2 from γ₁₄₆ ≈ 312.428 and γ₁₄₇). Consecutive big rectangles overlap by 0.05; the
+rectangle ends are the ones with the fewest leaves on the grid 0.05. γ₁₄₂, γ₁₄₅ and γ₁₄₆ lie within 2.5·10⁻⁴ of a
+point of the 10⁻³ grid, so their windows are shifted by 5·10⁻⁴. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 84
+with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (scaling 2⁻¹⁰ fails the `exp` range check; N = 83 fails the thin
+cover around γ₁₄₅; degree 9 fails most thin covers), the smallest values the generator accepts; 1621 leaves in 26
+certificates, in chunks of at most 6 leaves (`M31_CHUNK_CAP`) with the split chain theorem of M27 (`zetaChain313_*`);
+the windows lemma is split further at the indices 70, 100, 125 (`M31_WIN_CUTS`, `zetaChain313_windows1` to `4`),
+since one lemma for all 146 cases exceeds the heartbeat limit. About 75 min of kernel time summed (72.5 min
+certificates, 0.4 min data, 1.9 min `Cert/M31`), built one file at a time, about 78 min wall time; peak resident size
+at most 9.09 GB per module (`Cert/M31`; at most 8.53 GB for a certificate, about 6.9 GB of it the imports). Height 315
+(a fourteenth rectangle around γ₁₄₇, 1752 leaves) is estimated at about 80 min of kernel time, above the budget of
+this stage.
+Tests: `test_m31_certificates`, `test_generated_m31_files_are_current`.
+
+**Step 4, Track 2 tricies: N(129) = 70 for L(s, χ₋₄)** (`Cert/M32*`, `Cert/M32`, generated).
+`LFunction_chi4_zeros_im_le_129`: there is a strictly increasing γ : Fin 70 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win129`: the sixty-five windows of `chi4Win122`, then 122.447, 123.794, 125.768, 126.2983,
+127.959) such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 129} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_129_ncard`: N(129) = 70. These are certified finite zero counts up to height 129; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_122`, then the M30 chain with five big rectangles [121.95, 123.15], [123.1, 124.5],
+[124.45, 126], [125.95, 127.5], [127.45, 129.05] and chain heights 123.1, 124.45, 125.95, 127.45, 129, each strictly
+between two consecutive zeros (the first rectangle starts in the gap 120.73 < y < 122.45, inside the last M30
+rectangle [120.1, 122.1]; γ₇₁ ≈ 129.886 lies above 129.05, and 129 is at least 0.2 from γ₇₀ ≈ 127.959 and γ₇₁).
+Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the fewest leaves on the grid 0.05.
+Each thin rectangle spans its whole window (`M32_MARGINS`, a new optional argument of `_chain_cfg`), which needs
+fewer leaves than the margin 2.5·10⁻⁴. γ₆₉ ≈ 126.298776 lies within 2.5·10⁻⁴ of a point of the 10⁻³ grid; in the
+window shifted by 5·10⁻⁴ its thin cover fails, so its window is (126.2983, 126.2993), with γ₆₉ near the centre.
+Zeros from mpmath `findroot`. Euler–Maclaurin N = 65 (N = 64 fails the cover of the last big rectangle; its φ-series
+bound holds only up to height 127.99), `exp` scaling 2⁻¹⁰ with `exp` Taylor degree 8 (7 fails every thin cover, and so
+does scaling 2⁻⁹ with degree 8) and φ order 5 (4 fails the thin cover around γ₆₉), the smallest values the generator
+accepts; 563 leaves in 10 certificates, in chunks of at most 6 leaves (`M32_CHUNK_CAP`) with the split chain theorem
+of M27 (`chi4Chain129_*`). About 64 min of kernel time summed (62.9 min certificates, 0.1 min data, 0.7 min
+`Cert/M32`), built one file at a time, about 65 min wall time; peak resident size at most 9.18 GB per module (about
+7.1 GB of it the imports). No height from 130 to 132 is 0.2 away from the zeros γ₇₁, γ₇₂ ≈ 131.094 and
+γ₇₃ ≈ 132.144; height 133 (three more rectangles, N = 67, 921 leaves in 16 certificates) certifies, built and checked,
+but took about 85 min of kernel time, above the budget of this stage.
+Tests: `test_m32_certificates`, `test_generated_m32_files_are_current`.
+
+**Step 4, Track 2 untricies: N(334) = 159 for ζ** (`Cert/M33*`, `Cert/M33`, generated).
+`riemannZeta_zeros_im_le_334`: there is a strictly increasing γ : Fin 159 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin334`: the one hundred and forty-six windows of `zetaWin313`, then 313.9848, 315.475, 317.7342, 318.8525,
+321.1596, 322.144, 323.4664, 324.8625, 327.4435, 329.0326, 329.9527, 331.474, 333.6449) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 334} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_334_ncard`:
+N(334) = 159. These are certified finite zero counts up to height 334; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_313`, then the M31 chain with thirteen big rectangles [313, 314.95], [314.9, 316.55],
+[316.5, 318.2], [318.15, 319.75], [319.7, 321.5], [321.45, 323.15], [323.1, 324.45], [324.4, 326.15], [326.1, 327.9],
+[327.85, 329.4], [329.35, 330.9], [330.85, 332.35], [332.3, 334.05] and chain heights 314.9, 316.5, 318.15, 319.7,
+321.45, 323.1, 324.4, 326.1, 327.85, 329.35, 330.85, 332.3, 334, each strictly between two consecutive zeros (the first
+rectangle starts in the gap 312.43 < y < 313.99, inside the last M31 rectangle [311.8, 313.05]; γ₁₆₀ ≈ 334.211 lies
+above 334.05, and 334 is at least 0.2 from γ₁₅₉ ≈ 333.645 and γ₁₆₀). Consecutive big rectangles overlap by 0.05; the
+rectangle ends are the ones with the fewest leaves on the grid 0.05. As in M32 each thin rectangle spans its whole
+window (`M33_MARGINS`); each window is the one with the fewest leaves among the windows of width 10⁻³ with lower end on
+the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end. Zeros from mpmath `zetazero`. Euler–Maclaurin N = 87
+with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (N = 86 fails the thin cover around γ₁₅₉ in every such window;
+scaling 2⁻¹⁰ fails the `exp` range check; degree 9 fails the thin cover around γ₁₅₉ in every such window, also with
+N = 92), the smallest values the generator accepts; 1521 leaves in 26 certificates, in chunks of at most 6 leaves
+(`M33_CHUNK_CAP`) with the split chain theorem of M27 (`zetaChain334_*`); the windows lemma is split at the indices
+70, 100, 125, 145 (`M33_WIN_CUTS`, `zetaChain334_windows1` to `5`). About 77 min of kernel time summed (74.2 min
+certificates, 0.4 min data, 2.3 min `Cert/M33`), built one file at a time, about 80 min wall time; peak resident size
+at most 9.50 GB per module (`Cert/M33`; at most 8.56 GB for a certificate, about 6.9 GB of it the imports). The kernel
+time per leaf grows with the height (about 2.6 s near 315, about 3.2 s near 330). Height 335 (a fourteenth rectangle
+around γ₁₆₀, other rectangle ends, about 1634 leaves) is estimated at about 82 min of kernel time, above the budget of
+this stage.
+Tests: `test_m33_certificates`, `test_generated_m33_files_are_current`.
+
+**Step 4, Track 2 duotricies: N(138) = 76 for L(s, χ₋₄)** (`Cert/M34*`, `Cert/M34`, generated).
+`LFunction_chi4_zeros_im_le_138`: there is a strictly increasing γ : Fin 76 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win138`: the seventy windows of `chi4Win129`, then 129.8851, 131.0931, 132.1431, 133.7437,
+135.4903, 136.5468) such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 138} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_138_ncard`: N(138) = 76. These are certified finite zero counts up to height 138; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_129`, then the M32 chain with six big rectangles [129, 130.35], [130.3, 131.45],
+[131.4, 132.55], [132.5, 134.85], [134.8, 136], [135.95, 138.05] and chain heights 130.3, 131.4, 132.5, 134.8,
+135.95, 138, each strictly between two consecutive zeros (the first rectangle starts in the gap 127.96 < y < 129.89,
+inside the last M32 rectangle [127.45, 129.05]; γ₇₇ ≈ 138.457 lies above 138.05, and 138 is at least 0.2 from
+γ₇₆ ≈ 136.547 and γ₇₇). Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the fewest
+leaves on the grid 0.05. As in M32 each thin rectangle spans its whole window (`M34_MARGINS`); as in M33 each window is
+the one with the fewest leaves among the windows of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero at least
+2.5·10⁻⁴ from either end (ties: the zero nearest the centre). Zeros from mpmath `findroot`. Euler–Maclaurin N = 70
+(N = 69 fails the cover of the last big rectangle; its φ-series bound holds only up to height 137.99), `exp` scaling
+2⁻¹⁰ (2⁻⁹ fails the `exp` range check) with `exp` Taylor degree 8 (7 fails the thin cover around γ₇₆ in every such
+window) and φ order 5 (4 fails the thin cover around γ₇₆ in every such window), the smallest values the generator
+accepts; 706 leaves in 12 certificates with the split chain theorem of M27 (`chi4Chain138_*`). The leaf checks are in
+chunks of one piece each (`M34_CHUNK_CAP = 1`): on the same thin certificate this took about 350–400 s of kernel time
+against about 450 s with chunks of at most 3 leaves and about 540 s with chunks of at most 6 leaves. About 66 min of
+kernel time summed (64.5 min certificates, 0.1 min data, 1.2 min `Cert/M34`), built one file at a time, about 67 min
+wall time; peak resident size at most 9.32 GB per module (about 7.1 GB of it the imports). Heights 139 to 141 also
+need γ₇₇ and γ₇₈ ≈ 138.750, whose thin covers fail with `exp` degree 8 in every window (degree 9 covers them with about
+85 leaves each); with two more rectangles, about 1000 leaves at the higher degree, they are estimated above the
+budget of this stage.
+Tests: `test_m34_certificates`, `test_generated_m34_files_are_current`.
+
+**Step 4, Track 2 tertricies: N(353) = 171 for ζ** (`Cert/M35*`, `Cert/M35`, generated).
+`riemannZeta_zeros_im_le_353`: there is a strictly increasing γ : Fin 171 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin353`: the one hundred and fifty-nine windows of `zetaWin334`, then 334.2109, 336.8412, 338.3395, 339.8577,
+341.0418, 342.0545, 344.6612, 346.3474, 347.2722, 349.3158, 350.4079, 351.8781) such that
+{s | ζ(s) = 0, 0 < Im s ≤ 353} = {1/2 + iγ_j} and every zero is simple; `riemannZeta_zeros_im_le_353_ncard`:
+N(353) = 171. These are certified finite zero counts up to height 353; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_334`, then the M33 chain with twelve big rectangles [334, 335.7], [335.65, 337.7],
+[337.65, 339.05], [339, 340.3], [340.25, 341.4], [341.35, 343.55], [343.5, 345.45], [345.4, 346.7], [346.65, 348.45],
+[348.4, 349.85], [349.8, 351.05], [351, 353.05] and chain heights 335.65, 337.65, 339, 340.25, 341.35, 343.5, 345.4,
+346.65, 348.4, 349.8, 351, 353, each strictly between two consecutive zeros (the first rectangle starts in the gap
+333.65 < y < 334.21, inside the last M33 rectangle [332.3, 334.05]; γ₁₇₂ ≈ 353.489 lies above 353.05, and 353 is at
+least 0.2 from γ₁₇₁ ≈ 351.879 and γ₁₇₂). Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones
+with the fewest leaves summed over the chain (dynamic programming) among at most eight ends on the grid 0.05 per gap,
+each end at least 0.1 above the zero below it and its rectangle top at least 0.1 below the zero above it. As in M33
+each thin rectangle spans its whole window (`M35_MARGINS`), and each window is the one with the fewest leaves among the
+windows of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end (ties: the zero
+nearest the centre). Zeros from mpmath `zetazero`. Euler–Maclaurin N = 90 with `exp` scaling 2⁻¹¹ and `exp` Taylor
+degree 10 (N = 89 fails the thin cover around γ₁₇₀ in every such window; scaling 2⁻¹⁰ fails the thin cover around γ₁₆₆
+in every such window; degree 9 fails the thin cover around γ₁₆₄ and γ₁₆₇ in every such window), the smallest values the
+generator accepts; 1437 leaves in 24 certificates, in chunks of one piece each (`M35_CHUNK_CAP = 1`, as in M34), with
+the split chain theorem of M27 (`zetaChain353_*`); the windows lemma is split at the indices 70, 100, 125, 145, 160
+(`M35_WIN_CUTS`, `zetaChain353_windows1` to `6`). About 63 min of build time summed (59.6 min certificates, 0.6 min data,
+2.6 min `Cert/M35`; almost all of it kernel time, the imports load in about 3 s per module), built one file at a time,
+about 63 min wall time; peak resident size at most 9.85 GB per module (`Cert/M35`; at most 8.60 GB for a certificate,
+about 6.7 GB of it the imports). The time per leaf is about 2.0–2.6 s. Height 354 or 355 (a thirteenth rectangle around
+γ₁₇₂ ≈ 353.489, about 120 more leaves) is estimated at about 68 min of build time, above the budget of this stage.
+Tests: `test_m35_certificates`, `test_generated_m35_files_are_current`.
+
+**Step 4, Track 2 quattuortricies: N(143) = 80 for L(s, χ₋₄)** (`Cert/M36*`, `Cert/M36`, generated).
+`LFunction_chi4_zeros_im_le_143`: there is a strictly increasing γ : Fin 80 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win143`: the seventy-six windows of `chi4Win138`, then 138.4569, 138.7497, 141.253, 142.3939)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 143} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_143_ncard`: N(143) = 80. These are certified finite zero counts up to height 143; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_138`, then the M34 chain with four big rectangles [138, 138.65], [138.6, 141.1],
+[141.05, 142.05], [142, 143.05] and chain heights 138.6, 141.05, 142, 143, each strictly between two consecutive zeros
+(the first rectangle starts in the gap 136.55 < y < 138.46, inside the last M34 rectangle [135.95, 138.05];
+γ₈₁ ≈ 143.329 lies above 143.05, and 143 is at least 0.2 from γ₈₀ ≈ 142.394 and γ₈₁; 144 would need N = 73 and 145 is
+within 0.2 of γ₈₂ ≈ 144.978). Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the
+fewest leaves on the grid 0.05 (one rectangle at a time from the bottom up, the next rectangle's leaves included).
+As in M34 each thin rectangle spans its whole window (`M36_MARGINS`), and each window is the one with the fewest leaves
+among the windows of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end (ties:
+the zero nearest the centre; for γ₇₈ only one such window passes). Zeros from mpmath `findroot` (γ₇₇ ≈ 138.457,
+γ₇₈ ≈ 138.750, γ₇₉ ≈ 141.254, γ₈₀ ≈ 142.394). Euler–Maclaurin N = 72 (with N = 71 the φ-series bound holds only up
+to height 142, below the top 143.05 of the last big rectangle), `exp` scaling 2⁻¹⁰ (2⁻⁹ fails the cover of the first
+big rectangle) with `exp` Taylor degree 9 (8 fails the thin covers around γ₇₇ and γ₇₈ in every such window) and φ order
+4 (3 fails the thin covers around γ₇₇ to γ₇₉ in every such window), the smallest values the generator accepts; 574
+leaves in 8 certificates, in chunks of one piece each (`M36_CHUNK_CAP = 1`, as in M34), with the split chain theorem
+of M27 (`chi4Chain143_*`). About 53 min of kernel time summed (52.1 min certificates, 0.1 min data, 0.7 min
+`Cert/M36`), built one file at a time, about 54 min wall time; peak resident size at most 9.72 GB per module
+(`M36Chi4Thin78`, 108 leaves; about 7.1 GB of it the imports; `Cert/M36` 7.56 GB). The time per leaf is about
+3.6–7.2 s. Height 144 (γ₈₁ ≈ 143.329 as well, N = 73, another rectangle pair of about 120 leaves) is estimated above
+the time budget of this stage.
+Tests: `test_m36_certificates`, `test_generated_m36_files_are_current`.
+**Step 4, Track 2 quintricies: N(367) = 180 for ζ** (`Cert/M37*`, `Cert/M37`, generated).
+`riemannZeta_zeros_im_le_367`: there is a strictly increasing γ : Fin 180 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin367`: the one hundred and seventy-one windows of `zetaWin353`, then 353.4884, 356.017, 357.1508, 357.9522,
+359.7433, 361.2888, 363.3308, 364.7355, 366.2122) such that {s | ζ(s) = 0, 0 < Im s ≤ 367} = {1/2 + iγ_j} and every
+zero is simple; `riemannZeta_zeros_im_le_367_ncard`: N(367) = 180. These are certified finite zero counts up to height
+367; they are not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_353`, then the M35 chain with nine big rectangles [352.85, 354.6], [354.55, 356.7],
+[356.65, 357.65], [357.6, 359], [358.95, 360.45], [360.4, 361.95], [361.9, 363.95], [363.9, 365.4], [365.35, 367.05]
+and chain heights 354.55, 356.65, 357.6, 358.95, 360.4, 361.9, 363.9, 365.35, 367, each strictly between two
+consecutive zeros (the first rectangle starts in the gap 351.88 < y < 353.49, inside the last M35 rectangle
+[351, 353.05]; γ₁₈₁ ≈ 367.994 lies above 367.05, and 367 is at least 0.2 from γ₁₈₀ ≈ 366.213 and γ₁₈₁; 368 is within
+0.2 of γ₁₈₁, 369 and 370 are within 0.2 of γ₁₈₂ ≈ 368.968 and γ₁₈₃ ≈ 370.051, so the next admissible height is 371,
+three zeros more). Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the fewest leaves
+summed over the chain (dynamic programming) among at most eight ends on the grid 0.05 per gap, each end at least 0.1
+above the zero below it and its rectangle top at least 0.1 below the zero above it, as in M35. Each thin rectangle
+spans its whole window (`M37_MARGINS`), and each window is the one with the fewest leaves among the windows of width
+10⁻³ with lower end on the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end (ties: the zero nearest the centre;
+for γ₁₇₄ only one such window passes). Zeros from mpmath `zetazero`. Euler–Maclaurin N = 95 with `exp` scaling 2⁻¹¹
+and `exp` Taylor degree 10 (N = 94 fails the thin cover around γ₁₇₄ in every such window, N = 90 those around γ₁₇₄,
+γ₁₇₅, γ₁₇₉ and γ₁₈₀; scaling 2⁻¹⁰ and degree 9 each fail the thin covers around γ₁₇₄ and γ₁₇₅ in every such window;
+the Bernoulli order K = 8 is the largest the generator has), the smallest values the generator accepts; 1065 leaves
+in 18 certificates, in chunks of one piece each (`M37_CHUNK_CAP = 1`, as in M34), with the split chain theorem of M27
+(`zetaChain367_*`); the windows lemma is split at the indices 70, 100, 125, 145, 160, 170 (`M37_WIN_CUTS`, one cut
+more than M35, `zetaChain367_windows1` to `7`). The gap lemma is split at the same
+indices (`zetaChain367_gap1` to `7`; with 180 zeros one gap lemma exceeds the heartbeat limit). About 68 min of build
+time summed (63.5 min certificates, 0.7 min data, 3.5 min `Cert/M37`; almost all of it kernel time), built one file at
+a time; peak resident size at most 8.77 GB for a certificate (`M37ZetaBig180`) and 10.33 GB for `Cert/M37` (finer
+windows cuts do not lower it). The time per leaf is about 2.8–4.3 s. Height 371 or 372 (three more rectangles around
+γ₁₈₁ to γ₁₈₃, about 350 more leaves) is estimated at about 90 min of build time, above the budget of this stage.
+Tests: `test_m37_certificates`, `test_generated_m37_files_are_current`.
+
+**Step 4, Track 2 sextricies: N(147) = 83 for L(s, χ₋₄)** (`Cert/M38*`, `Cert/M38`, generated).
+`LFunction_chi4_zeros_im_le_147`: there is a strictly increasing γ : Fin 83 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win147`: the eighty windows of `chi4Win143`, then 143.3285, 144.9777, 146.5215)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 147} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_147_ncard`: N(147) = 83. These are certified finite zero counts up to height 147; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_143`, then the M36 chain with three big rectangles [143, 143.95], [143.9, 145.95],
+[145.9, 147.05] and chain heights 143.9, 145.9, 147, each strictly between two consecutive zeros (the first rectangle
+starts in the gap 142.39 < y < 143.33, inside the last M36 rectangle [142, 143.05]; γ₈₄ ≈ 147.935 lies above 147.05,
+and 147 is at least 0.2 from γ₈₃ ≈ 146.522 and γ₈₄; 148 and 149 are within 0.2 of γ₈₄ and γ₈₅ ≈ 149.189).
+Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the fewest leaves summed over the three
+rectangles on the grid 0.1, refined on the grid 0.05 around the best ends (ties: the lower ends). As in M36 each thin
+rectangle spans its whole window (`M38_MARGINS`), and each window is the one with the fewest leaves among the windows
+of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end. Zeros from mpmath
+`findroot` (γ₈₁ ≈ 143.329, γ₈₂ ≈ 144.978, γ₈₃ ≈ 146.522). Euler–Maclaurin N = 74 (with N = 73 the φ-series bound fails
+at the top 147.05 of the last big rectangle), `exp` scaling 2⁻¹⁰ (2⁻⁹ fails the covers of all three big rectangles)
+with `exp` Taylor degree 9 (8 fails the thin covers around γ₈₁ and γ₈₃ in every such window) and φ order 4 (3 fails
+the same thin covers in every such window), the smallest values the generator accepts; 329 leaves in 6 certificates,
+in chunks of one piece each (`M38_CHUNK_CAP = 1`, as in M36), with the split chain theorem of M27 (`chi4Chain147_*`).
+About 46 min of kernel time summed (44.5 min certificates, 0.5 min data, 1.5 min `Cert/M38`), built one file at a
+time, about 47 min wall time; peak resident size at most 9.63 GB per module (`M38Chi4Big82`, 58 leaves; about 7.1 GB
+of it the imports; `Cert/M38` 7.54 GB). The time per leaf is about 6.4–10.5 s. The next admissible heights, 150 (γ₈₄
+and γ₈₅ as well, N = 76) and 151 (γ₈₆ ≈ 150.296 too), are estimated at about 75 and 90 min, above the budget of this
+stage.
+Tests: `test_m38_certificates`, `test_generated_m38_files_are_current`.
+**Step 4, Track 2 septentricies: N(375) = 185 for ζ** (`Cert/M39*`, `Cert/M39`, generated).
+`riemannZeta_zeros_im_le_375`: there is a strictly increasing γ : Fin 185 → ℝ with γ_j in the window (w_j, w_j + 10⁻³)
+(`zetaWin375`: the one hundred and eighty windows of `zetaWin367`, then 367.9931, 368.9679, 370.0503, 373.0614,
+373.8644) such that {s | ζ(s) = 0, 0 < Im s ≤ 375} = {1/2 + iγ_j} and every zero is simple;
+`riemannZeta_zeros_im_le_375_ncard`: N(375) = 185. These are certified finite zero counts up to height 375; they are
+not evidence for RH above that height.
+Route: `riemannZeta_zeros_im_le_367`, then the M37 chain with five big rectangles [367, 368.45], [368.4, 369.5],
+[369.45, 372.2], [372.15, 373.4], [373.35, 375.05] and chain heights 368.4, 369.45, 372.15, 373.35, 375, each strictly
+between two consecutive zeros (the first rectangle starts at 367, in the gap 366.21 < y < 367.99 and inside the last
+M37 rectangle [365.35, 367.05]; γ₁₈₆ ≈ 375.826 lies above 375.05, and 375 is at least 0.2 from γ₁₈₅ ≈ 373.865 and
+γ₁₈₆; 368 to 370 are within 0.2 of γ₁₈₁ ≈ 367.994, γ₁₈₂ ≈ 368.968, γ₁₈₃ ≈ 370.051, 373 and 374 within 0.2 of
+γ₁₈₄ ≈ 373.062 and γ₁₈₅; 371 and 372 are admissible with three zeros more). Consecutive big rectangles overlap by
+0.05; the rectangle ends are the ones with the fewest leaves summed over the chain (dynamic programming) among at most
+eight ends on the grid 0.05 per gap, each end at least 0.1 above the zero below it and its rectangle top at least 0.1
+below the zero above it, as in M37. Each thin rectangle spans its whole window (`M39_MARGINS`), and each window is the
+one with the fewest leaves among the windows of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero at least
+2.5·10⁻⁴ from either end (ties: the zero nearest the centre). Zeros from mpmath `zetazero`. Euler–Maclaurin N = 97
+with `exp` scaling 2⁻¹¹ and `exp` Taylor degree 10 (N = 96 fails the thin cover around γ₁₈₂ in every such window,
+N = 95 those around γ₁₈₁, γ₁₈₂ and γ₁₈₅; scaling 2⁻¹⁰ and degree 9 each fail the thin covers around γ₁₈₃ to γ₁₈₅ in
+every such window), the smallest values the generator accepts; 655 leaves in 10 certificates, in chunks of one piece
+each (`M39_CHUNK_CAP = 1`, as in M37), with the split chain theorem of M27 (`zetaChain375_*`); the windows lemma and
+the gap lemma are split at the indices 70, 100, 125, 145, 160, 170 (`M39_WIN_CUTS`, the cuts of M37,
+`zetaChain375_windows1` to `7`, `zetaChain375_gap1` to `7`; one more cut at 180 raises the peak of `Cert/M39` from
+10.53 to 10.61 GB, since every windows part does a case split over all 185 indices). About 41 min of build time summed (37.7 min certificates, 0.6 min data,
+3 min `Cert/M39`; almost all of it kernel time), built one file at a time; peak resident size at most 8.88 GB for a
+certificate (`M39ZetaThin185`) and 10.53 GB for `Cert/M39` (6.8 GB of it the imports). The time per leaf is about
+2.9–4.5 s. The thin covers around γ₁₈₆ ≈ 375.826 and γ₁₈₇ ≈ 376.324 fail in every such window with N = 95, 97 and 100
+(scaling 2⁻¹¹, degree 10), so the next admissible heights 377 to 379 need other parameters (not searched in this
+stage).
+Tests: `test_m39_certificates`, `test_generated_m39_files_are_current`.
+**Step 4, Track 2 octotricies: N(150) = 85 for L(s, χ₋₄)** (`Cert/M40*`, `Cert/M40`, generated).
+`LFunction_chi4_zeros_im_le_150`: there is a strictly increasing γ : Fin 85 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win150`: the eighty-three windows of `chi4Win147`, then 147.9339, 149.1878)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 150} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_150_ncard`: N(150) = 85. These are certified finite zero counts up to height 150; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_147`, then the M38 chain with two big rectangles [147, 148.2], [148.15, 150.05]
+and chain heights 148.15, 150, each strictly between two consecutive zeros (the first rectangle starts at 147, in the
+gap 146.52 < y < 147.93 and inside the last M38 rectangle [145.9, 147.05]; γ₈₆ ≈ 150.296 lies above 150.05, and 150
+is at least 0.2 from γ₈₅ ≈ 149.188 and γ₈₆; the zeros in (147, 155] are 147.935, 149.188, 150.296, 151.962, 153.700,
+154.576). Consecutive big rectangles overlap by 0.05; the rectangle ends are the ones with the fewest leaves summed over
+both rectangles on the grid 0.05 (ties: the lower ends). As in M38 each thin rectangle spans its whole window
+(`M40_MARGINS`), and each window is the one with the fewest leaves among the windows of width 10⁻³ with lower end on
+the grid 10⁻⁴ and the zero at least 2.5·10⁻⁴ from either end. Zeros from mpmath `findroot` on L(1/2 + it, χ₋₄)
+(γ₈₄ ≈ 147.935, γ₈₅ ≈ 149.188). Euler–Maclaurin N = 76 (with N = 75 the φ-series bound fails at the top 150.05 of the
+last big rectangle), `exp` scaling 2⁻¹⁰ (2⁻⁹ fails the covers of both big rectangles) with `exp` Taylor degree 9
+(8 fails the thin covers around γ₈₄ and γ₈₅ in every such window) and φ order 4 (3 fails the same thin covers in every
+such window), the smallest values the generator accepts; 254 leaves in 4 certificates (48, 64, 66, 76), in chunks of
+one piece each (`M40_CHUNK_CAP = 1`, as in M38), with the split chain theorem of M27 (`chi4Chain150_*`).
+About 32 min of kernel time summed (30.8 min certificates, 0.4 min data, 1.1 min `Cert/M40`), built one file at a
+time, about 34 min wall time; peak resident size at most 9.70 GB per module (`M40Chi4Thin85`, 76 leaves; `Cert/M40`
+7.67 GB). The time per leaf is about 4.6–9.0 s. The next admissible height 151 (γ₈₆ ≈ 150.296 as well) was not
+attempted in this stage.
+Tests: `test_m40_certificates`, `test_generated_m40_files_are_current`.
+**Step 4, Track 2 novotricies: N(153) = 87 for L(s, χ₋₄)** (`Cert/M41*`, `Cert/M41`, generated).
+`LFunction_chi4_zeros_im_le_153`: there is a strictly increasing γ : Fin 87 → ℝ with γ_j in the window
+(w_j, w_j + 10⁻³) (`chi4Win153`: the eighty-five windows of `chi4Win150`, then 150.2958, 151.9615)
+such that {s | L(s, χ₋₄) = 0, 0 < Im s ≤ 153} = {1/2 + iγ_j} and every zero is simple;
+`LFunction_chi4_zeros_im_le_153_ncard`: N(153) = 87. These are certified finite zero counts up to height 153; they
+are not evidence for GRH above that height.
+Route: `LFunction_chi4_zeros_im_le_150`, then the M40 chain with two big rectangles [150, 150.9], [150.85, 153.05]
+and chain heights 150.85, 153, each strictly between two consecutive zeros (the first rectangle starts at 150, in the
+gap 149.19 < y < 150.30 and inside the last M40 rectangle [148.15, 150.05]; γ₈₈ ≈ 153.700 lies above 153.05, and 153
+is at least 0.6 from γ₈₇ ≈ 151.962 and γ₈₈; the zeros in (150, 154] are 150.296, 151.962, 153.700). Consecutive big
+rectangles overlap by 0.05; the rectangle ends are the ones with the fewest leaves summed over both rectangles on the
+grid 0.05 (ties: the lower ends). As in M38 each thin rectangle spans its whole window (`M41_MARGINS`), and each
+window is the one with the fewest leaves among the windows of width 10⁻³ with lower end on the grid 10⁻⁴ and the zero
+at least 2.5·10⁻⁴ from either end (ties: the lower ends). Zeros from mpmath `findroot` on L(1/2 + it, χ₋₄)
+(γ₈₆ ≈ 150.296, γ₈₇ ≈ 151.962). Euler–Maclaurin N = 77 (with N = 76 the φ-series bound fails at the top 153.05 of the
+last big rectangle), `exp` scaling 2⁻¹⁰ (2⁻⁹ fails the covers of both big rectangles) with `exp` Taylor degree 9
+(8 fails the thin covers around γ₈₆ and γ₈₇ in every such window) and φ order 4 (3 fails the thin cover around γ₈₆
+in every such window), the smallest values the generator accepts; 223 leaves in 4 certificates (42, 66, 58, 57), in
+chunks of one piece each (`M41_CHUNK_CAP = 1`, as in M38), with the split chain theorem of M27 (`chi4Chain153_*`).
+About 27 min of kernel time summed (25.2 min certificates, 0.4 min data, 1.5 min `Cert/M41`), built one file at a
+time, about 28 min wall time; peak resident size at most 9.69 GB per module (`M41Chi4Big86`, 42 leaves; `Cert/M41`
+7.62 GB). The time per leaf is about 5.7–7.9 s. The next admissible heights above 153 (γ₈₈ ≈ 153.700) were not
+attempted in this stage.
+Tests: `test_m41_certificates`, `test_generated_m41_files_are_current`.
 * T3c (`ZetaTailExplicit.lean`, unconditional, ζ at α = 1): the ζ tower is square-summable and
   Σ_{m≥n}|c_m^ζ(1)|² ≤ K (C² (√log(2n)/c + 1/(2c²)) e^{−2c√log(2n)} + n^{−3/4}) with c = `cMzeta` = 5·10⁻⁷,
   C = `CMzeta` and K = `KZetaTail` = 2(3 + 4π²)²(114 + π⁴/36) (`towerZeta_tsum_tail_explicit_one`), from the explicit de la

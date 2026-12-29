@@ -931,6 +931,130 @@ PROVED = {
         "the zeros of zeta with 0 < Im s <= 145 are exactly fifty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.riemannZeta_zeros_im_le_145_ncard":
         "N(145) = 50 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_50":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 50 are exactly twenty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_50_ncard":
+        "N(50) = 20 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_160":
+        "the zeros of zeta with 0 < Im s <= 160 are exactly fifty-eight simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_160_ncard":
+        "N(160) = 58 for zeta",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_175":
+        "the zeros of zeta with 0 < Im s <= 175 are exactly sixty-six simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_175_ncard":
+        "N(175) = 66 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_60":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 60 are exactly twenty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_60_ncard":
+        "N(60) = 25 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_190":
+        "the zeros of zeta with 0 < Im s <= 190 are exactly seventy-four simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_190_ncard":
+        "N(190) = 74 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_68":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 68 are exactly thirty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_68_ncard":
+        "N(68) = 30 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_203":
+        "the zeros of zeta with 0 < Im s <= 203 are exactly eighty-one simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_203_ncard":
+        "N(203) = 81 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_76":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 76 are exactly thirty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_76_ncard":
+        "N(76) = 35 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_214":
+        "the zeros of zeta with 0 < Im s <= 214 are exactly eighty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_214_ncard":
+        "N(214) = 87 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_84":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 84 are exactly forty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_84_ncard":
+        "N(84) = 40 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_225":
+        "the zeros of zeta with 0 < Im s <= 225 are exactly ninety-four simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_225_ncard":
+        "N(225) = 94 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_91":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 91 are exactly forty-four simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_91_ncard":
+        "N(91) = 44 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_235":
+        "the zeros of zeta with 0 < Im s <= 235 are exactly ninety-nine simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_235_ncard":
+        "N(235) = 99 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_95":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 95 are exactly forty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_95_ncard":
+        "N(95) = 47 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_249":
+        "the zeros of zeta with 0 < Im s <= 249 are exactly one hundred and seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_249_ncard":
+        "N(249) = 107 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_101":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 101 are exactly fifty-one simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_101_ncard":
+        "N(101) = 51 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_266":
+        "the zeros of zeta with 0 < Im s <= 266 are exactly one hundred and seventeen simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_266_ncard":
+        "N(266) = 117 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_112":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 112 are exactly fifty-eight simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_112_ncard":
+        "N(112) = 58 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_293":
+        "the zeros of zeta with 0 < Im s <= 293 are exactly one hundred and thirty-three simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_293_ncard":
+        "N(293) = 133 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_122":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 122 are exactly sixty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_122_ncard":
+        "N(122) = 65 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_313":
+        "the zeros of zeta with 0 < Im s <= 313 are exactly one hundred and forty-six simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_313_ncard":
+        "N(313) = 146 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_129":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 129 are exactly seventy simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_129_ncard":
+        "N(129) = 70 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_334":
+        "the zeros of zeta with 0 < Im s <= 334 are exactly one hundred and fifty-nine simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_334_ncard":
+        "N(334) = 159 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_138":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 138 are exactly seventy-six simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_138_ncard":
+        "N(138) = 76 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_353":
+        "the zeros of zeta with 0 < Im s <= 353 are exactly one hundred and seventy-one simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_353_ncard":
+        "N(353) = 171 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_143":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 143 are exactly eighty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_143_ncard":
+        "N(143) = 80 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_367":
+        "the zeros of zeta with 0 < Im s <= 367 are exactly one hundred and eighty simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_367_ncard":
+        "N(367) = 180 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_147":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 147 are exactly eighty-three simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_147_ncard":
+        "N(147) = 83 for L(s, chi_-4)",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_375":
+        "the zeros of zeta with 0 < Im s <= 375 are exactly one hundred and eighty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.riemannZeta_zeros_im_le_375_ncard":
+        "N(375) = 185 for zeta",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_150":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 150 are exactly eighty-five simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_150_ncard":
+        "N(150) = 85 for L(s, chi_-4)",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_153":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 153 are exactly eighty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_153_ncard":
+        "N(153) = 87 for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
