@@ -10,7 +10,7 @@ This document does not repeat them.
 **Conclusion: no transfer found.** None of the three frameworks (Weil, de Branges, Bernstein–Widder/moment problems)
 gives Pick positivity of `C` on `(3/4,1)` from arithmetic input without GRH. In all three the same thing happens:
 positivity is free at every *finite* level (fixed `α`, fixed cutoff, finite Dirichlet truncation, small support), and
-what is missing is a limit or cross-line statement. Each such statement is equivalent to GRH (for `C_N → C`, given `FinAE`). §4 states this
+what is missing is a limit or cross-line statement. The limit statements involved are equivalent to GRH (for `C_N → C`, given `FinAE`); the other missing objects do not exist or would already imply Pick PSD (§5). §4 states this
 obstruction precisely.
 
 Notation as in LR §0: `H(s) = Γ(s)(1/L(1−2s) − 1/L(1))`, `w = 1−2s`, the line `Re s = 1−α` is `Re w = σ := 2α−1`,

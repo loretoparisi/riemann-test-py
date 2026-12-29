@@ -108,7 +108,7 @@ and that they cannot prove this even under the Riemann hypothesis.
 Dixit, Roy and Zaharescu \cite{DRZ} proved a one-variable generalisation of these (their Theorem~1.2, $\alpha\beta=1$, with a Gauss
 sum) in which a zero of multiplicity $m_\rho$ contributes a derivative of order $m_\rho-1$ of a residue-type quantity, so that
 simplicity is no longer assumed; the zero sum is bracketed over close pairs of zeros. The same residue mechanism gives our
-multiplicity expansions (Section~\ref{sec:multiplicity}). They also gave a Riesz-type criterion for primitive $\chi$ modulo $q\ge3$ (their Theorem~4.2 with $z=0$): GRH for $\chi$ holds if and only if a series $Q_0(y,\chi)$ is $O(y^{-1/4+\delta})$ for every $\delta>0$; numerically, $Q_0(y,\chi)=xM_\chi'(x)$ at $x=\pi y/q$.
+multiplicity expansions (Section~\ref{sec:multiplicity}). They also gave a Riesz-type criterion for primitive $\chi$ modulo $q\ge3$ (their Theorem~4.2 with $z=0$): GRH for $\chi$ holds if and only if a series $Q_0(y,\chi)$ is $O(y^{-1/4+\delta})$ for every $\delta>0$; differentiating the power series $M_\chi(x)=\sum_{m\ge0}(-x)^m/(m!\,L(2m+1,\chi))$ termwise gives $Q_0(y,\chi)=xM_\chi'(x)$ at $x=\pi y/q$.
 \item Garg and Maji \cite{GM} proved that GRH for primitive $\chi$ holds if and only if
 \[\textstyle\sum\chi(n)\mu(n)n^{-k}e^{-x/n^\ell}=O(x^{-k/\ell+1/(2\ell)+\varepsilon})\qquad(k\ge1,\ \ell>0),\]
 and $k=1$, $\ell=2$ is $M_\chi$.
@@ -710,7 +710,7 @@ For (ii): $\Re(1-2s)\ge1$ when $-1/2\le\Re s\le0$, so $L(1-2s,\chi)\ne0$ and $H$
 Item (iii) is Mellin--Plancherel on $\Re s=0$, the case $c=1-\alpha=0$ of the counterterm line, and (iv) is Parseval in the complete orthonormal system of Section~\ref{sec:counterterm}.
 \end{proof}
 
-\noindent The statement is about $f_\chi$ and not about $M_\chi$: the norm of $M_\chi$ is infinite at every $\alpha\ge1$ (Theorem~\ref{thm:single}), because $M_\chi(0^+)=1/L(1,\chi)\ne0$, and the counterterm absorbs that constant. The counterterm line for the exponent $\alpha$ is $\Re w=2\alpha-1$. For $\alpha<1$ it
+\noindent The statement is about $f_\chi$ and not about $M_\chi$: the norm of $M_\chi$ is infinite at every $\alpha\ge1$ (Theorem~\ref{thm:single}), because $M_\chi(0^+)=1/L(1,\chi)\ne0$, and the counterterm absorbs that constant. The counterterm line for the exponent $\alpha$ is $\Re w=2\alpha-1$. For $\frac12<\alpha<1$ it
 lies inside the critical strip, where the zeros are, and this is where GRH enters. For $\alpha=1$ it is $\Re w=1$, where $L$ has no zeros (Mathlib), so the endpoint is unconditional. This does not bear on the open range $(3/4,1)$.
 
 \subsection*{U3. The classical zero-free region and the decay of $M_\chi$}
@@ -751,7 +751,7 @@ and $|L(s,\psi)|\le C(|\Im s|+3)$ on $1/4\le\Re s\le4$, $|\Im s|\ge1/4$ (\lean{e
 $\Re\bigl(3(-L'/L)(\sigma,1)+4(-L'/L)(\sigma+it,\chi)+(-L'/L)(\sigma+2it,\chi^2)\bigr)\ge0$ for $\sigma>1$ (\lean{logDeriv_341}), is termwise
 $3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0$. For (i), apply Lemma~\ref{lem:landau} at $\sigma+i\gamma$ and $\sigma+2i\gamma$ with $\sigma=1+\delta/\log(|\gamma|+3)$
 and $M=O(\log(|\gamma|+3))$ from the strip bound: a zero $\beta+i\gamma$ contributes $1/(\sigma-\beta)$, and the $3$-$4$-$1$ inequality gives
-$4/(\sigma-\beta)\le3\log(|\gamma|+3)/\delta+O_\delta(\log(|\gamma|+3))$, hence $1-\beta\gg\delta/\log(|\gamma|+3)$ for small $\delta$. For (ii), Lemma~\ref{lem:landau} at
+$4/(\sigma-\beta)\le3\log(|\gamma|+3)/\delta+O\bigl((1+\log\frac1\delta)\log(|\gamma|+3)\bigr)$, hence $1-\beta\gg\delta/\log(|\gamma|+3)$ for small $\delta$. For (ii), Lemma~\ref{lem:landau} at
 $1+\eta/\log(|\Im w|+3)+i\Im w$, with the zeros of the disc kept at distance $\gg1/\log$ by (i), bounds $L'/L$ in a slightly smaller region. For (iii), integrate
 $L'/L$ (Gronwall) along the horizontal segment from $w$ to $\Re w=1+\eta/\log(|\Im w|+3)$, where $|1/L|\le1+\log(|\Im w|+3)/\eta$; this gives
 $|1/L(w,\chi)|\ll\log(|\Im w|+3)$, that is, $A=1$. For $\chi=1$ the discs used never meet the pole $s=1$, which gives the versions with the suffix \texttt{\_gen}.
@@ -1043,7 +1043,7 @@ with an explicit bound for $R_K$ in terms of $|(s)_{2K}|$ and $(N+a)^{-\Re s-2K+
 \end{theorem}
 
 \noindent The formula is proved for $\Re s>1$ by letting the upper limit of the finite formula tend to infinity, and extended by the identity theorem. On top of it, the evaluator works in integer
-fixed point at scale $2^{-64}$, with first-order Taylor models $f(c+h)\in f_0+f_1h+B(0,r)$ on discs. Exponentials use $2^{-8}$ scaling, Taylor order $12$ (in the later stages $2^{-8}$ to $2^{-10}$ and orders $8$ to $12$) and squaring, and logarithms
+fixed point at scale $2^{-64}$, with first-order Taylor models $f(c+h)\in f_0+f_1h+B(0,r)$ on discs. Exponentials use $2^{-8}$ scaling, Taylor order $12$ (in the later stages $2^{-8}$ to $2^{-11}$ and orders $8$ to $12$) and squaring, and logarithms
 are certified from exponential enclosures of untrusted guesses. The soundness lemmas (\lean{zetaHP_sound}, \lean{lchi4HP_sound}) say that a passing leaf test with label $j$ puts $(s-1)\zeta(s)$,
 respectively $L(s,\chi_{-4})$, in the open half-plane $\Re(\overline{\omega^j}z)>0$, $\omega=e^{i\pi/4}$, on the whole leaf rectangle. An untrusted Python generator (\path{riemann_lab/lean_cert.py}), which mirrors the Lean evaluator in exact integers, produces subdivision
 trees and boundary certificates; a wrong certificate makes the kernel check fail and cannot make Lean accept a false statement.
@@ -1737,7 +1737,7 @@ Eighth, \lean{Mzeta} is \lean{Mt} for the trivial character modulo~$1$, because 
 $\sum\mu(n)n^{-1}e^{-x/n^2}$ uses $\sum\mu(n)/n=0$, which is classical and is not part of the Lean development. Ninth, the constants in Theorem~\ref{thm:zfr} are existential and not explicit; those of Theorem~\ref{thm:zetaeff} are explicit numerals but poor: the multiplicative constants are very large, and $c_0$ and $c_M$ are very small.
 Tenth, \lean{grh_iff_tower_tail} and \lean{riemannHypothesis_iff_towerZeta_bounded} are, like \lean{grh_iff_finite_norm}, equivalences between statements not proved here, and
 \lean{not_grh_of_counterterm_midpoint} and \lean{not_grh_of_counterterm_pick_neg} are refutation criteria whose hypotheses nobody has verified; none of them proves or disproves GRH.
-Eleventh, \lean{counterterm} is a Bochner integral, hence $0$ when $|H|^2$ is not integrable on the line; under GRH it is finite on $(3/4,1)$ and equals the norm of $f_\chi$
+Eleventh, \lean{counterterm} is a Bochner integral, hence $0$ when $|H|^2$ is not integrable on the line; for $\chi\ne1$, under GRH, it is finite on $(3/4,1)$ and equals the squared norm of $f_\chi$
 (\lean{normF_eq_counterterm}), and Theorem~\ref{thm:pick}(ii) is stated for this Lean value.
 
 
@@ -1818,8 +1818,8 @@ The Hardy--Littlewood--Ramanujan criterion has a natural Hilbert-scale form in w
 Majorana's discrete-series norm and Masullo's line seminorms compute the same number, up to an explicit constant. Its unconditional half is now a
 Lean theorem with no hypothesis, and so is the equivalence, for primitive $\chi\ne1$, between GRH and finiteness of the norms on $(3/4,1)$.
 Neither side of that equivalence is proved here. The converse also holds at a single exponent: for $\chi\ne1$ a finite norm at $\alpha<1$ forces
-$\Re\rho<2\alpha-1$ for every nontrivial zero, for primitive $\chi\ne1$ with a nontrivial zero the exponents with finite norm are those in $((1+\Theta_\chi)/2,1)$ (the endpoint
-being excluded when $\Theta_\chi$ is attained by a zero), and for $0<\alpha<1$ the partial sums of Majorana's tower are bounded exactly when the norm is finite,
+$\Re\rho<2\alpha-1$ for every nontrivial zero, for primitive $\chi\ne1$ with a nontrivial zero the exponents with finite norm form the interval $((1+\Theta_\chi)/2,1)$, possibly with its left
+endpoint, and exactly the open interval when $\Theta_\chi$ is attained by a zero, and for $0<\alpha<1$ the partial sums of Majorana's tower are bounded exactly when the norm is finite,
 with no assumption on the zeros. For primitive $\chi\ne1$, under GRH, simple zeros and absolute convergence the blow-up constant $B_\chi$ is a Lean theorem too; it extends to zeros of any multiplicity,
 a lower bound holds under GRH alone, and the full limit follows from GRH, a bound $m_\rho\le K$ on the multiplicities and the named hypothesis \texttt{ZeroL2Log}, which we do not prove. Steps~2 and~3 remove the hypotheses wherever the classical theory allows. For primitive $\chi$ the zero terms, with
 multiplicity, sum along good heights to $f_\chi$ minus an explicit remainder; a finite norm at some exponent is equivalent to quasi-GRH;

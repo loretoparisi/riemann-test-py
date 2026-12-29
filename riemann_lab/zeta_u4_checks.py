@@ -232,10 +232,11 @@ def check_verdict(quick: bool) -> Check:
              "H_zeta(s) = Gamma(s)/zeta(1-2s) = -2Gamma(s+1)/Z1(1-2s), H(0) = -2 | proved | analytic",
              "int_0^oo M_zeta x^(s-1) dx = H_zeta(s), -1 < Re s < 0      | proved   | mellin",
              "the same on 0 <= Re s < 1/4 (int M dx/x = -2)            | RH       | mellin (zeros on the line)",
-             "x^(1/4)|M_zeta| bounded, sup x^(1/4)|M - trivial| <= A     | RH       | rh-signature",
+             "x^(1/4)|M_zeta| bounded, sup x^(1/4)|M - trivial| <= A     | RH+simple+conv | rh-signature",
              "N(alpha) < oo, = (1/2pi) int |H(c+it)|^2, alpha in (3/4,1) | RH <=>   | norms (Lean: Hardy-Littlewood L^2)",
-             "(alpha - 3/4) N(alpha) -> B = (1/8) sum |Gamma/zeta'|^2   | RH+simple| norms",
+             "(alpha - 3/4) N(alpha) -> B = (1/8) sum |Gamma/zeta'|^2   | RH+simple+conv | norms",
              "finite N at alpha excludes Re w > 2alpha - 1; planted beta: N = oo iff alpha <= (1+beta)/2 | threshold | planted",
+             "conv: absolute convergence of the zero sum; RH alone gives only M_zeta = O(x^(-1/4+eps)).",
              "Numerical evidence for the statements, not proof."]
     return Check("verdict", True, lines)
 

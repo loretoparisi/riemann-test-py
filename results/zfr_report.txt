@@ -166,9 +166,9 @@
     |f| <= K x^(-sigma) + 5K e^(-T/2) (norm_fM_le_rect)           | Lean                   | contour
     |M(x)| <= C exp(-c' sqrt(log x)), x >= 2 (norm_M_le_uncond)    | Lean, unconditional    | contour, shape
     N_alpha(X) <= C(1 + X^(2-2alpha) e^(-c' sqrt(log X))), alpha < 1  | Lean, unconditional | n-alpha
-    x^(1/4)|M| bounded, N_alpha(oo) < oo for alpha > 3/4           | GRH                    | shape, n-alpha
+    x^(1/4-eps)|M| bounded, N_alpha(oo) < oo for alpha > 3/4       | GRH                    | shape, n-alpha
     The region is proved in Lean for every chi != 1, so the bound is unconditional (constants ineffective);
-    it is far from sharp (B/|f| up to 6.5e5 at x = 1e11).
+    it is far from sharp (B/|f| up to 6.5e5 for x <= 1e11).
     Numerical evidence for the statements, not proof. 
 
 6/6 checks consistent; done in 140.9s

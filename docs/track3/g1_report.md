@@ -295,7 +295,7 @@ noncomputable def countertermE (χ : DirichletCharacter ℂ N) (α : ℝ) : ℝ�
   ENNReal.ofReal (1 / (2 * Real.pi)) *
     ∫⁻ y : ℝ, ENNReal.ofReal (‖H χ ((1 - α : ℝ) + y * I)‖ ^ 2)
 
-/-- Finiteness for almost every exponent in `(3/4, 1)`. Expected unconditional (sketch), not proved. -/
+/-- Finiteness for almost every exponent in `(3/4, 1)`. Unconditional on paper (`finae_proof_plan.md`), not refereed, not proved in Lean. -/
 def FinAE (χ : DirichletCharacter ℂ N) : Prop :=
   ∀ᵐ α ∂(volume.restrict (Ioo (3 / 4 : ℝ) 1)), countertermE χ α < ∞
 

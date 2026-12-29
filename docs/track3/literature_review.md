@@ -331,7 +331,7 @@ the de Branges `h`-range in disguise. Positivity statements:
 |---|---|---|
 | de Branges 1986/1992 positivity | **false** for ζ and `L(s,χ₄)` (Conrey–Li) | warning: do not build on it |
 | `E_h` Hermite–Biehler for all `h ∈ (0,1/2)` | [equivalent to RH] | same strip as `C` on `(3/4,1)` |
-| `H(s)` analytic in `0 < Re s < 1/4` | [equivalent to GRH] (`grh_iff_finite_norm`) | the Paley–Wiener form of Pick PSD |
+| `H(s)` analytic in `0 < Re s < 1/4` | [equivalent to GRH] for primitive `χ`, elementary (functional equation); its `L²` form is `grh_iff_finite_norm` | the Paley–Wiener form of Pick PSD |
 
 ---
 
@@ -491,7 +491,7 @@ nothing unconditional excludes that. And with `f_J = f + Σ Res(H x^{−s})`, th
 
 ### 6.3 (c) Blow-up at `α*`
 
-**Claim [proved].**
+**Claim [proved; item 1 in Lean: `countertermE_eq_top_of_zero`].**
 1. `C(α*) = +∞` (lower integral). This follows directly from the local bound in §6.1. Fatou is not
    needed for this part.
 2. `C(α) → +∞` as `α → α*` from either side, through all `α` (finite or not). *Proof:* for `y ≠ γ`-type
@@ -529,7 +529,7 @@ Let `Fin(χ)`: `C(α) < ∞` for almost every `α ∈ (3/4,1)`.
 **Draft hypothesis Hyp_PickE(χ):** for all `a, b ∈ (3/4,1)` with `C(a), C(b) < ∞`:
 `C((a+b)/2)² ≤ C(a) C(b)` in `[0,∞]`.
 
-**Claim (draft) [proved].** `Hyp_PickE ∧ Fin ⇒ GRH`. *Proof.* Given `α*`, the set `Fin ∩ (2α* − Fin)` has
+**Claim (draft) [proved; in Lean with `Fin` as a hypothesis: `grh_of_finPropHypE_finAE`].** `Hyp_PickE ∧ Fin ⇒ GRH`. *Proof.* Given `α*`, the set `Fin ∩ (2α* − Fin)` has
 full measure near `α*`, so it contains some `a`. Then `C(α*)² ≤ C(a) C(2α*−a) < ∞`, contradicting
 `C(α*) = ∞` (§6.3.1). Then the functional equation finishes as in §6.1. ∎ **Correct.**
 
@@ -543,7 +543,7 @@ midpoints. It is not vacuous in the §6.1 sense, but its Pick content is idle.
 **Proposed replacement: Hyp_PickF(χ)** (all three values finite): for all `a, b ∈ (3/4,1)` with
 `C(a), C(b), C((a+b)/2) < ∞`: `C((a+b)/2)² ≤ C(a) C(b)`.
 
-**Claim [proved, sketch].** `Hyp_PickF ∧ Fin ⇒ GRH`, and this uses the quantitative inequality together
+**Claim [proved; in Lean with `Fin` as a hypothesis: `grh_of_pickHypF_finAE`].** `Hyp_PickF ∧ Fin ⇒ GRH`, and this uses the quantitative inequality together
 with the blow-up §6.3.2.
 
 *Proof.* Take an off-line zero with `α*`. Fix `r_0 > 0` with `[α*−2r_0, α*+2r_0] ⊂ (3/4,1)`, and put
@@ -553,7 +553,7 @@ with the blow-up §6.3.2.
 `m ∈ Fin` with `|m−α*| < r_0` and `K_0 < C(m) < ∞`. Then `C(m)² > K_0² ≥ C(m−h) C(m+h)`, with all three
 values finite, contradicting Hyp_PickF. ∎
 
-Conversely GRH ⇒ `C < ∞` on `(3/4,1)` ⇒ Hyp_PickF (`counterterm_midpoint_sq_le_of_grh`). Conceptually
+Conversely GRH ⇒ `C < ∞` on `(3/4,1)` ⇒ Hyp_PickF (`pickHypF_of_grh`; for primitive `χ` the equivalence is `grh_iff_pickHypF_finAE`). Conceptually
 the proof says: a log-convex function cannot spike to `+∞` at an interior point (§3.3, remark 2).
 
 **Is `Fin` weaker than GRH? Yes. I claim it is unconditional [proved, sketch; not formalised].**
@@ -619,8 +619,8 @@ compatible with decrease.
 | a | integrability of `|H|²` on every line ⇒ GRH | makes "Pick PSD + integrable at all nodes ⇒ GRH" vacuous; Lean junk `0` makes the real-valued version vacuous too | [proved]; the hypothesis is [equivalent to GRH] | §6.1; `GRHIff.lean`, `H_line_mem` |
 | b | Pick PSD on node sets inside a zero-free open interval | `C = ` norm of `f_J` (residue-corrected `f`) there | [proved, sketch] | §6.2; Paley–Wiener 1934; ML review §5 |
 | c | `C(α*) = ∞`, `C → ∞` at `α*`, rate `|Res|²/(2|α−α*|)` | the off-line signal; window width `~e^{−π|γ|/2}` | [proved] (rate: sketch) | §6.3; `s33_gram.py` |
-| d1 | Hyp_PickE ∧ Fin ⇒ GRH | uses only midpoint-convexity of `{C<∞}` | [proved]; Hyp_PickE [equivalent to GRH] | §6.4 |
-| d2 | Hyp_PickF ∧ Fin ⇒ GRH | uses the quantitative midpoint inequality plus blow-up; GRH ⇒ Hyp_PickF is `counterterm_midpoint_sq_le_of_grh` | [proved, sketch]; Hyp_PickF [equivalent to GRH] | §6.4 |
+| d1 | Hyp_PickE ∧ Fin ⇒ GRH | uses only midpoint-convexity of `{C<∞}` | [Lean, `Fin` as hypothesis] (`grh_of_finPropHypE_finAE`); Hyp_PickE [equivalent to GRH] | §6.4 |
+| d2 | Hyp_PickF ∧ Fin ⇒ GRH | uses the quantitative midpoint inequality plus blow-up; GRH ⇒ Hyp_PickF is `pickHypF_of_grh` | [Lean, `Fin` as hypothesis] (`grh_of_pickHypF_finAE`); Hyp_PickF [equivalent to GRH] | §6.4 |
 | d3 | Fin (a.e. finiteness) | needed by d1/d2; implied by GRH | [proved, sketch] unconditionally; state as hypothesis in Lean | §6.4 |
 | e1 | exponential convexity of `C` on `(3/4,1)` | = `counterterm_pick_psd_of_grh` | [conditional on GRH]; converse = d2 | `CountertermPick.lean`; Bernstein–Widder |
 | e2 | CM / monotonicity of `C` | detects `α*` from the left; GRH ⇒ CM unknown | [conjectural/open]; Mon ∧ Fin ⇒ GRH [proved, sketch] | §6.5; ML review §5 |
@@ -674,7 +674,7 @@ compatible with decrease.
   first.
 - **Fixed-cutoff barrier [proved].** For every `χ` and every fixed `T`,
   `N_T(α) = ∫₀^T |f|² x^{1−2α} dx` is a Laplace transform of a positive density, so all its Pick
-  matrices are PSD **unconditionally** (`truncF_integrable`). Any positivity at a fixed cutoff can
+  matrices are PSD **unconditionally** (integrability: `truncF_integrable`; PSD by the §3.3 argument). Any positivity at a fixed cutoff can
   therefore never force GRH (`Counterterm.lean` docstring: "a finite `Δ_T ≤ 0` never proves GRH").
   The Weil-side analogue is that small-support positivity (Yoshida, Bombieri, Connes–Consani) is
   provable precisely because primes, and with them zeros, are invisible there.

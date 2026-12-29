@@ -15,7 +15,7 @@ Re s = 0 to Re s = σ ≍ 1/log T on the rectangle |Im s| ≤ T, with T = √log
 2. N_α(X) = ∫₀^X |M_χ|² x^{1−2α} dx ≤ C(1 + X^{2−2α} exp(−c′√log X)) for α < 1.
 
 Here M_χ(x) = Σ μ(n)χ(n)/n · e^{−x/n²} and H(s) = Γ(s)(1/L(1 − 2s, χ) − 1/L(1, χ)) is the Mellin transform of f_χ.
-Under GRH the true decay is x^{−1/4}, so the bound is weak, but it is unconditional: with the region proved,
+Under GRH, M_χ(x) = O(x^{−1/4+ε}), so the bound is weak, but it is unconditional: with the region proved,
 `norm_M_le_uncond` and `truncNormSq_le_uncond` carry no hypothesis beyond χ ≠ 1.
 
 The numerics test (Z1) the hypothesis itself on the characters used, (Z2) the contour inequality that Lean proves,
@@ -33,7 +33,7 @@ for c is R(c) = {|Im w| ≥ 1, 1 − c/log(|Im w| + 3) ≤ Re w ≤ 3}.
    Re w = 1 − c/log(|t| + 3) we expect min |L| ≳ 0.3, R(t) = |1/L(w)|/log(|t| + 3) ≲ 1.5, with window maxima that
    do not grow (A = 1 suffices on this range; classically A = 1 is what de la Vallée Poussin gives). The same holds
    at interior levels Re w = 1 − θc/log(|t| + 3), θ ∈ [0, 1], and on Re w ∈ {1.5, 2, 3}, where the Euler product
-   gives |1/L| ≤ ζ(Re w)/ζ(2 Re w) ≤ 1.6. The small box |Im w| ≤ 1, 1 − c/log 3 ≤ Re w ≤ 1 (not covered by the
+   gives |1/L| ≤ ζ(Re w)/ζ(2 Re w) ≤ 2.2. The small box |Im w| ≤ 1, 1 − c/log 3 ≤ Re w ≤ 1 (not covered by the
    hypothesis, but crossed by the contour) has L ≈ L(1) ≠ 0.
 2. **Z2, the contour bound.** For x ≥ 2, T = √log x and σ = c₁/log(T + 3), Cauchy on the rectangle gives the
    signed identity

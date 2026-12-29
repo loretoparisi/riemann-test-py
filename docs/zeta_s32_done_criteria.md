@@ -24,7 +24,8 @@ For ζ there is no e^{−x} counterterm: f_ζ = M_ζ. H_ζ is analytic at s = 0 
    1 − c/log(|Im w| + 3) ≤ Re w ≤ 3 (`zeroFreeRegion_zeta`).
 4. **Decay.** |H_ζ(s)| ≤ K e^{−|Im s|} on the thin region 0 ≤ Re s ≤ min(σ₀, c₁/log(|Im s| + 3)) (`exists_Hzeta_bound_zfr`);
    |M_ζ(x)| ≤ C exp(−c′√log x) for x ≥ 2 (`norm_Mzeta_le_zfr`); for α < 1,
-   ∫₀^X|M_ζ|²x^{1−2α} ≤ C(1 + X^{2−2α}exp(−c′√log X)) (`truncNormSqZeta_le_zfr`). Constants are ineffective.
+   ∫₀^X|M_ζ|²x^{1−2α} ≤ C(1 + X^{2−2α}exp(−c′√log X)) (`truncNormSqZeta_le_zfr`). The constants in items 3 and 4 are existential;
+   items 5 and 6 give explicit ones for the region, H_ζ and the pointwise decay.
 5. **Effective region.** With explicit inputs Σ Λ(n)n^{−σ} ≤ 1/(σ − 1) + 1 on (1, 3] (`vonMangoldt_sum_le_explicit`),
    |ζ(s)| ≤ 11(|Im s| + 3) on 1/4 ≤ Re s ≤ 4, |Im s| ≥ 1/4 (`norm_riemannZeta_strip_le_explicit`), Landau's lemma with
    constant 48 (`landau_logDeriv_48`) and ζ₁(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2 (`riemannZeta₁_ne_zero_low`): zeros with
@@ -33,11 +34,12 @@ For ζ there is no e^{−x} counterterm: f_ζ = M_ζ. H_ζ is analytic at s = 0 
    1 − (c/4)/log(|Im w| + 3) ≤ Re w ≤ 3 (`norm_inv_riemannZeta_le_explicit`); ζ(w) ≠ 0 on Re w ≥ 9/10, |Im w| ≤ 1/2,
    w ≠ 1 (`riemannZeta_ne_zero_low_explicit`).
 6. **Effective decay.** With explicit inputs |Γ(z)| ≤ 100(1 + |Im z|)²e^{−π|Im z|/2} on −1/4 ≤ Re z ≤ 7/4, |z| ≥ 1/4
-   (`norm_Gamma_upper_strip_explicit`), Re ζ₁′/ζ₁(σ) ≥ −2/3 on [1, 3] (`logDeriv_riemannZeta₁_ge_explicit`),
-   |ζ₁(w)| ≥ 1/10 on 9/10 ≤ Re w ≤ 3, |Im w| ≤ 1 (`norm_riemannZeta₁_ge_box`) and ζ(w) ≠ 0 on |Im w| ≤ 1,
-   Re w ≥ 1 − c/2, w ≠ 1 (`riemannZeta_ne_zero_strip_explicit`): H_ζ is holomorphic with |H_ζ(s)| ≤ K_H e^{−|Im s|} on
+   (`norm_Gamma_upper_strip_explicit`), |ζ₁(w)| ≥ 1/10 on 9/10 ≤ Re w ≤ 3, |Im w| ≤ 1 (`norm_riemannZeta₁_ge_box`)
+   and the bound on 1/ζ of item 5: H_ζ is holomorphic with |H_ζ(s)| ≤ K_H e^{−|Im s|} on
    0 ≤ Re s ≤ (c/16)/log(|Im s| + 3), K_H = `KHzeta` = exp(2000/c) ≈ 10^(1.7·10⁷) (`Hzeta_bound_explicit`), and |M_ζ(x)| ≤ C_M exp(−c_M√log x)
    for x ≥ 2, C_M = `CMzeta` = 100·K_H, c_M = `cMzeta` = c/100 = 5·10⁻⁷ (`norm_Mzeta_le_explicit`).
+   Also proved, not used here: Re ζ₁′/ζ₁(σ) ≥ −2/3 on [1, 3] (`logDeriv_riemannZeta₁_ge_explicit`) and ζ(w) ≠ 0 on
+   |Im w| ≤ 1, Re w ≥ 1 − c/2, w ≠ 1 (`riemannZeta_ne_zero_strip_explicit`).
 
 The numerics test these statements. They are numerical evidence, not proof. Items that use the zero expansion use the
 zeros of ζ below height 80, which are on the line by computation, so they test the identities, not RH.
@@ -104,7 +106,7 @@ Iterate: run → any NOT CONSISTENT → fix numerics or the test (log why) → r
 
 ## Results
 
-`python -m riemann_lab zeta-s32`: 8/8 consistent in 92 s (`--quick`: 8/8 in 28 s); full output in
+`python -m riemann_lab zeta-s32`: 8/8 consistent in 89 s (`--quick`: 8/8 in 28 s); full output in
 `results/zeta_s32_report.txt`. Convergence log: the first `--quick` run was 6/6, but its branch check of Z₁
 compared two neighbouring points across |w − 1| = 1/4, which measures the slope of Z₁, not the branch error. The check
 now evaluates both branches at the same 16 points of |w − 1| = 0.24 (agreement 1.2·10⁻¹⁵); the full run then passed

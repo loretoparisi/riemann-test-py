@@ -1011,8 +1011,8 @@ OPEN: dict[str, str] = {}
 NAMED_HYPOTHESES = {
     "RiemannLab.PickHypF": "for a, b in (3/4, 1) with C_E(a), C_E(b), C_E((a+b)/2) < oo: C_E((a+b)/2)^2 <= C_E(a) C_E(b); "
                            "with FinAE equivalent to GRH(chi) (grh_iff_pickHypF_finAE); proving it is proving GRH",
-    "RiemannLab.FinAE": "C_E(alpha) < oo for a.e. alpha in (3/4, 1); implied by GRH (finAE_of_grh); believed unconditional, "
-                        "not proved",
+    "RiemannLab.FinAE": "C_E(alpha) < oo for a.e. alpha in (3/4, 1); implied by GRH (finAE_of_grh); proved on paper for "
+                        "chi != 1 (docs/track3/finae_proof_plan.md, not refereed), not in Lean",
     "RiemannLab.FinPropHypE": "PickHypF guarded only at the endpoints; propagates finiteness, so with FinAE it is "
                               "grh_iff_countertermE_lt_top in disguise (the Pick inequality is idle)",
     "RiemannLab.ZeroTailSmall": "for every eps > 0 there is T0 with normTail(f_chi - sum_(|Im rho| <= T) zeroTerm) <= eps for all T >= T0, "

@@ -44,7 +44,7 @@ Running hypotheses: `{N} [NeZero N]`, `χ : DirichletCharacter ℂ N`. Notation:
 | 17 | `theorem finAE_of_grh` | `χ ≠ 1`, `GRH` ⇒ `FinAE` | OK. |
 | 18 | `theorem grh_iff_pickHypE_finAE` | `IsPrimitive`, `χ ≠ 1` ⇒ `GRH ↔ PickHypE ∧ FinAE` | Correct, but it is a renaming of #12 (see §2.1). |
 
-The file never assumes integrability on every line: no hypothesis has the form `∀ α, Integrable …` or `∀ α, 𝓒ᴱ α < ⊤`.
+Only #9 assumes finiteness on every line of `I₀` (it is also the right-hand side of #12). The reductions #15 and #18 do not.
 
 ## 2. Check against Hexley's constraints
 
@@ -71,6 +71,7 @@ The file never assumes integrability on every line: no hypothesis has the form `
   `|Γ|² ≍ e^{−π|t|/2}`. The finitely many remaining zeros are at positive distance from the line.
   The review uses `e^{−√γ}`. Either choice works.
 - So `FinAE` is very likely a theorem, but it is not formalisable now: the local `log|L|` formula is not in Mathlib.
+  (Superseded: `finae_proof_plan.md` §5 gives a route from existing inputs.)
   Keep it explicit, as Hexley said. Consequence: modulo `FinAE`, the named gap alone carries all of GRH. That is what we want.
 
 ### 2.3 Other constraints
@@ -86,7 +87,7 @@ The file never assumes integrability on every line: no hypothesis has the form `
 - **Remote "junk value exactly 0"**: consistent with the branch docstring and with `integral_undef`. The ENNReal route
   makes the point moot.
 - **Remote (F1)** (Pick PSD unconditional on `((1+Θ)/2, 1)`): not formalised here. It is plausible, and it means any
-  violating triple must straddle some `α*`. This matches the requirement that the numerics span both sides.
+  violating triple has a node at or left of `(1+Θ)/2`; that it must straddle some `α*` needs the zero-free-band version (a sketch). This matches the requirement that the numerics span both sides.
 - **Remote H_D** (`LogConvE`, unguarded ENNReal) is the same kind of object as the branch's `PickHypE`. The remote analysis
   calls it "essentially a restatement", which agrees with §2.1.
 - **Remote H_C** (`GuardedPick` with `pickConverse_of_quasiGRH_lineDense`): the Pick content is right, but the side
@@ -115,7 +116,8 @@ Why this is non-vacuous:
 - The midpoint is guarded, so `PickHypF` gives no finiteness propagation.
 - `FinAE` gives no information at `α*` itself.
 - The proof must use the quantitative inequality, with a blow-up near `α*` on one side and a bound `K₀` on the two
-  symmetric nodes on the other. Neither hypothesis implies integrability on every line by itself.
+  symmetric nodes on the other. Neither hypothesis gives integrability on every line
+  formally by itself (granted the paper proof of `FinAE`, `PickHypF` alone is equivalent to GRH for primitive `χ ≠ 1`).
 - On all-finite triples, `PickHypF` is equivalent to the real-valued guarded 2-node Pick inequality (remote `GuardedPick`
   for `n = 2`), via #2.
 

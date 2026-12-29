@@ -3,7 +3,7 @@
 Box-loop deliverable for Step 4 Track 3, sub-problems 2–3 (due 26 Dec 2026). **This is numerical evidence only. Nothing here proves RH or GRH.**
 
 Setup: `C(α) = (1/2π) ∫ |H(1−α+iy)|² dy` with `H(s) = Γ(s)(1/D(1−2s) − 1/D(1))`, for α ∈ (3/4, 1), where D is one of the 12 S3.4 L-functions, optionally with planted off-line zeros.
-- Under GRH, C is a Laplace transform of a positive density, so every Pick matrix `P_jk = C((a_j+a_k)/2)` is PSD. In Lean this is `counterterm_pick_psd_of_grh`.
+- Under GRH, C is a Laplace transform of a positive density, so every Pick matrix `P_jk = C((a_j+a_k)/2)` is PSD. In Lean this is `counterterm_pick_psd_of_grh` (Dirichlet `χ ≠ 1`; ζ is not covered).
 - Unconditionally, C is still such a transform on any α-interval whose lines avoid zeros. A zero β₀ + iγ creates a `1/|α − α*|` singularity at `α* = (1+β₀)/2`. So only node sets that straddle α* can detect it.
 
 Node sets use the grid `u = −log(α − 3/4)`, spanning [lo, 0.99] with lo down to 0.751.
@@ -100,6 +100,6 @@ No candidate is both unconditional and able to detect the plants (details in `re
 ## 5. Lean converse audit (input to the 28–29 Dec Lean reduction)
 
 See [`lean_converse_audit.md`](lean_converse_audit.md).
-- **`PickHypE` is idle:** in `grh_of_finPropHypE_finAE` (called `grh_of_pickHypE_finAE` on the audited branch), the proof uses only finiteness propagation, never the Pick inequality.
+- **`FinPropHypE` is idle** (called `PickHypE` on the audited branch): in `grh_of_finPropHypE_finAE` (`grh_of_pickHypE_finAE` there), the proof uses only finiteness propagation, never the Pick inequality.
 - **Recommended replacement:** the named hypothesis `PickHypF`, the two-node Pick inequality restricted to triples whose values are all finite, together with an explicit `FinAE`. Its proof must use the inequality (the blow-up `𝓒ᴱ ≥ c/|α − α*|` plus measurability).
 - **Outcome:** the replacement is in Lean as `grh_iff_pickHypF_finAE`.
