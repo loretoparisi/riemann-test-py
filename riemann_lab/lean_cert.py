@@ -1283,8 +1283,37 @@ def _chain_windows_parts(m, n, ks, zs, gvars, vec, win, prev_win, aux, opts, cut
     return L
 
 
+
+def _chain_gap_parts(n, win, aux, opts, cuts):
+    """The gap lemma `{aux}_gap` of `_chain_theorem_split`, split at the indices `cuts`
+    (`0 < c₁ < … < n - 1`) into one lemma `{aux}_gap{p}` per range `[cₚ₋₁, cₚ)` of indices: the cost
+    of each case grows with the index, so one lemma for all cases exceeds the heartbeat limit past
+    about 165 zeros."""
+    bounds = [0] + list(cuts) + [n - 1]
+    assert all(a < b for a, b in zip(bounds, bounds[1:]))
+    L = []
+    for p, (a, b) in enumerate(zip(bounds, bounds[1:]), 1):
+        L += opts
+        L.append(f"/-- Consecutive windows `{win}` with index in `[{a}, {b})` are disjoint and increasing. -/")
+        L.append(f"theorem {aux}_gap{p} (i : ℕ) (h1 : {a} ≤ i) (h2 : i < {b}) :")
+        L.append(f"    {win} ⟨i, by omega⟩ + 1 / 1000 ≤ {win} ⟨i + 1, by omega⟩ := by")
+        L.append("  interval_cases i <;> norm_num [" + win + "]")
+        L.append("")
+    L += opts
+    L.append(f"/-- Consecutive windows `{win}` are disjoint and increasing. -/")
+    L.append(f"theorem {aux}_gap : ∀ i : Fin {n - 1}, {win} i.castSucc + 1 / 1000 ≤ {win} i.succ := by")
+    L.append("  rintro ⟨i, hi⟩")
+    for p, (a, b) in enumerate(zip(bounds, bounds[1:]), 1):
+        if p < len(bounds) - 1:
+            L.append(f"  by_cases h{p} : i < {b}")
+            L.append(f"  · exact {aux}_gap{p} i (by omega) h{p}")
+        else:
+            L.append(f"  exact {aux}_gap{p} i (by omega) (by omega)")
+    L.append("")
+    return L
+
 def _chain_theorem_split(kind, ns, prev, prev_lows, zs, T0, first, win, name, prev_win, aux,
-                         rec_depth=2048, win_cuts=None):
+                         rec_depth=2048, win_cuts=None, gap_cuts=None):
     """`_chain_theorem(..., only=True, rec_depth=...)` with the parts whose size grows with the
     number `n` of zeros moved out of the chain theorem into lemmas of their own (`{aux}_gap`,
     `{aux}_strictMono`, `{aux}_windows`, `{aux}_range`, `{aux}_order`), stated for arbitrary
@@ -1316,14 +1345,17 @@ def _chain_theorem_split(kind, ns, prev, prev_lows, zs, T0, first, win, name, pr
     L.append(f"noncomputable def {win} : Fin {n} → ℝ := ![" + ", ".join(_win(w) for w in lows) + "]")
     L.append("")
     # consecutive windows are disjoint and increasing
-    L += opts
-    L.append(f"/-- Consecutive windows `{win}` are disjoint and increasing. -/")
-    L.append(f"theorem {aux}_gap : ∀ i : Fin {n - 1}, {win} i.castSucc + 1 / 1000 ≤ {win} i.succ := by")
-    L.append("  intro i")
-    L.append("  fin_cases i")
-    for j in range(n - 1):
-        L.append(f"  · norm_num [{win}]")
-    L.append("")
+    if gap_cuts is None:
+        L += opts
+        L.append(f"/-- Consecutive windows `{win}` are disjoint and increasing. -/")
+        L.append(f"theorem {aux}_gap : ∀ i : Fin {n - 1}, {win} i.castSucc + 1 / 1000 ≤ {win} i.succ := by")
+        L.append("  intro i")
+        L.append("  fin_cases i")
+        for j in range(n - 1):
+            L.append(f"  · norm_num [{win}]")
+        L.append("")
+    else:
+        L += _chain_gap_parts(n, win, aux, opts, gap_cuts)
     L += opts
     L.append(f"/-- Points in the windows `{win}` are strictly increasing. -/")
     L.append(f"theorem {aux}_strictMono {{x : Fin {n} → ℝ}}")
@@ -4483,6 +4515,125 @@ M36_FILES = _m36_files()
 M36_FILES.append(("M36", emit_m36_main))
 
 
+# ---------------------------------------------------------------- M37 = Track 2 quintricies (N(T) for ζ above 353)
+#
+# The ζ chain of M35 continued from `riemannZeta_zeros_im_le_353` (nine more zeros, heights 353 to
+# 367; the first big rectangle starts at 352.85 inside the gap 351.88 < y < 353.49, inside the last
+# M35 rectangle [351, 353.05]; γ₁₈₁ ≈ 367.994 lies above 367.05). Consecutive big rectangles
+# overlap by 0.05, each chain height lies strictly between two consecutive zeros; 367 is at least
+# 0.2 from γ₁₈₀ ≈ 366.213 and γ₁₈₁ (368 is within 0.2 of γ₁₈₁, 369 and 370 within 0.2 of γ₁₈₂ and
+# γ₁₈₃, so the next admissible height is 371 with three more zeros). The rectangle ends are the
+# ones with the fewest leaves (summed over the chain, by dynamic programming) among at most eight
+# ends on the grid 0.05 per gap, each end at least 0.1 above the zero below it and its top at least
+# 0.1 below the zero above it (tops 0.05 above the next bottom), as in M35. Each thin rectangle
+# spans its whole window (M37_MARGINS), and each window is the one with the fewest leaves among the
+# windows of width 10^-3 with lower end on the grid 10^-4 and the zero at least 2.5·10^-4 from
+# either end (ties: the zero nearest the centre); for γ₁₇₄ only one such window passes.
+# Euler–Maclaurin with N = 95 (N = 94 fails the thin cover around γ₁₇₄ in every such window),
+# `exp` scaling 2^-11 (k = 10 fails the thin covers around γ₁₇₄ and γ₁₇₅ in every such window) and
+# `exp` Taylor degree m = 10 (m = 9 fails them as well); these are the smallest values the
+# generator accepts (K = 8 is the largest Bernoulli order the generator has). As in M35 the chain
+# theorem is `_chain_theorem_split` with the windows lemma split at M37_WIN_CUTS (one cut more than
+# M35, to keep the peak memory of `Cert/M37` down); the leaf checks are grouped in chunks of
+# M37_CHUNK_CAP = 1 leaf, that is one piece per chunk.
+# The gap lemma is split at the same indices (`gap_cuts`, `_chain_gap_parts`): with 180 zeros one gap lemma
+# exceeds the heartbeat limit. 1065 leaves in 18 certificates, about 68 min of build time summed (63.5 min
+# certificates, 0.7 min data, 3.5 min `Cert/M37`; almost all of it kernel time), built one file at a time;
+# peak resident size at most 8.77 GB for a certificate and 10.33 GB for `Cert/M37` (finer windows cuts do not
+# lower it). The time per leaf is about 2.8-4.3 s. Height 371 or 372 (three more rectangles around γ₁₈₁ to
+# γ₁₈₃, about 350 more leaves) is estimated at about 90 min of build time, above the budget of this stage.
+
+ZETA_M37_ZEROS = [(Fraction(3534884, 10), "352.85", "354.6", "354.55"),
+                  (356017, "354.55", "356.7", "356.65"),
+                  (Fraction(3571508, 10), "356.65", "357.65", "357.6"),
+                  (Fraction(3579522, 10), "357.6", "359", "358.95"),
+                  (Fraction(3597433, 10), "358.95", "360.45", "360.4"),
+                  (Fraction(3612888, 10), "360.4", "361.95", "361.9"),
+                  (Fraction(3633308, 10), "361.9", "363.95", "363.9"),
+                  (Fraction(3647355, 10), "363.9", "365.4", "365.35"),
+                  (Fraction(3662122, 10), "365.35", "367.05", "367")]
+M37_GAMMAS = dict(zeta=[353.4889004887188, 356.0175749772649, 357.1513022520396, 357.95268510163226,
+                        359.74375495311443, 361.28936169580464, 363.33133057897385, 364.736024114089,
+                        366.2127102883313])
+M37_FIRST = dict(zeta=172)
+M37_CHUNK_CAP = 1
+M37_WIN_CUTS = (70, 100, 125, 145, 160, 170)
+M37_MARGINS = {j: Fraction(1, 1000) for j in range(172, 181)}
+ZETA_M37_CFG = _chain_cfg(dict(N=95, K=8, m=10, k=11), ZETA_M37_ZEROS, M37_GAMMAS["zeta"], 172,
+                          margins=M37_MARGINS)
+
+
+def _m37(kind, which):
+    return lambda: emit_m2_rect(kind, which, ZETA_M37_CFG, "M37", "quintricies", which[0].upper() + which[1:],
+                                chunk_cap=M37_CHUNK_CAP)
+
+
+def _m37_files():
+    out = [("M37ZetaData", (lambda: (emit_m2_data("zeta", ZETA_M37_CFG, "M37", "quintricies"), 0, None)))]
+    for i in range(len(ZETA_M37_ZEROS)):
+        j = M37_FIRST["zeta"] + i
+        for w in (f"big{j}", f"thin{j}"):
+            out.append((f"M37Zeta{w[0].upper() + w[1:]}", _m37("zeta", w)))
+    return out
+
+
+M37_HEAD = """import RiemannLab.Cert.M35
+{imports}
+
+/-!
+# Track 2 quintricies: `N(367) = 180` for `ζ` (Step 4)
+
+**Generated by `python -m riemann_lab.lean_cert`; do not edit.**
+
+* `riemannZeta_zeros_im_le_367`: the zeros of `ζ` with `0 < Im s ≤ 367` are exactly
+  one hundred and eighty points `1/2 + iγⱼ`, `γ` strictly increasing, each in its window
+  `(w, w + 10^-3)` (`zetaWin367`), all simple; `riemannZeta_zeros_im_le_367_ncard`: `N(367) = 180`.
+
+These are certified finite zero counts; they say nothing about zeros above this height.
+
+**Route.** Up to height `353` this is `riemannZeta_zeros_im_le_353`. Above it the chain of
+`Cert/M35` continues: one big rectangle `[0, 1] × [y₀, y₁]` per further zero (label sum `8`),
+each with a thin rectangle in the window, consecutive big rectangles overlapping; `big_thin_zero`
+locates each zero, `extend_zero_set` extends the zero set by one point per rectangle. Certificates
+in `Cert/M37*.lean` (Euler–Maclaurin `N = 95`, `exp` scaling `2^-11`, `exp` degree `10`).
+
+**Proved here (no `sorry`).**
+-/
+
+namespace RiemannLab.Cert
+
+open Complex Set RiemannLab.Arg DirichletCharacter RiemannLab.EM
+"""
+
+
+def _m37_theorem():
+    prev_lows = ([14134, 21022, 25010] + [z[0] for z in ZETA_M4_ZEROS]
+                 + [z[0] for z in ZETA_M5_ZEROS] + [z[0] for z in ZETA_M6_ZEROS]
+                 + [z[0] for z in ZETA_M8_ZEROS] + [z[0] for z in ZETA_M9_ZEROS]
+                 + [z[0] for z in ZETA_M10_ZEROS] + [z[0] for z in ZETA_M12_ZEROS]
+                 + [z[0] for z in ZETA_M13_ZEROS] + [z[0] for z in ZETA_M15_ZEROS]
+                 + [z[0] for z in ZETA_M17_ZEROS] + [z[0] for z in ZETA_M19_ZEROS]
+                 + [z[0] for z in ZETA_M21_ZEROS] + [z[0] for z in ZETA_M23_ZEROS]
+                 + [z[0] for z in ZETA_M25_ZEROS] + [z[0] for z in ZETA_M27_ZEROS]
+                 + [z[0] for z in ZETA_M29_ZEROS] + [z[0] for z in ZETA_M31_ZEROS]
+                 + [z[0] for z in ZETA_M33_ZEROS] + [z[0] for z in ZETA_M35_ZEROS])
+    return _chain_theorem_split("zeta", "M37Zeta", "riemannZeta_zeros_im_le_353", prev_lows,
+                                ZETA_M37_ZEROS, "353", 172, "zetaWin367", "riemannZeta_zeros_im_le_367",
+                                "zetaWin353", "zetaChain367", rec_depth=2048, win_cuts=M37_WIN_CUTS,
+                                gap_cuts=M37_WIN_CUTS)
+
+
+def emit_m37_main():
+    imps = [f"import RiemannLab.Cert.{name}" for name, _ in M37_FILES if "Data" not in name and name != "M37"]
+    src = M37_HEAD.replace("{imports}", "\n".join(imps))
+    src += "\n" + _m37_theorem() + "\n\nend RiemannLab.Cert\n"
+    return src, 0, None
+
+
+M37_FILES = _m37_files()
+M37_FILES.append(("M37", emit_m37_main))
+
+
 def main():
     files = ((("ZetaCover", emit_zeta), ("LChi4Cover", emit_chi4)) + tuple(M2_FILES) + tuple(M3_FILES)
              + tuple(M4_FILES) + tuple(M5_FILES) + tuple(M6_FILES) + tuple(M7_FILES)
@@ -4492,7 +4643,8 @@ def main():
              + tuple(M20_FILES) + tuple(M21_FILES) + tuple(M22_FILES) + tuple(M23_FILES)
              + tuple(M24_FILES) + tuple(M25_FILES) + tuple(M26_FILES) + tuple(M27_FILES)
              + tuple(M28_FILES) + tuple(M29_FILES) + tuple(M30_FILES) + tuple(M31_FILES)
-             + tuple(M32_FILES) + tuple(M33_FILES) + tuple(M34_FILES) + tuple(M35_FILES) + tuple(M36_FILES))
+             + tuple(M32_FILES) + tuple(M33_FILES) + tuple(M34_FILES) + tuple(M35_FILES) + tuple(M36_FILES)
+             + tuple(M37_FILES))
     for name, fn in files:
         src, n, _ = fn()
         (LEAN_DIR / f"{name}.lean").write_text(src)
