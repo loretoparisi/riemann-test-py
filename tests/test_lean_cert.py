@@ -2104,3 +2104,67 @@ def test_generated_m37_files_are_current():
         path = C.LEAN_DIR / f"{name}.lean"
         assert path.exists()
         assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
+
+
+# ---------------------------------------------------------------- M38 = Track 2 sextricies (N(147) for χ₋₄)
+
+
+def test_m38_certificates():
+    mp.mp.prec = 80
+    cfg, zs, f = C.CHI4_M38_CFG, C.CHI4_M38_ZEROS, C.lchi4_mp
+    g = [mp.im(mp.findroot(C.lchi4_mp, mp.mpc(0.5, t)))
+         for t in (142.3944, 143.3291, 144.9782, 146.5220, 147.9345)]
+    prev_T, prev_F, first, k0 = mp.mpf(143), C.Fraction(143), 1, 81
+    m36_last = C.CHI4_M36_CFG["big80"]
+    # the gammas of the generator agree with mpmath, and the chain continues the M36 one
+    assert abs(g[0] - C.M36_GAMMAS["chi4"][-1]) < 1e-9
+    assert all(abs(a - b) < 1e-9 for a, b in zip(C.M38_GAMMAS["chi4"], g[first:]))
+    assert len(C.M38_GAMMAS["chi4"]) == len(zs) == 3
+    assert cfg[f"big{k0}"][0] <= C.Fraction(143) * D and cfg[f"big{k0}"][0] < m36_last[1]
+    assert C.CHI4_M36_ZEROS[-1][3] == "143"
+    # every thin rectangle spans its whole window (the margin 10^-3, clipped to the window)
+    assert C.M38_MARGINS == {k: C.Fraction(1, 1000) for k in range(k0, k0 + len(zs))}
+    for i, (lo, b0, b1, Tk) in enumerate(zs):
+        k = k0 + i
+        big, thin = cfg[f"big{k}"], cfg[f"thin{k}"]
+        gam = g[first + i]
+        # windows of width 10^-3 with lower ends on the grid 10^-4, no zero within 2.5·10^-4 of an end
+        assert (C.Fraction(lo) * 10).denominator == 1
+        assert 2.5e-4 < float(gam) - float(C.Fraction(lo) / 1000) < 1e-3 - 2.5e-4
+        assert lo / C.Fraction(1000) <= thin[0] / D < gam < thin[1] / D <= (lo + 1) / C.Fraction(1000)
+        assert thin[1] - thin[0] > (C.Fraction(1, 1000) - C.Fraction(1, 10 ** 5)) * D
+        assert big[0] <= thin[0] and thin[1] <= big[1]
+        # exact rational chain heights
+        assert big[0] <= prev_F * D and C.Fraction(Tk) * D < big[1]
+        assert prev_T < gam <= mp.mpf(Tk)
+        assert g[first + i - 1] * D < big[0] and big[1] < g[first + i + 1] * D
+        prev_T, prev_F = mp.mpf(Tk), C.Fraction(Tk)
+        for which in (f"big{k}", f"thin{k}"):
+            rc = C.m2_rect("chi4", which, cfg)
+            assert rc["X0"] == 0 and rc["X1"] == D and C.cyclic_step_sum(rc["labels"]) == 8
+            # one piece per chunk (M38_CHUNK_CAP = 1), in order
+            ch = C._chunks_max(rc, C.M38_CHUNK_CAP)
+            assert [c[0] for c in ch] == [0] + [a + n for a, n, _ in ch[:-1]]
+            assert sum(n for _, n, _ in ch) == len(rc["trees"])
+            assert all(lv <= C.M38_CHUNK_CAP or n == 1 for _, n, lv in ch)
+            tour = C.itour(rc)
+            for j in range(len(tour)):
+                a = tour[j]
+                v = complex(f(complex(a[0] / D, a[1] / D)))
+                lab = rc["labels"][j]
+                assert C.DIR_RE[lab] * v.real + C.DIR_IM[lab] * v.imag > 0
+    assert prev_F == 147
+    # the final height lies at least 0.2 below the next zero and 0.2 above the last one
+    assert g[-1] - 147 >= 0.2 and 147 - g[-2] >= 0.2
+    # the φ-series condition |log((N + 1/4)/(N + 3/4))| (|1 - σ| + |t|) ≤ 1 on the top corner
+    N, top = cfg["N"], cfg[f"big{k0 + len(zs) - 1}"][1] / mp.mpf(D)
+    assert abs(mp.log((N + mp.mpf(1) / 4) / (N + mp.mpf(3) / 4))) * (1 + top) <= 1
+    # with N - 1 the condition fails on the top corner (N is the smallest value)
+    assert abs(mp.log((N - mp.mpf(3) / 4) / (N - mp.mpf(1) / 4))) * (1 + top) > 1
+
+
+def test_generated_m38_files_are_current():
+    for name, fn in C.M38_FILES:
+        path = C.LEAN_DIR / f"{name}.lean"
+        assert path.exists()
+        assert fn()[0] == path.read_text(), f"{name}.lean is stale: run python -m riemann_lab.lean_cert"
