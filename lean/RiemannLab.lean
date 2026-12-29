@@ -668,3 +668,17 @@ import RiemannLab.Cert.M33ZetaThin158
 import RiemannLab.Cert.M33ZetaBig159
 import RiemannLab.Cert.M33ZetaThin159
 import RiemannLab.Cert.M33
+import RiemannLab.Cert.M34Chi4Data
+import RiemannLab.Cert.M34Chi4Big71
+import RiemannLab.Cert.M34Chi4Thin71
+import RiemannLab.Cert.M34Chi4Big72
+import RiemannLab.Cert.M34Chi4Thin72
+import RiemannLab.Cert.M34Chi4Big73
+import RiemannLab.Cert.M34Chi4Thin73
+import RiemannLab.Cert.M34Chi4Big74
+import RiemannLab.Cert.M34Chi4Thin74
+import RiemannLab.Cert.M34Chi4Big75
+import RiemannLab.Cert.M34Chi4Thin75
+import RiemannLab.Cert.M34Chi4Big76
+import RiemannLab.Cert.M34Chi4Thin76
+import RiemannLab.Cert.M34
