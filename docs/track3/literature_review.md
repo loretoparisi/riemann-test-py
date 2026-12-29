@@ -12,6 +12,7 @@ Status: literature review for Step 4, Track 3 (structural attack via positivity)
 
 Sources are cited by author and year, with full references in §8. A file name of the form
 `author-year-title.md` denotes an unpublished reading note on the paper of that author and year in §8.
+"The ML review" is an unpublished review of these numerics dated 25 Dec 2026.
 
 ---
 
