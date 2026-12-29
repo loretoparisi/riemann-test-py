@@ -1,0 +1,36 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["riemann_lab/**", "tests/**", "results/**", "lean/**", "pyproject.toml", "requirements-tested.txt", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["riemann_lab/**", "tests/**", "results/**", "lean/**", "pyproject.toml", "requirements-tested.txt", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # one BLAS thread per process: the matrices are small and the files run in parallel
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-tested.txt
+      - run: pip install -r requirements-tested.txt
+      - run: pip install --no-deps -e .
+      # one process per test file, one per core, the longest file first; xargs fails if any file fails.
+      # The Lean audit test skips here: lean.yml builds and audits the Lean project.
+      - name: pytest
+        run: |
+          { echo tests/test_lean_cert.py; ls tests/test_*.py | grep -v test_lean_cert; } |
+            xargs -P "$(nproc)" -I{} python -m pytest -q {}

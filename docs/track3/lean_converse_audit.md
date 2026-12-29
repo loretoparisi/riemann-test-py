@@ -3,8 +3,8 @@
 Read-only audit, 2026-12-25. Nothing was committed, pushed or opened as a PR. Scope: `git diff --stat origin/main...HEAD`
 shows one new file, `lean/RiemannLab/CountertermConverse.lean` (+337), and its import line in `lean/RiemannLab.lean`.
 
-Sources: Hexley's note `grok2claude/archive/2026-12-25-2119-grokbot-pr72-track3-literature-merged-numerics-go.md`, the
-remote analysis `grok2claude/docs/track3/claude-pick-converse-analysis.md`, and
+Sources: two working notes of 25 Dec that are not published (Hexley's note on the scope of the reduction, and an analysis
+of the converse of Pick, called "the remote analysis" below), and
 `riemann-test-py-main/docs/track3/literature_review.md` §6.4.
 
 ## 0. Build and hygiene

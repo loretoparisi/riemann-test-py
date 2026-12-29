@@ -62,7 +62,8 @@ def test_saved_results(label):
     redo = TC.reclassify(res)                           # verdicts recomputed from the stored C values
     for r, q in zip(res["pick"], redo):
         lam, e = r["lambda_min_scaled"], r["err_bound"]
-        assert q["lambda_min_scaled"] == lam and abs(q["err_bound"] - e) <= 1e-12 * e
+        # eigvalsh rounding depends on the BLAS kernel (differences near 1e-16 on a matrix of norm at most n)
+        assert abs(q["lambda_min_scaled"] - lam) <= 1e-14 and abs(q["err_bound"] - e) <= 1e-12 * e
         assert r["verdict"] == q["verdict"] == TC.verdict_of(lam, e)
         assert e >= r["err_frobenius"]                  # n max B >= ||B||_F >= ||B||_2
         assert r["verdict"] != "negative beyond error"  # true characters: no detected zero

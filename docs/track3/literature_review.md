@@ -10,8 +10,8 @@ Status: literature review for Step 4, Track 3 (structural attack via positivity)
 - **[equivalent to GRH]**: proved to be equivalent to GRH (or to RH). Both sides are open.
 - **[conjectural/open]**: not proved, or supported only by numerics.
 
-Vault sources are cited by their file name in `grok2claude/docs/literature/notes/` (for example
-`conrey-2000-positivity-conditions-zeta-l-functions.md`). Full references are in §8.
+Sources are cited by author and year, with full references in §8. A file name of the form
+`author-year-title.md` denotes an unpublished reading note on the paper of that author and year in §8.
 
 ---
 
@@ -76,7 +76,7 @@ with `ρ = 1/2 + iγ_ρ` and an archimedean term `W_∞`. The same holds for Hec
 real. If `γ` is not real, then `γ̄` is also a zero ordinate (the zero set is invariant under
 `ρ ↦ 1−ρ̄`, also for complex `χ`), and the pair contributes `2 Re(ĝ(γ) \overline{ĝ(γ̄)})`. One can make
 this negative and dominant with `g` concentrated near `γ` in frequency. Source:
-`weil-1952-sur-les-formules-explicites-de-la-theorie-de.md`. The repo tests it on Gaussian families
+Weil 1952. The repo tests it on Gaussian families
 (`riemann_lab/weil.py`).
 
 In the language of positive-definite distributions (Bochner–Schwartz), RH says that the distribution
@@ -86,11 +86,11 @@ carried by ℝ.
 ### 1.2 Restricted support: Yoshida, Bombieri, Connes–Consani
 
 - **Yoshida (1992) [proved].** The Weil quadratic form is positive definite on test functions `g`
-  supported in a sufficiently small interval `[−t, t]` (`yoshida-1992-on-hermitian-forms-attached-to-zeta-function.md`).
+  supported in a sufficiently small interval `[−t, t]`.
 - **Bombieri (2000) [proved].** For the functional restricted to `L²` functions supported in
   `[−t, t]`, the minimum on the unit ball is attained. This gives a new proof of Yoshida's
   small-support positivity and an analysis of the extremal functions as `t` grows
-  (`bombieri-2000-remarks-weil-quadratic-functional-i.md`). Bombieri (2003, CPAM) gives the
+  ("Remarks on Weil's quadratic functional", §8). Bombieri (2003, CPAM) gives the
   variational approach to the explicit formula: positivity for supports up to a given size is a
   finite-dimensional eigenvalue problem, and off-line zeros would show up as negative eigenvalues
   for large supports.
@@ -101,10 +101,10 @@ carried by ℝ.
   content beyond the archimedean place. That is exactly why it can be proved.
 - **Connes' trace formula (1999) and later work [equivalent to RH / conjectural/open].** Connes
   reformulates RH as a trace formula, equivalently Weil positivity, on the adèle class space
-  (`connes-1998-trace-formula-noncommutative-geometry-zeros-zeta.md`). The program of the 2020s
+  (Connes 1999). The program of the 2020s
   (Connes–Consani "Spectral triples and ζ-cycles" 2023, Connes–Consani–Moscovici "Zeta zeros and
   prolate wave operators" 2024) approximates low zeros by spectra of explicit operators on finite
-  support `[λ^{−1}, λ]`. The vault also lists `connes-2026-eigenvalues-weil-quadratic-form.md`
+  support `[λ^{−1}, λ]`. A later preprint is "On eigenvalues of the Weil quadratic form"
   (arXiv 2612.11934), which bounds the smallest eigenvalue `ε_λ` of the restricted Weil form. I took
   that summary from the vault note and did not check it independently.
 - **Burnol [proved].** Burnol studied the Weil/explicit-formula positivity through co-Poisson
@@ -143,7 +143,7 @@ measure on the whole interval ⇔ (given finiteness) `H` is analytic in the stri
 
 - **Li (1997) [equivalent to RH].** `λ_n = Σ_ρ [1 − (1 − 1/ρ)^n]`, summed over the zeros in symmetric
   order, equals `(1/(n−1)!) dⁿ/dsⁿ [s^{n−1} log ξ(s)]` at `s = 1`. RH ⇔ `λ_n ≥ 0` for all `n ≥ 1`
-  (`li-1997-positivity-of-a-sequence-of-numbers-and-riemann-hypothesis.md`).
+  (Li 1997).
 - **Bombieri–Lagarias (1999) [proved].** Let `R` be any multiset of complex numbers, not containing
   1, with `Σ (1+|Re ρ|)/(1+|ρ|²) < ∞`. Then `Re ρ ≤ 1/2` for all `ρ ∈ R` iff
   `Σ_ρ Re[1 − (1−1/ρ)^n] ≥ 0` for all `n`. This is a statement about multisets, with no arithmetic.
@@ -153,7 +153,7 @@ measure on the whole interval ⇔ (given finiteness) `H` is analytic in the stri
   under `ρ ↦ 1−ρ̄`. So the Bombieri–Lagarias theorem applied to them gives GRH for `χ` ⇔
   `Re λ_n(χ) ≥ 0` for all `n`. Lagarias (2007) treats principal `GL(m)` automorphic L-functions,
   including `m = 1`, and proves under GRH `λ_n(π) = (m/2) n log n + c_π n + O(√n log n)`, with a
-  constant `c_π` that depends on the conductor (`lagarias-2007-li-coefficients-automorphic-l-functions.md`).
+  constant `c_π` that depends on the conductor (Lagarias 2007).
 - **Sekatskii (2013/14) [equivalent to RH].** Generalised Li coefficients
   `k_{n,a} = Σ_ρ [1 − ((ρ−a)/(ρ+a−1))^n]`, `a ≠ 1/2`, with the appropriate sign
   (`sekatskii-2013-generalized-bombieri-lagarias-li.md`).
@@ -183,8 +183,8 @@ Li's criterion is a **linear** positivity condition on a sequence. The Pick form
   **Stieltjes** moment sequence (`(s_{j+k})` and `(s_{j+k+1})` both PSD, Stieltjes 1894), not a
   Hausdorff one, because `t` ranges over `(0,∞)` and not `[0,1]` (§6.5). This is
   `riemann_lab/s33_gram.py`, candidate (A).
-- **Li as Toeplitz positivity (elementary remark; I did not find it stated this way in the vault
-  sources).** Put `z_ρ = 1 − 1/ρ`. The map `ρ ↦ 1−ρ` sends `z_ρ ↦ 1/z_ρ`, so
+- **Li as Toeplitz positivity (elementary remark; I did not find it stated this way in the
+  sources of §8).** Put `z_ρ = 1 − 1/ρ`. The map `ρ ↦ 1−ρ` sends `z_ρ ↦ 1/z_ρ`, so
   `λ_{−n} := Σ(1 − z_ρ^{−n}) = λ_n`. Under RH, `|z_ρ| = 1`. For `ξ ∈ ℂ^n` with `Σ ξ_j = 0`, the sum
   `Σ_ρ |Σ_j ξ_j z_ρ^j|²` converges absolutely (each term is `O(|ρ|^{−2})`) and equals
   `−Σ_{j,k} ξ_j ξ̄_k λ_{|j−k|}`. So **under RH** the symmetric Toeplitz matrix `(λ_{|j−k|})` is
@@ -307,15 +307,15 @@ and norm `∫ |F(t)/E(t)|² dt`. Its reproducing kernel is
 
 - **Lagarias (2005, 2006) [proved / conditional].** With `E_h(z) = ξ(1/2 + h − iz)`, the zeros of `E_h`
   lie in the lower half-plane iff all zeros of `ξ` have `β < 1/2 + h`. Lagarias shows `E_h` is a de
-  Branges structure function unconditionally for `h > 1/2` (more precisely `h ≥ 1/2`, per the vault
-  summary), and for all `h > 0` under RH. The associated `A_h, B_h` have only real simple zeros in
-  those ranges (`lagarias-2005-zero-spacing-differenced-l-functions.md`,
-  `lagarias-2006-hilbert-spaces-of-entire-functions-and-diric.md`). The Dirichlet L-function analogue
+  Branges structure function unconditionally for `h > 1/2` (more precisely `h ≥ 1/2`, per a reading
+  note), and for all `h > 0` under RH. The associated `A_h, B_h` have only real simple zeros in
+  those ranges (Lagarias 2005,
+  2006). The Dirichlet L-function analogue
   is in the 2006 chapter.
 - **Burnol (2001–2002) [proved].** Burnol computed the structure functions `E` of de Branges' "Sonine
   spaces" (functions vanishing with their Fourier transform on `(−a,a)`), viewed through the Mellin
   transform, and built analogous Hilbert spaces for Dirichlet L-functions
-  (`burnol-2002-espaces-de-sonine.md`, `burnol-2001-espaces-hilbert-fonctions-l-dirichlet.md`).
+  (Burnol 2002, "espaces de Sonine"; Burnol 2001).
 
 ### 4.4 Map to `C(α)`
 
@@ -339,9 +339,9 @@ the de Branges `h`-range in disguise. Positivity statements:
 - **Nyman (1950), Beurling (1955) [equivalent to RH].** RH ⇔ `χ_{(0,1]}` lies in the `L²(0,1)` closure of
   `span{ρ(θ/x) : 0 < θ ≤ 1}`, with `ρ` the fractional part.
 - **Báez-Duarte (2003) [equivalent to RH].** It suffices to take `θ = 1/k`. Equivalently `d_N → 0`
-  (`baez-duarte-2003-strengthening-nyman-beurling.md`; repo `riemann_lab/nyman_beurling.py`).
+  (repo `riemann_lab/nyman_beurling.py`).
 - **Burnol (2002) [proved].** `liminf d_N² log N ≥ Σ_ρ m_ρ²/|ρ|²`
-  (`burnol-2002-lower-bound-approximation-zeros.md`).
+  ("A lower bound in an approximation problem", §8).
 - Relation: this is also a Mellin–Plancherel `L²` statement, but on the **critical line** `Re s = 1/2`.
   Ours lives on lines to the right of it, `Re w ∈ (1/2,1)`.
 
@@ -365,8 +365,8 @@ the de Branges `h`-range in disguise. Positivity statements:
   [proved], and RH ⇔ `Λ ≤ 0` [equivalent to RH].
 - **Rodgers–Tao (2020) [proved]:** `Λ ≥ 0` (Newman's conjecture), so RH ⇔ `Λ = 0`: RH is "barely true".
   **Polymath 15 (2019) [proved]:** `Λ ≤ 0.22`. **Platt–Trudgian (2021) [proved]:** `Λ ≤ 0.2`, and RH holds
-  for `0 < γ ≤ 3·10^{12}` (`rodgers-2020-de-bruijn-newman-nonnegative.md`,
-  `polymath-2019-heat-flow-de-bruijn-newman.md`, `platt-2021-rh-true-up-to-3e12.md`; repo
+  for `0 < γ ≤ 3·10^{12}` (Rodgers–Tao 2020,
+  Polymath 2019, Platt–Trudgian 2021; repo
   `riemann_lab/dbn.py`).
 - Analogue for `C`: under GRH, `C(α) → ∞` as `α ↓ 3/4` (§6.3 applied to the zeros on the critical line),
   so there is no slack below `3/4`. That is the same "edge" phenomenon.
@@ -375,12 +375,12 @@ the de Branges `h`-range in disguise. Positivity statements:
 
 - **Balazard–Saias–Yor (1999) [proved; corollary equivalent to RH].**
   `(1/2π) ∫_{Re s=1/2} log|ζ(s)| |s|^{−2} |ds| = Σ_{β>1/2} log|ρ/(1−ρ)|`. The right side is `≥ 0`, and it is
-  `0` iff RH holds (`balazard-1999-notes-sur-la-fonction-zeta-de-riemann-2.md`).
+  `0` iff RH holds (Balazard–Saias–Yor 1999).
 - **Volchkov (1995) [equivalent to RH].** An explicit double integral of `log|ζ(σ+it)|` against
   `(1−12t²)/(1+4t²)³` equals `π(3−γ)/32` iff RH holds. I quote the form as cited by Sekatskii et al. and
   have not checked the original journal details.
 - **Sekatskii–Beltraminelli–Merlini (2009/2012) [equivalent to RH].** A family of such equalities via a
-  generalised Littlewood lemma (`sekatskii-2008-integrals-log-zeta-equivalent-rh.md`).
+  generalised Littlewood lemma.
 - Contrast: `log|L|` is locally integrable even at zeros. These criteria are **finite equalities** that
   count zeros with weights. Our `|1/L|²` is **not** locally integrable at a zero, so our criteria come as
   **blow-ups**. That explains why finiteness hypotheses can make our converses vacuous (§6.1).
@@ -515,8 +515,8 @@ the draft. But `R` also contains `1/|L'(ρ_0)|`, for which only the convexity **
 `|L'(ρ_0)| ≪ |γ_0|^A` is known unconditionally. So `|R| ≫ |γ_0|^{−A} e^{−π|γ_0|/4}` (a lower bound on the
 signal, which is what detection needs), but no unconditional upper bound. Consequence for numerics: a
 zero at height `γ_0` lifts `C` above a level `K` only on a window of width `≈ |R|²/(2K) ~ e^{−π|γ_0|/2}`.
-Since GRH is verified numerically to substantial heights for small moduli (Platt 2016;
-`platt-2016-numerical-computations-grh.md`), finite Pick certificates on true `L`-functions can only
+Since GRH is verified numerically to substantial heights for small moduli (Platt
+2016), finite Pick certificates on true `L`-functions can only
 confirm the machinery. They cannot be expected to find new zeros.
 
 ### 6.4 (d) Named hypotheses for the Lean reduction (28–29 Dec)
@@ -670,7 +670,7 @@ compatible with decrease.
   provable precisely because primes, and with them zeros, are invisible there.
 - **Bombieri's remarks (2000, 2003).** Weil positivity for supports up to a given size is a
   finite-dimensional eigenvalue problem. The difficulty is uniformity as the support grows: the
-  smallest eigenvalues get extremely small (see also the vault note `connes-2026-eigenvalues-weil-quadratic-form.md`,
+  smallest eigenvalues get extremely small (see also "On eigenvalues of the Weil quadratic form", arXiv 2612.11934,
   not independently checked). Our analogue is the window width `~e^{−π|γ|/2}` of §6.3.
 - **"Barely true" (Rodgers–Tao 2020).** There is no slack. Criteria that would imply RH with a margin
   are false. For `C`: under GRH, `C(α) → ∞` as `α ↓ 3/4`, so nothing extends below `3/4`.
@@ -683,8 +683,7 @@ compatible with decrease.
 
 ## 8. References
 
-Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes are in
-`grok2claude/docs/literature/notes/`.
+Bibliographic data I am unsure of is marked *(unverified detail)*.
 
 - N. I. Akhiezer, *The Classical Moment Problem and Some Related Questions in Analysis*, Oliver & Boyd,
   1965 (Russian original 1961).
@@ -809,9 +808,6 @@ Bibliographic data I am unsure of is marked *(unverified detail)*. Vault notes a
 - H. Yoshida, "On Hermitian forms attached to zeta functions", in *Zeta Functions in Geometry* (Tokyo,
   1990), Adv. Stud. Pure Math. 21 (1992) 281–325.
 
-Repo and vault internal sources: `lean/RiemannLab/Counterterm.lean`, `CountertermPick.lean`,
+Internal sources in this repository: `lean/RiemannLab/Counterterm.lean`, `CountertermPick.lean`,
 `GRHIff.lean`, `GRHFromNorm.lean`; `riemann_lab/s33_gram.py`, `weil.py`, `li_rigorous.py`,
-`nyman_beurling.py`, `riesz_redheffer.py`, `hlr.py`, `dbn.py`;
-`grok2claude/docs/reviews/ml-norm-cutoff-review-2026-12-25.md` (§§1, 5);
-`grok2claude/docs/plans/s33b/stream-a-norm-cutoff-synthesis.md`;
-`grok2claude/docs/plans/step4-quantitative-equivalence-certified-zeros.md`.
+`nyman_beurling.py`, `riesz_redheffer.py`, `hlr.py`, `dbn.py`.

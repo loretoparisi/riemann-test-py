@@ -47,9 +47,12 @@ def test_json_consistent(label):
     r = _load(label)
     s = r["summary"]
     assert r["rules"]["base"] == [CC.Y_BASE, 24] and r["complex_character"] == (label in CC.COMPLEX)
-    # the stored analysis is reproduced exactly from the cached C values
+    # the stored analysis is reproduced from the cached C values: exactly, except the smallest eigenvalue,
+    # whose eigvalsh rounding depends on the BLAS kernel (differences near 1e-16)
     r2 = CC.analyse(copy.deepcopy(r))
-    assert r2["summary"] == s
+    key = "min_lambda_min_scaled"
+    assert abs(r2["summary"][key] - s[key]) <= 1e-14
+    assert {**r2["summary"], key: None} == {**s, key: None}
     floor = s["eps_Y"] + s["mp_dev"] + CC.EPS0
     for p in r["pick"]:
         lam, err = p["lambda_min_scaled"], p["err_bound"]
@@ -74,4 +77,4 @@ def test_recompute_small_pick_chi13_1():
     stored = dict((float(a), c) for a, c in r["C24"])
     assert all(cache[a] == stored[a] for a in cache)
     lam = float(np.linalg.eigvalsh(CC.scaled(P))[0])
-    assert lam == rec["lambda_min_scaled"] and lam > rec["err_bound"]
+    assert abs(lam - rec["lambda_min_scaled"]) <= 1e-14 and lam > rec["err_bound"]

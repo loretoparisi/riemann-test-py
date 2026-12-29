@@ -85,7 +85,7 @@ No candidate is both unconditional and able to detect the plants (details in `re
   - **K1-remote** (`Re f ≥ −K x^{−1/4}`) is implied by GRH asymptotically. It catches pairs, but a real zero with the physical sign makes `f → +∞`, so it is blind to physical real-zero plants.
 - **K3-remote is refuted:** "number of negative eigenvalues = number of crossed lines" fails.
 
-## 4. Comparison with the remote Claude's independent run (vault note, 25 Dec 22:46)
+## 4. Comparison with the remote Claude's independent run (25 Dec)
 
 - **Minimal detectable β₀ − 1/2:** we agree. Our values sit at the low end of the remote ranges: 0.005–0.002, 0.03–0.02, 0.15–0.1 and 0.45–0.3.
 - **Height limit on fixed nodes:** we agree (γ ≈ 13 full, 16–18 partial). Local node sets go further, as described in section 2.

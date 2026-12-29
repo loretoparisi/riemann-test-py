@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or the Lean formalisation, please cite it as below."
+type: software
+title: "riemann-test-py: a numerical and formal lab around the Riemann Hypothesis"
+abstract: >-
+  Python experiments and Lean 4 proofs around the Riemann Hypothesis and its generalisation to
+  Dirichlet L-functions: equivalences between GRH and norm conditions, unconditional zero-free
+  regions, and certified zero counts at finite height. It does not prove RH or GRH.
+authors:
+  - family-names: Parisi
+    given-names: Loreto
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/loretoparisi/riemann-test-py"
+keywords:
+  - Riemann hypothesis
+  - generalized Riemann hypothesis
+  - Dirichlet L-functions
+  - Lean 4
+  - interval arithmetic

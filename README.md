@@ -339,6 +339,10 @@ python -m riemann_lab verify 100000 102000  # Turing-style check of one window
 python -m riemann_lab plots --out docs/plots
 ```
 
+[`requirements-tested.txt`](requirements-tested.txt) lists the exact package versions the tests are run with (Python 3.13);
+the `Tests` workflow installs them. Release notes: [docs/RELEASE_NOTES_1.0.0.md](docs/RELEASE_NOTES_1.0.0.md).
+To cite this work, see [`CITATION.cff`](CITATION.cff).
+
 ## Modules
 
 | Module | What it checks | Key functions |

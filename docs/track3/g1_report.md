@@ -1,8 +1,8 @@
 # Track 3, Gate G1: positivity of the counterterm `C(α)`. Report
 
 Status: Gate G1 report for Step 4, Track 3. Written 2026-12-26 on top of `main` at `338735c` (PR #72, literature review).
-Inputs: [`literature_review.md`](literature_review.md); the vault notes on Weil/Li/Bombieri, on Pick/Nevanlinna/de Branges, and on
-the converse of Pick (`grok2claude/docs/track3/claude-*.md`); and two numerical campaigns in this repository:
+Inputs: [`literature_review.md`](literature_review.md); working notes on Weil/Li/Bombieri, on Pick/Nevanlinna/de Branges, and on
+the converse of Pick (not published); and two numerical campaigns in this repository:
 
 - **[R1]** `riemann_lab/s4_track3_pick.py`, `results/s4_track3_pick_report.txt`, `results/s4_track3/pick_campaign.json`:
   Pick and Gram matrices of `C`, complete-monotonicity signs, planted margins.
@@ -227,7 +227,7 @@ have residues `r_p` with `Σ_p |r_p|·|H(S − p̄)| < ∞`; (iii) there are hei
 
 Under GRH both sums are empty, so `P = G`. *Proof:* shift the contour of `F(z) = H(z)H(S−z)` from `Re z = c_j` to
 `Re z = m`. [sketch]. Hypothesis (iii) holds with `|Γ|² ≍ e^{−π|t|}` once `1/L` grows sub-exponentially on a suitable
-`T_n` (Vault Pitfall 4: classical for ζ, but needs checking for `L(·,χ)`). [num] to `1e−14` (§3.6). This identity is
+`T_n` (classical for ζ, but needs checking for `L(·,χ)`). [num] to `1e−14` (§3.6). This identity is
 the Weil-type "two pairings agree" structure. It is not a positivity statement.
 
 **A4. Blow-up.** If `L(ρ,χ) = 0` with `Re ρ ∈ (1/2,1)`, then `C_E(α*) = ∞`, and there are `c, δ > 0` such that

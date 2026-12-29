@@ -1,6 +1,6 @@
 # Track 3: can arithmetic positivity give Pick positivity of `C(α)` without GRH?
 
-Status: short assessment for task 4 of Hexley's G1 review (`grok2claude/docs/reviews/g1-review-2026-12-25.md`, §4 item 2).
+Status: short assessment for task 4 of Hexley's G1 review (25 Dec, not published).
 Written 2026-12-26. Builds on `docs/track3/literature_review.md` (cited as LR §n) and `docs/track3/g1_report.md`.
 This document does not repeat them.
 
