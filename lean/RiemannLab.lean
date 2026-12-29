@@ -758,3 +758,9 @@ import RiemannLab.Cert.M39ZetaThin184
 import RiemannLab.Cert.M39ZetaBig185
 import RiemannLab.Cert.M39ZetaThin185
 import RiemannLab.Cert.M39
+import RiemannLab.Cert.M40Chi4Data
+import RiemannLab.Cert.M40Chi4Big84
+import RiemannLab.Cert.M40Chi4Thin84
+import RiemannLab.Cert.M40Chi4Big85
+import RiemannLab.Cert.M40Chi4Thin85
+import RiemannLab.Cert.M40
