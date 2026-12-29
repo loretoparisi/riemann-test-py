@@ -738,3 +738,11 @@ import RiemannLab.Cert.M37ZetaThin179
 import RiemannLab.Cert.M37ZetaBig180
 import RiemannLab.Cert.M37ZetaThin180
 import RiemannLab.Cert.M37
+import RiemannLab.Cert.M38Chi4Data
+import RiemannLab.Cert.M38Chi4Big81
+import RiemannLab.Cert.M38Chi4Thin81
+import RiemannLab.Cert.M38Chi4Big82
+import RiemannLab.Cert.M38Chi4Thin82
+import RiemannLab.Cert.M38Chi4Big83
+import RiemannLab.Cert.M38Chi4Thin83
+import RiemannLab.Cert.M38
