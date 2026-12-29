@@ -1403,15 +1403,17 @@ The main statements of the later parts that the paper relies on, verbatim up to 
 \kw{theorem} grh_iff_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) :
     GRH $\chi$ $\leftrightarrow$ $\forall$ $\alpha$ $\in$ Ioo (3 / 4 : $\mathbb{R}$) 1, NormFinite $\chi$ $\alpha$
 
-\kw{theorem} tower_bounded_iff_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) \textbraceleft{}$\alpha$ : $\mathbb{R}$\textbraceright{} (h$\alpha$0 : 0 < $\alpha$) (h$\alpha$1 : $\alpha$ < 1) :
+\kw{theorem} tower_bounded_iff_normFinite ($\chi$ : DirichletCharacter $\mathbb{C}$ N) \textbraceleft{}$\alpha$ : $\mathbb{R}$\textbraceright{}
+    (h$\alpha$0 : 0 < $\alpha$) (h$\alpha$1 : $\alpha$ < 1) :
     ($\exists$ C : $\mathbb{R}$, $\forall$ n, $\sum$ m $\in$ Finset.range n, $\Vert$towerCoeff $\chi$ $\alpha$ m$\Vert$ ^ 2 $\le$ C) $\leftrightarrow$ NormFinite $\chi$ $\alpha$
 
 \kw{def} ZeroL2Log ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (K : $\mathbb{N}$) : \kw{Prop} :=
   Summable \kw{fun} $\rho$ : zeros $\chi$ =>
-    ($\sum$ j $\in$ Finset.range (mult $\chi$ $\rho$), $\Vert$zeroCoef $\chi$ $\rho$ j$\Vert$ ^ 2) * Real.log (|($\rho$ : $\mathbb{C}$).im| + 8) ^ (2 * K + 1)
+    ($\sum$ j $\in$ Finset.range (mult $\chi$ $\rho$), $\Vert$zeroCoef $\chi$ $\rho$ j$\Vert$ ^ 2) *
+      Real.log (|($\rho$ : $\mathbb{C}$).im| + 8) ^ (2 * K + 1)
 
-\kw{theorem} blowup_limit_of_L2Log ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1) (hGRH : GRH $\chi$)
-    \textbraceleft{}K : $\mathbb{N}$\textbraceright{} (hK1 : 1 $\le$ K) (hK : $\forall$ $\rho$ $\in$ zeros $\chi$, mult $\chi$ $\rho$ $\le$ K) (hL2 : ZeroL2Log $\chi$ K) :
+\kw{theorem} blowup_limit_of_L2Log ($\chi$ : DirichletCharacter $\mathbb{C}$ N) (hprim : $\chi$.IsPrimitive) (h$\chi$ : $\chi$ $\ne$ 1)
+    (hGRH : GRH $\chi$) \textbraceleft{}K : $\mathbb{N}$\textbraceright{} (hK1 : 1 $\le$ K) (hK : $\forall$ $\rho$ $\in$ zeros $\chi$, mult $\chi$ $\rho$ $\le$ K) (hL2 : ZeroL2Log $\chi$ K) :
     Tendsto (\kw{fun} $\alpha$ : $\mathbb{R}$ => ($\alpha$ - 3 / 4) ^ (2 * K - 1) * normSq $\chi$ $\alpha$) (nhdsWithin (3 / 4) (Ioi (3 / 4)))
       (nhds (blowupConst $\chi$ K))
 \end{Verbatim}
