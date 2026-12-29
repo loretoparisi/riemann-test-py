@@ -1055,6 +1055,10 @@ PROVED = {
         "the zeros of L(s, chi_-4) with 0 < Im s <= 153 are exactly eighty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_153_ncard":
         "N(153) = 87 for L(s, chi_-4)",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_154":
+        "the zeros of L(s, chi_-4) with 0 < Im s <= 154 are exactly eighty-eight simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
+    "RiemannLab.Cert.LFunction_chi4_zeros_im_le_154_ncard":
+        "N(154) = 88 for L(s, chi_-4)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

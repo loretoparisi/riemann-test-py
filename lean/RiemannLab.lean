@@ -771,3 +771,7 @@ import RiemannLab.Cert.M41Chi4Thin86
 import RiemannLab.Cert.M41Chi4Big87
 import RiemannLab.Cert.M41Chi4Thin87
 import RiemannLab.Cert.M41
+import RiemannLab.Cert.M42Chi4Data
+import RiemannLab.Cert.M42Chi4Big88
+import RiemannLab.Cert.M42Chi4Thin88
+import RiemannLab.Cert.M42
