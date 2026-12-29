@@ -532,3 +532,5 @@ import RiemannLab
 #print axioms RiemannLab.Cert.riemannZeta_zeros_im_le_375_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_150
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_150_ncard
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_153
+#print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_153_ncard
