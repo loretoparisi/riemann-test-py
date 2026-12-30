@@ -39,6 +39,9 @@ lemma real_exp_hasSum (x : ℝ) : HasSum (fun n : ℕ => x ^ n / n !) (Real.exp 
   rw [Real.exp_eq_exp_ℝ]
   exact NormedSpace.expSeries_div_hasSum_exp x
 
+/-- **Landau, Taylor step.** If `a ≥ 0`, `c` is a real point right of the abscissa of absolute
+convergence, `F` is holomorphic on `B(c, r)` and agrees with `LSeries a` near `c`, then
+`LSeries a` converges absolutely at every real `y < c` with `c - y < r`. -/
 theorem LSeries.summable_of_taylor_nonneg {a : ℕ → ℂ} (ha : 0 ≤ a) {F : ℂ → ℂ} {c r y : ℝ}
     (hc : LSeries.abscissaOfAbsConv a < c) (hF : DifferentiableOn ℂ F (Metric.ball (c : ℂ) r))
     (hFeq : F =ᶠ[nhds (c : ℂ)] LSeries a) (hy : y < c) (hyr : c - y < r) :

@@ -1,7 +1,8 @@
 """Numerical illustration of the Taylor step in Landau's theorem (Step 5).
 
 F(s) = zeta(s) L(s, chi_{-4}) = sum r(n) n^{-s}, r(n) = sum_{d|n} chi_{-4}(d) >= 0.
-See riemann_lab/step5_landau.py and lean/Scratch/SPEC.md.
+See riemann_lab/step5_landau.py and lean/RiemannLab/LandauNonneg.lean.
+These tests illustrate the Taylor step on one example; they do not validate the L-function criterion.
 """
 
 import mpmath

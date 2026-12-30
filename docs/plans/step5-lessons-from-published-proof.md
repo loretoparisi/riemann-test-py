@@ -2,8 +2,7 @@
 
 **Date:** 2026-12-29 (Europe/Rome). **Branch:** `box/step5-landau`.
 **Source:** English condensation of the internal note
-`/workspace/claude-loop/lessons/step5-lessons-from-published-proof.md` (Italian), plus the
-branch spec `lean/Scratch/SPEC.md`.
+`/workspace/claude-loop/lessons/step5-lessons-from-published-proof.md` (Italian).
 
 **Scope and rules.** This document records ideas and structure only. No code from the published
 proof is copied or imported; everything in this branch is written from scratch and must build
@@ -119,10 +118,10 @@ elementary, unconditional mechanisms:
 
 ## 3. Target (2) as formalised in this branch
 
-Status: being formalised in `box/step5-landau`. The statements below follow `lean/Scratch/SPEC.md`.
-The final modules are `lean/RiemannLab/LandauNonneg.lean` and `lean/RiemannLab/LandauZeroFree.lean`.
-They are **not in the tree yet**: the Scratch work is in progress, and this section must be
-re-checked against the final file contents before the PR. All code is our own; the published
+Status: formalised in `box/step5-landau`, 0 `sorry`, in the modules
+`lean/RiemannLab/LandauNonneg.lean`, `lean/RiemannLab/LandauZeroFree.lean` and
+`lean/RiemannLab/LandauTail.lean`. Full Lean names carry the `RiemannLab.` prefix
+(e.g. `RiemannLab.LSeries.abscissaOfAbsConv_le_of_real_ray`). All code is our own; the published
 proof's `Lib/` and `New/` are not used.
 
 ### 3.1 Landau's theorem for nonnegative Dirichlet series — `[Lean]` (classical, newly formalised)
@@ -145,9 +144,9 @@ Nothing here is new mathematics. What is new is the formal proof on top of Mathl
 
   Then **abscissa of absolute convergence ≤ σ**. Only real points matter: an open neighbourhood of
   the real ray is enough, not a whole half-plane.
-  Idea: argue by contradiction at `σ_c = abscissa > σ`. Glue `LSeries a` with `f` near `σ_c`,
-  apply the Taylor step from `c = σ_c + 1` with a radius just over 1, and obtain summability left
-  of `σ_c`. This is a contradiction.
+  Idea: argue by contradiction at `t = abscissa > σ`. Since `t ∈ U` and `U` is open, pick `ε > 0`
+  with `B(t, ε) ⊆ U`. Glue `LSeries a` with `f` near `c = t + ε/3`, apply the Taylor step on the
+  ball `B(c, 2ε/3)` at `y = t − ε/6`, and obtain summability left of `t`. This is a contradiction.
 - **Half-plane corollary** (`LSeries.abscissaOfAbsConv_le_of_differentiableOn_halfPlane`). If `f`
   is holomorphic on `{Re s > σ}` and equals `LSeries a` far to the right, then the abscissa is `≤ σ`.
   It also gives `f = LSeries a` on all of `{Re s > σ}` (identity theorem on a convex half-plane).
@@ -169,6 +168,9 @@ The corollary lives in `LandauZeroFree.lean`, which imports `CountertermPickZero
   `ZeroFreeRe χ β`.
 - `counterterm_pick_psd_of_nonneg_LSeries`: for `β ∈ [1/2, 1)`, the Pick form of `counterterm` is
   PSD on nodes in `((1+β)/2, 1) ∩ (3/4, 1)`. This uses `counterterm_pick_psd_of_zeroFree`.
+- `LandauTail.lean`: `Theta_le_of_zeroFreeRe` (a zero-free half-plane `Re w > β ≥ 1/2` gives
+  `Θ_χ ≤ β`), `Theta_le_of_nonneg_LSeries`, and `tailRate_of_nonneg_LSeries` (every
+  `e ∈ [0, 2α − 1 − β)` is a tail rate of the tower at `α ∈ (3/4, 1]`).
 
 **Honesty labels.**
 - **[Lean] conditional criterion.** This criterion is **trivially equivalent to `ZeroFreeRe χ β`**.

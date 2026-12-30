@@ -1,7 +1,7 @@
 """Step 5 numerics: Landau's theorem for nonnegative Dirichlet series.
 
 Illustrates the Taylor step of ``LSeries.summable_of_taylor_nonneg``
-(``lean/Scratch/SPEC.md``) on the example
+(``lean/RiemannLab/LandauNonneg.lean``) on the example
 
     a_n = r(n) := sum_{d | n} chi_{-4}(d) >= 0,
     F(s) = sum_n a_n n^{-s} = zeta(s) L(s, chi_{-4}),

@@ -13,8 +13,9 @@ nodes in `((1+β)/2, 1)` (`counterterm_pick_psd_of_nonneg_LSeries`).
 
 **Honesty label.** This is a conditional criterion. It is trivially equivalent to `ZeroFreeRe χ β`
 (take `c = δ₁`, `G = L(·, χ)`), so it proves neither `PickHypF` nor GRH. Its content is that the
-positivity of the coefficients reduces the analytic input to the real axis (Landau), which is
-the shape of the one-sided criterion used in arithmetic approaches.
+positivity of the coefficients reduces the input about `L(·, χ)` itself to the real axis
+(Landau); the hypothesis that `G` is zero-free on `Re s > β` remains a condition on the whole
+half-plane. This is the shape of the one-sided criterion used in arithmetic approaches.
 -/
 
 open Complex Set Filter Topology DirichletCharacter
