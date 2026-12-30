@@ -901,6 +901,30 @@ PROVED = {
         "unconditional: chi != 1 => C_E(alpha) < oo for a.e. alpha in (3/4, 1) (FinAE chi)",
     "RiemannLab.grh_iff_pickHypF":
         "chi primitive, != 1: GRH(chi) <=> PickHypF chi (a reformulation with a single named hypothesis; PickHypF is not proved)",
+    "RiemannLab.LSeries.summable_of_taylor_nonneg":
+        "Landau Taylor step: a >= 0, F holomorphic on B(c, r), F = L(a) near real c > abscissa, y < c, c - y < r "
+        "=> L(a) converges absolutely at y",
+    "RiemannLab.LSeries.abscissaOfAbsConv_le_of_real_ray":
+        "Landau (1905), strong form: a >= 0, f holomorphic on an open U containing the real ray (sigma, oo), "
+        "f = L(a) where it converges absolutely => abscissa of absolute convergence <= sigma",
+    "RiemannLab.LSeries.abscissaOfAbsConv_le_of_differentiableOn_halfPlane":
+        "Landau, half-plane form: a >= 0, f holomorphic on Re s > sigma, f = L(a) far right => abscissa <= sigma",
+    "RiemannLab.LSeries.eqOn_of_differentiableOn_halfPlane":
+        "Landau, half-plane form: under the same hypotheses f = L(a) on Re s > sigma",
+    "RiemannLab.LFunction_zero_imp_of_nonneg_LSeries":
+        "chi != 1, c >= 0, L(s, chi) L(c, s) = G(s) far right, G holomorphic on Re s > beta, L(x, chi) != 0 for real "
+        "x in (beta, 1) => abscissa of c <= beta and every zero of L(., chi) in Re s > beta is a zero of G "
+        "(a conditional criterion, trivially equivalent to ZeroFreeRe; not a proof of GRH)",
+    "RiemannLab.zeroFreeRe_of_nonneg_LSeries":
+        "same hypotheses and G zero-free on Re s > beta => ZeroFreeRe chi beta (conditional criterion)",
+    "RiemannLab.counterterm_pick_psd_of_nonneg_LSeries":
+        "same hypotheses, beta in [1/2, 1) => Pick matrix of C PSD on nodes in ((1+beta)/2, 1) cap (3/4, 1) (conditional)",
+    "RiemannLab.Theta_le_of_zeroFreeRe":
+        "1/2 <= beta, ZeroFreeRe chi beta => Theta_chi <= beta",
+    "RiemannLab.Theta_le_of_nonneg_LSeries":
+        "hypotheses of zeroFreeRe_of_nonneg_LSeries, 1/2 <= beta => Theta_chi <= beta (conditional criterion)",
+    "RiemannLab.tailRate_of_nonneg_LSeries":
+        "same hypotheses => every e in [0, 2 alpha - 1 - beta) is a tower tail rate at alpha in (3/4, 1] (conditional)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":

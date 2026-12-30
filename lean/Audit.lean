@@ -545,3 +545,13 @@ import RiemannLab
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_150_ncard
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_153
 #print axioms RiemannLab.Cert.LFunction_chi4_zeros_im_le_153_ncard
+#print axioms RiemannLab.LSeries.summable_of_taylor_nonneg
+#print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_of_real_ray
+#print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_of_differentiableOn_halfPlane
+#print axioms RiemannLab.LSeries.eqOn_of_differentiableOn_halfPlane
+#print axioms RiemannLab.LFunction_zero_imp_of_nonneg_LSeries
+#print axioms RiemannLab.zeroFreeRe_of_nonneg_LSeries
+#print axioms RiemannLab.counterterm_pick_psd_of_nonneg_LSeries
+#print axioms RiemannLab.Theta_le_of_zeroFreeRe
+#print axioms RiemannLab.Theta_le_of_nonneg_LSeries
+#print axioms RiemannLab.tailRate_of_nonneg_LSeries
