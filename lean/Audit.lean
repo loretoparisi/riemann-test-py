@@ -687,3 +687,12 @@ import RiemannLab
 #print axioms RiemannLab.LFunction_sum_order_norm_rpow_bdd
 #print axioms RiemannLab.riemannZeta_sum_order_rpow_bdd
 #print axioms RiemannLab.riemannZeta_sum_order_norm_rpow_bdd
+#print axioms RiemannLab.posWidth_max_le
+#print axioms RiemannLab.posWidth_max_eq
+#print axioms RiemannLab.posWidth_width
+#print axioms RiemannLab.posWidth_341_eq
+#print axioms RiemannLab.posWidth_341_nonneg
+#print axioms RiemannLab.posWidth_P2_expand
+#print axioms RiemannLab.posWidth_P2_nonneg
+#print axioms RiemannLab.posWidth_kappa_341
+#print axioms RiemannLab.posWidth_kappa_P2

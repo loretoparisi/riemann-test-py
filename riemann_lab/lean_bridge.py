@@ -1343,6 +1343,18 @@ PROVED = {
         "CLASSICAL, unconditional: for every eps > 0, sum m(rho) (1+|gamma|)^(-1-eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
     "RiemannLab.riemannZeta_sum_order_norm_rpow_bdd":
         "CLASSICAL, unconditional: for every eps > 0, sum m(rho)/|rho|^(1+eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
+    "RiemannLab.posWidth_width":
+        "CLASSICAL, elementary: if B/(delta+eta) <= A/delta + C for all delta > 0 (0 < A < B, C > 0), then eta >= (sqrt B - sqrt A)^2 / C (sharp width lemma of the de la Vallee Poussin method; with C ~ log gamma this is exactly the c/log gamma barrier, not a fixed-beta region)",
+    "RiemannLab.posWidth_max_le":
+        "CLASSICAL, elementary: B/(t+1) - A/t <= (sqrt B - sqrt A)^2 for t > 0",
+    "RiemannLab.posWidth_341_nonneg":
+        "CLASSICAL: 3 + 4 cos t + cos 2t = 2 (1 + cos t)^2 >= 0 (real form of the 3-4-1 inequality)",
+    "RiemannLab.posWidth_P2_nonneg":
+        "CLASSICAL: (1 + cos t)(1/2 + cos t)^2 = 5/4 + 2 cos t + cos 2t + (1/4) cos 3t >= 0, nonnegative coefficients with a1 > a0",
+    "RiemannLab.posWidth_kappa_341":
+        "CLASSICAL, elementary: width constant (2 - sqrt 3)^2 / C for the 3-4-1 polynomial",
+    "RiemannLab.posWidth_kappa_P2":
+        "CLASSICAL, elementary: width constant (sqrt 2 - sqrt 5 / 2)^2 / C for P2",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
