@@ -510,3 +510,109 @@ have `min |ζ'(ρ_k)| = 0.79316`, so they are simple, consistent with the condit
 same argument), newly formalised. The Ω statements are conditional on the existence of a zero,
 and the bridges on the one-sided bound, which is open for every `β < 1`. No zero-free half-plane,
 `ZeroFreeRe`, `PickHypF`, RH or GRH follows from these statements.
+
+## 13. Status update, 31 Dec 2026: truncated Pick positivity for `χ₋₄` at every height (CLASSICAL batch)
+
+New Lean file `Chi4PickTruncAllHeights.lean` (0 sorry/admit/new axiom/native_decide; axioms
+propext, Classical.choice, Quot.sound):
+
+* `countertermTrunc_pick_ge_chi4_all_heights`: for every `Y₀ ≥ 1/4` there is `Y ∈ [Y₀ − 1/4, Y₀ + 1/4]`
+  such that for all nodes `a_j ∈ (3/4, 1)` with `2a_j − 1 > 1 − 1/(40000 log(2Y + 3))` and
+  `0 < σ₀ ≤ 1 − a_j`,
+  `−K e^{−πY} Σ |ξ_j ξ_k| |a_j − a_k| ≤ Σ ξ_j ξ_k 𝓒_Y((a_j + a_k)/2)`,
+  `K = (1/π) Γ(σ₀)² (exp(goodExp χ₋₄ (2Y₀)) + |C_χ|)²`.
+  No zero-free box and no edge bound are assumed (compare `countertermTrunc_pick_ge_chi4_153`,
+  limited to `2Y ≤ 153` with the edge bound `M` as a hypothesis).
+* Helpers: `LFunction_chi4_ne_zero_box_of_explicit` (the explicit region on a closed box),
+  `explicit_threshold_gt_quarter`, `chi4_edge_bound_of_good_height` (both edges by conjugate
+  symmetry).
+
+Inputs: `LFunction_chi4_ne_zero_of_explicit_region` (§10), `exists_good_height` (`ZeroCount.lean`),
+`countertermTrunc_pick_ge` (§8.3).
+
+**Honesty.** Classical inputs, combined; unconditional. The node window `a > 1 − 1/(80000 log(2Y + 3))`
+shrinks to `α = 1` as `Y → ∞`, and `Γ(σ₀)² ≥ (1 − a)^{-2}`-size constants make the error large
+unless `Y` is large, so this is **not** `PickHypF`, not `ZeroFreeRe`, not GRH.
+
+Numbers (`tests/test_step5_pick_all_heights.py`, evidence): window `w(4) = 5.21·10⁻⁶`,
+`w(8) = 4.25·10⁻⁶`; three nodes inside the window give `λ_min(P_Y)` of size `10⁻¹⁷`
+(float noise: the matrix is numerically rank one) against edge bounds `528` (`Y = 4`) and
+`2.4·10⁻³` (`Y = 8`), so the inequality is numerically non-binding at these heights; sampled
+`max |1/L|` on the edges `|Im w| = 10, 50, 200`, `σ ∈ [1/4, 3]`: `2.25, 1.14, 2.02`, equal on
+both edges to `10⁻⁹`.
+
+**Breakthrough search, same day (negative).** Four further nonnegative-coefficient candidates
+(3-4-1 at a shift; `√(ζ L(χ₋₄))`; `ζ²/L(χ₋₄)`; Selberg square times `ζ`), tested to `x = 10⁷`:
+none falsified, fitted `β ≈ 0.50–0.53` where stable. But each one either has an elementary bound
+and no zero information (Selberg square), or its one-sided bound with `β < 1` would itself imply a
+quasi-RH/GRH statement through Landau. This agrees with §8.1.
+
+## 14. Status update, 31 Dec 2026: local zero counts and `Σ m(ρ)/(1 + γ²) < ∞` (CLASSICAL batch)
+
+New Lean file `ZeroCountRect.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `sum_order_le_of_jensen`, `card_le_of_jensen`: Jensen's inequality with multiplicity
+  (`analyticOrderNatAt`) for any `f` analytic on `closedBall c (39/10)` with `|f| ≤ M` on the sphere,
+  `|f(c)| ≤ M`, `1 ≤ |f(c)| Z₀`: zeros in `closedBall c (77/20)` number at most `log(M Z₀)/log(78/77)`.
+* `LFunction_rect_sum_order_le`, `LFunction_rect_card_le`: for `χ ≠ 1` mod `N` and **every** real `T`,
+  the zeros of `L(s, χ)` in `1/4 ≤ Re s ≤ 1`, `T ≤ Im s ≤ T + 1`, with multiplicity, number at most
+  `log(10 N (|T + 1/2| + 8) Z(3/2)) / log(78/77)` (`N(T + 1) − N(T) = O(log T)`, rectangle form).
+* `riemannZeta_rect_sum_order_le`, `riemannZeta_rect_card_le`: the same for `ζ` when `|T + 1/2| ≥ 8`,
+  bound `log(11 (|T + 1/2| + 8) Z(3/2)) / log(78/77)` (the low window around the pole is not covered).
+* `sum_weight_le_tsum`, `summable_of_le_sqrt`: grouping by unit windows and summability over `ℤ`
+  (`log x ≤ 2√x`, comparison with `|k|^{−3/2}`).
+* `LFunction_sum_order_weight_bdd`, `riemannZeta_sum_order_weight_bdd`: there is `C` with
+  `Σ_{u ∈ s} m(u)/(1 + (Im u)²) ≤ C` for every finite set `s` in `1/4 ≤ Re u ≤ 1` (for `ζ`, with
+  `|Im u| ≥ 9`). This is the classical convergence of `Σ m(ρ)/|ρ|²`, restricted to the strip right of `1/4`.
+* `sum_order_le_of_windows`, `LFunction_strip_sum_order_le`, `riemannZeta_strip_sum_order_le`
+  (added 18:10): summing the unit windows gives the global count `N(T) = O(T log T)`: for `T ≥ 0`
+  the zeros of `L(s, χ)`, `χ ≠ 1`, in `1/4 ≤ Re s ≤ 1`, `|Im s| ≤ T`, with multiplicity, number at
+  most `(2T + 2) log(10 N (T + 10) Z(3/2)) / log(78/77)`; for `ζ`, `T ≥ 9`, `9 ≤ |Im s| ≤ T`,
+  constant `11`. Evidence: the actual ζ count `2N(T)` at `T = 20, …, 268` matches
+  Riemann–von Mangoldt to within 2 and lies more than 100 times below the Lean bound; the
+  bound divided by `T log T` decreases to `2/log(78/77) ≈ 155`.
+
+**Honesty.** Classical (Riemann–von Mangoldt local count, Jensen; Davenport Ch. 15–16), newly
+formalised, unconditional. No statement about the real parts of the zeros: not `ZeroFreeRe`,
+`PickHypF`, RH or GRH.
+
+Numbers (`tests/test_step5_zero_count_rect.py`, evidence): first 120 zeros of `ζ` (heights to 268):
+at most 2 per unit window, Lean bound 409 (`T = 8`) to 628 (`T = 268`); 44 zeros of `L(s, χ₋₄)` with
+`0 < γ ≤ 90` (both signs): at most 1 per unit window, bound 458–647; `2 Σ_{γ ≥ 9} 1/(1 + γ²) = 0.0405`
+over those ζ zeros against the truncated Lean constants `3532` (`ζ`) and `4479` (`χ₋₄`).
+
+**Breakthrough search, same day (negative).** Lower side of the shifted 3-4-1 combination
+`Σ Λ(n)(3 + 4 cos(t log n) + cos(2t log n))` and of `Λ(n)(1 + χ₋₄(n))`, to `x = 10⁷`: the
+lower envelope exponent is `0.44–0.57` (consistent with RH/GRH), and the zero at `1/2 + iγ₁` is
+visible as an extra `≈ −8√x` term. But an unconditional lower bound `E ≥ −C x^β` with `β < 1` is
+equivalent, through Landau and the non-cancelling residues, to a zero-free half-plane `Re s > β` for
+`ζ` (resp. `ζ L(χ₋₄)`): quasi-RH/GRH strength, out of reach of known inputs (de la Vallée Poussin
+gives only `−x exp(−c√log x)`). Verdict (b), as in §8.1.
+
+## 15. Status update, 31 Dec 2026: short boxes at the edge of the strip (CLASSICAL batch)
+
+New Lean file `EdgeBoxCount.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `LFunction_edgeBox_card_le`: for every Dirichlet character `χ` mod `N` (trivial included), every
+  `T` with `1/2 ≤ |T|` and every `0 < r ≤ 1/18`, the zeros of `L(s, χ)` in the box
+  `Re s ≥ 1 − r`, `|Im s − T| ≤ r` number at most
+  `5 + 5r + (640/7) r (log(11N + 1) + log 2 + log(|T| + 3) + log(1 + 1/r) + 1)`.
+  At `r = 1/log(|T| + 3)` this is `O(1)` (an absolute constant plus `O(r log N)`).
+* `riemannZeta_edgeBox_card_le`: the case `N = 1` for `ζ`.
+
+Proof: Landau's lemma at the centre `1 + r + iT` (`landau_logDeriv_center`), nonnegativity of
+`Re 1/(z₀ − ρ)` for all zeros (`Re ρ < 1`), the contribution `≥ 1/(5r)` of each box zero, and
+`|L'/L(1 + r + iT)| ≤ Σ Λ(n) n^{−1−r} ≤ 1/r + 1`. The growth input on the radius-`1/4` disc is a
+local variant of `zzfrx_ball_bound` with `log(1 + 1/r)` in place of the `D ℓ` form.
+
+**Honesty.** Classical (Landau; the same mechanism as de la Vallée Poussin), newly formalised,
+unconditional. It is a statement about real parts (few zeros near `Re s = 1` in short boxes), but
+it gives no zero-free half-plane: not `ZeroFreeRe`, not `PickHypF`, not RH or GRH.
+
+Numbers (`tests/test_step5_edge_box.py`, evidence): the bound at `r = min(1/18, 1/log(T + 3))` is
+`65.0, 111.6, 121.5, 100.3` at `T = 10², 10⁶, 10¹², 10¹⁰⁰`, against the unit-window bound
+`≈ 77 log T` (more than 100 times larger at `10¹⁰⁰`); `|ζ'/ζ(1 + 1/18 + iT)| = 1.37, 1.12, 0.60`
+at `T = 14, 50, 100`, against the Lean centre bound `19`; the first 50 zeros lie on `Re = 1/2`, so
+the boxes are empty.
