@@ -611,3 +611,14 @@ import RiemannLab
 #print axioms RiemannLab.LFunction_chi4_ne_zero_box_153
 #print axioms RiemannLab.exists_zero_above_153_of_counterterm_pick_neg_with_reflection
 #print axioms RiemannLab.countertermTrunc_pick_ge_chi4_153
+#print axioms RiemannLab.tendsto_sub_mul_logDeriv_of_zero
+#print axioms RiemannLab.norm_LSeries_le_re_of_nonneg
+#print axioms RiemannLab.inv_norm_le_of_partialSum_defect
+#print axioms RiemannLab.exists_bound_of_eventually_nonpos
+#print axioms RiemannLab.frequently_partialSum_sqrt_of_zero
+#print axioms RiemannLab.zetaMulSub_hlog
+#print axioms RiemannLab.frequently_psi_sqrt_of_zero
+#print axioms RiemannLab.one_div_fifteen_lt_of_first_zero
+#print axioms RiemannLab.psi_sub_omega_pm_sqrt
+#print axioms RiemannLab.not_isLittleO_psi_sub_sqrt
+#print axioms RiemannLab.split_chi4_omega_pm_sqrt
