@@ -213,6 +213,25 @@ exactly a **counting bound** `Σ_{n ≤ x} c_n ≤ C x^{x₀}` on nonnegative co
 polynomial rate suffices, Landau upgrades it to `x^{β+ε}`), together with a zero-free holomorphic
 `G = L · LSeries c` on `Re s > β`. Constructing such `(c, G)` arithmetically is the open problem.
 
+### 3.4 Unconditional real-axis input for `χ₋₄` — `[Lean]` (classical, newly formalised)
+
+File `lean/RiemannLab/Chi4RealPos.lean`.
+- `LFunction_chi4_real_pos`, `LFunction_chi4_eq_pos_real`, `LFunction_chi4_real_ne_zero`: for every
+  real `σ > 0`, `L(σ, χ₋₄)` is a positive real number. Route: `L(s, χ₋₄) = 4^{-s} Σ_k ((k+1/4)^{-s} −
+  (k+3/4)^{-s})` on `Re s > 0` (`Chi4RealPos.LFunction_chi4_eq_four_cpow_mul`, locally uniform
+  convergence plus the identity theorem), and every term is positive for real `s`.
+- `LFunction_chi4_zero_imp_of_nonneg_LSeries`, `zeroFreeRe_chi4_of_nonneg_LSeries`,
+  `counterterm_pick_psd_chi4_of_nonneg_LSeries`: the Landau criterion of §3.2 for `χ₋₄` with the
+  real-axis hypothesis `hreal` **removed** (discharged unconditionally for every `β ≥ 0`).
+- Python: `tests/test_chi4_real_pos.py` (mpmath, 25 checks: positivity and `1/2 < L < 1` on
+  `(0, 3]`, monotonicity, Hurwitz cross-check, `L(0) = 1/2`, `L(1) = π/4`, `L(2) = G`).
+
+**Honesty label.** Classical (alternating series). The remaining hypothesis of the criterion,
+an arithmetic `(c, G)` with `G` zero-free on `Re s > β`, is untouched; this is **not** GRH for
+`χ₋₄` and **not** `PickHypF`. In the published proof the twist input is a zero-density statement,
+not real-zero positivity; see `docs/plans/step5-arith-input-candidates.md` for the map of their
+one-sided criterion and the candidate inequalities (all open for every `β < 1`).
+
 ---
 
 ## 4. Remaining targets (1), (3), (4), (5) as concrete lemma targets

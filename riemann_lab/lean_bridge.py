@@ -941,6 +941,20 @@ PROVED = {
         "chi != 1, c >= 0 with partial sums O(n^x0), L(s, chi) L(c, s) = G(s) for Re s > x0, G holomorphic on Re s > beta >= 0, L(x, chi) != 0 on real (beta, 1) => partial sums of c are O(n^{beta+eps}) and zeros of L in Re s > beta are zeros of G (conditional criterion, equivalent to ZeroFreeRe; not a proof of GRH)",
     "RiemannLab.zeroFreeRe_of_nonneg_partialSums":
         "same hypotheses and G zero-free on Re s > beta => ZeroFreeRe chi beta (conditional criterion, partial-sum form)",
+    "RiemannLab.LFunction_chi4_eq_pos_real":
+        "sigma > 0 real: L(sigma, chi_{-4}) = r for some real r > 0 (unconditional; classical, alternating series)",
+    "RiemannLab.LFunction_chi4_real_pos":
+        "sigma > 0 real: Re L(sigma, chi_{-4}) > 0 and Im L(sigma, chi_{-4}) = 0",
+    "RiemannLab.LFunction_chi4_real_ne_zero":
+        "sigma > 0 real: L(sigma, chi_{-4}) != 0 (no real zeros on (0, oo))",
+    "RiemannLab.Chi4RealPos.LFunction_chi4_eq_four_cpow_mul":
+        "Re s > 0: L(s, chi_{-4}) = 4^{-s} sum_k ((k+1/4)^{-s} - (k+3/4)^{-s}) (identity theorem)",
+    "RiemannLab.LFunction_chi4_zero_imp_of_nonneg_LSeries":
+        "chi_{-4}, beta >= 0: Landau criterion with the real-axis hypothesis discharged unconditionally",
+    "RiemannLab.zeroFreeRe_chi4_of_nonneg_LSeries":
+        "chi_{-4}, beta >= 0: c >= 0, L * LSeries c = G, G holomorphic and zero-free on Re > beta => ZeroFreeRe chi_{-4} beta (conditional; no real-axis hypothesis)",
+    "RiemannLab.counterterm_pick_psd_chi4_of_nonneg_LSeries":
+        "chi_{-4}, beta in [1/2,1): same hypotheses => Pick form of the counterterm PSD on nodes in ((1+beta)/2,1) (conditional; no real-axis hypothesis)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":

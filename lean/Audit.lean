@@ -563,3 +563,10 @@ import RiemannLab
 #print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_of_le_of_real_ray
 #print axioms RiemannLab.partialSums_isBigO_of_nonneg_LSeries
 #print axioms RiemannLab.zeroFreeRe_of_nonneg_partialSums
+#print axioms RiemannLab.LFunction_chi4_eq_pos_real
+#print axioms RiemannLab.LFunction_chi4_real_pos
+#print axioms RiemannLab.LFunction_chi4_real_ne_zero
+#print axioms RiemannLab.Chi4RealPos.LFunction_chi4_eq_four_cpow_mul
+#print axioms RiemannLab.LFunction_chi4_zero_imp_of_nonneg_LSeries
+#print axioms RiemannLab.zeroFreeRe_chi4_of_nonneg_LSeries
+#print axioms RiemannLab.counterterm_pick_psd_chi4_of_nonneg_LSeries
