@@ -187,6 +187,32 @@ The corollary lives in `LandauZeroFree.lean`, which imports `CountertermPickZero
   uses, stated in our own framework and tied directly to `ZeroFreeRe` and the Pick/counterterm
   machinery (Track 3) and the tower tail rate (Track 1).
 
+### 3.3 Target (2'): partial-sum and one-sided forms — `[Lean]` (classical, newly formalised)
+File `lean/RiemannLab/LandauPartialSum.lean` (imports `LandauZeroFree.lean`). Write
+`A(n) = Σ_{1 ≤ k ≤ n} ‖a_k‖`; for `a ≥ 0` this is the plain partial sum `Σ_{k ≤ n} a_k`.
+- `LSeries.sum_norm_le_of_LSeriesSummable` (Rankin bound): absolute convergence at real `σ ≥ 0`
+  gives `A(n) ≤ n^σ · Σ_k ‖a_k‖ k^{-σ}` for every `n`.
+- `LSeries.abscissaOfAbsConv_le_iff_sum_norm`: for `r ≥ 0`, `σ_a ≤ r ⇔ ∀ ε > 0, A(n) = O(n^{r+ε})`.
+  The direction `⇐` is Mathlib's Abel-summation lemma `LSeriesSummable_of_sum_norm_bigO`.
+- `LSeries.sum_norm_isBigO_of_real_ray` (Landau, partial-sum form): `a ≥ 0`, `A(n)` polynomially
+  bounded, holomorphic continuation to an open set containing the real ray `(σ, ∞)`, `σ ≥ 0`
+  ⇒ `A(n) = O(n^{σ+ε})` for every `ε > 0`.
+- `LSeries.abscissaOfAbsConv_le_of_le_of_real_ray` (one-sided Landau): `b ≤ h` coefficientwise,
+  `σ_a(h) ≤ σ`, `σ_a(b) < ∞`, continuation of `LSeries b` to an open set containing `(σ, ∞)`
+  ⇒ `σ_a(b) ≤ σ`. Landau's theorem is the case `h = 0`. Python
+  (`tests/test_step5_partialsum.py`) shows the one-sided hypothesis is sharp on
+  `b_n = (−1)^{n+1}` (`η` entire, `σ_a = 1`).
+- `partialSums_isBigO_of_nonneg_LSeries`, `zeroFreeRe_of_nonneg_partialSums`: the criterion of
+  §3.2 with "abscissa of `c` ≤ `x₀`" replaced by "`Σ_{k ≤ n} c_k = O(n^{x₀})`", and the conclusion
+  `Σ_{k ≤ n} c_k = O(n^{β+ε})`.
+
+**Honesty label.** Classical analysis (Landau 1905; Montgomery–Vaughan I, §1.3). The
+`L`-function statements remain conditional criteria equivalent to `ZeroFreeRe χ β`; no proof of
+`PickHypF` or GRH. What the partial-sum form buys: the arithmetic input still missing is now
+exactly a **counting bound** `Σ_{n ≤ x} c_n ≤ C x^{x₀}` on nonnegative coefficients (any
+polynomial rate suffices, Landau upgrades it to `x^{β+ε}`), together with a zero-free holomorphic
+`G = L · LSeries c` on `Re s > β`. Constructing such `(c, G)` arithmetically is the open problem.
+
 ---
 
 ## 4. Remaining targets (1), (3), (4), (5) as concrete lemma targets

@@ -925,6 +925,24 @@ PROVED = {
         "hypotheses of zeroFreeRe_of_nonneg_LSeries, 1/2 <= beta => Theta_chi <= beta (conditional criterion)",
     "RiemannLab.tailRate_of_nonneg_LSeries":
         "same hypotheses => every e in [0, 2 alpha - 1 - beta) is a tower tail rate at alpha in (3/4, 1] (conditional)",
+    "RiemannLab.LSeries.sum_norm_le_of_LSeriesSummable":
+        "Rankin bound: L(f) absolutely convergent at real sigma >= 0 => sum_{k<=n} |f k| <= n^sigma * sum_k |f k| k^{-sigma}",
+    "RiemannLab.LSeries.sum_norm_isBigO_of_abscissaOfAbsConv_lt":
+        "r >= 0, abscissa of f < r => sum_{k<=n} |f k| = O(n^r)",
+    "RiemannLab.LSeries.abscissaOfAbsConv_le_of_sum_norm_isBigO":
+        "r >= 0, sum_{k<=n} |f k| = O(n^r) => abscissa of f <= r (Abel summation, via Mathlib)",
+    "RiemannLab.LSeries.abscissaOfAbsConv_le_iff_sum_norm":
+        "r >= 0: abscissa of f <= r <=> for all eps > 0, sum_{k<=n} |f k| = O(n^{r+eps}) (partial-sum characterisation)",
+    "RiemannLab.LSeries.sum_norm_isBigO_of_real_ray":
+        "Landau, partial-sum form: a >= 0, partial sums O(n^x0), f holomorphic on open U containing the real ray (sigma, oo), sigma >= 0, f = L(a) where it converges => partial sums O(n^{sigma+eps}) for all eps > 0",
+    "RiemannLab.LSeries.abscissaOfAbsConv_sub_le":
+        "abscissa of g - f <= max (abscissa f) (abscissa g)",
+    "RiemannLab.LSeries.abscissaOfAbsConv_le_of_le_of_real_ray":
+        "one-sided Landau: b <= h coefficientwise, abscissa h <= sigma, abscissa b < oo, f holomorphic on open U containing (sigma, oo), f = L(b) where it converges => abscissa b <= sigma",
+    "RiemannLab.partialSums_isBigO_of_nonneg_LSeries":
+        "chi != 1, c >= 0 with partial sums O(n^x0), L(s, chi) L(c, s) = G(s) for Re s > x0, G holomorphic on Re s > beta >= 0, L(x, chi) != 0 on real (beta, 1) => partial sums of c are O(n^{beta+eps}) and zeros of L in Re s > beta are zeros of G (conditional criterion, equivalent to ZeroFreeRe; not a proof of GRH)",
+    "RiemannLab.zeroFreeRe_of_nonneg_partialSums":
+        "same hypotheses and G zero-free on Re s > beta => ZeroFreeRe chi beta (conditional criterion, partial-sum form)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
