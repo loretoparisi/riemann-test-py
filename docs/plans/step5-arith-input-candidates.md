@@ -510,3 +510,39 @@ have `min |ζ'(ρ_k)| = 0.79316`, so they are simple, consistent with the condit
 same argument), newly formalised. The Ω statements are conditional on the existence of a zero,
 and the bridges on the one-sided bound, which is open for every `β < 1`. No zero-free half-plane,
 `ZeroFreeRe`, `PickHypF`, RH or GRH follows from these statements.
+
+## 13. Status update, 31 Dec 2026: truncated Pick positivity for `χ₋₄` at every height (CLASSICAL batch)
+
+New Lean file `Chi4PickTruncAllHeights.lean` (0 sorry/admit/new axiom/native_decide; axioms
+propext, Classical.choice, Quot.sound):
+
+* `countertermTrunc_pick_ge_chi4_all_heights`: for every `Y₀ ≥ 1/4` there is `Y ∈ [Y₀ − 1/4, Y₀ + 1/4]`
+  such that for all nodes `a_j ∈ (3/4, 1)` with `2a_j − 1 > 1 − 1/(40000 log(2Y + 3))` and
+  `0 < σ₀ ≤ 1 − a_j`,
+  `−K e^{−πY} Σ |ξ_j ξ_k| |a_j − a_k| ≤ Σ ξ_j ξ_k 𝓒_Y((a_j + a_k)/2)`,
+  `K = (1/π) Γ(σ₀)² (exp(goodExp χ₋₄ (2Y₀)) + |C_χ|)²`.
+  No zero-free box and no edge bound are assumed (compare `countertermTrunc_pick_ge_chi4_153`,
+  limited to `2Y ≤ 153` with the edge bound `M` as a hypothesis).
+* Helpers: `LFunction_chi4_ne_zero_box_of_explicit` (the explicit region on a closed box),
+  `explicit_threshold_gt_quarter`, `chi4_edge_bound_of_good_height` (both edges by conjugate
+  symmetry).
+
+Inputs: `LFunction_chi4_ne_zero_of_explicit_region` (§10), `exists_good_height` (`ZeroCount.lean`),
+`countertermTrunc_pick_ge` (§8.3).
+
+**Honesty.** Classical inputs, combined; unconditional. The node window `a > 1 − 1/(80000 log(2Y + 3))`
+shrinks to `α = 1` as `Y → ∞`, and `Γ(σ₀)² ≥ (1 − a)^{-2}`-size constants make the error large
+unless `Y` is large, so this is **not** `PickHypF`, not `ZeroFreeRe`, not GRH.
+
+Numbers (`tests/test_step5_pick_all_heights.py`, evidence): window `w(4) = 5.21·10⁻⁶`,
+`w(8) = 4.25·10⁻⁶`; three nodes inside the window give `λ_min(P_Y)` of size `10⁻¹⁷`
+(float noise: the matrix is numerically rank one) against edge bounds `528` (`Y = 4`) and
+`2.4·10⁻³` (`Y = 8`), so the inequality is numerically non-binding at these heights; sampled
+`max |1/L|` on the edges `|Im w| = 10, 50, 200`, `σ ∈ [1/4, 3]`: `2.25, 1.14, 2.02`, equal on
+both edges to `10⁻⁹`.
+
+**Breakthrough search, same day (negative).** Four further nonnegative-coefficient candidates
+(3-4-1 at a shift; `√(ζ L(χ₋₄))`; `ζ²/L(χ₋₄)`; Selberg square times `ζ`), tested to `x = 10⁷`:
+none falsified, fitted `β ≈ 0.50–0.53` where stable. But each one either has an elementary bound
+and no zero information (Selberg square), or its one-sided bound with `β < 1` would itself imply a
+quasi-RH/GRH statement through Landau. This agrees with §8.1.

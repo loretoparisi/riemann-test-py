@@ -798,3 +798,4 @@ import RiemannLab.ZFRExplicitDirichlet
 import RiemannLab.Chi4ZFRExplicit
 import RiemannLab.OmegaPsiZero
 import RiemannLab.OmegaPsiOrder
+import RiemannLab.Chi4PickTruncAllHeights

@@ -663,3 +663,7 @@ import RiemannLab
 #print axioms RiemannLab.re_eq_and_order_le_of_split_chi4_le
 #print axioms RiemannLab.re_eq_and_order_le_of_split_chi4_ge
 #print axioms RiemannLab.not_common_zero_of_split_chi4_le
+#print axioms RiemannLab.countertermTrunc_pick_ge_chi4_all_heights
+#print axioms RiemannLab.LFunction_chi4_ne_zero_box_of_explicit
+#print axioms RiemannLab.chi4_edge_bound_of_good_height
+#print axioms RiemannLab.explicit_threshold_gt_quarter

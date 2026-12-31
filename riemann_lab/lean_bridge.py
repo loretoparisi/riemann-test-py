@@ -1295,6 +1295,14 @@ PROVED = {
         "the zeros of L(s, chi_-4) with 0 < Im s <= 153 are exactly eighty-seven simple zeros 1/2 + i gamma_j, each in a window of width 10^-3",
     "RiemannLab.Cert.LFunction_chi4_zeros_im_le_153_ncard":
         "N(153) = 87 for L(s, chi_-4)",
+    "RiemannLab.LFunction_chi4_ne_zero_box_of_explicit":
+        "L(w, chi_{-4}) != 0 on lo <= Re w, |Im w| <= T whenever 1 - 1/(40000 log(T+3)) < lo (from the explicit zero-free region)",
+    "RiemannLab.explicit_threshold_gt_quarter":
+        "the explicit chi_{-4} zero-free threshold 1 - 1/(40000 log(T+3)) exceeds 1/4 for T >= 0",
+    "RiemannLab.chi4_edge_bound_of_good_height":
+        "a good height tau >= 0 with |1/L(sigma + i tau, chi_{-4})| <= B on 1/4 <= sigma <= 3 bounds |1/L| by B on both edges |Im w| = tau (conjugate symmetry)",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_all_heights":
+        "UNCONDITIONAL, CLASSICAL inputs (target 3 at every height): for every Y0 >= 1/4 there is Y in [Y0-1/4, Y0+1/4] such that for nodes a_j in (3/4,1) with 2a_j - 1 > 1 - 1/(40000 log(2Y+3)) the truncated Pick form of chi_{-4} is >= -K e^{-pi Y} sum |xi_j xi_k| |a_j - a_k|, K = (1/pi) Gamma(sigma0)^2 (exp(goodExp chi4 (2Y0)) + |C_chi|)^2; no box or edge hypothesis; node window shrinks to 1, not PickHypF, not GRH",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
