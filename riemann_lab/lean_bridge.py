@@ -1329,6 +1329,10 @@ PROVED = {
         "CLASSICAL, unconditional: for chi != 1 mod N and T >= 0 the zeros of L(s, chi) in 1/4 <= Re s <= 1, |Im s| <= T, with multiplicity, number at most (2T+2) log(10 N (T+10) Z(3/2))/log(78/77) (N(T) = O(T log T))",
     "RiemannLab.riemannZeta_strip_sum_order_le":
         "CLASSICAL, unconditional: for T >= 9 the zeros of zeta in 1/4 <= Re s <= 1, 9 <= |Im s| <= T, with multiplicity, number at most (2T+2) log(11 (T+10) Z(3/2))/log(78/77) (N(T) = O(T log T))",
+    "RiemannLab.LFunction_edgeBox_card_le":
+        "CLASSICAL, unconditional (short box at the edge): for every chi mod N, 1/2 <= |T|, 0 < r <= 1/18, the zeros of L(s, chi) with Re >= 1 - r and |Im - T| <= r number at most 5 + 5r + (640/7) r (log(11N+1) + log 2 + log(|T|+3) + log(1+1/r) + 1); O(1) at r = 1/log T; not a zero-free region",
+    "RiemannLab.riemannZeta_edgeBox_card_le":
+        "CLASSICAL, unconditional: the N = 1 case of LFunction_edgeBox_card_le for zeta (log 12 in place of log(11N+1))",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

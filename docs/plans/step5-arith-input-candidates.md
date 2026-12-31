@@ -589,3 +589,30 @@ visible as an extra `≈ −8√x` term. But an unconditional lower bound `E ≥
 equivalent, through Landau and the non-cancelling residues, to a zero-free half-plane `Re s > β` for
 `ζ` (resp. `ζ L(χ₋₄)`): quasi-RH/GRH strength, out of reach of known inputs (de la Vallée Poussin
 gives only `−x exp(−c√log x)`). Verdict (b), as in §8.1.
+
+## 15. Status update, 31 Dec 2026: short boxes at the edge of the strip (CLASSICAL batch)
+
+New Lean file `EdgeBoxCount.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `LFunction_edgeBox_card_le`: for every Dirichlet character `χ` mod `N` (trivial included), every
+  `T` with `1/2 ≤ |T|` and every `0 < r ≤ 1/18`, the zeros of `L(s, χ)` in the box
+  `Re s ≥ 1 − r`, `|Im s − T| ≤ r` number at most
+  `5 + 5r + (640/7) r (log(11N + 1) + log 2 + log(|T| + 3) + log(1 + 1/r) + 1)`.
+  At `r = 1/log(|T| + 3)` this is `O(1)` (an absolute constant plus `O(r log N)`).
+* `riemannZeta_edgeBox_card_le`: the case `N = 1` for `ζ`.
+
+Proof: Landau's lemma at the centre `1 + r + iT` (`landau_logDeriv_center`), nonnegativity of
+`Re 1/(z₀ − ρ)` for all zeros (`Re ρ < 1`), the contribution `≥ 1/(5r)` of each box zero, and
+`|L'/L(1 + r + iT)| ≤ Σ Λ(n) n^{−1−r} ≤ 1/r + 1`. The growth input on the radius-`1/4` disc is a
+local variant of `zzfrx_ball_bound` with `log(1 + 1/r)` in place of the `D ℓ` form.
+
+**Honesty.** Classical (Landau; the same mechanism as de la Vallée Poussin), newly formalised,
+unconditional. It is a statement about real parts (few zeros near `Re s = 1` in short boxes), but
+it gives no zero-free half-plane: not `ZeroFreeRe`, not `PickHypF`, not RH or GRH.
+
+Numbers (`tests/test_step5_edge_box.py`, evidence): the bound at `r = min(1/18, 1/log(T + 3))` is
+`65.0, 111.6, 121.5, 100.3` at `T = 10², 10⁶, 10¹², 10¹⁰⁰`, against the unit-window bound
+`≈ 77 log T` (more than 100 times larger at `10¹⁰⁰`); `|ζ'/ζ(1 + 1/18 + iT)| = 1.37, 1.12, 0.60`
+at `T = 14, 50, 100`, against the Lean centre bound `19`; the first 50 zeros lie on `Re = 1/2`, so
+the boxes are empty.

@@ -680,3 +680,5 @@ import RiemannLab
 #print axioms RiemannLab.sum_order_le_of_windows
 #print axioms RiemannLab.LFunction_strip_sum_order_le
 #print axioms RiemannLab.riemannZeta_strip_sum_order_le
+#print axioms RiemannLab.LFunction_edgeBox_card_le
+#print axioms RiemannLab.riemannZeta_edgeBox_card_le
