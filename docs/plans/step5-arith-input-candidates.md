@@ -616,3 +616,27 @@ Numbers (`tests/test_step5_edge_box.py`, evidence): the bound at `r = min(1/18, 
 `≈ 77 log T` (more than 100 times larger at `10¹⁰⁰`); `|ζ'/ζ(1 + 1/18 + iT)| = 1.37, 1.12, 0.60`
 at `T = 14, 50, 100`, against the Lean centre bound `19`; the first 50 zeros lie on `Re = 1/2`, so
 the boxes are empty.
+
+## 16. Status update, 1 Jan 2027: convergence of `∑ m(ρ)/|ρ|^{1+ε}` (CLASSICAL batch)
+
+New Lean file `ZeroSumRpow.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `LFunction_sum_order_rpow_bdd`, `LFunction_sum_order_norm_rpow_bdd`: for `χ ≠ 1` mod `N` and
+  every `ε > 0` there is `C` with `∑_{u ∈ s} m(u) (1 + |Im u|)^{−1−ε} ≤ C` (resp. with weight
+  `|u|^{−1−ε}`, constant `5^{1+ε} C`) for every finite set `s` in `1/4 ≤ Re u ≤ 1`.
+* `riemannZeta_sum_order_rpow_bdd`, `riemannZeta_sum_order_norm_rpow_bdd`: the same for `ζ`
+  (zeros with `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`).
+* `sum_order_mul_weight_le_tsum`: grouping by unit windows for a general weight.
+
+Proof: the unit-window Jensen counts `B(k) = O(log |k|)` of `ZeroCountRect.lean`,
+`log x ≤ x^{ε/2}/(ε/2)`, `(1 + |t|)^{−p} ≤ 2^p (1 + |k|)^{−p}` on `[k, k + 1]`, and
+`∑_k (1 + |k|)^{−1−ε/2} < ∞`. This sharpens §15's predecessor `∑ m(ρ)/(1 + γ²) < ∞` to the
+classical statement that the convergence exponent of the zeros is at most 1.
+
+**Honesty.** Classical (Hadamard / Riemann–von Mangoldt), newly formalised, unconditional. It is a
+density statement and says nothing about the location of the zeros (not RH or GRH).
+
+Numbers (`tests/test_step5_zero_sum_rpow.py`, evidence): over the first 200 zeros of `ζ` and their
+conjugates, `∑ (1 + |γ|)^{−1−ε} = 0.289` (`ε = 1/2`) and `0.039` (`ε = 1`), against the Lean
+constants `≈ 5018` and `≈ 3432` (truncated at `|k| ≤ 2·10⁶`).

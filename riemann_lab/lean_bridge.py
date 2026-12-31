@@ -1333,6 +1333,16 @@ PROVED = {
         "CLASSICAL, unconditional (short box at the edge): for every chi mod N, 1/2 <= |T|, 0 < r <= 1/18, the zeros of L(s, chi) with Re >= 1 - r and |Im - T| <= r number at most 5 + 5r + (640/7) r (log(11N+1) + log 2 + log(|T|+3) + log(1+1/r) + 1); O(1) at r = 1/log T; not a zero-free region",
     "RiemannLab.riemannZeta_edgeBox_card_le":
         "CLASSICAL, unconditional: the N = 1 case of LFunction_edgeBox_card_le for zeta (log 12 in place of log(11N+1))",
+    "RiemannLab.sum_order_mul_weight_le_tsum":
+        "grouping by unit windows, general weight: w(t) <= W(k) on [k, k+1] and window bounds B(k) give sum m(u) w(Im u) <= sum_k W(k) B(k)",
+    "RiemannLab.LFunction_sum_order_rpow_bdd":
+        "CLASSICAL, unconditional: for chi != 1 mod N and every eps > 0, sum m(rho) (1+|gamma|)^(-1-eps) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges (uniform bound C over all finite sets; convergence exponent <= 1)",
+    "RiemannLab.LFunction_sum_order_norm_rpow_bdd":
+        "CLASSICAL, unconditional: for chi != 1 mod N and every eps > 0, sum m(rho)/|rho|^(1+eps) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges",
+    "RiemannLab.riemannZeta_sum_order_rpow_bdd":
+        "CLASSICAL, unconditional: for every eps > 0, sum m(rho) (1+|gamma|)^(-1-eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
+    "RiemannLab.riemannZeta_sum_order_norm_rpow_bdd":
+        "CLASSICAL, unconditional: for every eps > 0, sum m(rho)/|rho|^(1+eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

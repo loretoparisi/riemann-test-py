@@ -682,3 +682,8 @@ import RiemannLab
 #print axioms RiemannLab.riemannZeta_strip_sum_order_le
 #print axioms RiemannLab.LFunction_edgeBox_card_le
 #print axioms RiemannLab.riemannZeta_edgeBox_card_le
+#print axioms RiemannLab.sum_order_mul_weight_le_tsum
+#print axioms RiemannLab.LFunction_sum_order_rpow_bdd
+#print axioms RiemannLab.LFunction_sum_order_norm_rpow_bdd
+#print axioms RiemannLab.riemannZeta_sum_order_rpow_bdd
+#print axioms RiemannLab.riemannZeta_sum_order_norm_rpow_bdd
