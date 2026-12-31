@@ -1101,6 +1101,46 @@ PROVED = {
         "closed-line bridge for the split chi_{-4} sum (conditional): split sum <= n + C n^beta + K eventually => every zero of zeta L(., chi_{-4}) with Re rho >= beta has Re rho = beta and |rho| >= 1/C",
     "RiemannLab.re_eq_and_inv_norm_le_of_split_chi4_ge":
         "closed-line bridge for the split chi_{-4} sum, lower side",
+    "RiemannLab.tendsto_sub_mul_logDeriv_analyticOrderNatAt":
+        "E analytic at rho, E(rho) = 0, not locally zero => m = analyticOrderNatAt E rho >= 1, E != 0 on a punctured neighbourhood, (z - rho) E'(z)/E(z) -> m",
+    "RiemannLab.order_div_norm_le_of_partialSum_defect":
+        "Landau at the boundary with multiplicity: same hypotheses as inv_norm_le_of_partialSum_defect => m/|rho| <= C, m = analyticOrderNatAt E rho",
+    "RiemannLab.not_eventually_zero_of_entire":
+        "an entire function nonzero at one point is not eventually zero near any point",
+    "RiemannLab.frequently_partialSum_rpow_of_zero_order":
+        "general Omega_pm(n^beta) at a zero of E on Re s = beta with every constant C < m/|rho|, m the order of the zero",
+    "RiemannLab.re_eq_and_le_of_frequently":
+        "abstract closed-line lemma with level L > 0: frequent excess c n^{Re rho} for all c < L plus an eventual bound C n^beta + K, Re rho >= beta > 0 => Re rho = beta and L <= C",
+    "RiemannLab.analyticOrderNatAt_eq_of_eventuallyEq_mul":
+        "E = u F near rho with u, F analytic and u(rho) != 0 => E and F have the same analytic order at rho",
+    "RiemannLab.analyticAt_riemannZeta":
+        "zeta is analytic at every rho != 1",
+    "RiemannLab.analyticOrderNatAt_zetaMulSub":
+        "Z(s) = (s-1) zeta(s) has the same order as zeta at every rho != 1",
+    "RiemannLab.frequently_psi_rpow_of_zero_order":
+        "UNCONDITIONAL (Landau-Ingham with multiplicity): for every zero rho of zeta with Re rho > 0, of order m, and every C < m/|rho|, psi(n) > n + C n^{Re rho} and psi(n) < n - C n^{Re rho} infinitely often (conditional on the existence of the zero, not a zero-free statement)",
+    "RiemannLab.one_le_analyticOrderNatAt_riemannZeta":
+        "a zero rho != 1 of zeta has analytic order >= 1",
+    "RiemannLab.re_eq_and_order_le_of_psi_le":
+        "closed-line bridge with multiplicity (conditional on the one-sided bound): psi(n) <= n + C n^beta + K eventually (beta > 0) => every zero rho of zeta with Re rho >= beta has Re rho = beta and order m(rho) <= C |rho|",
+    "RiemannLab.re_eq_and_order_le_of_psi_ge":
+        "closed-line bridge with multiplicity, lower side: psi(n) >= n - C n^beta - K eventually => Re rho = beta and m(rho) <= C |rho| for every zero with Re rho >= beta",
+    "RiemannLab.analyticOrderNatAt_riemannZeta_eq_one_of_psi_le":
+        "conditional simplicity: psi(n) <= n + C n^beta + K eventually => every zero of zeta with Re rho >= beta and C |rho| < 2 is simple",
+    "RiemannLab.analyticOrderNatAt_split_chi4":
+        "the order of (s-1) zeta(s) L(s, chi_{-4}) at rho != 1 is m_zeta(rho) + m_L(rho)",
+    "RiemannLab.frequently_split_chi4_rpow_of_zero_order":
+        "UNCONDITIONAL: for every zero rho of zeta L(., chi_{-4}) with Re rho > 0 and every C < (m_zeta + m_L)/|rho|, the split-prime sum minus n exceeds +C n^{Re rho} and falls below -C n^{Re rho} infinitely often",
+    "RiemannLab.one_le_order_split_chi4":
+        "at a zero rho != 1 of zeta or L(., chi_{-4}), m_zeta(rho) + m_L(rho) >= 1",
+    "RiemannLab.re_eq_and_order_le_split_chi4_aux":
+        "shared core of the split-prime closed-line bridges with multiplicity",
+    "RiemannLab.re_eq_and_order_le_of_split_chi4_le":
+        "closed-line bridge with multiplicity for the split chi_{-4} sum (conditional): split sum <= n + C n^beta + K eventually => every zero of zeta L(., chi_{-4}) with Re rho >= beta has Re rho = beta and m_zeta + m_L <= C |rho|",
+    "RiemannLab.re_eq_and_order_le_of_split_chi4_ge":
+        "closed-line bridge with multiplicity for the split chi_{-4} sum, lower side",
+    "RiemannLab.not_common_zero_of_split_chi4_le":
+        "conditional: under the split-prime one-sided bound, zeta and L(., chi_{-4}) have no common zero with Re rho >= beta and C |rho| < 2",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
