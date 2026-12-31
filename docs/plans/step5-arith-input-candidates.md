@@ -359,3 +359,36 @@ Sup over `n ≤ N` of `(S(n) − n)/n^{0.3}`:
 
 Smallest `n` with `ψ(n) > n + C n^{0.3}`: 113 (`C = 1`), 1621 (`C = 2`), 24113 (`C = 5`).
 `|L(1/2 + iγ₁, χ₋₄)| = 2.2285`.
+
+## 9. Status update, 31 Dec 2026: the endpoint `β = 1/2` (Schmidt `Ω±(√n)`)
+
+§8.2 showed the bounds of candidates A and B are false for every `β < 1/2`. This step settles the endpoint
+`β = 1/2` itself, with an explicit constant. The qualitative Landau bridge cannot do this, because it only
+sees zeros strictly to the right of `β`.
+
+- **Landau at the boundary** (`LandauMellinLimit.lean`, `inv_norm_le_of_partialSum_defect`; a conditional
+  bridge). Assume `ε(n − S(n)) + C n^β + K ≥ 0` for all `n ≥ 1` (`ε = ±1`, `K ≥ 0`), that
+  `LSeries a = 1/(s−1) − E'/E` with `E` entire and `E ≠ 0` on `[β, ∞)`, and that `E(ρ) = 0` with `Re ρ = β`.
+  Then `1/|ρ| ≤ C`.
+  - The proof uses the defect series `D`, which has nonnegative coefficients and converges absolutely on
+    `Re s > β` by Landau's theorem. It satisfies `|D(σ+iγ)| ≤ D(σ)`.
+  - As `h → 0⁺`, `h·D(β+h) → C` (the pole of `Cζ(s+1−β)`), while `h·D(ρ+h) → ε m/ρ`, where `m ≥ 1` is the
+    order of the zero (`LogDerivOrder.lean`).
+- **Unconditional applications** (`OmegaPsiHalf.lean`):
+  - `frequently_psi_sqrt_of_zero`: for any zero `ρ` of `ζ` with `Re ρ = 1/2` and any `C < 1/|ρ|`,
+    `ψ(n) > n + C√n` and `ψ(n) < n − C√n` each hold infinitely often.
+  - `psi_sub_omega_pm_sqrt`: the same with `C = 1/15`, from the first certified zero (`|ρ₁| < 15`).
+  - `not_isLittleO_psi_sub_sqrt`: `ψ(n) − n ≠ o(√n)`.
+  - `split_chi4_omega_pm_sqrt`: `Σ Λ(k)(1+χ₋₄(k)) − n = Ω±(√n)` with `C = 1/15`. This uses `L(1/2, χ₋₄) > 0`.
+- **Consequence for Step 5.** Candidate A's one-sided bound is false at `β = 1/2` for every
+  `C < 1/|ρ₁| ≈ 0.0707`, even with an additive constant `K`. Any arithmetic input for `PickHypF` through the
+  Landau route must therefore have `β > 1/2`. There, such an input is equivalent, up to `ε`, to an open
+  zero-free half-plane.
+- **Honesty.** These are classical results (Schmidt 1903, Landau, Ingham Ch. V), newly formalised. They say
+  nothing about `β ∈ (1/2, 1)`. Nothing here proves RH, GRH or `PickHypF`.
+- **Numbers** (`riemann_lab/step5_omega_half.py`, N = 10^7):
+  - `1/|ρ₁|` = 0.0707035.
+  - The extremes of `(ψ(n)−n)/√n` over 100 ≤ n ≤ 10^7 are +0.71016 (n = 24137) and −0.77700 (n = 1422).
+  - `ψ(n) > n + √n/15` holds for 4,000,672 values of n and `ψ(n) < n − √n/15` for 3,782,795.
+  - For the split sum, the extremes are +1.73346 and −1.46926.
+  - The Landau quantity `h|ζ'/ζ(ρ₁+h)|/|ρ₁+h|` is 0.06786, 0.06984 and 0.07042 at h = 0.1, 0.03 and 0.01.
