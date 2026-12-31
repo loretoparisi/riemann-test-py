@@ -1,6 +1,6 @@
 import RiemannLab.Cert.M22
 import RiemannLab.Chi4RealPos
-import RiemannLab.CountertermPickZeroFree
+import RiemannLab.CountertermPickTrunc
 import RiemannLab.Arg.Symmetry
 
 /-!
@@ -21,6 +21,10 @@ Unconditional consequences of the Track 2 bis certificates. This file uses `Cert
   `θ ∈ [1/2, 1)`, a negative counterterm Pick value for `χ₋₄` on nodes in `((1+θ)/2, 1)` forces a
   zero `ρ` with `Re ρ > θ` and `|Im ρ| > 91`; `1 - conj ρ` is then a zero as well
   (`…_with_reflection`).
+
+* `countertermTrunc_pick_ge_chi4`: target (3) for `χ₋₄`. The truncated Pick inequality of
+  `CountertermPickTrunc.lean` with the box hypothesis discharged by the certificate, for
+  `Y ≤ 45.5` (edge error `≈ e^{-πY}`). The edge bound `‖1/L‖ ≤ M` stays a hypothesis.
 
 **Honest label.** The detector says that any counterterm Pick violation for `χ₋₄` must come from
 a zero above height `91`. It does not prove the Pick hypothesis (`PickHypF`) or GRH for `χ₋₄`.
@@ -103,5 +107,23 @@ theorem exists_zero_above_91_of_counterterm_pick_neg_with_reflection {θ : ℝ}
     by_contra h
     exact LFunction_ne_zero_of_one_le_re chi4 (.inl chi4_ne_one) (not_lt.1 h) hz
   exact ⟨ρ, hz, hre, him, Arg.LFunction_chi4_one_sub_conj_eq_zero (by linarith) h1 hz⟩
+
+/-- **Target (3) for `χ₋₄`: truncated Pick positivity on the certified window.** For nodes
+`a_j ∈ (3/4, 1)` with `2a_j − 1 ∈ [lo, hi]`, `1/2 < lo`, and `2Y ≤ 91`, the truncated counterterm
+satisfies `−K e^{−πY} Σ |ξ_j ξ_k| |a_j − a_k| ≤ Σ ξ_j ξ_k 𝓒_Y((a_j+a_k)/2)` with
+`K = (1/π) Γ(σ₀)² (M + |C_χ|)²`, given only the edge bound `‖1/L‖ ≤ M` on `|Im w| = 2Y`. The
+zero-free box is discharged by the certificate `Cert/M22.lean`. Effective, finite-height
+statement; it does not prove `PickHypF` or GRH. -/
+theorem countertermTrunc_pick_ge_chi4 {Y : ℝ} (hY0 : 0 ≤ Y) (hY : 2 * Y ≤ 91)
+    {n : ℕ} (a ξ : Fin n → ℝ) (ha : ∀ j, a j ∈ Ioo (3 / 4 : ℝ) 1) {lo hi : ℝ} (hlo2 : 1 / 2 < lo)
+    (hlo : ∀ j, lo ≤ 2 * a j - 1) (hhi : ∀ j, 2 * a j - 1 ≤ hi)
+    {M : ℝ} (hM0 : 0 ≤ M)
+    (hM : ∀ w : ℂ, lo ≤ w.re → w.re ≤ hi → |w.im| = 2 * Y → ‖(LFunction chi4 w)⁻¹‖ ≤ M)
+    {σ₀ : ℝ} (hσ₀ : 0 < σ₀) (hσ₀a : ∀ j, σ₀ ≤ 1 - a j) :
+    -((1 / Real.pi) * Real.Gamma σ₀ ^ 2 * (M + ‖Cχ chi4‖) ^ 2) * Real.exp (-(Real.pi * Y)) *
+        ∑ j, ∑ k, |ξ j * ξ k| * |a j - a k| ≤
+      ∑ j, ∑ k, ξ j * ξ k * countertermTrunc chi4 Y ((a j + a k) / 2) :=
+  countertermTrunc_pick_ge chi4 chi4_ne_one hY0 a ξ ha hlo hhi
+    (LFunction_chi4_ne_zero_closedBox_91 hlo2 hY) hM0 hM hσ₀ hσ₀a
 
 end RiemannLab

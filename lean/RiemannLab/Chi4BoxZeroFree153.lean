@@ -62,4 +62,19 @@ theorem exists_zero_above_153_of_counterterm_pick_neg_with_reflection {θ : ℝ}
     exact LFunction_ne_zero_of_one_le_re chi4 (.inl chi4_ne_one) (not_lt.1 h) hz
   exact ⟨ρ, hz, hre, him, Arg.LFunction_chi4_one_sub_conj_eq_zero (by linarith) h1 hz⟩
 
+/-- Target (3) for `χ₋₄` on the window certified at height `153` (`2Y ≤ 153`): the truncated
+Pick inequality of `countertermTrunc_pick_ge_chi4` for `Y ≤ 76.5`. Effective, finite-height
+statement; it does not prove `PickHypF` or GRH. -/
+theorem countertermTrunc_pick_ge_chi4_153 {Y : ℝ} (hY0 : 0 ≤ Y) (hY : 2 * Y ≤ 153)
+    {n : ℕ} (a ξ : Fin n → ℝ) (ha : ∀ j, a j ∈ Ioo (3 / 4 : ℝ) 1) {lo hi : ℝ} (hlo2 : 1 / 2 < lo)
+    (hlo : ∀ j, lo ≤ 2 * a j - 1) (hhi : ∀ j, 2 * a j - 1 ≤ hi)
+    {M : ℝ} (hM0 : 0 ≤ M)
+    (hM : ∀ w : ℂ, lo ≤ w.re → w.re ≤ hi → |w.im| = 2 * Y → ‖(LFunction chi4 w)⁻¹‖ ≤ M)
+    {σ₀ : ℝ} (hσ₀ : 0 < σ₀) (hσ₀a : ∀ j, σ₀ ≤ 1 - a j) :
+    -((1 / Real.pi) * Real.Gamma σ₀ ^ 2 * (M + ‖Cχ chi4‖) ^ 2) * Real.exp (-(Real.pi * Y)) *
+        ∑ j, ∑ k, |ξ j * ξ k| * |a j - a k| ≤
+      ∑ j, ∑ k, ξ j * ξ k * countertermTrunc chi4 Y ((a j + a k) / 2) :=
+  countertermTrunc_pick_ge chi4 chi4_ne_one hY0 a ξ ha hlo hhi
+    (LFunction_chi4_ne_zero_closedBox_153 hlo2 hY) hM0 hM hσ₀ hσ₀a
+
 end RiemannLab

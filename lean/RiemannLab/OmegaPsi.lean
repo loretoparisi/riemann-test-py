@@ -1,5 +1,6 @@
 import RiemannLab.LandauMellinNonsplit
 import RiemannLab.Chi4FirstZetaZero
+import RiemannLab.OmegaPsiLower
 
 /-!
 # Unconditional `Ω₊` theorems for prime sums below exponent `1/2` (Schmidt type)
@@ -15,6 +16,8 @@ Main results (all unconditional; `β < 1/2`, any real `C`):
 * `frequently_psi_gt`: `ψ(n) > n + C n^β` for infinitely many `n`, where
   `ψ(n) = Σ_{k ≤ n} Λ(k)` (E. Schmidt 1903: `ψ(x) − x = Ω₊(x^{1/2 − ε})`).
 * `not_isBigO_psi_sub`: `ψ(n) − n ≠ O(n^β)`.
+* `psi_sub_omega_pm`: both signs, `ψ(n) − n = Ω±(n^β)`, with `frequently_psi_lt`
+  (`OmegaPsiLower.lean`, from the lower-bound Landau bridge `LandauMellinLower.lean`).
 * `frequently_psi_split_chi4_gt`: the same for the split-prime sum `Σ_{k ≤ n} Λ(k)(1 + χ₋₄(k))`
   (the prime sum of the Dedekind zeta function of `ℚ(i)`).
 * `frequently_psi_nonsplit_chi4_gt`: the same for the non-split sum
@@ -140,5 +143,13 @@ theorem frequently_psi_nonsplit_chi4_gt {β : ℝ} (hβ : β < 1 / 2) (C : ℝ) 
     obtain ⟨γ, hγ1, hγ2, h0⟩ := exists_riemannZeta_first_zero
     exact LFunction_chi4_ne_zero_of_zeta_first_zero γ hγ1 hγ2
       ((hiff _ (by simp; linarith)).mp h0)
+
+/-- **Schmidt's theorem below `1/2`: `ψ(n) − n = Ω±(n^β)` for every `β < 1/2`**
+(unconditional). For every real `C`, both `ψ(n) > n + C n^β` and `ψ(n) < n − C n^β` hold for
+infinitely many `n`. -/
+theorem psi_sub_omega_pm {β : ℝ} (hβ : β < 1 / 2) (C : ℝ) :
+    (∃ᶠ n : ℕ in atTop, (n : ℝ) + C * (n : ℝ) ^ β < ∑ k ∈ Finset.Icc 1 n, Λ k) ∧
+      ∃ᶠ n : ℕ in atTop, ∑ k ∈ Finset.Icc 1 n, Λ k < (n : ℝ) - C * (n : ℝ) ^ β :=
+  ⟨frequently_psi_gt hβ C, frequently_psi_lt hβ C⟩
 
 end RiemannLab

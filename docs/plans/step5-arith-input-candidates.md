@@ -315,6 +315,47 @@ So the one-sided bounds of candidates A and B are *false* for `β < 1/2`. They r
 
 ### 8.3 Target (3): truncated Pick positivity on certified windows
 
-See `CountertermPickTrunc.lean` and `Chi4BoxZeroFree.lean`. These are effective, finite-height
-statements: unconditional given the box certificate, a reformulation-style check, and not progress
-toward `PickHypF`.
+`𝓒_Y(α) = (1/2π) ∫_{−Y}^{Y} |H(1−α+iy)|² dy` (`countertermTrunc`).
+
+- **General result** (`CountertermPickTrunc.lean`, `countertermTrunc_pick_ge`). Hypotheses:
+  - `L(w, χ) ≠ 0` on the box `lo ≤ Re w ≤ hi`, `|Im w| ≤ 2Y`, with `2a_j − 1 ∈ [lo, hi]`;
+  - `‖1/L‖ ≤ M` on the edges `|Im w| = 2Y`.
+
+  Conclusion:
+  `Σ ξ_j ξ_k 𝓒_Y((a_j+a_k)/2) ≥ −(1/π) Γ(σ₀)² (M + |C_χ|)² e^{−πY} Σ |ξ_j ξ_k| |a_j − a_k|`,
+  with `0 < σ₀ ≤ 1 − a_j`.
+- **Proof.** Cauchy's theorem on a rectangle (`pair_shift_bound`) is applied to
+  `G(s) = H(s) · conj H(conj(σ_j+σ_k−s))`. A Gram argument then gives `∫ |Σ ξ_j H(σ_j+iy)|² ≥ 0`.
+- **Detector form** (`zero_or_edge_of_countertermTrunc_pick_lt`). A truncated Pick value below the
+  edge bound gives one of two things: a zero of `L` in the box, or an edge point where `‖1/L‖ > M`.
+- **χ₋₄, box discharged by the certificates** (`Chi4BoxZeroFree.lean`).
+  - `LFunction_chi4_ne_zero_box_91` comes from `Cert/M22.lean`, and `countertermTrunc_pick_ge_chi4`
+    holds for `2Y ≤ 91`.
+  - `Chi4BoxZeroFree153.lean` gives the height-153 versions from `Cert/M41.lean`
+    (`…_box_153`, `countertermTrunc_pick_ge_chi4_153`, `2Y ≤ 153`).
+  - Detector for the full counterterm: a negative Pick value for `χ₋₄` on nodes in
+    `((1+θ)/2, 1)`, `θ ∈ [1/2, 1)`, forces zeros `ρ` and `1 − conj ρ` with `Re ρ > θ` and
+    `|Im ρ| > 91` (resp. `> 153`).
+- **Numerics** (`riemann_lab/step5_omega.py`; evidence). Setup: `Y = 20`, nodes
+  `3/4+e^{−4}, 3/4+e^{−2.5}, 0.88, 0.93, 0.968, 0.99`.
+  - The `χ₋₄` truncated Pick matrix is positive definite: `λ_min = 2.13e−10`, `λ_max = 0.550`.
+  - The edge bound is `6.65e−23`, using the sampled `M = 2.344`.
+  - A planted zero at `w₀ = 0.9 + 5i` makes it indefinite: `λ_min = −0.185`, two negative
+    eigenvalues. This happens only for node sets that straddle `α* = 0.95`.
+
+**Honesty label.** These statements are effective and finite-height. They are unconditional given
+the box, which the certificates supply for `χ₋₄`. They are reformulation-style checks, not progress
+toward `PickHypF`. They say nothing about `𝓒` above height `Y`.
+
+### 8.4 Numbers for §8.2 (evidence)
+
+Sup over `n ≤ N` of `(S(n) − n)/n^{0.3}`:
+
+| sum | N = 10⁵ | N = 10⁶ | N = 10⁷ |
+|---|---|---|---|
+| ψ | 6.40 | 8.77 | 13.71 |
+| split | 12.82 | 24.95 | 25.19 |
+| non-split | 11.48 | 20.39 | 28.87 |
+
+Smallest `n` with `ψ(n) > n + C n^{0.3}`: 113 (`C = 1`), 1621 (`C = 2`), 24113 (`C = 5`).
+`|L(1/2 + iγ₁, χ₋₄)| = 2.2285`.
