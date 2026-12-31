@@ -663,3 +663,8 @@ import RiemannLab
 #print axioms RiemannLab.re_eq_and_order_le_of_split_chi4_le
 #print axioms RiemannLab.re_eq_and_order_le_of_split_chi4_ge
 #print axioms RiemannLab.not_common_zero_of_split_chi4_le
+#print axioms RiemannLab.LFunction_zeroFree_low_of_sq_ne_one
+#print axioms RiemannLab.LFunction_zeroFree_explicit_of_sq_ne_one
+#print axioms RiemannLab.LFunction_real_lowBox_card_le_one
+#print axioms RiemannLab.LFunction_real_lowBox_zero_real
+#print axioms RiemannLab.LFunction_real_lowBox_deriv_ne_zero

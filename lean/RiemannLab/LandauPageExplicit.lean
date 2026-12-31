@@ -1,4 +1,6 @@
 import RiemannLab.ZFRExplicitDirichlet
+import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Complex.AbsMax
 
 /-!
 # Effective zero-free region for Dirichlet `L`-functions below height `1/2` (Landau–Page type)
@@ -13,8 +15,10 @@ They complete `LFunction_zeroFree_explicit` (`ZFRExplicitDirichlet.lean`, zeros 
   (`LFunction_zeroFree_explicit_of_sq_ne_one`).
 * **Real non-principal characters** (`χ ≠ 1`, `χ² = 1`), Landau–Page box form: a finite set of
   zeros in the box `1 - 1/(4 D_N) ≤ Re u`, `|Im u| ≤ 1/(4 D_N)` has at most one element
-  (`LFunction_real_lowBox_card_le_one`), and every zero in that box is real
-  (`LFunction_real_lowBox_zero_real`).
+  (`LFunction_real_lowBox_card_le_one`), every zero in that box is real
+  (`LFunction_real_lowBox_zero_real`) and simple, `L'(u, χ) ≠ 0`
+  (`LFunction_real_lowBox_deriv_ne_zero`). So the box holds at most one zero counted with
+  multiplicity, and it is real.
 
 **Proof.** Landau's lemma at the centre (`landau_logDeriv_center`) on the ball of radius `1/4`
 around `1 + d + i t` with `|t| ≤ 1`, `d = 1 / D_N`. For a non-principal `ψ` this ball needs no
@@ -22,7 +26,9 @@ height restriction (`L(·, ψ)` is entire) and `‖L(z, ψ)‖ ≤ N ‖z‖ / R
 (`norm_LFunction_le`). For (a): the 3-4-1 inequality `logDeriv_341` at `σ = 1 + d`, `t = Im ρ`,
 with `χ²` non-principal. For (b): `logDeriv_341` at `t = 0` with `χ² = 1` gives
 `0 ≤ -Re(L'/L(σ, 1) + L'/L(σ, χ))`; each box zero contributes `Re 1/(σ - u) ≥ (8/13) D_N`,
-while the total is `≤ (1 + 1/10) D_N`.
+while the total is `≤ (1 + 1/10) D_N`. For simplicity, Landau's lemma is applied to
+`dslope L u = L(z)/(z - u)` (maximum modulus on the sphere gives the ball bound), so a double zero
+would contribute `2 Re 1/(σ - u)` (`lpx_landau_double`).
 
 **Honesty label.** Classical (Landau 1918, Page 1935; Davenport ch. 14). The constants are explicit
 and far from optimal. The box in (b) has width `1/(4 D_N)` in `Im` (the classical statement covers
@@ -434,5 +440,172 @@ theorem LFunction_real_lowBox_zero_real (χ : DirichletCharacter ℂ N) (hχ : �
       rw [Complex.conj_im, abs_neg]; exact him)
   rw [Finset.card_pair hne'] at hc
   omega
+
+/-- **Landau's lemma at a centre, double zero.** If `ψ ≠ 1`, `Re z₀ > 1`, the ball bound holds with
+`M`, and `u` is a zero of `L(·, ψ)` within `1/8` of `z₀` with `L'(u, ψ) = 0`, then
+`-Re L'/L(z₀, ψ) + 2 Re 1/(z₀ - u) ≤ (128/7)(M + 1)`. -/
+theorem lpx_landau_double (ψ : DirichletCharacter ℂ N) (hψ : ψ ≠ 1) (z₀ : ℂ) (M : ℝ)
+    (hM : 0 ≤ M) (hre : 1 < z₀.re)
+    (hb : ∀ z ∈ Metric.closedBall z₀ (1 / 4), ‖LFunction ψ z‖ ≤ Real.exp M * ‖LFunction ψ z₀‖)
+    (u : ℂ) (hu : LFunction ψ u = 0) (hu' : deriv (LFunction ψ) u = 0) (hud : ‖u - z₀‖ ≤ 1 / 8) :
+    -(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re + 2 * (1 / (z₀ - u)).re ≤
+      128 / 7 * (M + 1) := by
+  set h : ℂ → ℂ := dslope (LFunction ψ) u with hh
+  have hLd : Differentiable ℂ (LFunction ψ) := differentiable_LFunction hψ
+  have hdiff : Differentiable ℂ h := by
+    have := (differentiableOn_dslope (s := univ) (c := u) Filter.univ_mem).mpr hLd.differentiableOn
+    exact differentiableOn_univ.mp this
+  have hfac : ∀ z, LFunction ψ z = (z - u) * h z := by
+    intro z
+    have := sub_smul_dslope (LFunction ψ) u z
+    rw [hu, sub_zero, smul_eq_mul] at this
+    exact this.symm
+  have hhu : h u = 0 := by rw [hh, dslope_same]; exact hu'
+  have hz0 : LFunction ψ z₀ ≠ 0 := LFunction_ne_zero_of_one_le_re ψ (Or.inl hψ) hre.le
+  have hhz0 : h z₀ ≠ 0 := by
+    intro h0; apply hz0; rw [hfac, h0, mul_zero]
+  have hzu0 : z₀ - u ≠ 0 := by
+    intro h0; apply hz0; rw [hfac, h0, zero_mul]
+  have hzun : ‖z₀ - u‖ ≤ 1 / 8 := by rw [← norm_neg, neg_sub]; exact hud
+  -- ball bound for `h` by the maximum modulus principle
+  have hbh : ∀ z ∈ Metric.closedBall z₀ (1 / 4), ‖h z‖ ≤ Real.exp M * ‖h z₀‖ := by
+    intro z hz
+    have hU : Bornology.IsBounded (Metric.ball z₀ (1 / 4)) := Metric.isBounded_ball
+    refine Complex.norm_le_of_forall_mem_frontier_norm_le hU hdiff.diffContOnCl ?_
+      (by rw [closure_ball z₀ (by norm_num)]; exact hz)
+    intro w hw
+    rw [frontier_ball z₀ (by norm_num), mem_sphere_iff_norm] at hw
+    have hwu : 1 / 8 ≤ ‖w - u‖ := by
+      have := norm_sub_norm_le (w - z₀) (u - z₀)
+      rw [show w - z₀ - (u - z₀) = w - u by ring] at this
+      linarith
+    have hwu0 : 0 < ‖w - u‖ := by linarith
+    have hLw := hb w (by rw [Metric.mem_closedBall, dist_eq_norm, hw])
+    rw [hfac w, hfac z₀, norm_mul, norm_mul] at hLw
+    have hE : 0 ≤ Real.exp M := (Real.exp_pos M).le
+    have hh0 : 0 ≤ ‖h z₀‖ := norm_nonneg _
+    have h1 : ‖w - u‖ * ‖h w‖ ≤ Real.exp M * (1 / 8 * ‖h z₀‖) := by
+      refine hLw.trans ?_
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hzun hh0) hE
+    by_contra hc
+    push Not at hc
+    have h2 : 1 / 8 * (Real.exp M * ‖h z₀‖) < ‖w - u‖ * ‖h w‖ := by
+      calc 1 / 8 * (Real.exp M * ‖h z₀‖) ≤ ‖w - u‖ * (Real.exp M * ‖h z₀‖) :=
+            mul_le_mul_of_nonneg_right hwu (mul_nonneg hE hh0)
+        _ < ‖w - u‖ * ‖h w‖ := mul_lt_mul_of_pos_left hc hwu0
+    nlinarith
+  have han : AnalyticOnNhd ℂ h (Metric.closedBall z₀ (1 / 4)) := fun z _ => hdiff.analyticAt z
+  obtain ⟨S, m, hS, hS2, key⟩ :=
+    landau_logDeriv_center h z₀ (1 / 4) M (by norm_num) hM han hhz0 hbh
+  have hmain : -(deriv h z₀ / h z₀).re + (∑ v ∈ S, (m v : ℂ) / (z₀ - v)).re ≤
+      128 / 7 * (M + 1) := by
+    have h1 := Complex.abs_re_le_norm (deriv h z₀ / h z₀ - ∑ v ∈ S, (m v : ℂ) / (z₀ - v))
+    have h2 := neg_abs_le (deriv h z₀ / h z₀ - ∑ v ∈ S, (m v : ℂ) / (z₀ - v)).re
+    rw [sub_re] at h1 h2
+    have h3 : 32 / 7 * (M + 1) / (1 / 4) = 128 / 7 * (M + 1) := by ring
+    linarith
+  have hpos : ∀ v, h v = 0 → 0 ≤ (1 / (z₀ - v)).re := by
+    intro v h0
+    have hL0 : LFunction ψ v = 0 := by rw [hfac, h0, mul_zero]
+    have hv : v.re < 1 := by
+      by_contra hc
+      exact LFunction_ne_zero_of_one_le_re ψ (Or.inl hψ) (not_lt.mp hc) hL0
+    rw [one_div, inv_re]
+    exact div_nonneg (by rw [sub_re]; linarith) (normSq_nonneg _)
+  have hterm : ∀ v, ((m v : ℂ) / (z₀ - v)).re = (m v : ℝ) * (1 / (z₀ - v)).re := by
+    intro v
+    rw [show ((m v : ℂ) / (z₀ - v)) = ((m v : ℝ) : ℂ) * (1 / (z₀ - v)) by push_cast; ring,
+      re_ofReal_mul]
+  have hnn : ∀ v ∈ S, 0 ≤ ((m v : ℂ) / (z₀ - v)).re := by
+    intro v hv
+    rw [hterm]
+    exact mul_nonneg (Nat.cast_nonneg _) (hpos v (hS v hv).1)
+  have huS : u ∈ S := hS2 u (by rw [Metric.mem_closedBall, dist_eq_norm]; linarith) hhu
+  have hsu : (1 / (z₀ - u)).re ≤ (∑ v ∈ S, (m v : ℂ) / (z₀ - v)).re := by
+    rw [re_sum]
+    refine le_trans ?_ (Finset.single_le_sum hnn huS)
+    have hm : (1 : ℝ) ≤ m u := by exact_mod_cast (hS u huS).2.2
+    rw [hterm]
+    have := hpos u hhu
+    nlinarith
+  -- `L'/L(z₀) = 1/(z₀ - u) + h'/h(z₀)`
+  have hLfun : LFunction ψ = fun z => (z - u) * h z := funext hfac
+  have hder : HasDerivAt (fun z => (z - u) * h z) (1 * h z₀ + (z₀ - u) * deriv h z₀) z₀ :=
+    ((hasDerivAt_id z₀).sub_const u).mul (hdiff z₀).hasDerivAt
+  have hdL : deriv (LFunction ψ) z₀ = 1 * h z₀ + (z₀ - u) * deriv h z₀ := by
+    rw [hLfun]; exact hder.deriv
+  have hlog : deriv (LFunction ψ) z₀ / LFunction ψ z₀ = 1 / (z₀ - u) + deriv h z₀ / h z₀ := by
+    rw [hdL, hfac z₀]
+    field_simp
+  rw [hlog, add_re]
+  linarith
+
+/-- **(b′) Real non-principal characters: box zeros are simple.** If `χ ≠ 1`, `χ² = 1` and `u` is
+a zero of `L(s, χ)` with `1 - 1/(4 D_N) ≤ Re u`, `|Im u| ≤ 1/(4 D_N)`, then `L'(u, χ) ≠ 0`.
+Together with `LFunction_real_lowBox_card_le_one`: the box contains at most one zero counted with
+multiplicity, and it is real (`LFunction_real_lowBox_zero_real`). -/
+theorem LFunction_real_lowBox_deriv_ne_zero (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1)
+    (hχ2 : χ ^ 2 = 1) (u : ℂ) (hu : LFunction χ u = 0)
+    (hre : 1 - 1 / (4 * dvpD N) ≤ u.re) (him : |u.im| ≤ 1 / (4 * dvpD N)) :
+    deriv (LFunction χ) u ≠ 0 := by
+  intro hu'
+  set D := dvpD N with hDv
+  have hD := dvpD_ge (N := N)
+  rw [← hDv] at hD
+  set d : ℝ := 1 / D with hd
+  have hd0 : 0 < d := by positivity
+  have hd100 : d ≤ 1 / 100 := by
+    rw [hd, div_le_div_iff_of_pos_left (by norm_num) (by positivity) (by norm_num)]; linarith
+  have h4d : 1 / (4 * D) = d / 4 := by rw [hd]; field_simp
+  rw [h4d] at hre him
+  have hM := lpxM_nonneg (N := N)
+  have hb := lpx_ball_bound χ hχ (t := 0) (by simp)
+  rw [← hDv, ← hd] at hb
+  have hz : ((((1 + d : ℝ)) : ℂ) + ((0 : ℝ) : ℂ) * I) = (((1 + d : ℝ)) : ℂ) := by simp
+  rw [hz] at hb
+  have hre1 : 1 < ((((1 + d : ℝ)) : ℂ)).re := by simp; exact hd0
+  have hu1 : u.re < 1 := by
+    by_contra h
+    exact LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) (not_lt.mp h) hu
+  set a : ℝ := 1 + d - u.re with ha
+  set b : ℝ := -u.im with hb'
+  have ha1 : d ≤ a := by rw [ha]; linarith
+  have ha2 : a ≤ 5 / 4 * d := by rw [ha]; linarith
+  have hb2 : b ^ 2 ≤ (d / 4) ^ 2 := by
+    rw [hb', neg_sq, ← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) him 2
+  have hw : (((1 + d : ℝ)) : ℂ) - u = (a : ℂ) + (b : ℂ) * I := by
+    apply Complex.ext <;> simp [ha, hb']
+  have hnsq : Complex.normSq ((((1 + d : ℝ)) : ℂ) - u) = a ^ 2 + b ^ 2 := by
+    rw [hw, Complex.normSq_apply]; simp; ring
+  have hnorm2 : ‖u - (((1 + d : ℝ)) : ℂ)‖ ^ 2 = a ^ 2 + b ^ 2 := by
+    rw [← norm_neg, neg_sub, Complex.sq_norm, hnsq]
+  have hdist : ‖u - (((1 + d : ℝ)) : ℂ)‖ ≤ 1 / 8 := by
+    have hn0 := norm_nonneg (u - (((1 + d : ℝ)) : ℂ))
+    have ha0 : 0 ≤ a := by linarith
+    have hsq : a ^ 2 + b ^ 2 ≤ (1 / 8) ^ 2 := by nlinarith
+    rw [← hnorm2] at hsq
+    exact (pow_le_pow_iff_left₀ hn0 (by norm_num) (by norm_num)).mp hsq
+  have hlow : 8 / 13 * D ≤ (1 / ((((1 + d : ℝ)) : ℂ) - u)).re := by
+    have hre2 : (1 / ((((1 + d : ℝ)) : ℂ) - u)).re = a / (a ^ 2 + b ^ 2) := by
+      rw [one_div, inv_re, hnsq, hw]; simp
+    have hab0 : 0 < a ^ 2 + b ^ 2 := by nlinarith
+    rw [hre2, le_div_iff₀ hab0]
+    have hDd : D * d = 1 := by rw [hd]; field_simp
+    have hq : a ^ 2 + b ^ 2 ≤ 21 / 16 * d * a := by nlinarith
+    have hD0 : 0 ≤ 8 / 13 * D := by positivity
+    calc 8 / 13 * D * (a ^ 2 + b ^ 2) ≤ 8 / 13 * D * (21 / 16 * d * a) :=
+          mul_le_mul_of_nonneg_left hq hD0
+      _ = 21 / 26 * (D * d) * a := by ring
+      _ ≤ a := by rw [hDd]; linarith
+  have hA := lpx_landau_double χ hχ _ _ hM hre1 hb u hu hu' hdist
+  have hZ := lpx_principal (N := N) (1 + d) (by linarith) (by linarith)
+  rw [add_sub_cancel_left] at hZ
+  have h11 := lpx_11 χ hχ2 (σ := 1 + d) (by linarith)
+  have hinvd : 1 / d = D := by rw [hd, one_div_one_div]
+  rw [hinvd] at hZ
+  have hW := lpx_W (N := N)
+  rw [← hDv] at hW
+  linarith
 
 end RiemannLab
