@@ -570,3 +570,15 @@ import RiemannLab
 #print axioms RiemannLab.LFunction_chi4_zero_imp_of_nonneg_LSeries
 #print axioms RiemannLab.zeroFreeRe_chi4_of_nonneg_LSeries
 #print axioms RiemannLab.counterterm_pick_psd_chi4_of_nonneg_LSeries
+#print axioms RiemannLab.riemannZeta_real_neg
+#print axioms RiemannLab.riemannZeta_real_ne_zero
+#print axioms RiemannLab.ne_zero_of_deriv_add_mul_eq_zero_halfPlane
+#print axioms RiemannLab.MellinKernels.LSeries_eq_tsum_S_mul_w
+#print axioms RiemannLab.MellinKernels.tsum_S_mul_cpow_eq
+#print axioms RiemannLab.MellinKernels.differentiableOn_tsum_g
+#print axioms RiemannLab.exists_riemannZeta_sub_pole
+#print axioms RiemannLab.ne_zero_of_partialSum_le
+#print axioms RiemannLab.riemannZeta_ne_zero_of_psi_le
+#print axioms RiemannLab.zeroFree_of_psi_twist_le
+#print axioms RiemannLab.zeroFree_chi4_of_psi_le
+#print axioms RiemannLab.counterterm_pick_psd_chi4_of_psi_le

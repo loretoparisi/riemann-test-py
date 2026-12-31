@@ -955,6 +955,30 @@ PROVED = {
         "chi_{-4}, beta >= 0: c >= 0, L * LSeries c = G, G holomorphic and zero-free on Re > beta => ZeroFreeRe chi_{-4} beta (conditional; no real-axis hypothesis)",
     "RiemannLab.counterterm_pick_psd_chi4_of_nonneg_LSeries":
         "chi_{-4}, beta in [1/2,1): same hypotheses => Pick form of the counterterm PSD on nodes in ((1+beta)/2,1) (conditional; no real-axis hypothesis)",
+    "RiemannLab.riemannZeta_real_neg":
+        "0 < sigma < 1 real: zeta(sigma) = r for some real r < 0 (unconditional; classical, via eta(s) = (1 - 2^{1-s}) zeta(s))",
+    "RiemannLab.riemannZeta_real_ne_zero":
+        "0 < sigma < 1 real: zeta(sigma) != 0 (no real zeros in (0, 1))",
+    "RiemannLab.ne_zero_of_deriv_add_mul_eq_zero_halfPlane":
+        "E, G holomorphic on Re s > beta, E' + G E = 0 there, E(z0) != 0 => E has no zeros on Re s > beta",
+    "RiemannLab.MellinKernels.LSeries_eq_tsum_S_mul_w":
+        "Abel summation: |S(n)| <= K n, Re s > 1, LSeries b summable => LSeries b s = sum S(n) (n^{-s} - (n+1)^{-s})",
+    "RiemannLab.MellinKernels.tsum_S_mul_cpow_eq":
+        "Re s > 1: sum S(n) n^{-(s+1)} = LSeries b s / s + sum S(n) g_n(s), g_n(s) = n^{-(s+1)} - w_n(s)/s",
+    "RiemannLab.MellinKernels.differentiableOn_tsum_g":
+        "|c_n| <= K n => sum c_n g_n(s) holomorphic on Re s > 0",
+    "RiemannLab.exists_riemannZeta_sub_pole":
+        "zeta(s) - 1/(s-1) extends to an entire function",
+    "RiemannLab.ne_zero_of_partialSum_le":
+        "Landau, one-sided partial-sum (Mellin) form: a >= 0, S(n) <= n + C n^beta (n >= 1, 0 < beta < 1), LSeries a = 1/(s-1) - E'/E on Re s > 1, E holomorphic on Re s > beta and nonzero on the real ray (beta, oo) => E zero-free on Re s > beta (classical, newly formalised; conditional bridge)",
+    "RiemannLab.riemannZeta_ne_zero_of_psi_le":
+        "psi(n) <= n + C n^beta for all n >= 1 (0 < beta < 1) => zeta(s) != 0 on Re s > beta (conditional on the one-sided Chebyshev bound; classical Landau)",
+    "RiemannLab.zeroFree_of_psi_twist_le":
+        "chi != 1, 1 + chi(n) >= 0, L(x, chi) != 0 on (beta, 1): sum_{k<=n} Lambda(k)(1 + chi(k)) <= n + C n^beta => ZeroFreeRe chi beta and zeta zero-free on Re s > beta (conditional bridge)",
+    "RiemannLab.zeroFree_chi4_of_psi_le":
+        "candidate A: psi(n) + psi(n, chi_{-4}) <= n + C n^beta for all n >= 1 (0 < beta < 1) => ZeroFreeRe chi_{-4} beta and zeta zero-free on Re s > beta; all other hypotheses discharged (conditional on the one-sided bound, which is open for every beta < 1)",
+    "RiemannLab.counterterm_pick_psd_chi4_of_psi_le":
+        "candidate A with beta in [1/2, 1) => Pick form of the chi_{-4} counterterm PSD on nodes in ((1+beta)/2, 1) cap (3/4, 1) (conditional on the one-sided bound)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
