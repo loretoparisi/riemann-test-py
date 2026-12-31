@@ -10,7 +10,7 @@ Companion of ``lean/RiemannLab/LandauPartialSum.lean``. Examples:
   matches the abscissa (``abscissaOfAbsConv_le_iff_sum_norm``).
 * One-sided Landau (``abscissaOfAbsConv_le_of_le_of_real_ray``): ``b_n = chi_{-4}(n)`` and the
   majorant ``h_n = 1`` (zeta, abscissa 1). ``h - b >= 0`` coefficientwise, and its partial sums are
-  ``O(n)``. Sharpness: ``b_n = (-1)^{n+1}`` has ``eta(s)`` entire, but any majorant ``h >= b`` has
+  ``O(n)``. The hypothesis cannot be dropped: ``b_n = (-1)^{n+1}`` has ``eta(s)`` entire, but any majorant ``h >= b`` has
   ``h_n >= 1`` at odd ``n``, hence ``sigma_a(h) >= 1``; the one-sided theorem then gives only
   ``sigma_a(b) <= 1``, which is the true value. The one-sided bound cannot be dropped.
 """

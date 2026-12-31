@@ -560,7 +560,6 @@ import RiemannLab
 #print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_of_sum_norm_isBigO
 #print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_iff_sum_norm
 #print axioms RiemannLab.LSeries.sum_norm_isBigO_of_real_ray
-#print axioms RiemannLab.LSeries.abscissaOfAbsConv_sub_le
 #print axioms RiemannLab.LSeries.abscissaOfAbsConv_le_of_le_of_real_ray
 #print axioms RiemannLab.partialSums_isBigO_of_nonneg_LSeries
 #print axioms RiemannLab.zeroFreeRe_of_nonneg_partialSums

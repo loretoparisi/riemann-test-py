@@ -200,13 +200,13 @@ File `lean/RiemannLab/LandauPartialSum.lean` (imports `LandauZeroFree.lean`). Wr
 - `LSeries.abscissaOfAbsConv_le_of_le_of_real_ray` (one-sided Landau): `b ≤ h` coefficientwise,
   `σ_a(h) ≤ σ`, `σ_a(b) < ∞`, continuation of `LSeries b` to an open set containing `(σ, ∞)`
   ⇒ `σ_a(b) ≤ σ`. Landau's theorem is the case `h = 0`. Python
-  (`tests/test_step5_partialsum.py`) shows the one-sided hypothesis is sharp on
-  `b_n = (−1)^{n+1}` (`η` entire, `σ_a = 1`).
+  (`tests/test_step5_partialsum.py`) shows the one-sided hypothesis cannot be dropped:
+  `b_n = (−1)^{n+1}` has `η` entire but `σ_a = 1`.
 - `partialSums_isBigO_of_nonneg_LSeries`, `zeroFreeRe_of_nonneg_partialSums`: the criterion of
   §3.2 with "abscissa of `c` ≤ `x₀`" replaced by "`Σ_{k ≤ n} c_k = O(n^{x₀})`", and the conclusion
   `Σ_{k ≤ n} c_k = O(n^{β+ε})`.
 
-**Honesty label.** Classical analysis (Landau 1905; Montgomery–Vaughan I, §1.3). The
+**Honesty label.** Classical analysis (Landau 1905; Montgomery–Vaughan I, §1.2, Theorem 1.7). The
 `L`-function statements remain conditional criteria equivalent to `ZeroFreeRe χ β`; no proof of
 `PickHypF` or GRH. What the partial-sum form buys: the arithmetic input still missing is now
 exactly a **counting bound** `Σ_{n ≤ x} c_n ≤ C x^{x₀}` on nonnegative coefficients (any

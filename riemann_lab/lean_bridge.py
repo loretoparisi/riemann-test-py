@@ -935,8 +935,6 @@ PROVED = {
         "r >= 0: abscissa of f <= r <=> for all eps > 0, sum_{k<=n} |f k| = O(n^{r+eps}) (partial-sum characterisation)",
     "RiemannLab.LSeries.sum_norm_isBigO_of_real_ray":
         "Landau, partial-sum form: a >= 0, partial sums O(n^x0), f holomorphic on open U containing the real ray (sigma, oo), sigma >= 0, f = L(a) where it converges => partial sums O(n^{sigma+eps}) for all eps > 0",
-    "RiemannLab.LSeries.abscissaOfAbsConv_sub_le":
-        "abscissa of g - f <= max (abscissa f) (abscissa g)",
     "RiemannLab.LSeries.abscissaOfAbsConv_le_of_le_of_real_ray":
         "one-sided Landau: b <= h coefficientwise, abscissa h <= sigma, abscissa b < oo, f holomorphic on open U containing (sigma, oo), f = L(b) where it converges => abscissa b <= sigma",
     "RiemannLab.partialSums_isBigO_of_nonneg_LSeries":

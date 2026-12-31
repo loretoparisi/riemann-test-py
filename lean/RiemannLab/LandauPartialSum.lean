@@ -26,10 +26,10 @@ coefficients to coefficients that are only **bounded above** by a convergent maj
   then `O(n^{β+ε})`.
 
 **Honesty label.** The equivalence `abscissa ≤ r ⇔ A(n) = O(n^{r+ε})` and the one-sided extension
-are classical (Landau 1905; see e.g. Montgomery–Vaughan, *Multiplicative Number Theory I*, §1.3
-and Lemma 15.1). They are newly formalised here. The `L`-function statements remain conditional
+are classical (Landau 1905; see e.g. Montgomery–Vaughan, *Multiplicative Number Theory I*, §1.2,
+Theorem 1.7). They are newly formalised here. The `L`-function statements remain conditional
 criteria, equivalent to `ZeroFreeRe χ β`; they prove neither `PickHypF` nor GRH. The point of the
-partial-sum form is that the remaining arithmetic input is now a one-sided counting bound
+partial-sum form is that the remaining arithmetic input is now a counting bound
 `Σ_{n ≤ x} c_n ≤ C x^{x₀}` (any polynomial rate) plus a zero-free holomorphic `G`, which is the
 shape such inputs take in explicit-formula arguments.
 -/
@@ -121,17 +121,6 @@ theorem LSeries.sum_norm_isBigO_of_real_ray {a : ℕ → ℂ} (ha : 0 ≤ a) {σ
 
 /-! ### One-sided Landau: coefficients bounded above by a convergent majorant -/
 
-/-- `σ_a(g - f) ≤ max (σ_a f) (σ_a g)`. -/
-theorem LSeries.abscissaOfAbsConv_sub_le (f g : ℕ → ℂ) :
-    LSeries.abscissaOfAbsConv (g - f) ≤
-      max (LSeries.abscissaOfAbsConv f) (LSeries.abscissaOfAbsConv g) := by
-  refine LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable' fun y hy => ?_
-  have hg : LSeriesSummable g y :=
-    LSeriesSummable_of_abscissaOfAbsConv_lt_re (by simpa using (le_max_right _ _).trans_lt hy)
-  have hf : LSeriesSummable f y :=
-    LSeriesSummable_of_abscissaOfAbsConv_lt_re (by simpa using (le_max_left _ _).trans_lt hy)
-  exact hg.sub hf
-
 /-- **One-sided Landau theorem.** Let `b ≤ h` coefficientwise (so `h - b ≥ 0`), with
 `σ_a(h) ≤ σ` and `σ_a(b) < ⊤`. If `LSeries b` agrees, where it converges absolutely, with a
 function `f` holomorphic on an open set `U` containing the real ray `(σ, ∞)`, then `σ_a(b) ≤ σ`.
@@ -148,10 +137,11 @@ theorem LSeries.abscissaOfAbsConv_le_of_le_of_real_ray {b h : ℕ → ℂ} (hbh 
   have hba : b = h - a := by rw [ha_def, sub_sub_cancel]
   -- `σ_a(b) ≤ max (σ_a a) σ` and `σ_a(a) ≤ max (σ_a b) σ`.
   have hb_le : LSeries.abscissaOfAbsConv b ≤ max (LSeries.abscissaOfAbsConv a) σ := by
-    rw [hba]
-    exact (LSeries.abscissaOfAbsConv_sub_le a h).trans (max_le_max le_rfl hh)
-  have ha_le : LSeries.abscissaOfAbsConv a ≤ max (LSeries.abscissaOfAbsConv b) σ :=
-    (LSeries.abscissaOfAbsConv_sub_le b h).trans (max_le_max le_rfl hh)
+    rw [hba, max_comm]
+    exact (_root_.LSeries.abscissaOfAbsConv_sub_le h a).trans (max_le_max hh le_rfl)
+  have ha_le : LSeries.abscissaOfAbsConv a ≤ max (LSeries.abscissaOfAbsConv b) σ := by
+    rw [max_comm]
+    exact (_root_.LSeries.abscissaOfAbsConv_sub_le h b).trans (max_le_max hh le_rfl)
   have hafin : LSeries.abscissaOfAbsConv a < ⊤ :=
     lt_of_le_of_lt ha_le (max_lt hfin (EReal.coe_lt_top σ))
   set V : Set ℂ := U ∩ {s : ℂ | σ < s.re} with hV_def
