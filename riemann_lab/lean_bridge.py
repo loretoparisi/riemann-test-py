@@ -995,6 +995,48 @@ PROVED = {
         "candidate B: same hypotheses => L(x, chi) != 0 for real x > beta (no Siegel zero; conditional on the one-sided bound)",
     "RiemannLab.riemannZeta_eq_zero_iff_chi4_of_psi_nonsplit_le":
         "candidate B for chi_{-4}: psi(n) - psi(n, chi_{-4}) <= n + C n^beta => zeta(s) = 0 <-> L(s, chi_{-4}) = 0 on Re s > beta (conditional)",
+    "RiemannLab.ne_zero_of_partialSum_ge":
+        "Landau, one-sided lower-bound (Mellin) form: a >= 0, n - C n^beta <= S(n) (n >= 1, 0 < beta < 1), S(n) <= K n, LSeries a = 1/(s-1) - E'/E on Re s > 1, E holomorphic on Re s > beta and nonzero on the real ray (beta, oo) => E zero-free on Re s > beta (classical type, newly formalised)",
+    "RiemannLab.riemannZeta_ne_zero_of_psi_ge":
+        "psi(n) >= n - C n^beta for all n >= 1 (0 < beta < 1) => zeta zero-free on Re s > beta (conditional bridge, lower-bound form)",
+    "RiemannLab.frequently_lt_of_forall_not_ge":
+        "reduction: if no bound n - C' n^beta' <= f(n) (all n >= 1) holds for beta' in [1/4, 1/2), then f(n) < n - C n^beta infinitely often, for every beta < 1/2 and real C (f >= 0)",
+    "RiemannLab.frequently_psi_lt":
+        "UNCONDITIONAL: for every beta < 1/2 and real C, psi(n) < n - C n^beta for infinitely many n (Omega_- part of Schmidt 1903; via the first certified zeta zero)",
+    "RiemannLab.LFunction_chi4_ne_zero_of_zeta_first_zero":
+        "UNCONDITIONAL (certificate M3): L(1/2 + i gamma, chi_{-4}) != 0 for 14.134 < gamma < 14.135 (the first zeta zero is not a zero of L(., chi_{-4}))",
+    "RiemannLab.frequently_gt_of_forall_not_le":
+        "reduction: f monotone; if no bound f(n) <= n + C' n^beta' (all n >= 1) holds for beta' in [1/4, 1/2), then f(n) > n + C n^beta infinitely often, for every beta < 1/2 and real C",
+    "RiemannLab.frequently_psi_gt":
+        "UNCONDITIONAL: for every beta < 1/2 and real C, psi(n) > n + C n^beta for infinitely many n (Omega_+ part of Schmidt 1903; Landau bridge + first certified zeta zero)",
+    "RiemannLab.not_isBigO_psi_sub":
+        "UNCONDITIONAL: psi(n) - n is not O(n^beta) for any beta < 1/2",
+    "RiemannLab.psi_sub_omega_pm":
+        "UNCONDITIONAL: psi(n) - n = Omega_pm(n^beta) for every beta < 1/2 (Schmidt 1903, newly formalised)",
+    "RiemannLab.frequently_psi_split_chi4_gt":
+        "UNCONDITIONAL: sum_{k<=n} Lambda(k)(1 + chi_{-4}(k)) > n + C n^beta infinitely often, every beta < 1/2 (candidate A's bound is false below 1/2)",
+    "RiemannLab.frequently_psi_nonsplit_chi4_gt":
+        "UNCONDITIONAL: sum_{k<=n} Lambda(k)(1 - chi_{-4}(k)) > n + C n^beta infinitely often, every beta < 1/2 (candidate B's bound is false below 1/2; uses L(1/2+i gamma_1, chi_{-4}) != 0)",
+    "RiemannLab.pair_shift_bound":
+        "contour shift for G(s) = F(s) conj F(conj(sigma+tau-s)) on a rectangle of height Y: |int G(m+iy) - int F(sigma+iy) conj F(tau+iy)| <= B^2 |tau - sigma|, B a bound for F on the horizontal edges",
+    "RiemannLab.countertermTrunc_pick_ge":
+        "target (3): on a zero-free box lo <= Re w <= hi, |Im w| <= 2Y with |1/L| <= M on the edges, the truncated counterterm Pick form is >= -(1/pi) Gamma(sigma0)^2 (M + |C_chi|)^2 e^{-pi Y} sum |xi_j xi_k| |a_j - a_k| (effective, finite-height; not progress toward PickHypF)",
+    "RiemannLab.zero_or_edge_of_countertermTrunc_pick_lt":
+        "detector: a truncated Pick value below the edge bound gives a zero of L in the box or an edge point with |1/L| > M",
+    "RiemannLab.LFunction_chi4_ne_zero_box_of_zeroSet":
+        "a certified zero set {0 < Im <= T} = {1/2 + i gamma_j} gives L(w, chi_{-4}) != 0 for Re w > 1/2, |Im w| <= T",
+    "RiemannLab.LFunction_chi4_ne_zero_box_91":
+        "UNCONDITIONAL (certificate M22): L(w, chi_{-4}) != 0 for Re w > 1/2, |Im w| <= 91",
+    "RiemannLab.exists_zero_above_91_of_counterterm_pick_neg_with_reflection":
+        "UNCONDITIONAL detector: a negative counterterm Pick value for chi_{-4} on nodes in ((1+theta)/2, 1), theta in [1/2, 1), forces zeros rho and 1 - conj rho of L(., chi_{-4}) with Re rho > theta and |Im rho| > 91",
+    "RiemannLab.countertermTrunc_pick_ge_chi4":
+        "target (3) for chi_{-4}: truncated Pick inequality with the zero-free box discharged by certificate M22 (2Y <= 91); edge bound |1/L| <= M is a hypothesis (effective; not progress toward PickHypF)",
+    "RiemannLab.LFunction_chi4_ne_zero_box_153":
+        "UNCONDITIONAL (certificate M41): L(w, chi_{-4}) != 0 for Re w > 1/2, |Im w| <= 153",
+    "RiemannLab.exists_zero_above_153_of_counterterm_pick_neg_with_reflection":
+        "UNCONDITIONAL detector: a negative counterterm Pick value for chi_{-4} on nodes in ((1+theta)/2, 1), theta in [1/2, 1), forces zeros rho and 1 - conj rho with Re rho > theta and |Im rho| > 153",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_153":
+        "target (3) for chi_{-4} on the window certified at height 153 (2Y <= 153)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
