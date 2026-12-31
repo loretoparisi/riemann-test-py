@@ -4,7 +4,26 @@ import RiemannLab.LandauMellinPrimes
 /-!
 # Non-split primes: a one-sided bound forces `ζ` and `L(·, χ)` to share their zeros
 
-(docstring to be written)
+Candidate B of `docs/plans/step5-arith-input-candidates.md`. For a real Dirichlet character
+`χ ≠ 1` the weights `Λ(n)(1 - χ(n)) ≥ 0` live on the non-split primes, and
+`Σ Λ(n)(1 - χ(n)) n^{-s} = -ζ'/ζ + L'/L(·, χ)`. By the pole variant of Landau's theorem
+(`LandauMellinPoles.lean`, with `E₁ = (s-1)ζ`, `E₂ = L(·, χ)`; `ζ(σ) ≠ 0` on `(0, 1)` by
+`ZetaRealNeg.lean`), the one-sided bound
+
+  `Σ_{k ≤ n} Λ(k) (1 - χ(k)) ≤ n + C n^β` for all `n ≥ 1` (`0 < β < 1`)
+
+implies:
+* `analyticOrderAt_zeta_eq_LFunction_of_psi_nonsplit_le`: `(s-1)ζ(s)` and `L(s, χ)` have the same
+  order of vanishing at every `s` with `Re s > β`;
+* `riemannZeta_eq_zero_iff_LFunction_of_psi_nonsplit_le`: `ζ(s) = 0 ↔ L(s, χ) = 0` there;
+* `LFunction_real_ne_zero_of_psi_nonsplit_le`: `L(x, χ) ≠ 0` for real `x > β` (no Siegel zero) —
+  no real-zero hypothesis on `L` is needed, unlike candidate A;
+* `riemannZeta_eq_zero_iff_chi4_of_psi_nonsplit_le`: the `χ₋₄` instance.
+
+**Honesty label.** Conditional bridges. The one-sided bound is open for every `β < 1` (for
+`β ≥ 1/2` it would follow from RH for `ζ` and `L(·, χ)` up to `ε`). The conclusion is a
+*coincidence* of zeros, not zero-freeness: breaking the cancellation needs a second input. Nothing
+here proves RH, GRH, or `PickHypF`.
 -/
 
 open Complex Set Filter Topology DirichletCharacter ArithmeticFunction

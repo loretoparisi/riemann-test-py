@@ -3,7 +3,35 @@ import RiemannLab.LandauMellinDefect
 /-!
 # Landau's theorem with poles: a one-sided bound forces cancellation of zeros
 
-(docstring to be written)
+Pole variant of the one-sided Mellin form of Landau's theorem (`LandauMellin.lean`).
+
+Let `a ≥ 0` with `S(n) = Σ_{k ≤ n} a k ≤ n + C n^β` for all `n ≥ 1` (`0 < β < 1`, `C ≥ 0`) and
+`LSeries a = 1/(s-1) - E₁'/E₁ + E₂'/E₂` on `Re s > 1`, with `E₁, E₂` holomorphic on `Re s > β`,
+`E₁ ≠ 0` on the real ray `(β, ∞)` and `E₂ 2 ≠ 0`. Then (`analyticOrderAt_eq_of_partialSum_le`)
+`E₁` and `E₂` have the **same order of vanishing** at every point of `Re s > β`.
+
+The zeros of `E₂` enter `LSeries a` with the "wrong" sign: they are simple poles of the defect
+series `D(s) = Σ (n + C n^β - S(n)) n^{-1-s}` with residue `-ord/ρ`, so they can cancel zeros of
+`E₁` off the axis, and `ne_zero_of_partialSum_le` (`E₂ = 1`) does not apply.
+
+**Proof.**
+* `D` has nonnegative coefficients and `E₁ E₂ D` continues to `Re s > β` (`defect_setup`).
+* *Sign lemma* (`not_eventually_nonneg_sub_logDeriv`): at a real zero `x₀` of `E₂` at or right of
+  the abscissa `t` of `D`, `x D(x) = K(x) - E₂'(x)/E₂(x)` with `K` continuous, so
+  `(x - x₀) x D(x) → -ord < 0` as `x → x₀⁺`, contradicting `D(x) ≥ 0`. Hence `E₂ ≠ 0` on `[t, ∞)`,
+  so `D` is holomorphic near the real ray `(t - δ, ∞)`, and Landau (`LandauNonneg.lean`) gives
+  `t ≤ β`.
+* Then `LSeries a = 1/(s-1) + G` with `G` holomorphic on `Re s > β`, so the Wronskian identity
+  `E₁' E₂ - E₁ E₂' + G E₁ E₂ = 0` holds on `Re s > β`, and it forces equal orders
+  (`analyticOrderAt_eq_of_wronskian`).
+
+This is the discrete counterpart of the classical "Landau's lemma for Dirichlet integrals of one
+sign, with simple poles" (residues on the real axis of the good sign force all residues in the
+half-plane to vanish). Ideas only; nothing was copied from any external development.
+
+**Honesty label.** Classical type, newly formalised. It is a *conditional bridge*: the one-sided
+bound is an input, not proved. See `LandauMellinNonsplit.lean` for the application to non-split
+primes (candidate B).
 -/
 
 open Complex Set Filter Topology
@@ -96,7 +124,65 @@ theorem not_eventually_nonneg_sub_logDeriv {E K : ℂ → ℂ} {x₀ : ℝ}
     (hE : AnalyticAt ℂ E x₀) (hEt : analyticOrderAt E x₀ ≠ ⊤) (hE0 : E x₀ = 0)
     (hK : ContinuousAt K x₀) :
     ¬ ∀ᶠ x : ℝ in 𝓝[>] x₀, 0 ≤ (K x - deriv E x / E x).re := by
-  sorry
+  intro hpos
+  obtain ⟨h, hh, hh0, hEq⟩ := (hE.analyticOrderNatAt_eq_iff hEt).mp rfl
+  set m := analyticOrderNatAt E (x₀ : ℂ) with hm
+  have hm0 : m ≠ 0 := by
+    intro h0
+    have := hEq.self_of_nhds
+    rw [h0, hE0] at this
+    simp at this
+    exact hh0 this.symm
+  obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hm0
+  -- the regular part
+  set G : ℂ → ℂ := fun z => (z - x₀) * K z - m - (z - x₀) * deriv h z / h z with hG
+  have hGc : ContinuousAt G x₀ := by
+    have h1 : ContinuousAt h x₀ := hh.continuousAt
+    have h2 : ContinuousAt (deriv h) x₀ := hh.deriv.continuousAt
+    simp only [hG]
+    fun_prop (disch := exact hh0)
+  have hGx : G x₀ = -m := by simp [hG]
+  -- identity near x₀
+  have hev : ∀ᶠ z : ℂ in 𝓝 (x₀ : ℂ), z ≠ (x₀ : ℂ) →
+      (z - x₀) * (K z - deriv E z / E z) = G z := by
+    have hne : ∀ᶠ z in 𝓝 (x₀ : ℂ), h z ≠ 0 := hh.continuousAt.eventually_ne hh0
+    have han : ∀ᶠ z in 𝓝 (x₀ : ℂ), AnalyticAt ℂ h z := hh.eventually_analyticAt
+    have hEq' := hEq.eventually_nhds
+    filter_upwards [hne, han, hEq', hEq] with z hz1 hz2 hz3 hz4 hzx
+    have hd : deriv E z = deriv (fun w => (w - x₀) ^ m * h w) z := by
+      apply Filter.EventuallyEq.deriv_eq
+      filter_upwards [hz3] with w hw
+      simpa using hw
+    have hdiff : HasDerivAt (fun w => (w - x₀) ^ m * h w)
+        ((m : ℂ) * (z - x₀) ^ (m - 1) * 1 * h z + (z - x₀) ^ m * deriv h z) z := by
+      apply HasDerivAt.mul
+      · exact ((hasDerivAt_id z).sub_const _).pow m
+      · exact hz2.differentiableAt.hasDerivAt
+    rw [hd, hdiff.deriv, hz4]
+    have hzx' : z - x₀ ≠ 0 := sub_ne_zero.mpr hzx
+    simp only [hG, smul_eq_mul, hn]
+    field_simp
+    push_cast
+    simp only [Nat.succ_eq_add_one, pow_succ]
+    ring
+  -- pass to the real right neighbourhood
+  have hof : Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[>] x₀) (𝓝 (x₀ : ℂ)) :=
+    (continuous_ofReal.tendsto x₀).mono_left nhdsWithin_le_nhds
+  have hlim : Tendsto (fun x : ℝ => (G x).re) (𝓝[>] x₀) (𝓝 (-(m : ℝ))) := by
+    have := (continuous_re.tendsto _).comp ((hGc.tendsto).comp hof)
+    rw [hGx] at this
+    simpa [Function.comp_def] using this
+  have hge : ∀ᶠ x : ℝ in 𝓝[>] x₀, 0 ≤ (G x).re := by
+    filter_upwards [hpos, hof.eventually hev, self_mem_nhdsWithin] with x hx1 hx2 hx3
+    have hxne : (x : ℂ) ≠ x₀ := by
+      intro h'; exact (ne_of_gt (show x₀ < x from hx3)) (ofReal_injective h')
+    rw [← hx2 hxne]
+    have : ((x : ℂ) - x₀) = ((x - x₀ : ℝ) : ℂ) := by push_cast; ring
+    rw [this, re_ofReal_mul]
+    exact mul_nonneg (sub_nonneg.mpr (le_of_lt hx3)) hx1
+  have := ge_of_tendsto hlim hge
+  have hm1 : (1 : ℝ) ≤ m := by rw [hn]; push_cast; linarith [(n.cast_nonneg : (0:ℝ) ≤ n)]
+  linarith
 
 /-- A Dirichlet series with nonnegative coefficients is `≥ 0` at real points of absolute
 convergence. -/

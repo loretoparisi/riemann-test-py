@@ -271,6 +271,9 @@ import RiemannLab.LogDerivZeroFree
 import RiemannLab.MellinKernels
 import RiemannLab.LandauMellin
 import RiemannLab.LandauMellinPrimes
+import RiemannLab.LandauMellinDefect
+import RiemannLab.LandauMellinPoles
+import RiemannLab.LandauMellinNonsplit
 import RiemannLab.Cert.M8ZetaData
 import RiemannLab.Cert.M8ZetaBig30
 import RiemannLab.Cert.M8ZetaBig31

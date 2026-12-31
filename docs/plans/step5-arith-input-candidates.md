@@ -233,3 +233,35 @@ only an *upper* bound is needed.
 - The bound is now a single falsifiable number-theoretic inequality.
 - The numerics in `tests/test_step5_mellin.py` are evidence on n ≤ 10^6, not a proof.
 - Nothing here proves RH, GRH for χ₋₄, or `PickHypF`.
+
+## 7. Status update, 31 Dec 2026: pole variant of Landau, candidate B formalised
+
+New Lean modules, 0 `sorry`/`admit`/new `axiom`/`native_decide`; all 8 registered theorems depend
+only on `propext`, `Classical.choice`, `Quot.sound`.
+
+| File | Result |
+|---|---|
+| `LandauMellinDefect.lean` | `defect_setup`: the defect-series machinery of `ne_zero_of_partialSum_le`, extracted for reuse. |
+| `LandauMellinPoles.lean` | `analyticOrderAt_eq_of_partialSum_le` (**Landau with poles**): a ≥ 0, S(n) ≤ n + Cn^β, LSeries a = 1/(s−1) − E₁'/E₁ + E₂'/E₂, E₁ ≠ 0 on (β,∞), E₂(2) ≠ 0 ⇒ ord_s E₁ = ord_s E₂ on Re s > β. Helpers: the sign lemma `not_eventually_nonneg_sub_logDeriv` (a real zero of E₂ gives D a pole of negative residue, impossible for D ≥ 0) and `analyticOrderAt_eq_of_wronskian`. |
+| `LandauMellinNonsplit.lean` | **Candidate B**: for real χ ≠ 1, Σ_{k≤n} Λ(k)(1 − χ(k)) ≤ n + Cn^β ⇒ ord_s((s−1)ζ) = ord_s L(·,χ) on Re s > β, so ζ(s) = 0 ⇔ L(s,χ) = 0 there, and L(x,χ) ≠ 0 for real x > β (no Siegel zero, with no real-zero hypothesis on L). χ₋₄ instance. |
+
+Gap G1 is now closed in the pole form too (the "optionally with simple poles" item of §5.1). The
+"[COND]" entry of candidate B in §3 is now [PROVED, conditional bridge].
+
+Numerics (`riemann_lab/step5_poles.py`, `tests/test_step5_poles.py`; evidence only): sup over
+n ≤ 10^6 of (S(n) − n)/n^β for the non-split sum:
+
+| χ | β = 0.5 | β = 0.6 | β = 0.75 |
+|---|---|---|---|
+| χ₋₄ | 1.5788 | 0.7873 | 0.4058 |
+| χ₋₃ | 1.2800 | 0.5978 | 0.3286 |
+| χ₅ | 1.5267 | 0.9342 | 0.5195 |
+| χ₈ | 1.8072 | 1.1868 | 0.6458 |
+| χ₋₈ | 1.7832 | 0.8291 | 0.3867 |
+
+A planted real zero at x₀ makes the sup grow like N^{x₀−β} (slope checked to 0.03), which is the
+mechanism by which the bound excludes Siegel zeros.
+
+**Honesty.** The one-sided non-split bound is open for every β < 1. The conclusion is a
+coincidence of zeros of ζ and L(·,χ), not zero-freeness; a second input is still needed to break
+the cancellation. Nothing here proves RH, GRH or `PickHypF`.
