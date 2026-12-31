@@ -45,3 +45,20 @@ def weight_constant(A: float, K: int = 200000) -> float:
 
 def zeta_gammas(n: int) -> list[float]:
     return [float(mp.zetazero(j).imag) for j in range(1, n + 1)]
+
+
+def strip_bound_L(N: int, T: float) -> float:
+    """Lean ``LFunction_strip_sum_order_le``: zeros with |Im| <= T, T >= 0."""
+    return (2 * T + 2) * math.log(10 * N * (T + 10) * Z32) / LOG_RATIO
+
+
+def strip_bound_zeta(T: float) -> float:
+    """Lean ``riemannZeta_strip_sum_order_le``: zeros with 9 <= |Im| <= T, T >= 9."""
+    if T < 9:
+        raise ValueError("the Lean zeta strip bound needs T >= 9")
+    return (2 * T + 2) * math.log(11 * (T + 10) * Z32) / LOG_RATIO
+
+
+def riemann_von_mangoldt(T: float) -> float:
+    """Main term of N(T) (zeros with 0 < Im <= T): T/(2 pi) log(T/(2 pi e)) + 7/8."""
+    return T / (2 * math.pi) * math.log(T / (2 * math.pi * math.e)) + 7 / 8

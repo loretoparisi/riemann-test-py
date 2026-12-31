@@ -565,6 +565,13 @@ Classical.choice, Quot.sound):
 * `LFunction_sum_order_weight_bdd`, `riemannZeta_sum_order_weight_bdd`: there is `C` with
   `Σ_{u ∈ s} m(u)/(1 + (Im u)²) ≤ C` for every finite set `s` in `1/4 ≤ Re u ≤ 1` (for `ζ`, with
   `|Im u| ≥ 9`). This is the classical convergence of `Σ m(ρ)/|ρ|²`, restricted to the strip right of `1/4`.
+* `sum_order_le_of_windows`, `LFunction_strip_sum_order_le`, `riemannZeta_strip_sum_order_le`
+  (added 18:10): summing the unit windows gives the global count `N(T) = O(T log T)`: for `T ≥ 0`
+  the zeros of `L(s, χ)`, `χ ≠ 1`, in `1/4 ≤ Re s ≤ 1`, `|Im s| ≤ T`, with multiplicity, number at
+  most `(2T + 2) log(10 N (T + 10) Z(3/2)) / log(78/77)`; for `ζ`, `T ≥ 9`, `9 ≤ |Im s| ≤ T`,
+  constant `11`. Evidence: the actual ζ count `2N(T)` at `T = 20, …, 268` matches
+  Riemann–von Mangoldt to within 2 and lies more than 100 times below the Lean bound; the
+  bound divided by `T log T` decreases to `2/log(78/77) ≈ 155`.
 
 **Honesty.** Classical (Riemann–von Mangoldt local count, Jensen; Davenport Ch. 15–16), newly
 formalised, unconditional. No statement about the real parts of the zeros: not `ZeroFreeRe`,

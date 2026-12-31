@@ -15,6 +15,10 @@ CLASSICAL (Riemann–von Mangoldt local count; a formalisation of a known result
   multiplicity, number at most `log (10 N (|T + 1/2| + 8) Z(3/2)) / log (78/77)`.
 * `riemannZeta_rect_sum_order_le`, `riemannZeta_rect_card_le`: the same for `ζ` when
   `|T + 1/2| ≥ 8`, with bound `log (11 (|T + 1/2| + 8) Z(3/2)) / log (78/77)`.
+* `sum_order_le_of_windows`, `LFunction_strip_sum_order_le`, `riemannZeta_strip_sum_order_le`:
+  summing the windows, `N(T) = O(T log T)`: the zeros in `1/4 ≤ Re s ≤ 1`, `|Im s| ≤ T` (for `ζ`,
+  `9 ≤ |Im s| ≤ T`) number at most `(2T + 2) log (10 N (T + 10) Z(3/2)) / log (78/77)`
+  (constant `11` for `ζ`).
 
 No hypothesis on the zeros. This says nothing about the location of the zeros (RH/GRH).
 -/
@@ -458,5 +462,148 @@ theorem riemannZeta_sum_order_weight_bdd :
   congr 2
   rw [hA]
   ring
+
+
+/-! ### Global count: `N(T) = O(T log T)` -/
+
+/-- **Summing unit windows.** If every subset of `s` lying in a window `k ≤ Im u ≤ k + 1` has
+total multiplicity at most `B`, and every point of `s` has `|Im u| ≤ T`, then the total
+multiplicity of `s` is at most `(2T + 2) B`. -/
+theorem sum_order_le_of_windows (f : ℂ → ℂ) {B T : ℝ} (hB : 0 ≤ B) (hT : 0 ≤ T) (s : Finset ℂ)
+    (hs : ∀ u ∈ s, |u.im| ≤ T)
+    (hrect : ∀ k : ℤ, ∀ t ⊆ s, (∀ u ∈ t, (k : ℝ) ≤ u.im ∧ u.im ≤ k + 1) →
+      (∑ u ∈ t, (analyticOrderNatAt f u : ℝ)) ≤ B) :
+    (∑ u ∈ s, (analyticOrderNatAt f u : ℝ)) ≤ (2 * T + 2) * B := by
+  set K : Finset ℤ := s.image fun u => ⌊u.im⌋ with hK
+  rw [← Finset.sum_fiberwise_of_maps_to (g := fun u : ℂ => ⌊u.im⌋) (t := K)
+    (fun u hu => Finset.mem_image_of_mem _ hu)]
+  have hfib : ∀ k ∈ K, (∑ u ∈ s with ⌊u.im⌋ = k, (analyticOrderNatAt f u : ℝ)) ≤ B := by
+    intro k _
+    refine hrect k _ (Finset.filter_subset _ _) fun u hu => ?_
+    have hk := (Finset.mem_filter.mp hu).2
+    refine ⟨by rw [← hk]; exact Int.floor_le _, ?_⟩
+    have := Int.lt_floor_add_one u.im
+    rw [hk] at this
+    linarith
+  have hKsub : K ⊆ Finset.Icc ⌊-T⌋ ⌊T⌋ := by
+    intro k hk
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hk
+    have h := abs_le.mp (hs u hu)
+    exact Finset.mem_Icc.mpr ⟨Int.floor_mono h.1, Int.floor_mono h.2⟩
+  have hcard : (K.card : ℝ) ≤ 2 * T + 2 := by
+    have h1 : K.card ≤ (Finset.Icc ⌊-T⌋ ⌊T⌋).card := Finset.card_le_card hKsub
+    rw [Int.card_Icc] at h1
+    have hnn : 0 ≤ ⌊T⌋ + 1 - ⌊-T⌋ := by
+      have := Int.floor_mono (show -T ≤ T by linarith)
+      omega
+    have h2 : (K.card : ℤ) ≤ ⌊T⌋ + 1 - ⌊-T⌋ := by
+      have := Int.toNat_of_nonneg hnn
+      omega
+    have h3 : ((K.card : ℤ) : ℝ) ≤ ((⌊T⌋ + 1 - ⌊-T⌋ : ℤ) : ℝ) := by exact_mod_cast h2
+    push_cast at h3
+    have h4 := Int.floor_le T
+    have h5 := Int.lt_floor_add_one (-T)
+    linarith
+  calc (∑ k ∈ K, ∑ u ∈ s with ⌊u.im⌋ = k, (analyticOrderNatAt f u : ℝ))
+      ≤ ∑ _k ∈ K, B := Finset.sum_le_sum hfib
+    _ = K.card * B := by rw [Finset.sum_const, nsmul_eq_mul]
+    _ ≤ (2 * T + 2) * B := mul_le_mul_of_nonneg_right hcard hB
+
+/-- **Global zero count for `L(s, χ)`, `χ ≠ 1`, with multiplicity: `N(T) = O(T log T)`.** For
+`T ≥ 0`, the zeros of `L(·, χ)` in `1/4 ≤ Re s ≤ 1`, `|Im s| ≤ T`, counted with multiplicity,
+number at most `(2T + 2) log (10 N (T + 10) Z(3/2)) / log (78/77)`. -/
+theorem LFunction_strip_sum_order_le (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {T : ℝ}
+    (hT : 0 ≤ T) (s : Finset ℂ) (hs : ∀ u ∈ s, 1 / 4 ≤ u.re ∧ u.re ≤ 1 ∧ |u.im| ≤ T) :
+    (∑ u ∈ s, (analyticOrderNatAt (LFunction χ) u : ℝ)) ≤
+      (2 * T + 2) * (Real.log (10 * N * (T + 10) * Z (3 / 2)) / Real.log (78 / 77)) := by
+  have hc : (4 : ℂ).re = 4 := by simp
+  have hlow := one_le_norm_LFunction_mul_Z χ hc
+  have hL4 : ‖LFunction χ 4‖ ≤ 10 * N * (|(0 : ℝ)| + 8) :=
+    norm_LFunction_le_closedBall χ hχ 0 (by simpa using mem_closedBall_self (x := (4 : ℂ)) (by norm_num : (0 : ℝ) ≤ 39 / 10))
+  have hZ : 0 < Z (3 / 2) := by
+    by_contra h
+    push Not at h
+    nlinarith [norm_nonneg (LFunction χ 4)]
+  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hlog0 : 0 < Real.log ((78 : ℝ) / 77) := Real.log_pos (by norm_num)
+  have hA1 : 1 ≤ 10 * N * (T + 10) * Z (3 / 2) := by
+    simp only [abs_zero, zero_add] at hL4
+    have h1 : ‖LFunction χ 4‖ * Z (3 / 2) ≤ 10 * N * 8 * Z (3 / 2) :=
+      mul_le_mul_of_nonneg_right hL4 hZ.le
+    have h2 : 10 * N * 8 * Z (3 / 2) ≤ 10 * N * (T + 10) * Z (3 / 2) := by
+      have : (0 : ℝ) ≤ 10 * N * Z (3 / 2) := by positivity
+      nlinarith
+    linarith
+  refine sum_order_le_of_windows _ (div_nonneg (Real.log_nonneg hA1) hlog0.le) hT s
+    (fun u hu => (hs u hu).2.2) fun k t hts hwin => ?_
+  rcases t.eq_empty_or_nonempty with rfl | ⟨u₀, hu₀⟩
+  · simp only [Finset.sum_empty]
+    exact div_nonneg (Real.log_nonneg hA1) hlog0.le
+  refine (LFunction_rect_sum_order_le χ hχ k t fun u hu =>
+    ⟨(hs u (hts hu)).1, (hs u (hts hu)).2.1, (hwin u hu).1, (hwin u hu).2⟩).trans ?_
+  refine div_le_div_of_nonneg_right ?_ hlog0.le
+  have hk : |(k : ℝ) + 1 / 2| + 8 ≤ T + 10 := by
+    have h9 := abs_le.mp (hs u₀ (hts hu₀)).2.2
+    obtain ⟨h1, h2⟩ := hwin u₀ hu₀
+    have : |(k : ℝ) + 1 / 2| ≤ T + 2 := abs_le.mpr ⟨by linarith, by linarith⟩
+    linarith
+  have hpos : 0 < 10 * N * (|(k : ℝ) + 1 / 2| + 8) * Z (3 / 2) := by
+    have := abs_nonneg ((k : ℝ) + 1 / 2)
+    positivity
+  refine Real.log_le_log hpos ?_
+  have : (0 : ℝ) ≤ 10 * N := by positivity
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hk this) hZ.le
+
+
+/-- **Global zero count for `ζ`, with multiplicity: `N(T) = O(T log T)`.** For `T ≥ 9`, the zeros
+of `ζ` in `1/4 ≤ Re s ≤ 1`, `9 ≤ |Im s| ≤ T`, counted with multiplicity, number at most
+`(2T + 2) log (11 (T + 10) Z(3/2)) / log (78/77)`. The window `|Im s| < 9` around the pole is
+excluded because the Jensen discs must avoid `s = 1`. -/
+theorem riemannZeta_strip_sum_order_le {T : ℝ} (hT : 9 ≤ T) (s : Finset ℂ)
+    (hs : ∀ u ∈ s, 1 / 4 ≤ u.re ∧ u.re ≤ 1 ∧ 9 ≤ |u.im| ∧ |u.im| ≤ T) :
+    (∑ u ∈ s, (analyticOrderNatAt riemannZeta u : ℝ)) ≤
+      (2 * T + 2) * (Real.log (11 * (T + 10) * Z (3 / 2)) / Real.log (78 / 77)) := by
+  have hc : ((4 : ℂ) + ((9 : ℝ) : ℂ) * I).re = 4 := by simp
+  have hlow := one_le_norm_riemannZeta_mul_Z hc
+  have h9 : (8 : ℝ) ≤ |(9 : ℝ)| := by norm_num [abs_of_pos]
+  have hz9 := (riemannZeta_closedBall h9
+    (mem_closedBall_self (x := (4 : ℂ) + ((9 : ℝ) : ℂ) * I) (by norm_num : (0 : ℝ) ≤ 39 / 10))).2
+  have hZ : 0 < Z (3 / 2) := by
+    by_contra h
+    push Not at h
+    nlinarith [norm_nonneg (riemannZeta ((4 : ℂ) + ((9 : ℝ) : ℂ) * I))]
+  have hlog0 : 0 < Real.log ((78 : ℝ) / 77) := Real.log_pos (by norm_num)
+  have hA1 : 1 ≤ 11 * (T + 10) * Z (3 / 2) := by
+    rw [abs_of_pos (by norm_num : (0 : ℝ) < 9)] at hz9
+    have h1 : ‖riemannZeta ((4 : ℂ) + ((9 : ℝ) : ℂ) * I)‖ * Z (3 / 2) ≤ 11 * (9 + 8) * Z (3 / 2) :=
+      mul_le_mul_of_nonneg_right hz9 hZ.le
+    nlinarith
+  refine sum_order_le_of_windows _ (div_nonneg (Real.log_nonneg hA1) hlog0.le) (by linarith) s
+    (fun u hu => (hs u hu).2.2.2) fun k t hts hwin => ?_
+  rcases t.eq_empty_or_nonempty with rfl | ⟨u₀, hu₀⟩
+  · simp only [Finset.sum_empty]
+    exact div_nonneg (Real.log_nonneg hA1) hlog0.le
+  obtain ⟨-, -, h9u, hTu⟩ := hs u₀ (hts hu₀)
+  obtain ⟨h1, h2⟩ := hwin u₀ hu₀
+  have hk8 : 8 ≤ |(k : ℝ) + 1 / 2| := by
+    rcases le_or_gt 0 u₀.im with h0 | h0
+    · rw [abs_of_nonneg h0] at h9u
+      rw [abs_of_pos (by linarith)]
+      linarith
+    · rw [abs_of_neg h0] at h9u
+      rw [abs_of_neg (by linarith)]
+      linarith
+  refine (riemannZeta_rect_sum_order_le hk8 t fun u hu =>
+    ⟨(hs u (hts hu)).1, (hs u (hts hu)).2.1, (hwin u hu).1, (hwin u hu).2⟩).trans ?_
+  refine div_le_div_of_nonneg_right ?_ hlog0.le
+  have hk : |(k : ℝ) + 1 / 2| + 8 ≤ T + 10 := by
+    have hT' := abs_le.mp hTu
+    have : |(k : ℝ) + 1 / 2| ≤ T + 2 := abs_le.mpr ⟨by linarith, by linarith⟩
+    linarith
+  have hpos : 0 < 11 * (|(k : ℝ) + 1 / 2| + 8) * Z (3 / 2) := by
+    have := abs_nonneg ((k : ℝ) + 1 / 2)
+    positivity
+  refine Real.log_le_log hpos ?_
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hk (by norm_num)) hZ.le
 
 end RiemannLab

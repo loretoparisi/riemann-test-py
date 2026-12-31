@@ -9,6 +9,9 @@ from riemann_lab.step5_zero_count_rect import (
     Z32,
     rect_bound_L,
     rect_bound_zeta,
+    riemann_von_mangoldt,
+    strip_bound_L,
+    strip_bound_zeta,
     weight_constant,
     window_counts,
     zeta_gammas,
@@ -61,3 +64,31 @@ def test_weight_sums_below_constant(zgam):
     assert C_zeta < C_chi4
     # truncation K -> 2K changes the constant only slightly (convergent series)
     assert abs(weight_constant(11 * Z32, 400000) - C_zeta) < 1e-2 * C_zeta
+
+
+def test_zeta_strip_count_below_bound(zgam):
+    g = np.asarray(zgam)
+    for T in (20.0, 50.0, 100.0, 200.0, float(int(g[-1]))):
+        n = 2 * int(np.count_nonzero(g <= T))  # rho and conj(rho), all simple, |gamma| >= 14
+        assert n <= strip_bound_zeta(T)
+        # the count follows Riemann-von Mangoldt; the Lean bound is O(T log T) with a big constant
+        assert abs(n / 2 - riemann_von_mangoldt(T)) < 2.0
+        assert strip_bound_zeta(T) / n > 100
+    with pytest.raises(ValueError):
+        strip_bound_zeta(5.0)
+
+
+def test_strip_bound_is_T_log_T():
+    # ratio bound / (T log T) tends to 2 / log(78/77) ~ 155
+    r = [strip_bound_zeta(T) / (T * math.log(T)) for T in (1e3, 1e6, 1e12)]
+    assert r[0] > r[1] > r[2] > 2 / math.log(78 / 77)
+    assert strip_bound_L(4, 0.0) > 0
+
+
+def test_chi4_strip_count_below_bound():
+    from riemann_lab import s34_decay as Z
+
+    g = np.asarray(Z.zeros("chi4", 90.0)[0], dtype=float)
+    g = g[g > 0]
+    for T in (10.0, 30.0, 60.0, 90.0):
+        assert 2 * int(np.count_nonzero(g <= T)) <= strip_bound_L(4, T)

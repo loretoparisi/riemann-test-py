@@ -677,3 +677,6 @@ import RiemannLab
 #print axioms RiemannLab.summable_of_le_sqrt
 #print axioms RiemannLab.LFunction_sum_order_weight_bdd
 #print axioms RiemannLab.riemannZeta_sum_order_weight_bdd
+#print axioms RiemannLab.sum_order_le_of_windows
+#print axioms RiemannLab.LFunction_strip_sum_order_le
+#print axioms RiemannLab.riemannZeta_strip_sum_order_le

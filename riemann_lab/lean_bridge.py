@@ -1323,6 +1323,12 @@ PROVED = {
         "CLASSICAL, unconditional: for chi != 1, sum m(rho)/(1+gamma^2) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges (uniform bound C over all finite sets)",
     "RiemannLab.riemannZeta_sum_order_weight_bdd":
         "CLASSICAL, unconditional: sum m(rho)/(1+gamma^2) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges (uniform bound C over all finite sets)",
+    "RiemannLab.sum_order_le_of_windows":
+        "summing unit windows: window bound B >= 0 on multiplicities and |Im u| <= T on s give total multiplicity <= (2T+2) B",
+    "RiemannLab.LFunction_strip_sum_order_le":
+        "CLASSICAL, unconditional: for chi != 1 mod N and T >= 0 the zeros of L(s, chi) in 1/4 <= Re s <= 1, |Im s| <= T, with multiplicity, number at most (2T+2) log(10 N (T+10) Z(3/2))/log(78/77) (N(T) = O(T log T))",
+    "RiemannLab.riemannZeta_strip_sum_order_le":
+        "CLASSICAL, unconditional: for T >= 9 the zeros of zeta in 1/4 <= Re s <= 1, 9 <= |Im s| <= T, with multiplicity, number at most (2T+2) log(11 (T+10) Z(3/2))/log(78/77) (N(T) = O(T log T))",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
