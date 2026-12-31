@@ -1355,6 +1355,10 @@ PROVED = {
         "CLASSICAL, elementary: width constant (2 - sqrt 3)^2 / C for the 3-4-1 polynomial",
     "RiemannLab.posWidth_kappa_P2":
         "CLASSICAL, elementary: width constant (sqrt 2 - sqrt 5 / 2)^2 / C for P2",
+    "RiemannLab.finSpec_landau_norm_le":
+        "CLASSICAL (finite-spectrum Landau lemma): for finitely many alpha_i in C and R > 0, if Re sum alpha_i^m <= C R^m for all m >= 1 then |alpha_i| <= R; Pringsheim-style proof via the generating function, no simultaneous approximation. The amplification step of the function-field RH proof; the number-field analogue is the existing Landau theorem, so this is not progress on RH/GRH",
+    "RiemannLab.finSpec_landau_norm_le_of_norm":
+        "CLASSICAL: the two-sided form, |sum alpha_i^m| <= C R^m for all m >= 1 implies |alpha_i| <= R",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

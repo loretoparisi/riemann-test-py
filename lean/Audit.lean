@@ -696,3 +696,8 @@ import RiemannLab
 #print axioms RiemannLab.posWidth_P2_nonneg
 #print axioms RiemannLab.posWidth_kappa_341
 #print axioms RiemannLab.posWidth_kappa_P2
+#print axioms RiemannLab.finSpec_hasSum_genfun
+#print axioms RiemannLab.finSpec_landau_norm_le
+#print axioms RiemannLab.finSpec_landau_norm_le_of_abs_re
+#print axioms RiemannLab.finSpec_landau_norm_le_of_norm
+#print axioms RiemannLab.finSpec_landau_fin
