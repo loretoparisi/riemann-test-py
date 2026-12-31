@@ -791,3 +791,6 @@ import RiemannLab.Cert.M41Chi4Big87
 import RiemannLab.Cert.M41Chi4Thin87
 import RiemannLab.Cert.M41
 import RiemannLab.Chi4BoxZeroFree153
+import RiemannLab.LogDerivOrder
+import RiemannLab.LandauMellinLimit
+import RiemannLab.OmegaPsiHalf

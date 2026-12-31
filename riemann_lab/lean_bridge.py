@@ -1037,6 +1037,28 @@ PROVED = {
         "UNCONDITIONAL detector: a negative counterterm Pick value for chi_{-4} on nodes in ((1+theta)/2, 1), theta in [1/2, 1), forces zeros rho and 1 - conj rho with Re rho > theta and |Im rho| > 153",
     "RiemannLab.countertermTrunc_pick_ge_chi4_153":
         "target (3) for chi_{-4} on the window certified at height 153 (2Y <= 153)",
+    "RiemannLab.tendsto_sub_mul_logDeriv_of_zero":
+        "at an isolated zero rho of an analytic E of order m >= 1: E != 0 on a punctured neighbourhood and (z - rho) E'(z)/E(z) -> m",
+    "RiemannLab.norm_LSeries_le_re_of_nonneg":
+        "a Dirichlet series with nonnegative coefficients satisfies |D(sigma+it)| <= D(sigma) where it converges absolutely",
+    "RiemannLab.inv_norm_le_of_partialSum_defect":
+        "Landau at the boundary (conditional bridge): eps(n - S(n)) + C n^beta + K >= 0 for all n >= 1 (eps = +-1), LSeries a = 1/(s-1) - E'/E, E entire, E != 0 on [beta, inf), E(rho) = 0 with Re rho = beta => 1/|rho| <= C",
+    "RiemannLab.exists_bound_of_eventually_nonpos":
+        "an eventual bound f(n) <= 0 gives a global bound f(n) <= K with K >= 0",
+    "RiemannLab.frequently_partialSum_sqrt_of_zero":
+        "general Omega_pm(sqrt n): a zero rho of E with Re rho = 1/2 and C < 1/|rho| give S(n) > n + C sqrt n and S(n) < n - C sqrt n infinitely often",
+    "RiemannLab.zetaMulSub_hlog":
+        "Z(s) = (s-1) zeta(s) satisfies Z * LSeries Lambda = Z/(s-1) - Z' on Re s > 1",
+    "RiemannLab.frequently_psi_sqrt_of_zero":
+        "UNCONDITIONAL: if zeta(rho) = 0, Re rho = 1/2 and C < 1/|rho|, then psi(n) > n + C sqrt n and psi(n) < n - C sqrt n each hold infinitely often",
+    "RiemannLab.one_div_fifteen_lt_of_first_zero":
+        "|1/2 + i gamma| < 15 for 14.134 < gamma < 14.135",
+    "RiemannLab.psi_sub_omega_pm_sqrt":
+        "UNCONDITIONAL: psi(n) - n = Omega_pm(sqrt n) with explicit constant 1/15 (Schmidt 1903 at the endpoint beta = 1/2, newly formalised; first certified zeta zero M2)",
+    "RiemannLab.not_isLittleO_psi_sub_sqrt":
+        "UNCONDITIONAL: psi(n) - n is not o(sqrt n)",
+    "RiemannLab.split_chi4_omega_pm_sqrt":
+        "UNCONDITIONAL: sum_{k<=n} Lambda(k)(1 + chi_{-4}(k)) - n = Omega_pm(sqrt n) with constant 1/15 (candidate A's bounds are false at beta = 1/2 with C < 1/|rho_1|; uses L(1/2, chi_{-4}) > 0)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
