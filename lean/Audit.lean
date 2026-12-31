@@ -582,3 +582,11 @@ import RiemannLab
 #print axioms RiemannLab.zeroFree_of_psi_twist_le
 #print axioms RiemannLab.zeroFree_chi4_of_psi_le
 #print axioms RiemannLab.counterterm_pick_psd_chi4_of_psi_le
+#print axioms RiemannLab.defect_setup
+#print axioms RiemannLab.analyticOrderAt_eq_of_wronskian
+#print axioms RiemannLab.not_eventually_nonneg_sub_logDeriv
+#print axioms RiemannLab.analyticOrderAt_eq_of_partialSum_le
+#print axioms RiemannLab.analyticOrderAt_zeta_eq_LFunction_of_psi_nonsplit_le
+#print axioms RiemannLab.riemannZeta_eq_zero_iff_LFunction_of_psi_nonsplit_le
+#print axioms RiemannLab.LFunction_real_ne_zero_of_psi_nonsplit_le
+#print axioms RiemannLab.riemannZeta_eq_zero_iff_chi4_of_psi_nonsplit_le

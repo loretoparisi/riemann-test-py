@@ -979,6 +979,22 @@ PROVED = {
         "candidate A: psi(n) + psi(n, chi_{-4}) <= n + C n^beta for all n >= 1 (0 < beta < 1) => ZeroFreeRe chi_{-4} beta and zeta zero-free on Re s > beta; all other hypotheses discharged (conditional on the one-sided bound, which is open for every beta < 1)",
     "RiemannLab.counterterm_pick_psd_chi4_of_psi_le":
         "candidate A with beta in [1/2, 1) => Pick form of the chi_{-4} counterterm PSD on nodes in ((1+beta)/2, 1) cap (3/4, 1) (conditional on the one-sided bound)",
+    "RiemannLab.defect_setup":
+        "a >= 0, S(n) <= n + C n^beta: the defect series D = sum (n + C n^beta - S(n)) n^{-1-s} has nonneg coefficients, D = zeta(s) + C zeta(s+1-beta) - LSeries a/s - R(s) on Re s > 1 (R holomorphic on Re s > 0), and if its abscissa is <= beta then LSeries a = 1/(s-1) + G with G holomorphic on Re s > beta",
+    "RiemannLab.analyticOrderAt_eq_of_wronskian":
+        "E1, E2, G analytic at s0, finite orders, E1' E2 - E1 E2' + G E1 E2 = 0 near s0 => ord_{s0} E1 = ord_{s0} E2",
+    "RiemannLab.not_eventually_nonneg_sub_logDeriv":
+        "sign lemma: at a real zero x0 of finite order of E, K continuous at x0 => Re(K(x) - E'(x)/E(x)) is not eventually >= 0 for x -> x0+ (pole with negative residue)",
+    "RiemannLab.analyticOrderAt_eq_of_partialSum_le":
+        "Landau with poles, one-sided partial-sum form: a >= 0, S(n) <= n + C n^beta (n >= 1, 0 < beta < 1), LSeries a = 1/(s-1) - E1'/E1 + E2'/E2 on Re s > 1, E1, E2 holomorphic on Re s > beta, E1 nonzero on the real ray (beta, oo), E2(2) != 0 => ord_s E1 = ord_s E2 for all Re s > beta (classical type, newly formalised; conditional bridge)",
+    "RiemannLab.analyticOrderAt_zeta_eq_LFunction_of_psi_nonsplit_le":
+        "candidate B: chi != 1, 1 - chi(n) >= 0, sum_{k<=n} Lambda(k)(1 - chi(k)) <= n + C n^beta => ord_s ((s-1) zeta) = ord_s L(., chi) on Re s > beta (conditional on the one-sided non-split bound)",
+    "RiemannLab.riemannZeta_eq_zero_iff_LFunction_of_psi_nonsplit_le":
+        "candidate B: same hypotheses => zeta(s) = 0 <-> L(s, chi) = 0 on Re s > beta (conditional)",
+    "RiemannLab.LFunction_real_ne_zero_of_psi_nonsplit_le":
+        "candidate B: same hypotheses => L(x, chi) != 0 for real x > beta (no Siegel zero; conditional on the one-sided bound)",
+    "RiemannLab.riemannZeta_eq_zero_iff_chi4_of_psi_nonsplit_le":
+        "candidate B for chi_{-4}: psi(n) - psi(n, chi_{-4}) <= n + C n^beta => zeta(s) = 0 <-> L(s, chi_{-4}) = 0 on Re s > beta (conditional)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
