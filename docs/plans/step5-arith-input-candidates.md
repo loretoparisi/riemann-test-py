@@ -194,3 +194,42 @@ sign are **detected**. Zeros of a factor with a plus sign give poles of F with n
 3. Candidate A as a conditional theorem: "ψ(x) + ψ(x,χ₋₄) ≤ x + Cx^β ⇒ ZeroFreeRe χ₋₄ β", with
    every hypothesis except the bound discharged. This is a falsifiable reduction; Python can
    check the inequality numerically up to 10^8 for β ≈ 0.6.
+
+## 6. Status update, 31 Dec 2026: G1 closed, candidate A stated with one hypothesis
+
+All three steps of §5 are now formalised with 0 `sorry`/`admit`/new `axiom`/`native_decide`.
+Axioms are `propext`, `Classical.choice` and `Quot.sound` only.
+
+1. **G1, discrete Mellin form of Landau** (`lean/RiemannLab/LandauMellin.lean`,
+   `ne_zero_of_partialSum_le`):
+   - Hypotheses: a ≥ 0, S(n) ≤ n + C n^β for every n ≥ 1 (0 < β < 1, C ≥ 0), and
+     LSeries a = 1/(s−1) − E'/E on Re s > 1, with E holomorphic on Re s > β and nonzero on the
+     real ray (β, ∞).
+   - Conclusion: E is zero-free on Re s > β.
+   - Route: no Laplace integrals are needed. Landau's theorem (`LandauNonneg.lean`) is applied
+     to the Dirichlet series D(s) = Σ T(n) n^{−1−s}, whose coefficients are the nonnegative
+     defect T(n) = n + C n^β − S(n).
+   - D is continued through
+     D = ζ(s) + C ζ(s+1−β) − LSeries a(s)/s − Σ S(n) g_n(s), using the second-order Abel kernel
+     g_n(s) = n^{−s−1} − (n^{−s} − (n+1)^{−s})/s = O(|s+1| n^{−σ−2}) from `MellinKernels.lean`.
+   - Then Abel summation gives LSeries a = 1/(s−1) + G with G holomorphic on Re s > β.
+   - Finally, E' + G E = 0 forces E to be zero-free (`LogDerivZeroFree.lean`).
+2. **ζ(σ) < 0 on (0, 1)** (`ZetaRealNeg.lean`, `riemannZeta_real_neg`), via η, as planned.
+3. **Candidate A** (`LandauMellinPrimes.lean`, `zeroFree_chi4_of_psi_le`):
+   - If ψ(n) + ψ(n, χ₋₄) ≤ n + C n^β for all n ≥ 1 (0 < β < 1), then
+     `ZeroFreeRe chi4 β` holds and ζ(s) ≠ 0 on Re s > β.
+   - Every other hypothesis is discharged: L(σ,χ₋₄) > 0 (`Chi4RealPos`), ζ(σ) < 0, and the
+     nonnegativity of Λ(n)(1 + χ₋₄(n)).
+   - Corollaries:
+     - `riemannZeta_ne_zero_of_psi_le`: ψ(n) ≤ n + C n^β ⇒ ζ is zero-free on Re s > β.
+     - `zeroFree_of_psi_twist_le`: the same statement for any character χ ≠ 1 with
+       1 + χ ≥ 0 and no real zeros of L(·, χ) on (β, 1).
+     - `counterterm_pick_psd_chi4_of_psi_le`: Pick positivity for β ∈ [1/2, 1).
+
+**Honesty label.** These are conditional bridges. The only remaining hypothesis is the one-sided
+prime-sum bound, and it is open for every β < 1. For β > 1/2 it is implied by the zero-free
+half-plane Re s > β − ε, so the theorem is again a reformulation up to ε. Its content is that
+only an *upper* bound is needed.
+- The bound is now a single falsifiable number-theoretic inequality.
+- The numerics in `tests/test_step5_mellin.py` are evidence on n ≤ 10^6, not a proof.
+- Nothing here proves RH, GRH for χ₋₄, or `PickHypF`.
