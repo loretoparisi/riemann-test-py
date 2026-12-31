@@ -1071,6 +1071,36 @@ PROVED = {
         "UNCONDITIONAL: every zero of L(s, chi_{-4}) with |Im rho| >= 1/2 has Re rho <= 1 - 1/(40000 log(|Im rho| + 3))",
     "RiemannLab.LFunction_chi4_ne_zero_of_explicit_region":
         "UNCONDITIONAL explicit zero-free region for chi_{-4} at every height: L(s, chi_{-4}) != 0 for Re s > 1 - 1/(40000 log(|Im s| + 3)) (certified box |Im s| <= 91 plus the explicit de la Vallee Poussin region; no zero-free half-plane)",
+    "RiemannLab.frequently_partialSum_rpow_of_zero":
+        "a >= 0, S(n) <= K1 n, LSeries a = 1/(s-1) - E'/E with E entire, E != 0 on the real ray [beta, oo), E(rho) = 0 with Re rho = beta in (0,1): for every C < 1/|rho|, S(n) > n + C n^beta and S(n) < n - C n^beta infinitely often",
+    "RiemannLab.re_lt_one_of_riemannZeta_eq_zero":
+        "zeta(rho) = 0 => Re rho < 1",
+    "RiemannLab.frequently_psi_rpow_of_zero":
+        "UNCONDITIONAL (Landau-Ingham): for every zero rho of zeta with Re rho > 0 and every C < 1/|rho|, psi(n) > n + C n^{Re rho} and psi(n) < n - C n^{Re rho} infinitely often (classical, newly formalised; conditional on the existence of the zero, not a zero-free statement)",
+    "RiemannLab.not_isLittleO_psi_sub_rpow_of_zero":
+        "UNCONDITIONAL: psi(n) - n is not o(n^{Re rho}) for every zero rho of zeta with Re rho > 0",
+    "RiemannLab.zeroFree_or_omega_pm":
+        "UNCONDITIONAL dichotomy: for every beta >= 0, either zeta(s) != 0 on Re s > beta, or some beta' in (beta, 1) has psi(n) - n = Omega_pm(n^{beta'}) with an explicit positive constant",
+    "RiemannLab.eventually_rpow_dominate":
+        "0 < beta <= r, 0 < C', (C < C' or beta < r) => C n^beta + K < C' n^r eventually",
+    "RiemannLab.re_eq_and_inv_norm_le_of_frequently":
+        "abstract closed-line lemma: frequent excess c n^{Re rho} for all c < 1/|rho| plus an eventual bound C n^beta + K, Re rho >= beta > 0 => Re rho = beta and 1/|rho| <= C",
+    "RiemannLab.re_eq_and_inv_norm_le_of_psi_le":
+        "closed-line bridge (conditional on the one-sided bound): psi(n) <= n + C n^beta + K eventually (beta > 0) => every zero rho of zeta with Re rho >= beta has Re rho = beta and |rho| >= 1/C",
+    "RiemannLab.re_eq_and_inv_norm_le_of_psi_ge":
+        "closed-line bridge, lower side: psi(n) >= n - C n^beta - K eventually => every zero rho with Re rho >= beta has Re rho = beta and |rho| >= 1/C",
+    "RiemannLab.riemannZeta_ne_zero_closed_of_psi_le":
+        "candidate A on the closed half-plane (conditional): psi(n) <= n + C n^beta + K eventually => zeta(s) != 0 for Re s >= beta, C|s| < 1",
+    "RiemannLab.exists_split_chi4_setup":
+        "E(s) = (s-1) zeta(s) L(s, chi_{-4}) is entire, nonzero on (0, oo), with the log-derivative identity for Lambda(n)(1 + chi_{-4}(n))",
+    "RiemannLab.split_chi4_partialSum_le":
+        "sum_{k<=n} Lambda(k)(1 + chi_{-4}(k)) <= 2(log 4 + 4) n",
+    "RiemannLab.frequently_split_chi4_rpow_of_zero":
+        "UNCONDITIONAL: for every zero rho of zeta or L(s, chi_{-4}) with Re rho > 0 and every C < 1/|rho|, the split-prime sum minus n exceeds +C n^{Re rho} and falls below -C n^{Re rho} infinitely often",
+    "RiemannLab.re_eq_and_inv_norm_le_of_split_chi4_le":
+        "closed-line bridge for the split chi_{-4} sum (conditional): split sum <= n + C n^beta + K eventually => every zero of zeta L(., chi_{-4}) with Re rho >= beta has Re rho = beta and |rho| >= 1/C",
+    "RiemannLab.re_eq_and_inv_norm_le_of_split_chi4_ge":
+        "closed-line bridge for the split chi_{-4} sum, lower side",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
