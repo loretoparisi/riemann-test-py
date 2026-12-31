@@ -421,3 +421,48 @@ are equivalent to zero-free half-planes, and no unconditional candidate survived
 Numerics: `tests/test_step5_zfr_explicit.py` (strip bound on characters mod 3, 4, 5, 7, worst ratio < 0.1;
 `2^ω(N) ≤ N` for `N ≤ 20000`; the arithmetic step `hW` has relative slack ≥ 0.476 for
 `N ∈ {1, …, 10^12}`, `ℓ ∈ [1, 10^4]`).
+
+## 11. Status update, 31 Dec 2026: Landau–Ingham at the real part of every zero; closed-line bridge (gap `β ∈ (1/2, 1)`)
+
+New Lean module `OmegaPsiZero.lean` (0 sorry/admit/new axiom/native_decide; all 15 registered
+theorems depend only on propext, Classical.choice, Quot.sound).
+
+**Observation.** The boundary Landau theorem `inv_norm_le_of_partialSum_defect` (§9) needs `E ≠ 0`
+only on the *real ray* `[β, ∞)`, not on a half-plane. For `(s−1)ζ(s)` this is `ζ(σ) < 0` on `(0,1)`;
+for `(s−1)ζ(s)L(s,χ₋₄)` it is in addition `L(σ,χ₋₄) > 0`. Both are proved. So §9 extends from
+`Re ρ = 1/2` to every zero, and in particular speaks about zeros in the gap.
+
+| Theorem | Statement |
+|---|---|
+| `frequently_psi_rpow_of_zero` | **Unconditional.** `ζ(ρ) = 0`, `Re ρ > 0`, `C < 1/‖ρ‖` ⇒ `ψ(n) > n + C n^{Re ρ}` and `ψ(n) < n − C n^{Re ρ}` infinitely often. |
+| `not_isLittleO_psi_sub_rpow_of_zero` | **Unconditional.** `ψ(n) − n ≠ o(n^{Re ρ})` for every such zero. |
+| `zeroFree_or_omega_pm` | **Unconditional dichotomy.** For every `β ≥ 0`: `ζ ≠ 0` on `Re s > β`, or some `β' ∈ (β, 1)` has `ψ(n) − n = Ω±(n^{β'})` with an explicit constant. |
+| `re_eq_and_inv_norm_le_of_psi_le` / `_ge` | **Closed-line bridge** (conditional on the one-sided bound). `ψ(n) ≤ n + C n^β + K` (resp. `≥ n − C n^β − K`) for large `n`, `β > 0` ⇒ every zero `ρ` with `Re ρ ≥ β` has `Re ρ = β` and `‖ρ‖ ≥ 1/C`. |
+| `riemannZeta_ne_zero_closed_of_psi_le` | Candidate A on the closed half-plane: under the same bound, `ζ(s) ≠ 0` for `Re s ≥ β`, `C‖s‖ < 1`. |
+| `frequently_split_chi4_rpow_of_zero`, `re_eq_and_inv_norm_le_of_split_chi4_le` / `_ge` | The same for the split-prime sum `Σ Λ(k)(1 + χ₋₄(k))` and the zeros of `ζ · L(·, χ₋₄)`. |
+
+Compared with candidate A (§6) the bridge is strengthened in three ways: the bound need only hold
+eventually, an additive constant `K` is allowed, and the conclusion covers the closed half-plane
+`Re s ≥ β` except the disc `‖s‖ < 1/C` (zeros on the line `Re s = β` itself must have
+`‖ρ‖ ≥ 1/C`).
+
+**Numerics** (`riemann_lab/step5_omega_zero.py`, `tests/test_step5_omega_zero.py`; evidence only).
+Truncated explicit formula with the first 30 zeros of ζ plus a planted pair `β₀ ± iγ₀`; ratio
+`(ψ_model(x) − x)/x^{β₀}` divided by the Lean level `1/|ρ₀|`:
+
+| `β₀ + iγ₀` | `x ∈ [10^10, 10^14]` max / min | `x ∈ [10^18, 10^22]` max / min |
+|---|---|---|
+| 0.75 + 25i | +2.0183 / −2.0183 | +2.0002 / −2.0002 |
+| 0.6 + 40i | +3.1598 / −2.8461 | +2.2368 / −2.1855 |
+| 0.9 + 100i | +2.0030 / −2.0024 | +2.0000 / −2.0000 |
+
+The true amplitude of a conjugate pair is `2/|ρ₀|`, so the Lean constant `1/|ρ₀|` is half of it
+(the one-sided Landau argument sees a single zero). Without a planted zero the ratio at `β = 3/4`
+is below `10^{-2}` on `[10^12, 10^20]`.
+
+**Honesty.** Classical in substance (Landau 1905; Ingham, Thm. 33 and Ch. V), newly formalised
+with the explicit constant `1/|ρ|`. The Ω theorems are conditional on the existence of a zero, and
+the bridges on the one-sided bound, which is open for every `β < 1`. None of this gives a
+zero-free half-plane, `ZeroFreeRe`, `PickHypF`, RH or GRH. What it adds on the gap: a single
+off-line zero at `β' ∈ (1/2, 1)` would force two-sided oscillation of explicit size `n^{β'}/|ρ|`,
+and the one-sided bound at `β` controls the closed line `Re s = β` up to height about `1/C`.
