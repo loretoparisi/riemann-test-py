@@ -265,3 +265,56 @@ mechanism by which the bound excludes Siegel zeros.
 **Honesty.** The one-sided non-split bound is open for every β < 1. The conclusion is a
 coincidence of zeros of ζ and L(·,χ), not zero-freeness; a second input is still needed to break
 the cancellation. Nothing here proves RH, GRH or `PickHypF`.
+
+## 8. Status update, 31 Dec 2026: combining A and B (negative), unconditional Ω theorems, truncated Pick
+
+### 8.1 Combining candidates A and B: no one-sided input closes without a GRH-strength bound
+
+Meta-theorem (what the Landau tooling of §6–§7 can and cannot give). Fix entire `L₁, …, L_k` of
+finite order (with `(s−1)ζ` in place of `ζ`), integers `m_i`, and real `a_n` with
+`LSeries a = m₀/(s−1) − Σ m_i L_i'/L_i + H`, `H` holomorphic on `Re s > β`. Put
+`D(ρ) = Σ m_i ord_ρ L_i` and `Θ_D = sup{Re ρ : D(ρ) ≠ 0}`.
+
+1. **One-sided bound ⇒ `D ≡ 0`.** If `S(x) ≤ m₀x + O(x^β)` (or `≥`) and `D` has the right sign
+   on the real ray `(β, ∞)`, then `D ≡ 0` on `Re s > β` (this is `analyticOrderAt_eq_of_partialSum_le`
+   in general form). The conclusion is never a sign pattern: a non-real singularity of the defect
+   series can have a residue of either sign, so only exact cancellation survives.
+2. **Converse (classical, not formalised).** If `Θ_D ≤ β`, the explicit formula gives the two-sided
+   bound `S(x) = m₀x + O(x^{β+ε})`.
+3. Hence an unconditional one-sided bound at `β < 1` is, up to `ε`, the same as an unconditional
+   proof of `Θ_D ≤ β`. If `D` is a genuine combination this is a quasi-GRH zero-free or
+   zero-coincidence statement, open for every `β < 1`. If `D ≡ 0` is already known (Dedekind or
+   Artin factorisations), the bound carries no information.
+
+Loopholes checked, each dead:
+- product series (Gauss circle, divisor problems): no log-derivative, so `D ≡ 0` trivially;
+- Selberg sieve and Brun–Titchmarsh: the main term is not exact, so effectively `β = 1`;
+- Bombieri–Vinogradov and the large sieve: log-power savings only, so `β = 1` for fixed moduli;
+- fixed nonnegative mixtures over moduli: they force quasi-GRH for every modulus involved, which is
+  stronger, not weaker;
+- zero-density theorems: they are quantitative, while Landau's output is qualitative;
+- mixing upper and lower bounds or several characters: this only adds cancellation;
+- multiplicative weights `1 * μχ`: `D = ord L(χ) − ord ζ`, the same equivalence.
+
+**Verdict:** the combination of A and B cannot close without a two-sided or GRH-strength input.
+Per Hexley's instruction (31 Dec, 12:18) the work moves to target (3).
+
+### 8.2 The unconditional side: the bridges are sharp at `β = 1/2`
+
+The tooling does give unconditional theorems *below* `1/2`. A one-sided bound at `β < 1/2` would
+make `ζ` zero-free on `Re s > β`. This is false, by the first certified zero
+`ζ(1/2 + iγ₁) = 0`, `14.134 < γ₁ < 14.135` (`Cert/M2.lean`). Hence (`OmegaPsi.lean`, `OmegaPsiLower.lean`):
+- `ψ(n) − n = Ω₊(n^β)` for every `β < 1/2`, and `ψ(n) − n ≠ O(n^β)` (Schmidt 1903). The
+  `Ω₋` form comes from a lower-bound form of the Landau bridge.
+- The same `Ω₊` holds for the split sum `Σ Λ(k)(1 + χ₋₄(k))`.
+- The same `Ω₊` holds for the non-split sum `Σ Λ(k)(1 − χ₋₄(k))`. Here candidate B would force
+  `ζ = 0 ⇔ L(·, χ₋₄) = 0` on `Re s > β`, and `L(1/2 + iγ₁, χ₋₄) ≠ 0` by `Cert/M3.lean`.
+
+So the one-sided bounds of candidates A and B are *false* for `β < 1/2`. They remain open for
+`β ∈ [1/2, 1)`. These are classical theorems, newly formalised and unconditional.
+
+### 8.3 Target (3): truncated Pick positivity on certified windows
+
+See `CountertermPickTrunc.lean` and `Chi4BoxZeroFree.lean`. These are effective, finite-height
+statements: unconditional given the box certificate, a reformulation-style check, and not progress
+toward `PickHypF`.
