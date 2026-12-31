@@ -1,0 +1,196 @@
+# Step 5: the arithmetic input of the published endgame, and candidate inequalities for us
+
+Date: 2026-12-31 (Europe/Rome). Read-only study of `grh-compact/src` (`New/Endgame/*`,
+`New/Main.lean`, `Lib/Analytic/Landau/PolarLandau.lean`,
+`Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean`, `Lib/General/NumberTheory/QuadField.lean`).
+I took ideas and structure only. No code was copied.
+Labels: **[PROVED]** = proved unconditionally (in Mathlib, our repo, or classically);
+**[THEIRS]** = unconditional inside the published proof, not checked by us;
+**[COND]** = conditional; **[OPEN]** = open problem, GRH strength.
+
+## 1. Their one-sided criterion (`entireL_ne_zero_of_primeError_le`)
+
+Notation. `L~(s,ξ)` (`entireL`) is `L(s,ξ)` for ξ ≠ 1, and the entire function `(s-1)L(s,1)` for
+ξ = 1 (Mathlib `LFunctionTrivChar₁`). For a prime d, `χ_d(n) = (n/d)` is the Legendre symbol
+(`chiK`). For d ≡ 7 mod 8 and odd n, reciprocity gives `(n/d) = (-d/n)`, and `(2/d) = 1`. So χ_d
+is the Kronecker character of Q(√-d), i.e. it is -1 on inert primes. `ξχ_d` (`quadTwist`) is a
+character mod Md.
+
+- Coefficients (`lambdaClass`): λ(ν) = 1_{ν≡1 (M)} · Λ(ν) · (1 − χ_d(ν)), with 0 ≤ λ(ν) ≤ 2 log ν.
+  - The weight is 2Λ on inert prime powers ≡ 1 mod M, Λ(d) on the ramified prime, and 0 on split
+    primes. It is a weighted count of **non-split** primes ≡ 1 mod M in Q(√-d).
+- Dirichlet series: Σ λ(ν)ν^{-s} = φ(M)^{-1} Σ_{ξ mod M} ( −L'/L(s,ξ) + L'/L(s,ξχ_d) ).
+- Normalisation (`primeError`):
+  R(x) = Σ_{ν≤x} λ(ν)(1/ν − 1/x) − log x/φ(M) − κ, where κ = Re 𝓛(1) and
+  𝓛(s) = (Σ_ξ (L~'/L~(s,ξχ_d) − L~'/L~(s,ξ)) − 1)/φ(M) (`logDerivMean`).
+  Write S(t) = Σ_{ν≤t} λ(ν) and e(t) = S(t) − t/φ(M). Then exactly
+  R(x) = ∫_1^x e(t) t^{-2} dt − κ, and κ is the constant for which R → 0. So
+  **R(x) = −∫_x^∞ e(t) t^{-2} dt**: R is minus a smoothed *tail* of the error term.
+- Laplace form (`isPolar_primeError`, needs d ≡ 7 mod 8 and gcd(M,d) = 1): E(v) = R(e^v) has
+  Φ(s) = ∫_0^∞ E(v)e^{(1−s)v} dv = (𝓛(s)/s − κ)/(s − 1) for Re s > 2.
+  - Φ has no pole at 1 and has simple poles in Re > 0.
+  - The residue at ρ is r(ρ) = Σ_ξ (ord_ρ L~(ξ) − ord_ρ L~(ξχ_d)) / (φ(M) ρ(1−ρ)).
+- Landau lemma used (`IsPolar.landau`, Widder / Montgomery–Vaughan Lemma 15.1): suppose E is
+  polar, β > 0, Re r(x) ≥ 0 for all real x > β, and E(v) ≤ e^{(β−1)v} for large v. Then
+  r(ρ) = 0 whenever Re ρ > β.
+  - Proof idea: K e^{βv} − E(v)e^v ≥ 0, so it is a nonnegative measure, and its transform has a
+    real singularity at its abscissa.
+  - The positivity comes from the **one-sided bound itself**, not from λ ≥ 0. The bound λ ≥ 0 only
+    gives the growth bound |E| ≤ C e^v.
+- **Criterion.** Let β > 1/2, and let a be a unit mod M such that every prime d ≡ a (M) is
+  ≡ 7 mod 8 and coprime to M. Suppose that **for every such d**, R_{d,M}(x) ≤ x^{β−1} for all
+  large x. Then L~(ρ,χ) ≠ 0 for every χ mod M and every Re ρ > β.
+  - In count language: ∫_x^∞ (S(t) − t/φ(M)) t^{-2} dt ≥ −x^{β−1}. This is a smoothed **lower**
+    bound on non-split primes ≡ 1 mod M.
+- Proof:
+  1. Fix ρ. Pick d ≡ a such that **every twist L~(s,ξχ_d), ξ mod M, is zero-free on the half-strip
+     Re s ≥ β, |Im s| ≤ |Im ρ|**. This is the "twist" lemma of §4.
+  2. Real points x > β: for x ≥ 1, no L vanishes, so r(x) = 0. For x ∈ (β,1), the twists have no
+     real zeros, so r(x) = Σ ord_x L~(ξ)/(φ x(1−x)) ≥ 0. So Landau applies.
+  3. Landau gives r(ρ) = 0, i.e. Σ_ξ ord_ρ L(ξ) = Σ_ξ ord_ρ L(ξχ_d). The right side is 0 by step 1,
+     so the left side is 0 and L(ρ,χ) ≠ 0.
+- Hypotheses about zeros of the twist:
+  - real zeros in (β,1), which have the wrong sign for Landau;
+  - the point ρ itself, which is needed to break the cancellation in "net order = 0".
+- Consumption (`New/Main.lean`):
+  - Take M = N₀ = 18480·q and a = 9240q − 1 (a² ≡ 1, a ≡ 7 mod 8). Inducing χ mod q to mod N₀ keeps
+    its zeros.
+  - `eventually_primeError_le_rpow` gives R_{d,N₀}(x) ≤ x^{8ε−1/2}, so β = 1/2 + 8ε. That bound comes
+    from (⋆) `m·rem ≤ log²b·budget` together with `remainder_eq`:
+    rem = a·(#thick·(R_{N₀}(x) − R_{N₀}(x₁)) + #tops·R_1(x₁)).
+  - `IsPolar.exists_window_sub_mul_le` (§2) picks log x₁ ∈ [t,t²], t = 10⁶ log x, with
+    R_{N₀}(x₁) − (#tops/#thick)·R_1(x₁) ≤ e^{−t}. This kills the second scale.
+  - So the endgame consumes **only an upper bound on R**. The saving x^{-1/2} is 1/m with m ≈ √x
+    theta lifts.
+
+## 2. What is elementary or unconditional, and our cost to formalise it
+
+Effort is for our style (not golfed), in our setting (`DirichletCharacter ℂ N`, Mathlib
+`LFunction`).
+
+| Ingredient | Status | Our effort |
+|---|---|---|
+| λ ≥ 0, λ ≤ 2 log ν; exact identity R = finite sum (`primeError_eq_sum`) | [PROVED], trivial | < 100 lines |
+| Dirichlet series of λ via `LSeries_twist_vonMangoldt_eq` and orthogonality of characters | [PROVED] (Mathlib) | about 150 lines |
+| Landau for Laplace transforms of a one-signed function, with simple poles of nonneg residue (`IsPolar.landau`) | [PROVED] classical; theirs is 136 dense lines on Mathlib `complexMGF` / `integrableExpSet` | 300–500 lines. **Feasible, and the most useful next piece** (see §3, gap G1) |
+| Polarity of R (`isPolar_primeError`): Laplace transform equals (𝓛/s − κ)/(s−1), meromorphic, residue = orders | [PROVED] classical | 400–700 lines (logDeriv residue = `analyticOrderNatAt`, Laplace of a step sum). Borderline |
+| Two-scale window (`exists_window_sub_mul_le`, a moment method with k ≈ t²/9) | [PROVED] elementary | 250–400 lines. Only needed to consume (⋆), not for the criterion |
+| Twist zero-free half-strip for some d ≡ a (`exists_entireL_quadTwist_ne_zero`, Jutila zero density) | [PROVED] classical (Jutila 1975); [THEIRS] in Lean | Not < 500 lines. It needs Pólya–Vinogradov, Mellin of Gaussian theta, three lines (Mathlib has `Hadamard`), a mean square of Jacobi sums, and Σ_{p≡a} 1/p = ∞ (Mathlib `PrimesInAP`). Theirs is about 650 dense lines; for us 2000+ |
+| (⋆), i.e. R ≤ x^{8ε−1/2}: theta lifts, heights, product formula, Selmer, Katz | [THEIRS], about 100k LOC | Out of scope; this is the whole proof |
+
+Conclusion: the full analytic criterion ("upper bound on R for all d in class ⇒ GRH mod M") is
+classical and formalisable. The Jutila step is the expensive one. None of it supplies the
+arithmetic input. The only source of the input is (⋆).
+
+## 3. Candidate inequalities S(x) := Σ_{n≤x} c_n ≤ M(x) + C x^β, with c ≥ 0
+
+**Gap G1 in our tooling.** Our Landau theorems (`LandauZeroFree`, `LandauPartialSum`) need
+coefficientwise one-sidedness: a ≥ 0, or b ≤ h. A bound S(x) ≤ M(x) + Cx^β makes the *summatory
+function* f(x) = M(x) + Cx^β − S(x) ≥ 0, not the coefficients.
+- What we need is the Mellin version: f ≥ 0 measurable with polynomial growth, and
+  F(s) = ∫_1^∞ f(x)x^{−s−1} dx = C/(s−β) + M̂(s) − LSeries c(s)/s continues holomorphically along
+  the real ray (β,∞). Then F is holomorphic on Re > β.
+- Every candidate below needs this lemma (or the version with poles). It is [PROVED] classically,
+  for about 300–500 lines.
+
+Sign rule (from F above). Zeros of a factor whose log-derivative enters LSeries c with a minus
+sign are **detected**. Zeros of a factor with a plus sign give poles of F with negative residue.
+- On the real axis these are automatically impossible.
+- Off the axis they can **cancel** detected zeros.
+- Real zeros of detected factors must be excluded by hypothesis: an upper bound cannot see them,
+  since −x^{β₀}/β₀ < 0.
+
+**A. Split primes, real χ** (our setting; the best fit for χ₋₄).
+- c_n = Λ(n)(1 + χ(n)) ≥ 0, M(x) = x, Σ c_n n^{-s} = −ζ'/ζ − L'/L(χ) = −ζ_K'/ζ_K.
+- Statement: ψ(x) + ψ(x,χ) ≤ x + C x^β.
+- [COND] Suppose ζ(σ)L(σ,χ) ≠ 0 on (β,1). Then the bound implies that ζ(s)L(s,χ) has no zero on
+  Re > β, so ZeroFreeRe χ β. Conversely, zero-freeness on Re > β gives the bound for every β' > β.
+- For χ = χ₋₄ the real-zero hypothesis is [PROVED] classically (§4): L(σ,χ₋₄) > 0, and ζ(σ) < 0
+  on (0,1) by η(σ) = (1 − 2^{1−σ})ζ(σ) > 0.
+- Equivalent to quasi-RH for ζ_{Q(i)} at β. [OPEN] for every β < 1. Only zero-free *regions*
+  near σ = 1 are known.
+
+**A'. Complex χ.**
+- c_n = Λ(n)(2 + χ(n) + χ̄(n)) = Λ(n)·2(1 + Re χ(n)) ≥ 0, M(x) = 2x, F = −(ζ²L(χ)L(χ̄))'/(·).
+- [COND] Given no real zeros of L(·,χ) in (β,1), the bound implies ZeroFreeRe χ β. [OPEN].
+
+**B. Non-split primes.**
+- c_n = Λ(n)(1 − χ(n)) (χ real), Σ c_n n^{-s} = −ζ'/ζ + L'/L(χ).
+- Upper bound ψ(x) − ψ(x,χ) ≤ x + Cx^β, plus ζ(σ) ≠ 0 on (β,1), implies only
+  **ord_ρ ζ = ord_ρ L(χ) for all Re ρ > β**: the zeros coincide with multiplicity. Real zeros of
+  L(χ) are excluded automatically, so this kills Siegel zeros.
+- It does **not** give zero-freeness. Breaking the cancellation needs a zero-free twist at ρ,
+  which is exactly why the published proof varies d and uses Jutila. [OPEN].
+- The lower bound ψ(x) − ψ(x,χ) ≥ x − Cx^β with L(σ,χ) ≠ 0 on (β,1) gives the same conclusion.
+  This is their sign with M = 1.
+
+**B-mult. Multiplicative non-split weights.**
+- c = 1 * (μχ), real χ. Then c(p^k) = 1 − χ(p) ∈ {0,1,2}, so c ≥ 0, and LSeries c = ζ(s)/L(s,χ).
+  Here c(n) = 2^{#inert p | n} if no split prime divides n, else 0.
+- This fits our existing `LFunction · LSeries c = G` with G = ζ (times (s−1) to remove the pole).
+- [COND] S(x) ≤ x/L(1,χ) + Cx^β implies that ζ/L(χ) is holomorphic on Re > β, i.e. the zeros of
+  L(χ) are contained in the zeros of ζ (with multiplicity). It does not give ZeroFreeRe on its own.
+  [OPEN].
+
+**C. One residue class 1 mod q** (cyclotomic Dedekind zeta).
+- c_n = Λ(n) 1_{n≡1 (q)}, M(x) = x/φ(q), series = −φ(q)^{-1} Σ_ξ L'/L(ξ).
+- Given no real zeros of any real ξ mod q on (β,1), the bound implies that every L(·,ξ) mod q is
+  zero-free on Re > β. [OPEN].
+- Real zeros are [PROVED] absent only for small q, by computation or alternating series. Siegel
+  zeros are not excluded in general.
+- For other classes a ≢ 1 the residues carry the weights ξ̄(a), which have no fixed sign. A
+  one-sided bound then gives nothing in general.
+
+**D. Trivial and unconditional ones** (useless).
+- c = 1 * χ₋₄ = r₂(n)/4 gives S(x) = (π/4)x + O(x^{131/416+ε}) (Gauss circle / Huxley). This is
+  [PROVED] with β < 1/2.
+- Landau then only gives "ζ(s)L(s,χ₋₄) is holomorphic on Re > β apart from s = 1", which we
+  already know. It carries no information about zeros: no log-derivative, no division by L.
+- Any c whose LSeries is a *product* of L-functions behaves the same way.
+- A bound that does carry information about zeros needs L in a denominator or in a
+  log-derivative. For those, every known bound is [OPEN] for β < 1.
+
+**E. Theirs, translated.**
+- The criterion is: for all d ≡ a, −∫_x^∞ (S_d(t) − t/φ(M)) t^{-2} dt ≤ x^{β−1}, with
+  S_d = Σ_{ν≤t, ν≡1 (M)} Λ(ν)(1 − (−d/ν)).
+- With Jutila this is equivalent to GRH mod M on Re > β, up to ε. It is [OPEN] classically.
+- The published proof claims it for β = 1/2 + 8ε via (⋆) [THEIRS, not verified by us].
+
+## 4. The "quadratic twist with no zeros" input, and where L(σ,χ₋₄) > 0 plugs in
+
+- Their input is **not** a real-zero lemma for a fixed character.
+  - It is `exists_entireL_quadTwist_ne_zero`: given β > 1/2, y ≥ 0 and a unit class a mod N whose
+    primes are all ≡ 7 mod 8 and coprime to N, **some prime d ≡ a** makes all L~(s, ξ·(·/d)), ξ mod N,
+    zero-free on Re s ≥ β, |Im s| ≤ y.
+  - Proof: Jutila zero density. At most O(x^{1−η/2}) such d ≤ x have a zero in the box (three
+    lines plus the Jacobi-sum mean square). Since Σ_{p≡a} 1/p diverges, not every d ≡ a can be
+    exceptional.
+  - It is uniform in ρ only through y = |Im ρ|. That is why the criterion asks for the bound for
+    **every** d ≡ a.
+- The twisting characters are (·/d) with d ≡ 7 mod 8, so of conductor d (−d ≡ 1 mod 8). χ₋₄ never
+  occurs, so **L(σ,χ₋₄) > 0 does not plug into their endgame**.
+- Where it does plug in, for us [PROVED classically; our current formalisation target]. For
+  σ > 0, L(σ,χ₋₄) = Σ_{k≥0} (−1)^k (2k+1)^{−σ} > 0, by an alternating series with decreasing
+  terms (the first partial sum gives ≥ 1 − 3^{−σ} > 0). It plugs in three ways:
+  1. `hreal` in `zeroFreeRe_of_nonneg_LSeries` / `partialSums_isBigO_of_nonneg_LSeries` for
+     χ = χ₋₄, for every β ≥ 0. This discharges that hypothesis outright.
+  2. Candidate A: the real-zero hypothesis for the χ₋₄ factor. Pair it with ζ(σ) ≠ 0 on (0,1)
+     (same technique, via η(σ) > 0) to make A fully unconditional apart from the bound itself.
+  3. The M = 1, "d = 4" analogue of their criterion: the lower bound
+     Σ_{n≤x} Λ(n)(1 − χ₋₄(n)) ≥ x − Cx^β with L(σ,χ₋₄) > 0 gives ord_ρ ζ = ord_ρ L(χ₋₄) on Re > β.
+     In their notation this is the real-point positivity hypothesis `hr`. Without a second zero-free
+     twist at ρ, it still does not give zero-freeness.
+- Honest bottom line:
+  - The χ₋₄ lemma closes a *hypothesis* of our criterion, not the gap.
+  - The missing piece is still an unconditional one-sided bound of type A, B or E with β < 1. No
+    such bound is known classically.
+  - The published proof's only source for it is the (⋆) machinery, about 100k LOC [THEIRS].
+
+## 5. Recommended next Lean steps (all unconditional, each < 500 lines)
+
+1. A Mellin/Laplace Landau lemma for one-signed summatory functions (closes G1), optionally with
+   simple poles of nonneg residue.
+2. `L(σ,χ₋₄) > 0` for σ > 0, and `ζ(σ) < 0` on (0,1) via η.
+3. Candidate A as a conditional theorem: "ψ(x) + ψ(x,χ₋₄) ≤ x + Cx^β ⇒ ZeroFreeRe χ₋₄ β", with
+   every hypothesis except the bound discharged. This is a falsifiable reduction; Python can
+   check the inequality numerically up to 10^8 for β ≈ 0.6.

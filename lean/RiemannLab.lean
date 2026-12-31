@@ -264,6 +264,8 @@ import RiemannLab.FinAEUncond
 import RiemannLab.LandauNonneg
 import RiemannLab.LandauZeroFree
 import RiemannLab.LandauTail
+import RiemannLab.LandauPartialSum
+import RiemannLab.Chi4RealPos
 import RiemannLab.Cert.M8ZetaData
 import RiemannLab.Cert.M8ZetaBig30
 import RiemannLab.Cert.M8ZetaBig31
