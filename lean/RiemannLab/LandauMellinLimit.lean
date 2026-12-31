@@ -59,20 +59,79 @@ lemma norm_LSeries_le_re_of_nonneg {d : ℕ → ℂ} (hd : 0 ≤ d) {s : ℂ}
         norm_tsum_le_tsum_norm (summable_norm_iff.mpr hsum)
     _ = _ := tsum_congr heq
 
+/-- **Log-derivative at a zero, with the analytic order.** If `E` is analytic at `ρ`, `E ρ = 0`
+and `E` is not identically zero near `ρ`, then `m := analyticOrderNatAt E ρ ≥ 1`, `E ≠ 0` on a
+punctured neighbourhood of `ρ`, and `(z - ρ) E'(z)/E(z) → m`. (Same proof as
+`tendsto_sub_mul_logDeriv_of_zero`, with `m` identified as Mathlib's analytic order.) -/
+theorem tendsto_sub_mul_logDeriv_analyticOrderNatAt {E : ℂ → ℂ} {ρ : ℂ}
+    (hE : AnalyticAt ℂ E ρ) (h0 : E ρ = 0) (hnz : ¬ ∀ᶠ z in 𝓝 ρ, E z = 0) :
+    1 ≤ analyticOrderNatAt E ρ ∧ (∀ᶠ z in 𝓝[≠] ρ, E z ≠ 0) ∧
+      Tendsto (fun z => (z - ρ) * deriv E z / E z) (𝓝[≠] ρ)
+        (𝓝 ((analyticOrderNatAt E ρ : ℕ) : ℂ)) := by
+  have hne : analyticOrderAt E ρ ≠ ⊤ := fun h => hnz (analyticOrderAt_eq_top.mp h)
+  have hcast : analyticOrderAt E ρ = (analyticOrderNatAt E ρ : ℕ∞) :=
+    (Nat.cast_analyticOrderNatAt hne).symm
+  obtain ⟨g, hg, hg0, hEq⟩ := hE.analyticOrderAt_eq_natCast.mp hcast
+  generalize analyticOrderNatAt E ρ = n at hEq ⊢
+  have hn : 1 ≤ n := by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · exfalso
+      have := hEq.self_of_nhds
+      simp [h, h0] at this
+      exact hg0 this.symm
+    · exact h
+  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  have hD : ∀ᶠ z in 𝓝 ρ, deriv E z =
+      ((k + 1 : ℕ) : ℂ) * (z - ρ) ^ k * g z + (z - ρ) ^ (k + 1) * deriv g z := by
+    filter_upwards [hEq.eventually_nhds, hg.eventually_analyticAt] with z hz hgz
+    have h1 : HasDerivAt (fun w => (w - ρ) ^ (k + 1) * g w)
+        (((k + 1 : ℕ) : ℂ) * (z - ρ) ^ k * 1 * g z + (z - ρ) ^ (k + 1) * deriv g z) z := by
+      have hp : HasDerivAt (fun w => (w - ρ) ^ (k + 1))
+          (((k + 1 : ℕ) : ℂ) * (z - ρ) ^ (k + 1 - 1) * 1) z :=
+        HasDerivAt.fun_pow ((hasDerivAt_id z).sub_const ρ) (k + 1)
+      have := HasDerivAt.mul hp hgz.differentiableAt.hasDerivAt
+      simp only [Nat.add_sub_cancel] at this
+      exact this
+    have h2 : HasDerivAt E
+        (((k + 1 : ℕ) : ℂ) * (z - ρ) ^ k * 1 * g z + (z - ρ) ^ (k + 1) * deriv g z) z :=
+      h1.congr_of_eventuallyEq (hz.mono fun w hw => by simpa using hw)
+    rw [h2.deriv, mul_one]
+  have hgne : ∀ᶠ z in 𝓝 ρ, g z ≠ 0 := hg.continuousAt.eventually_ne hg0
+  have hpunct : ∀ᶠ z in 𝓝[≠] ρ, z ≠ ρ := self_mem_nhdsWithin
+  have hEne : ∀ᶠ z in 𝓝[≠] ρ, E z ≠ 0 := by
+    filter_upwards [nhdsWithin_le_nhds hEq, nhdsWithin_le_nhds hgne, hpunct] with z hz hgz hzρ
+    rw [hz, smul_eq_mul]
+    exact mul_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr hzρ)) hgz
+  refine ⟨hn, hEne, ?_⟩
+  have hlim : Tendsto (fun z => ((k + 1 : ℕ) : ℂ) + (z - ρ) * deriv g z / g z) (𝓝 ρ)
+      (𝓝 (((k + 1 : ℕ) : ℂ) + (ρ - ρ) * deriv g ρ / g ρ)) := by
+    have hc : ContinuousAt (fun z => ((k + 1 : ℕ) : ℂ) + (z - ρ) * deriv g z / g z) ρ := by
+      refine continuousAt_const.add (ContinuousAt.div ?_ hg.continuousAt hg0)
+      exact (continuousAt_id.sub continuousAt_const).mul hg.deriv.continuousAt
+    exact hc.tendsto
+  rw [sub_self, zero_mul, zero_div, add_zero] at hlim
+  refine (hlim.mono_left nhdsWithin_le_nhds).congr' ?_
+  filter_upwards [nhdsWithin_le_nhds hEq, nhdsWithin_le_nhds hD, nhdsWithin_le_nhds hgne,
+    hpunct] with z hz hdz hgz hzρ
+  have hs : z - ρ ≠ 0 := sub_ne_zero.mpr hzρ
+  rw [hz, hdz, smul_eq_mul]
+  field_simp
+  ring
+
 set_option maxHeartbeats 1000000 in
 /-- **Landau's theorem at the boundary.** Let `a ≥ 0` with `S(n) ≤ K₁ n`, `E` entire with
 `E(s) · LSeries a s = E(s)/(s-1) - E'(s)` on `Re s > 1`, `E(x) ≠ 0` for real `x ≥ β`
 (`0 < β < 1`), and `ε = ±1`, `K ≥ 0` with `ε (n - S(n)) + C n^β + K ≥ 0` for every `n ≥ 1`.
-If `E(ρ) = 0` with `Re ρ = β`, then `1 / ‖ρ‖ ≤ C` (in fact `m / ‖ρ‖ ≤ C`, `m` the order of the
-zero). -/
-theorem inv_norm_le_of_partialSum_defect {a : ℕ → ℂ} (ha : 0 ≤ a) {β C K K₁ ε : ℝ}
+If `E(ρ) = 0` with `Re ρ = β`, then `m / ‖ρ‖ ≤ C`, where `m = analyticOrderNatAt E ρ ≥ 1` is
+the order of the zero. -/
+theorem order_div_norm_le_of_partialSum_defect {a : ℕ → ℂ} (ha : 0 ≤ a) {β C K K₁ ε : ℝ}
     (hε : ε = 1 ∨ ε = -1) (hβ0 : 0 < β) (hβ1 : β < 1) (hK : 0 ≤ K)
     (hSK : ∀ n : ℕ, (S a n).re ≤ K₁ * n)
     (hT : ∀ n : ℕ, 1 ≤ n → 0 ≤ ε * ((n : ℝ) - (S a n).re) + C * (n : ℝ) ^ β + K)
     {E : ℂ → ℂ} (hE : Differentiable ℂ E) (hreal : ∀ x : ℝ, β ≤ x → E x ≠ 0)
     (hlog : ∀ s : ℂ, 1 < s.re → E s * LSeries a s = E s / (s - 1) - deriv E s)
     {ρ : ℂ} (hρ : ρ.re = β) (hρ0 : E ρ = 0) :
-    1 / ‖ρ‖ ≤ C := by
+    (analyticOrderNatAt E ρ : ℝ) / ‖ρ‖ ≤ C := by
   have hΩo : IsOpen {s : ℂ | β < s.re} := isOpen_lt continuous_const continuous_re
   have hε2 : ε * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
   have hεabs : |ε| = 1 := by rcases hε with rfl | rfl <;> norm_num
@@ -277,8 +336,9 @@ theorem inv_norm_le_of_partialSum_defect {a : ℕ → ℂ} (ha : 0 ≤ a) {β C 
     have := hA.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ
       (mem_univ ρ) h (mem_univ (2 : ℂ))
     exact hreal 2 (by linarith) (by simpa using this)
-  obtain ⟨m, hm1, hEne, hord⟩ :=
-    tendsto_sub_mul_logDeriv_of_zero (hE.analyticAt ρ) hρ0 hnz
+  obtain ⟨hm1, hEne, hord⟩ :=
+    tendsto_sub_mul_logDeriv_analyticOrderNatAt (hE.analyticAt ρ) hρ0 hnz
+  generalize analyticOrderNatAt E ρ = m at hm1 hord ⊢
   -- continuity of the regular parts
   have hRc : ∀ s : ℂ, 0 < s.re → ContinuousAt R s := fun s hs =>
     (hRd.differentiableAt ((isOpen_lt continuous_const continuous_re).mem_nhds hs)).continuousAt
@@ -391,8 +451,28 @@ theorem inv_norm_le_of_partialSum_defect {a : ℕ → ℂ} (ha : 0 ≤ a) {β C 
     rw [norm_mul, norm_div, Complex.norm_real, Real.norm_eq_abs, hεabs, one_mul,
       Complex.norm_natCast]
   rw [hn] at hfin
-  have hm : (1 : ℝ) / ‖ρ‖ ≤ (m : ℝ) / ‖ρ‖ :=
+  exact hfin
+
+/-- **Landau's theorem at the boundary** (order-free form): under the hypotheses of
+`order_div_norm_le_of_partialSum_defect`, `1 / ‖ρ‖ ≤ C`. -/
+theorem inv_norm_le_of_partialSum_defect {a : ℕ → ℂ} (ha : 0 ≤ a) {β C K K₁ ε : ℝ}
+    (hε : ε = 1 ∨ ε = -1) (hβ0 : 0 < β) (hβ1 : β < 1) (hK : 0 ≤ K)
+    (hSK : ∀ n : ℕ, (S a n).re ≤ K₁ * n)
+    (hT : ∀ n : ℕ, 1 ≤ n → 0 ≤ ε * ((n : ℝ) - (S a n).re) + C * (n : ℝ) ^ β + K)
+    {E : ℂ → ℂ} (hE : Differentiable ℂ E) (hreal : ∀ x : ℝ, β ≤ x → E x ≠ 0)
+    (hlog : ∀ s : ℂ, 1 < s.re → E s * LSeries a s = E s / (s - 1) - deriv E s)
+    {ρ : ℂ} (hρ : ρ.re = β) (hρ0 : E ρ = 0) :
+    1 / ‖ρ‖ ≤ C := by
+  have h := order_div_norm_le_of_partialSum_defect ha hε hβ0 hβ1 hK hSK hT hE hreal hlog hρ hρ0
+  have hnz : ¬ ∀ᶠ z in 𝓝 ρ, E z = 0 := by
+    intro h
+    have hA : AnalyticOnNhd ℂ E univ := hE.differentiableOn.analyticOnNhd isOpen_univ
+    have := hA.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ
+      (mem_univ ρ) h (mem_univ (2 : ℂ))
+    exact hreal 2 (by linarith) (by simpa using this)
+  have hm1 := (tendsto_sub_mul_logDeriv_analyticOrderNatAt (hE.analyticAt ρ) hρ0 hnz).1
+  have hm : (1 : ℝ) / ‖ρ‖ ≤ (analyticOrderNatAt E ρ : ℝ) / ‖ρ‖ :=
     div_le_div_of_nonneg_right (by exact_mod_cast hm1) (norm_nonneg _)
-  simpa using hm.trans hfin
+  exact hm.trans h
 
 end RiemannLab

@@ -466,3 +466,47 @@ the bridges on the one-sided bound, which is open for every `β < 1`. None of th
 zero-free half-plane, `ZeroFreeRe`, `PickHypF`, RH or GRH. What it adds on the gap: a single
 off-line zero at `β' ∈ (1/2, 1)` would force two-sided oscillation of explicit size `n^{β'}/|ρ|`,
 and the one-sided bound at `β` controls the closed line `Re s = β` up to height about `1/C`.
+
+## 12. Status update, 31 Dec 2026: multiplicity in the boundary Landau theorem
+
+`LandauMellinLimit.lean` now proves the boundary theorem with the order of the zero:
+`order_div_norm_le_of_partialSum_defect` gives `m/‖ρ‖ ≤ C` with `m = analyticOrderNatAt E ρ`
+(Mathlib's analytic order). The older `1/‖ρ‖ ≤ C` (`inv_norm_le_of_partialSum_defect`) is now a
+corollary, and its statement is unchanged. The new `OmegaPsiOrder.lean` transfers the result to
+`ζ` and to `ζ · L(·, χ₋₄)`. All 20 new declarations are 0 sorry/admit/new axiom/native_decide and
+depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+| Lean name | Statement |
+|---|---|
+| `frequently_psi_rpow_of_zero_order` | **Unconditional.** `ζ(ρ) = 0`, `Re ρ > 0`, order `m`, `C < m/‖ρ‖` ⇒ `ψ(n) > n + C n^{Re ρ}` and `ψ(n) < n − C n^{Re ρ}` infinitely often. |
+| `re_eq_and_order_le_of_psi_le` / `_ge` | **Closed-line bridge with multiplicity** (conditional on the one-sided bound). `ψ(n) ≤ n + C n^β + K` (resp. `≥ n − C n^β − K`) for large `n`, `β > 0` ⇒ every zero with `Re ρ ≥ β` has `Re ρ = β` and `m(ρ) ≤ C‖ρ‖`. |
+| `analyticOrderNatAt_riemannZeta_eq_one_of_psi_le` | Under the upper bound, every zero with `Re ρ ≥ β` and `C‖ρ‖ < 2` is **simple**. |
+| `frequently_split_chi4_rpow_of_zero_order`, `re_eq_and_order_le_of_split_chi4_le` / `_ge` | The same for the split-prime sum, with the total order `m_ζ(ρ) + m_L(ρ)` of `ζ · L(·, χ₋₄)`. |
+| `not_common_zero_of_split_chi4_le` | Under the split-prime upper bound, `ζ` and `L(·, χ₋₄)` have no common zero with `Re ρ ≥ β` and `C‖ρ‖ < 2`. |
+| `analyticOrderNatAt_zetaMulSub`, `analyticOrderNatAt_split_chi4`, `tendsto_sub_mul_logDeriv_analyticOrderNatAt` | Helper lemmas: the order of `(s − 1)ζ(s)` and of `(s − 1)ζ(s)L(s, χ₋₄)` at `ρ ≠ 1`, and the log-derivative limit `(z − ρ)E'/E → analyticOrderNatAt E ρ`. |
+
+**What this adds on the gap `β ∈ (1/2, 1)`.** The one-sided bound at level `β` now controls the
+*multiplicity* of zeros on the line `Re s = β`, not only where they lie. The zero count up to
+height `T` therefore cannot be concentrated in a few high-order zeros: each zero `ρ` uses up at
+most `C‖ρ‖` of the multiplicity. Conversely, a hypothetical off-line zero of order `m` forces an
+`Ω±` oscillation `m` times larger.
+
+**Numerics** (`riemann_lab/step5_omega_order.py`, `tests/test_step5_omega_order.py`; evidence
+only). With a planted pair of order `m` in the truncated explicit formula (residue `m x^ρ/ρ`), on
+`x ∈ [10^18, 10^22]` the ratio `(ψ_model(x) − x)/x^{β₀}` divided by the Lean level `m/|ρ₀|` has
+max/min:
+
+| `β₀ + iγ₀` | m = 1 | m = 2 | m = 3 |
+|---|---|---|---|
+| 0.75 + 25i | ±2.0002 | ±2.0001 | ±2.0001 |
+| 0.9 + 100i | ±2.0000 | ±2.0000 | ±2.0000 |
+
+So the amplitude tracks `2m/|ρ₀|`, twice the Lean level, for every `m`. The order-free theorem
+sees only `1/|ρ₀|`, which falls short by a factor of `4` when `m = 2`. The first 20 zeros of `ζ`
+have `min |ζ'(ρ_k)| = 0.79316`, so they are simple, consistent with the conditional statement
+(it does not imply this).
+
+**Honesty.** Classical in substance (Landau 1905; Ingham, Ch. V; the multiplicity form is the
+same argument), newly formalised. The Ω statements are conditional on the existence of a zero,
+and the bridges on the one-sided bound, which is open for every `β < 1`. No zero-free half-plane,
+`ZeroFreeRe`, `PickHypF`, RH or GRH follows from these statements.
