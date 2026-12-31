@@ -3,7 +3,9 @@
 See lean/RiemannLab/LandauPageExplicit.lean. With D_N = 400 (log(11 N + 1) + 10):
   (a) chi^2 != 1: no zero with |Im rho| < 1/2 and Re rho > 1 - 13 / (87 D_N);
   (b) chi real non-principal: at most one zero in the box 1 - 1/(4 D_N) <= Re, |Im| <= 1/(4 D_N),
-      and it is real and simple.
+      and it is real and simple;
+  (c) chi real non-principal, 1/(4 D_N) <= |Im rho| < 1/2: Re rho <= 1 - 3/(68 D_N); combined, the
+      zeros with |Im| < 1/2 and Re >= 1 - 1/(25 D_N) are real, simple, and at most one.
 These tests check the constants used in the Lean proof and evaluate L(s, chi) for a few
 characters on the stated regions. They illustrate; they do not prove anything.
 """
@@ -126,5 +128,42 @@ def test_lean_file_registered():
         "LFunction_real_lowBox_card_le_one",
         "LFunction_real_lowBox_zero_real",
         "LFunction_real_lowBox_deriv_ne_zero",
+        "LFunction_real_midHeight_zeroFree",
+        "LFunction_real_lowHeight_zeroFree",
     ):
         assert f"#print axioms RiemannLab.{thm}" in audit
+
+
+@pytest.mark.parametrize("N", [1, 2, 4, 5, 100, 10**6, 10**12, 10**30])
+def test_lpx_W2(N):
+    # 3 + 4 X + Y <= (4/5) D_N, X, Y the Landau constants at sigma = 1 + 1/(4 D_N)
+    D = dvpD(N)
+    L = math.log(11 * N + 1)
+    l4 = math.log(1 + 4 * D)
+    X = 128 / 7 * (L + math.log(2) + 1 + l4 + 1)
+    Y = 128 / 7 * (L + 2 * l4 + 1)
+    assert 3 + 4 * X + Y <= 4 * D / 5
+    assert l4 <= math.log(4) + math.log(1 + D)
+
+
+def test_mid_constants():
+    # pole term d/(d^2 + 4 g^2) <= 1/(5 d) for |g| >= d; final 4/e <= (17/5)/d => e >= 20 d / 17
+    for d in [1e-3, 1e-5]:
+        for g in [d, 2 * d, 0.3]:
+            assert d / (d * d + 4 * g * g) <= 1 / (5 * d) * (1 + 1e-12)
+    assert 3 + 1 / 5 + 1 / 5 == pytest.approx(17 / 5)
+    assert 20 / 17 - 1 == pytest.approx(3 / 17)
+    # 3/(68 D) > 1/(25 D) and 1/(25 D) < 1/(4 D)
+    assert 3 / 68 > 1 / 25 and 1 / 25 < 1 / 4
+
+
+@pytest.mark.parametrize("name", ["mod4_real", "mod5_real", "mod7_real"])
+def test_real_char_mid_height(name):
+    # no zero with 1/(4D) <= |Im| < 1/2, Re >= 1 - 3/(68 D): |L| bounded below on a grid
+    N, chi, _ = CHARS[name]
+    D = dvpD(N)
+    for s0 in [1 - 3 / (68 * D), 1.0]:
+        for t in [1 / (4 * D), 0.01, 0.1, 0.25, 0.49]:
+            for sgn in (1, -1):
+                v = mpmath.dirichlet(mpmath.mpc(s0, sgn * t), chi)
+                assert abs(v) > 0.1, (name, s0, t, v)

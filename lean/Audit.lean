@@ -668,3 +668,5 @@ import RiemannLab
 #print axioms RiemannLab.LFunction_real_lowBox_card_le_one
 #print axioms RiemannLab.LFunction_real_lowBox_zero_real
 #print axioms RiemannLab.LFunction_real_lowBox_deriv_ne_zero
+#print axioms RiemannLab.LFunction_real_midHeight_zeroFree
+#print axioms RiemannLab.LFunction_real_lowHeight_zeroFree
