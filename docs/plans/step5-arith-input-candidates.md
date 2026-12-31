@@ -392,3 +392,32 @@ sees zeros strictly to the right of `β`.
   - `ψ(n) > n + √n/15` holds for 4,000,672 values of n and `ψ(n) < n − √n/15` for 3,782,795.
   - For the split sum, the extremes are +1.73346 and −1.46926.
   - The Landau quantity `h|ζ'/ζ(ρ₁+h)|/|ρ₁+h|` is 0.06786, 0.06984 and 0.07042 at h = 0.1, 0.03 and 0.01.
+
+## 10. Status update, 31 Dec 2026: effective de la Vallée Poussin region, uniform in `N` (target 5)
+
+New Lean files (0 sorry/admit/new axiom/native_decide; axioms propext, Classical.choice, Quot.sound):
+
+* `ZFRExplicitDirichlet.lean`
+  * `norm_LFunction_strip_le_explicit`: `|L(s, ψ)| ≤ (11N + 1)(|Im s| + 3)` on `1/4 ≤ Re s ≤ 4`,
+    `|Im s| ≥ 1/4`, every `ψ` mod `N` (uses `2^ω(N) ≤ N`, `two_pow_card_primeFactors_le`).
+  * `LFunction_zeroFree_explicit`: every zero of `L(s, χ)`, `χ` mod `N` (any `χ`), with
+    `|Im ρ| ≥ 1/2` has `Re ρ ≤ 1 − 13/(87 D_N log(|Im ρ| + 3))`, `D_N = 400(log(11N + 1) + 10)`.
+* `Chi4ZFRExplicit.lean`
+  * `LFunction_chi4_zeroFree_explicit`: `c = 1/40000` for `χ₋₄` (`D_4 = 5522.66… ≤ 5600`).
+  * `LFunction_chi4_ne_zero_of_explicit_region`: `L(s, χ₋₄) ≠ 0` for
+    `Re s > 1 − 1/(40000 log(|Im s| + 3))` at every height (certified box `|Im s| ≤ 91` for low
+    heights, including the real axis neighbourhood).
+
+The earlier region `exists_zeroFree_LFunction` was ineffective; `riemannZeta_zeroFree_explicit`
+covered `ζ` only. The 3-4-1 / Landau-lemma helpers of `ZetaZFRExplicit.lean` (`zzfrx_landau`,
+`zzfrx_ball_bound`) are now public and reused unchanged.
+
+**Honesty.** Classical (de la Vallée Poussin 1899; Landau, Gronwall for `L(s, χ)`), new in
+formalisation here with an explicit constant; far from the best known (`≈ 1/9.6`, McCurley,
+Kadiri). The region shrinks to `Re s = 1` as `|Im s| → ∞`, so it gives no zero-free half-plane:
+it is **not** an input for `PickHypF`, `ZeroFreeRe` or the one-sided Landau criterion (§8–9: those
+are equivalent to zero-free half-planes, and no unconditional candidate survived).
+
+Numerics: `tests/test_step5_zfr_explicit.py` (strip bound on characters mod 3, 4, 5, 7, worst ratio < 0.1;
+`2^ω(N) ≤ N` for `N ≤ 20000`; the arithmetic step `hW` has relative slack ≥ 0.476 for
+`N ∈ {1, …, 10^12}`, `ℓ ∈ [1, 10^4]`).

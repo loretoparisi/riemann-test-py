@@ -21,7 +21,7 @@ def cZetaZFR : ℝ := 5 / 10 ^ 5
 variable {N : ℕ} [NeZero N]
 
 /-- Landau's lemma specialised to `L(·, ψ)` on `closedBall z₀ (1/4)`, `Re z₀ > 1`, `|Im z₀| ≥ 1/2`. -/
-private theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) (M : ℝ),
+theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) (M : ℝ),
     0 ≤ M → 1 < z₀.re → 1 / 2 ≤ |z₀.im| →
     (∀ z ∈ Metric.closedBall z₀ (1 / 4), ‖LFunction ψ z‖ ≤ Real.exp M * ‖LFunction ψ z₀‖) →
     (-(deriv (LFunction ψ) z₀ / LFunction ψ z₀).re ≤ 128 / 7 * (M + 1)) ∧
@@ -85,7 +85,7 @@ private theorem zzfrx_landau : ∀ (ψ : DirichletCharacter ℂ N) (z₀ : ℂ) 
 
 /-- On `closedBall z₀ (1/4)` (with `Re z₀ = 1 + d`, `d = 1/(Dℓ)`, `1/2 ≤ |Im z₀| ≤ 2g`),
 `‖L(z, ψ)‖` is at most `exp M · ‖L(z₀, ψ)‖` with `M = log Cm + log 2 + ℓ + log(1 + Dℓ)`. -/
-private theorem zzfrx_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ D g : ℝ}
+theorem zzfrx_ball_bound (ψ : DirichletCharacter ℂ N) {Cψ Cm d ℓ D g : ℝ}
     (hC : 1 ≤ Cψ) (hCm : Cψ ≤ Cm)
     (hstrip : ∀ s : ℂ, 1 / 4 ≤ s.re → s.re ≤ 4 → 1 / 4 ≤ |s.im| →
       ‖LFunction ψ s‖ ≤ Cψ * (|s.im| + 3))

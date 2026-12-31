@@ -622,3 +622,9 @@ import RiemannLab
 #print axioms RiemannLab.psi_sub_omega_pm_sqrt
 #print axioms RiemannLab.not_isLittleO_psi_sub_sqrt
 #print axioms RiemannLab.split_chi4_omega_pm_sqrt
+#print axioms RiemannLab.two_pow_card_primeFactors_le
+#print axioms RiemannLab.norm_LFunction_strip_le_explicit
+#print axioms RiemannLab.LFunction_zeroFree_explicit
+#print axioms RiemannLab.dvpD_four_le
+#print axioms RiemannLab.LFunction_chi4_zeroFree_explicit
+#print axioms RiemannLab.LFunction_chi4_ne_zero_of_explicit_region

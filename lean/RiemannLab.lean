@@ -794,3 +794,5 @@ import RiemannLab.Chi4BoxZeroFree153
 import RiemannLab.LogDerivOrder
 import RiemannLab.LandauMellinLimit
 import RiemannLab.OmegaPsiHalf
+import RiemannLab.ZFRExplicitDirichlet
+import RiemannLab.Chi4ZFRExplicit

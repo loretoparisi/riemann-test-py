@@ -1059,6 +1059,18 @@ PROVED = {
         "UNCONDITIONAL: psi(n) - n is not o(sqrt n)",
     "RiemannLab.split_chi4_omega_pm_sqrt":
         "UNCONDITIONAL: sum_{k<=n} Lambda(k)(1 + chi_{-4}(k)) - n = Omega_pm(sqrt n) with constant 1/15 (candidate A's bounds are false at beta = 1/2 with C < 1/|rho_1|; uses L(1/2, chi_{-4}) > 0)",
+    "RiemannLab.two_pow_card_primeFactors_le":
+        "2^omega(N) <= N for N >= 1",
+    "RiemannLab.norm_LFunction_strip_le_explicit":
+        "explicit strip bound for every character psi mod N: |L(s, psi)| <= (11N + 1)(|Im s| + 3) on 1/4 <= Re s <= 4, |Im s| >= 1/4",
+    "RiemannLab.LFunction_zeroFree_explicit":
+        "UNCONDITIONAL effective de la Vallee Poussin region, uniform in the modulus: every zero of L(s, chi), chi mod N, with |Im rho| >= 1/2 has Re rho <= 1 - 13/(87 D_N log(|Im rho| + 3)), D_N = 400(log(11N + 1) + 10) (classical; explicit constant new in formalisation; not progress toward PickHypF/GRH)",
+    "RiemannLab.dvpD_four_le":
+        "D_4 = 400(log 45 + 10) <= 5600",
+    "RiemannLab.LFunction_chi4_zeroFree_explicit":
+        "UNCONDITIONAL: every zero of L(s, chi_{-4}) with |Im rho| >= 1/2 has Re rho <= 1 - 1/(40000 log(|Im rho| + 3))",
+    "RiemannLab.LFunction_chi4_ne_zero_of_explicit_region":
+        "UNCONDITIONAL explicit zero-free region for chi_{-4} at every height: L(s, chi_{-4}) != 0 for Re s > 1 - 1/(40000 log(|Im s| + 3)) (certified box |Im s| <= 91 plus the explicit de la Vallee Poussin region; no zero-free half-plane)",
     "RiemannLab.grh_iff_finPropHypE":
         "chi primitive, != 1: GRH(chi) <=> FinPropHypE chi (finiteness-propagation variant)",
     "RiemannLab.FinAEI.j1":
