@@ -141,7 +141,7 @@ lemma pair_shift_bound (F : ℂ → ℂ) {σ τ Y B : ℝ} (hY : 0 ≤ Y) (hB0 :
 /-! ### Holomorphy and edge bounds for `H` -/
 
 /-- `H` is holomorphic at `t` with `Re t > 0` as soon as `L(1 - 2t, χ) ≠ 0`. -/
-lemma differentiableAt_H_of_ne (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {t : ℂ}
+lemma differentiableAt_H_of_LFunction_ne (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {t : ℂ}
     (ht0 : 0 < t.re) (hL : LFunction χ (1 - 2 * t) ≠ 0) : DifferentiableAt ℂ (H χ) t := by
   have hphi : DifferentiableAt ℂ (phi χ) t := by
     refine DifferentiableAt.inv ?_ hL
@@ -256,7 +256,7 @@ theorem countertermTrunc_pick_ge (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1
       DifferentiableAt ℂ (H χ) t := by
     intro j k t ht1 ht2
     obtain ⟨h1, -, h3, h4⟩ := hrng j k _ ht1
-    exact differentiableAt_H_of_ne χ hχ (by linarith) (hbox _ (by rw [hwre]; exact h3)
+    exact differentiableAt_H_of_LFunction_ne χ hχ (by linarith) (hbox _ (by rw [hwre]; exact h3)
       (by rw [hwre]; exact h4) (by rw [hwim]; linarith))
   have hBd : ∀ j k (t : ℂ), t.re ∈ uIcc (1 - a j) (1 - a k) → |t.im| = Y → ‖H χ t‖ ≤ B := by
     intro j k t ht1 ht2
