@@ -546,3 +546,39 @@ both edges to `10⁻⁹`.
 none falsified, fitted `β ≈ 0.50–0.53` where stable. But each one either has an elementary bound
 and no zero information (Selberg square), or its one-sided bound with `β < 1` would itself imply a
 quasi-RH/GRH statement through Landau. This agrees with §8.1.
+
+## 14. Status update, 31 Dec 2026: local zero counts and `Σ m(ρ)/(1 + γ²) < ∞` (CLASSICAL batch)
+
+New Lean file `ZeroCountRect.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `sum_order_le_of_jensen`, `card_le_of_jensen`: Jensen's inequality with multiplicity
+  (`analyticOrderNatAt`) for any `f` analytic on `closedBall c (39/10)` with `|f| ≤ M` on the sphere,
+  `|f(c)| ≤ M`, `1 ≤ |f(c)| Z₀`: zeros in `closedBall c (77/20)` number at most `log(M Z₀)/log(78/77)`.
+* `LFunction_rect_sum_order_le`, `LFunction_rect_card_le`: for `χ ≠ 1` mod `N` and **every** real `T`,
+  the zeros of `L(s, χ)` in `1/4 ≤ Re s ≤ 1`, `T ≤ Im s ≤ T + 1`, with multiplicity, number at most
+  `log(10 N (|T + 1/2| + 8) Z(3/2)) / log(78/77)` (`N(T + 1) − N(T) = O(log T)`, rectangle form).
+* `riemannZeta_rect_sum_order_le`, `riemannZeta_rect_card_le`: the same for `ζ` when `|T + 1/2| ≥ 8`,
+  bound `log(11 (|T + 1/2| + 8) Z(3/2)) / log(78/77)` (the low window around the pole is not covered).
+* `sum_weight_le_tsum`, `summable_of_le_sqrt`: grouping by unit windows and summability over `ℤ`
+  (`log x ≤ 2√x`, comparison with `|k|^{−3/2}`).
+* `LFunction_sum_order_weight_bdd`, `riemannZeta_sum_order_weight_bdd`: there is `C` with
+  `Σ_{u ∈ s} m(u)/(1 + (Im u)²) ≤ C` for every finite set `s` in `1/4 ≤ Re u ≤ 1` (for `ζ`, with
+  `|Im u| ≥ 9`). This is the classical convergence of `Σ m(ρ)/|ρ|²`, restricted to the strip right of `1/4`.
+
+**Honesty.** Classical (Riemann–von Mangoldt local count, Jensen; Davenport Ch. 15–16), newly
+formalised, unconditional. No statement about the real parts of the zeros: not `ZeroFreeRe`,
+`PickHypF`, RH or GRH.
+
+Numbers (`tests/test_step5_zero_count_rect.py`, evidence): first 120 zeros of `ζ` (heights to 268):
+at most 2 per unit window, Lean bound 409 (`T = 8`) to 628 (`T = 268`); 44 zeros of `L(s, χ₋₄)` with
+`0 < γ ≤ 90` (both signs): at most 1 per unit window, bound 458–647; `2 Σ_{γ ≥ 9} 1/(1 + γ²) = 0.0405`
+over those ζ zeros against the truncated Lean constants `3532` (`ζ`) and `4479` (`χ₋₄`).
+
+**Breakthrough search, same day (negative).** Lower side of the shifted 3-4-1 combination
+`Σ Λ(n)(3 + 4 cos(t log n) + cos(2t log n))` and of `Λ(n)(1 + χ₋₄(n))`, to `x = 10⁷`: the
+lower envelope exponent is `0.44–0.57` (consistent with RH/GRH), and the zero at `1/2 + iγ₁` is
+visible as an extra `≈ −8√x` term. But an unconditional lower bound `E ≥ −C x^β` with `β < 1` is
+equivalent, through Landau and the non-cancelling residues, to a zero-free half-plane `Re s > β` for
+`ζ` (resp. `ζ L(χ₋₄)`): quasi-RH/GRH strength, out of reach of known inputs (de la Vallée Poussin
+gives only `−x exp(−c√log x)`). Verdict (b), as in §8.1.

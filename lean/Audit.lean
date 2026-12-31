@@ -667,3 +667,13 @@ import RiemannLab
 #print axioms RiemannLab.LFunction_chi4_ne_zero_box_of_explicit
 #print axioms RiemannLab.chi4_edge_bound_of_good_height
 #print axioms RiemannLab.explicit_threshold_gt_quarter
+#print axioms RiemannLab.sum_order_le_of_jensen
+#print axioms RiemannLab.card_le_of_jensen
+#print axioms RiemannLab.LFunction_rect_sum_order_le
+#print axioms RiemannLab.LFunction_rect_card_le
+#print axioms RiemannLab.riemannZeta_rect_sum_order_le
+#print axioms RiemannLab.riemannZeta_rect_card_le
+#print axioms RiemannLab.sum_weight_le_tsum
+#print axioms RiemannLab.summable_of_le_sqrt
+#print axioms RiemannLab.LFunction_sum_order_weight_bdd
+#print axioms RiemannLab.riemannZeta_sum_order_weight_bdd

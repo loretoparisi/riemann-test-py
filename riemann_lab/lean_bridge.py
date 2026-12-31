@@ -1303,6 +1303,26 @@ PROVED = {
         "a good height tau >= 0 with |1/L(sigma + i tau, chi_{-4})| <= B on 1/4 <= sigma <= 3 bounds |1/L| by B on both edges |Im w| = tau (conjugate symmetry)",
     "RiemannLab.countertermTrunc_pick_ge_chi4_all_heights":
         "UNCONDITIONAL, CLASSICAL inputs (target 3 at every height): for every Y0 >= 1/4 there is Y in [Y0-1/4, Y0+1/4] such that for nodes a_j in (3/4,1) with 2a_j - 1 > 1 - 1/(40000 log(2Y+3)) the truncated Pick form of chi_{-4} is >= -K e^{-pi Y} sum |xi_j xi_k| |a_j - a_k|, K = (1/pi) Gamma(sigma0)^2 (exp(goodExp chi4 (2Y0)) + |C_chi|)^2; no box or edge hypothesis; node window shrinks to 1, not PickHypF, not GRH",
+    "RiemannLab.sum_order_le_of_jensen":
+        "Jensen count with multiplicity: f analytic on closedBall c (39/10), |f| <= M on the sphere, |f(c)| <= M, 1 <= |f(c)| Z0 => sum of orders of f over any finite subset of closedBall c (77/20) is <= log(M Z0)/log(78/77)",
+    "RiemannLab.card_le_of_jensen":
+        "card version of sum_order_le_of_jensen for a finite set of zeros",
+    "RiemannLab.LFunction_rect_sum_order_le":
+        "CLASSICAL, unconditional: for chi != 1 mod N and every real T, the zeros of L(s, chi) in 1/4 <= Re s <= 1, T <= Im s <= T+1, with multiplicity, number at most log(10 N (|T+1/2|+8) Z(3/2))/log(78/77) (N(T+1) - N(T) = O(log T), rectangle form)",
+    "RiemannLab.LFunction_rect_card_le":
+        "CLASSICAL, unconditional: distinct zeros of L(s, chi), chi != 1, in a unit-height rectangle 1/4 <= Re s <= 1 number at most log(10 N (|T+1/2|+8) Z(3/2))/log(78/77)",
+    "RiemannLab.riemannZeta_rect_sum_order_le":
+        "CLASSICAL, unconditional: for |T+1/2| >= 8 the zeros of zeta in 1/4 <= Re s <= 1, T <= Im s <= T+1, with multiplicity, number at most log(11 (|T+1/2|+8) Z(3/2))/log(78/77)",
+    "RiemannLab.riemannZeta_rect_card_le":
+        "CLASSICAL, unconditional: distinct zeros of zeta in a unit-height rectangle 1/4 <= Re s <= 1 with |T+1/2| >= 8 number at most log(11 (|T+1/2|+8) Z(3/2))/log(78/77)",
+    "RiemannLab.sum_weight_le_tsum":
+        "grouping by unit windows: window bounds B(k) on multiplicities give sum m(u)/(1+Im(u)^2) <= sum_k 3 B(k)/(1+k^2)",
+    "RiemannLab.summable_of_le_sqrt":
+        "0 <= B(k) <= D sqrt(|k|+9) => sum over k in Z of 3 B(k)/(1+k^2) converges",
+    "RiemannLab.LFunction_sum_order_weight_bdd":
+        "CLASSICAL, unconditional: for chi != 1, sum m(rho)/(1+gamma^2) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges (uniform bound C over all finite sets)",
+    "RiemannLab.riemannZeta_sum_order_weight_bdd":
+        "CLASSICAL, unconditional: sum m(rho)/(1+gamma^2) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges (uniform bound C over all finite sets)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
