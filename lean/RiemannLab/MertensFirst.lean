@@ -22,7 +22,7 @@ open scoped Nat
 
 namespace RiemannLab.MertensFirst
 
-/-- `log n! = ∑_{m ≤ n} log m`. -/
+/-- `log n! = ∑_{m ≤ n} log m` (Mathlib's `Real.sum_log_eq_log_factorial` in `Ioc` form). -/
 theorem log_factorial_eq_sum_log (n : ℕ) :
     Real.log (n ! : ℝ) = ∑ m ∈ Ioc 0 n, Real.log m := by
   induction n with
@@ -58,7 +58,7 @@ theorem log_factorial_le (n : ℕ) : Real.log (n ! : ℝ) ≤ n * Real.log n := 
   rw [← Real.log_pow]
   exact Real.log_le_log (by positivity) (by exact_mod_cast Nat.factorial_le_pow n)
 
-/-- `n log n - n ≤ log n!`. -/
+/-- `n log n - n ≤ log n!` (compare Mathlib's `Real.le_sum_log_nat`). -/
 theorem le_log_factorial (n : ℕ) : n * Real.log n - n ≤ Real.log (n ! : ℝ) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
@@ -99,7 +99,8 @@ theorem mul_mertensSum_sub_log_factorial_mem (n : ℕ) :
           mul_le_mul_of_nonneg_left (hfrac d hd).2 vonMangoldt_nonneg
       _ = Λ d := mul_one _
 
-/-- Chebyshev: `∑_{d ≤ n} Λ(d) ≤ (log 4 + 4) n`. -/
+/-- Chebyshev: `∑_{d ≤ n} Λ(d) ≤ (log 4 + 4) n` (Mathlib's `Chebyshev.psi_le_const_mul_self`,
+`Chebyshev.sum_range_vonMangoldt_le`, in `Ioc` form). -/
 theorem sum_vonMangoldt_le (n : ℕ) : ∑ d ∈ Ioc 0 n, Λ d ≤ (Real.log 4 + 4) * n := by
   have h := Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg (α := ℝ) n)
   rwa [Chebyshev.psi, Nat.floor_natCast] at h

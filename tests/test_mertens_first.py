@@ -4,7 +4,7 @@ CLASSICAL batch (2 Jan); unconditional; not progress on PickHypF, ZeroFreeRe or 
 
 Checks:
 
-* Legendre's identity log n! = sum_{d<=n} Lambda(d) floor(n/d), exactly for n <= 400 at 50 digits;
+* Legendre's identity log n! = sum_{d<=n} Lambda(d) floor(n/d), for n <= 400 (mpmath log n!, float64 Lambda; tolerance 1e-9 n);
 * the factorial bounds n log n - n <= log n! <= n log n;
 * Mertens' first theorem with the Lean constants: -1 <= S(n) - log n <= log 4 + 4 for every
   n <= 10^6, where S(n) = sum_{d<=n} Lambda(d)/d, and the real-x form with -1 - log 2;
@@ -110,6 +110,7 @@ def test_mertens_bounds_all_n(mertens: np.ndarray):
 def test_mertens_real_x(mertens: np.ndarray):
     rng = np.random.default_rng(20270102)
     xs = np.concatenate([rng.uniform(1.0, 1000.0, 2000), rng.uniform(1.0, N_MAX, 2000)])
+    xs = np.concatenate([xs, [1.0, 2.0 - 1e-12, 2.0, 3.0 - 1e-12, 4.0 - 1e-12]])
     for x in xs:
         v = mertens[int(math.floor(x))] - math.log(x)
         assert -1.0 - math.log(2) <= v <= UPPER

@@ -1462,23 +1462,23 @@ PROVED = {
     "RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window":
         "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 45, at a good Y near Y0, the truncated Pick inequality for chi_{-4} holds for every node family in (3/4, 1) with explicit K and no hypotheses; not PickHypF, not GRH",
     "RiemannLab.MertensFirst.log_factorial_eq_sum_vonMangoldt":
-        "CLASSICAL, elementary (Legendre): log n! = sum_{d<=n} Lambda(d) floor(n/d)",
+        "CLASSICAL, elementary (Legendre): log n! = sum_{d<=n} Lambda(d) floor(n/d); not PickHypF, not GRH",
     "RiemannLab.MertensFirst.mertensSum_sub_log_mem":
         "CLASSICAL, unconditional (Mertens' first theorem, von Mangoldt form, explicit): for n >= 1, -1 <= sum_{d<=n} Lambda(d)/d - log n <= log 4 + 4; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensFirst.abs_mertensSum_sub_log_le":
-        "CLASSICAL, unconditional: |sum_{d<=n} Lambda(d)/d - log n| <= log 4 + 4 for n >= 1",
+        "CLASSICAL, unconditional: |sum_{d<=n} Lambda(d)/d - log n| <= log 4 + 4 for n >= 1; not PickHypF, not GRH",
     "RiemannLab.MertensFirst.mertensSum_floor_sub_log_mem":
-        "CLASSICAL, unconditional: for real x >= 1, -1 - log 2 <= sum_{d<=x} Lambda(d)/d - log x <= log 4 + 4",
+        "CLASSICAL, unconditional: for real x >= 1, -1 - log 2 <= sum_{d<=x} Lambda(d)/d - log x <= log 4 + 4; not PickHypF, not GRH",
     "RiemannLab.MertensFirst.mertensSum_sub_log_isBigO":
-        "CLASSICAL, unconditional: sum_{d<=n} Lambda(d)/d = log n + O(1)",
+        "CLASSICAL, unconditional: sum_{d<=n} Lambda(d)/d = log n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensPrimeTail.sum_vonMangoldt_div_sub_primes_le":
-        "CLASSICAL, elementary: 0 <= sum_{d<=n} Lambda(d)/d - sum_{p<=n} log p/p <= 2 (prime powers p^k, k >= 2; telescoping with (log m + 2)/m), upper half",
+        "CLASSICAL, elementary: sum_{d<=n} Lambda(d)/d - sum_{p<=n} log p/p <= 2 (prime powers p^k, k >= 2; telescoping with (log m + 2)/m); not PickHypF, not GRH",
     "RiemannLab.MertensPrimeTail.sum_vonMangoldt_div_sub_primes_nonneg":
-        "CLASSICAL, elementary: sum_{p<=n} log p/p <= sum_{d<=n} Lambda(d)/d",
+        "CLASSICAL, elementary: sum_{p<=n} log p/p <= sum_{d<=n} Lambda(d)/d; not PickHypF, not GRH",
     "RiemannLab.MertensFirst.primeMertensSum_sub_log_mem":
         "CLASSICAL, unconditional (Mertens' first theorem, prime form, explicit): for n >= 1, -3 <= sum_{p<=n} log p/p - log n <= log 4 + 4; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensFirst.primeMertensSum_sub_log_isBigO":
-        "CLASSICAL, unconditional: sum_{p<=n} log p/p = log n + O(1)",
+        "CLASSICAL, unconditional: sum_{p<=n} log p/p = log n + O(1); not PickHypF, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
         "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov":
