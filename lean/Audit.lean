@@ -478,6 +478,9 @@ import RiemannLab
 #print axioms RiemannLab.convexOn_countertermE_of_pickHypF
 #print axioms RiemannLab.continuousOn_countertermE_of_pickHypF
 #print axioms RiemannLab.countertermE_zero_or_logConvex_of_pickHypF
+#print axioms RiemannLab.frequently_nhdsNE_of_ae_real
+#print axioms RiemannLab.countertermE_pos
+#print axioms RiemannLab.countertermE_pos_logConvex_of_pickHypF
 #print axioms RiemannLab.FinAEI.j1
 #print axioms RiemannLab.FinAEI.j2
 #print axioms RiemannLab.FinAEI.j3'

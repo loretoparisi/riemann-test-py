@@ -917,6 +917,12 @@ PROVED = {
         "chi primitive, != 1: PickHypF => C_E continuous on (3/4, 1) (conditional on a GRH-equivalent hypothesis)",
     "RiemannLab.countertermE_zero_or_logConvex_of_pickHypF":
         "chi primitive, != 1: PickHypF => C_E == 0 on (3/4, 1), or C_E > 0 and log C_E convex there (conditional)",
+    "RiemannLab.frequently_nhdsNE_of_ae_real":
+        "general lemma: an a.e. property on R holds frequently in every punctured neighbourhood",
+    "RiemannLab.countertermE_pos":
+        "unconditional: chi != 1, alpha < 1 => 0 < C_E(alpha) (trivial zero + identity theorem)",
+    "RiemannLab.countertermE_pos_logConvex_of_pickHypF":
+        "chi primitive, != 1: PickHypF => C_E > 0 and log C_E convex on (3/4, 1) (conditional; zero branch excluded)",
     "RiemannLab.grh_iff_pickHypF":
         "chi primitive, != 1: GRH(chi) <=> PickHypF chi (a reformulation with a single named hypothesis; PickHypF is not proved)",
     "RiemannLab.LSeries.summable_of_taylor_nonneg":

@@ -17,3 +17,11 @@ goes through GRH (`grh_iff_pickHypF`). The zero branch of the dichotomy is presu
 is not proved. The only standalone content is the formalised classical Sierpiński lemma. This is not
 progress on `PickHypF` or GRH, and it gives no arithmetic input. Independent review: correct, not
 circular, no hidden hypotheses. Classified as reformulation + classical lemma.
+
+## Zero branch closed (2027-01-01, evening)
+`CountertermPos.lean`: `countertermE_pos` (unconditional, χ ≠ 1, α < 1): `0 < 𝓒ᴱ(α)`. If `𝓒ᴱ(α) = 0`,
+then `H = 0` a.e. on the line, hence `L(1 − 2s) = L(1)` a.e.; by the identity theorem `L ≡ L(1)`,
+contradicting a trivial zero (`−2` even, `−1` odd) and `L(1) ≠ 0`. Corollary
+`countertermE_pos_logConvex_of_pickHypF`: under `PickHypF`, `𝓒ᴱ` is finite, positive and log-convex on
+`(3/4, 1)`. Axioms: propext, Classical.choice, Quot.sound. A small regularity lemma; not progress on
+`PickHypF` or GRH.

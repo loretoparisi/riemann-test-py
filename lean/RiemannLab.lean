@@ -264,6 +264,7 @@ import RiemannLab.FinAEUncond
 import RiemannLab.MidpointConvex
 import RiemannLab.PickMultiNode
 import RiemannLab.PickRegularity
+import RiemannLab.CountertermPos
 import RiemannLab.LandauNonneg
 import RiemannLab.LandauZeroFree
 import RiemannLab.LandauTail
