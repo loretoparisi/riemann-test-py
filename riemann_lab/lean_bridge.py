@@ -1455,6 +1455,20 @@ PROVED = {
         "CLASSICAL, elementary: for every n >= 1 the nonnegative cosine polynomial |sum_{k<=n} sin((k+1)pi/(n+2)) e^{ikt}|^2 attains a_1 = 2 cos(pi/(n+2)) a_0",
     "RiemannLab.cosPolySharpAll_isLeast":
         "CLASSICAL, elementary: 2 cos(pi/(n+2)) is the least rho with a_1 <= rho a_0 for every nonnegative cosine polynomial of degree n >= 1 (Fejer-Egervary-Szasz constant optimal)",
+    "RiemannLab.LOneBound.norm_LFunction_real_le_harmonic_add_one":
+        "CLASSICAL, unconditional: for every nontrivial Dirichlet character chi mod N and real sigma > 1, |L(sigma, chi)| <= H_N + 1 (block cancellation and telescoping)",
+    "RiemannLab.LOneBound.norm_LFunction_one_le_harmonic_add_one":
+        "CLASSICAL, unconditional: for every nontrivial chi mod N, |L(1, chi)| <= H_N + 1 (limit sigma -> 1+ by continuity)",
+    "RiemannLab.LOneBound.norm_LFunction_one_le_two_add_log":
+        "CLASSICAL, unconditional: for every nontrivial chi mod N, |L(1, chi)| <= 2 + log N; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_gen_window":
+        "CLASSICAL, unconditional given a certified zero-free box of height T0 for chi_{-4}: truncated Pick inequality at a good Y near Y0 with explicit K on the window (2Y <= T0 or lo right of the explicit ZFR); not PickHypF, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_gen_full_window":
+        "CLASSICAL: with a certified box of height T0, full node window (3/4, 1) for 1/4 <= Y0 <= T0/2 - 1/4, explicit K",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert153_window":
+        "CLASSICAL, unconditional, finite-height: enlarged window (2Y <= 153 or explicit ZFR) from the certified box of height 153 (Cert/M41); not PickHypF, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert153_full_window":
+        "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 76, full node window (3/4, 1), explicit K, no hypotheses; not PickHypF, not GRH",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
