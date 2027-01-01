@@ -1415,6 +1415,18 @@ PROVED = {
         "CLASSICAL, elementary (nonnegative cosine polynomials): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t then |a_j| <= 2 a_0 for 1 <= j <= n (not the sharp Fejer-Egervary-Szasz bound 2 a_0 cos(pi/(n+2)))",
     "RiemannLab.cosPoly_width_num_le":
         "CLASSICAL, elementary: for such P with n >= 1 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt 2 - 1)^2 a_0, so the width constant of posWidth_width is at most (3 - 2 sqrt 2) a_0 / C for every degree; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.cosPolySharp_abs_coeff_one_le":
+        "CLASSICAL, elementary (sharp Fejer-Egervary-Szasz, small degree): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t and 1 <= n <= 4 then |a_1| <= 2 cos(pi/(n+2)) a_0",
+    "RiemannLab.cosPolySharp_sharp":
+        "CLASSICAL, elementary: for each 1 <= n <= 4 an explicit nonnegative cosine polynomial attains a_1 = 2 cos(pi/(n+2)) a_0, so the constant is optimal",
+    "RiemannLab.cosPolySharp_width_num_le":
+        "CLASSICAL, elementary: for such P with 1 <= n <= 4 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights":
+        "CLASSICAL, unconditional, finite-height: for real chi != 1 mod N with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit dVP threshold; explicit K; not PickHypF, not GRH",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights'":
+        "CLASSICAL, unconditional: same for real chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_all_heights":
+        "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included), at every Y >= 0 the truncated Pick form is >= -(1/pi) Gamma(sigma0)^2 (M + |C_chi|)^2 e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit threshold, M from compactness (not explicit); not PickHypF, not GRH",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
