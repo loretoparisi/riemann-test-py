@@ -174,9 +174,10 @@ contains no information about the zeros of L(χ) (F3 §2.10), so it cannot be tu
     42.5 at σ = 1.001, 1.01 and 1.05; for L(χ) it is 2999, 299 and 59.3.
   - So the (a)-argument goes through for O-FE, with a p-dependent constant, and (a) is true for O-FE: its zeros sit
     at fixed β₀ < 1.
-- **The global positivity failure is in the wrong place.** D(σ) for O-FE is **negative** on about σ ∈ [1.55, 2.9]:
-  −0.133 at 1.6, −0.192 at 1.8, −0.154 at 2.0 and −0.037 at 2.5, then +0.025 at 3. This is inside the half-plane of
-  absolute convergence. For L(χ), D > 0 for all σ > 1 (2.16 at σ = 2).
+- **The global positivity failure is in the wrong place.** D(σ) for O-FE is **negative** on about σ ∈ [1.51, 2.74]
+  (float; the sign changes are located by root finding in `l3_check.py` at σ ≈ 1.5088 and 2.7438): +0.0198 at 1.5,
+  −0.074 at 1.55, −0.133 at 1.6, −0.192 at 1.8, −0.154 at 2.0, −0.037 at 2.5, then +0.017 at 2.9 and +0.025 at 3.
+  This is inside the half-plane of absolute convergence. For L(χ), D > 0 for all σ > 1 (2.16 at σ = 2).
   - So one non-unitary prime breaks the positivity globally. But the contradiction-producing regime of every
     dVP/Ingham argument is σ → 1⁺, where the break is O(1).
 - **Rankin square.** The local series `Σ_m |c_m|² 3^{−mσ}/m` converges at σ = 1.7 (2.592). At σ = 1.6 it grows
@@ -213,11 +214,11 @@ the F3 list, (a)–(e). So the combination does not create a new mechanism; it j
      §2.2).
    - A substitute satisfying (i)+(ii) is GRH-strength (e), or conjectural (Deninger, Connes–Consani) and circular.
    - This is the L-function form of the closed obstructions O3/O4.
-3. **Degree-1 tensor powers (dVP/Ingham/Kim–Shahidi, §2.1)** give exactly (a), `β₀ ≤ 1 − c/log(|γ|+2)`, with c ≈ 0.05
-   at the first zero height. Raising the degree K gives no gain: the signal is bounded (`m₁/m₀ < 2`) and the noise is
+3. **Degree-1 tensor powers (dVP/Ingham/Kim–Shahidi, §2.1)** give exactly (a), `β₀ ≤ 1 − c/log(|γ|+2)`, with `c ≈ 1/R`
+   (`R ≈ 6.4`, from memory), i.e. a zero-free width `1/(R log(q|γ|)) ≈ 0.05` at the first zero height. Raising the degree K gives no gain: the signal is bounded (`m₁/m₀ < 2`) and the noise is
    `log Q_K`.
 4. **O-FE does violate the per-prime positivity.** The dVP bracket is negative at every power of 3, the total dVP
-   combination is negative on σ ≈ [1.55, 2.9], and the Rankin-square local factor has a pole at σ = 2β₀ = 1.6.
+   combination is negative on σ ≈ [1.51, 2.74] (float), and the Rankin-square local factor has a pole at σ = 2β₀ = 1.6.
    - But the violation is O(1) in the σ → 1⁺ regime where the arguments work.
    - It is detected only as a **local** singularity, and local factors cannot see the global zeros of L(χ₋₄)
      (Lemma L3.1).

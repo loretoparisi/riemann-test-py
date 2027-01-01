@@ -26,7 +26,7 @@ Closed outcome classes: (a) classical region, (b) region near `Re s = 1`, (c) ze
 | # | Result (precise form) | Status | Uses `\|a(p^m)\| ≤ 1`-type bound at each prime? | Blind to one changed Euler factor? | Zero output | Class |
 | --- | --- | --- | --- | --- | --- | --- |
 | T1 | **Turán's first and second main theorems.** For `z_j ∈ ℂ` and `b_j`, with `m ≥ 0`: (1st) if `min\|z_j\| ≥ 1` then `max_{m<ν≤m+n} \|Σ b_j z_j^ν\| ≥ (n/(2e(m+n)))^n \|Σ b_j\|`; (2nd) if `1 = \|z_1\| ≥ … ≥ \|z_n\|` then `max_{m<ν≤m+n} \|Σ b_j z_j^ν\| ≥ 2(n/(8e(m+n)))^n min_j \|b_1+…+b_j\|` | PROVED-lit: Turán, *Eine neue Methode in der Analysis* (1953); *On a New Method of Analysis and its Applications* (1984); sharpened constants by Sós–Turán, Makai, Kolesnik–Straus [from memory] | no: pure inequalities for complex numbers | — | none by itself | tool |
-| T2 | **Turán's proof of the classical region.** Apply T2 to `(−1)^ν(L′/L)^{(ν)}(s)/ν! = Σ_ρ (s−ρ)^{−ν−1} + …` at `s = 1 + 1/log T + it`, with the dominance `\|(L′/L)^{(ν)}(s)\| ≤ Z_ν(σ) := Σ Λ(n)(log n)^ν n^{−σ}` | PROVED-lit: Turán (1953, 1984); Montgomery, *Topics in Multiplicative Number Theory*, LNM 227 (1971), the Turán-method chapters [from memory] | yes, but only as a series inequality on `σ > 1` | **yes** (§2.3, Lemma C) | `σ > 1 − c/log(q(\|t\|+2))`; with Vinogradov-type bounds `1 − c(log T)^{−2/3}(log log T)^{−1/3}` | (a) |
+| T2 | **Turán's proof of the classical region.** Apply the second main theorem (T1) to `(−1)^ν(L′/L)^{(ν)}(s)/ν! = Σ_ρ (s−ρ)^{−ν−1} + …` at `s = 1 + 1/log T + it`, with the dominance `\|(L′/L)^{(ν)}(s)\| ≤ Z_ν(σ) := Σ Λ(n)(log n)^ν n^{−σ}` | PROVED-lit: Turán (1953, 1984); Montgomery, *Topics in Multiplicative Number Theory*, LNM 227 (1971), the Turán-method chapters [from memory] | yes, but only as a series inequality on `σ > 1` | **yes** (§2.3, Lemma C) | `σ > 1 − c/log(q(\|t\|+2))`; with Vinogradov-type bounds `1 − c(log T)^{−2/3}(log log T)^{−1/3}` | (a) |
 | T3 | **Turán-method density near `σ = 1`.** Halász–Turán (1969): `N(σ,T) ≪ T^{c(1−σ)^{3/2}} log^C T` for `σ` near 1 (with Vinogradov); Turán/Montgomery log-free and Linnik-type density for Dirichlet `L` | PROVED-lit [from memory: Halász–Turán, *J. Number Theory* 1 (1969); Montgomery LNM 227 ch. 12] | via the mollifier / dominance on `σ > 1` and `\|μ_χ\| ≤ 1` | no for the mollifier part (O-FE's `μ_G(p^m) ≍ p^{mβ₀}`), yes for the Turán part | quantitative count | (c) |
 | T4 | **Knapowski–Turán comparative PNT; Pintz's effective Ω.** If `L(ρ₀,χ) = 0`, `ρ₀ = β₀ + iγ₀`, then `max_{x ≤ X} \|ψ(x,χ)\| ≥ X^{β₀} exp(−c log X/log log X)` for `X ≥ X₀(ρ₀)` (Pintz 1980); sign changes of `ψ(x;q,a) − ψ(x;q,b)` in explicit intervals | PROVED-lit [from memory: Knapowski–Turán, *Comparative prime number theory I–VIII*, Acta Math. Hung. 1962–64; Pintz, *Acta Arith.* 1980] | no (explicit formula + T1/T2) | O-FE is detected: its `ψ_G − ψ_χ ≍ x^{β₀}` from the single prime `p` | zero ⇒ large ψ-error (the wrong direction for us) | type A |
 | T5 | **Turán (1948): partial sums `Σ_{n≤N} n^{−s}` zero-free in `σ > 1` for all large `N` ⇒ RH.** Montgomery (1983): the partial sums have zeros in `σ > 1 + (4/π − 1 − ε) log log N/log N` | PROVED-lit [from memory] | no | — | criterion refuted | (e), dead route |
@@ -83,13 +83,16 @@ Turán's zero-free-region argument (T2) uses the majorant only through the serie
 For `σ ∈ (1, 2]` and `ν ≥ 0`, `E_ν(σ)/Z_ν(σ) ≤ C_p ((σ−1)/(σ−β₀))^{ν+1}`, with `C_p` depending only on `p`. In particular
 `Σ_n |Λ_G(n)|(log n)^ν n^{−σ} ≤ (1 + C_p((σ−1)/(σ−β₀))^{ν+1}) Z_ν(σ)`.
 
-*Proof sketch.* `|Λ_G(p^m)| ≤ log p(1 + 2p^{mβ₀})`, so `E_ν ≤ 2 log p Σ_m (m log p)^ν p^{−m(σ−β₀)}`. Comparing the sum
-with its integral (the summand is unimodal in `m`) gives `≤ 2(ν!(σ−β₀)^{−ν−1} + log p·(ν/(e(σ−β₀)))^ν)`, and by
-Stirling the second term is `≪ √ν·ν!(σ−β₀)^{−ν−1}`. On the other side, `Z_ν(σ) = ν!(σ−1)^{−ν−1} + R_ν(σ)`, where
-`R_ν` is the `ν`-th derivative of the regular part of `−ζ′/ζ` at `σ`. The nearest singularity of that part is the
-trivial zero `−2`, at distance `> 3`, so `|R_ν| ≪ ν!·3^{−ν}`, which is `o(ν!(σ−1)^{−ν−1})`. Dividing gives the claim, up to
-a `√ν` factor absorbed by `(σ−1)/(σ−β₀) < 1` after adjusting `C_p`. ∎ (The `√ν` bookkeeping is not written out; the
-numerics show none is visible.)
+*Proof sketch.* `|Λ_G(p^m)| ≤ log p(1 + 2p^{mβ₀})`, so `E_ν ≤ 2 log p Σ_m h(m)` with `h(x) = (x log p)^ν p^{−x(σ−β₀)}`.
+The summand is unimodal in `m`, so the sum is at most `∫_0^∞ h + max h`. Here `∫_0^∞ h = ν!(σ−β₀)^{−ν−1}/log p` and
+`max h = (ν/(e(σ−β₀)))^ν ≤ ν!(σ−β₀)^{−ν}`, since `(ν/e)^ν ≤ ν!`. Hence, directly,
+
+  `E_ν ≤ 2ν!(σ−β₀)^{−ν−1}(1 + (σ−β₀) log p) ≤ 2(1 + 2 log p)·ν!(σ−β₀)^{−ν−1}`   (using `σ − β₀ < 3/2 < 2`).
+
+On the other side, `Z_ν(σ) = ν!(σ−1)^{−ν−1}(1 + ε_ν(σ))`, where `ε_ν` comes from the `ν`-th derivative of the regular part
+of `−ζ′/ζ` at `σ`. The nearest singularity of that part is the trivial zero `−2`, at distance `> 3`, so by Cauchy
+`|ε_ν(σ)| ≤ M(σ−1)((σ−1)/r)^ν` for any fixed `r < 3`, and `ε_ν → 0` as `σ → 1⁺`, uniformly in `ν ≥ 0`. Dividing gives the
+claim with `C_p ≤ 2(1 + 2 log p)(1 + o(1))` as `σ → 1⁺` (and some `C_p` depending only on `p` on all of `(1, 2]`). ∎
 
 `l1_check.py` C1 (p = 3, β₀ = 0.8, floats) gives:
 
@@ -103,7 +106,8 @@ numerics show none is visible.)
 The ratio equals `((σ−1)/(σ−β₀))^{ν+1}` to three or four digits for `ν ≥ 2`.
 
 **Consequence.** The series dominance that Turán's method needs holds for O-FE with a loss factor `1 + E_ν/Z_ν ≤ 1.27` for `σ ≤ 1.1`
-(C1; it is `< 1.5` on all of `(1, 2]` by the `ν = 0` case at `σ = 2`, hand estimate), which only changes the constant `c`. So Turán's method proves the classical region for O-FE, which is true: O-FE's planted zeros
+(C1). For `ν = 0` it is `≤ 1.54` on `(1, 2]` (float: `E_0/Z_0` = 0.268, 0.454, 0.513, 0.534, 0.532 at σ = 1.1, 1.3,
+1.5, 1.8, 2.0, with maximum ≈ 0.5345 near σ ≈ 1.84 on a grid of step 0.005), which only changes the constant `c`. So Turán's method proves the classical region for O-FE, which is true: O-FE's planted zeros
 are on `Re s = β₀`, far from `1`. The method cannot tell O-FE from `L(s,χ₋₄)`.
 
 **The pole-dominance barrier** [HEURISTIC, with the PROVED-here core above]. The majorant `Z_ν(σ)` is controlled by the
@@ -117,8 +121,11 @@ Let `P(X) = ∏_{j≤k}(1 − r_j X)` with `P(0) = 1` and `G = L(s,χ)·P(p^{−
 1. `G` is entire, with multiplicative coefficients periodic mod `q p^k`.
 2. The zeros added by `P` lie on the vertical lines `Re s = log|r_j|/log p`, in arithmetic progressions with step
    `2π/log p`, so each line carries `(log p/π)T + O(1)` zeros with `|γ| ≤ T`.
-3. If `|r_j| ≤ 1` for all `j`, all added zeros lie on `Re s ≤ 0`. The majorant holds at `p` if and only if (degree 1)
-   `|r| ≤ 1`.
+3. If `|r_j| ≤ 1` for all `j`, all added zeros lie on `Re s ≤ 0`. The "iff `|r| ≤ 1`" statement holds only for the
+   unitary bound (S5) with `θ = 0` on a degree-1 *total* local factor, i.e. the bound `|Σ_j r_j^m| ≤ 1` on `P` alone.
+   For the product `G = L·P`, the pointwise majorant `|χ(p)^m − Σ_j r_j^m| ≤ 1` generally **fails** even when every
+   `|r_j| ≤ 1` (e.g. `χ(p) = −1`, `r = 1/2`, `m = 1`: `|−1 − 1/2| = 3/2`), so `|r_j| ≤ 1` is necessary but not sufficient
+   for the majorant at `p`.
 4. O-FE is the case `r = α, β` with `αβ = p`, which also keeps an exact FE (F1 §2).
 
 So what the per-prime axiom excludes, at a single prime, is **a whole vertical line of zeros** of density `log p/π`, never
@@ -166,7 +173,7 @@ control (it separates). n/a = the hypotheses do not apply.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pointwise majorant `\|Λ_F\| ≤ Λ` itself | fails (Λ_DH unbounded, not on prime powers) | fails at `p` only | holds | holds (C3) | fails at `2` only | holds (`Λ_B ≥ 0`) | local axiom, no zero content |
 | T2 Turán classical region (series dominance, Lemma C) | fails at `σ > 1` (zeros there) | **holds** (loss ≤ 1.27 at σ ≤ 1.1) | holds | holds | holds (same argument at `p = 2`) | holds, BDV width | (a) |
-| T3 Turán/Halász density near 1 | fails | fails (line on `Re s = β₀` is far from 1; the mollifier part fails) | n/a (no FE / growth) | holds (finitely many planted zeros) | fails (line) | holds (Révész [from memory]) | (c) |
+| T3 Turán/Halász density near 1 | fails | **holds (proof fails)**: for `σ > β₀` the planted line contributes nothing, so the near-`σ = 1` density statement is true for O-FE, but the proof does not apply (the mollifier needs `μ_G ≪ n^ε`, and `μ_G(p^m) ≍ p^{mβ₀}`) | n/a (no FE / growth) | holds (finitely many planted zeros) | fails (line) | holds (Révész [from memory]) | (c) |
 | T4 Knapowski–Turán / Pintz Ω | zeros in `σ > 1`: trivially large | holds (and is sharp: `x^{β₀}` from `p`) | holds | holds (ψ-gap `≍ x^{β₀}`) | holds | holds | type A |
 | M1 majorant principle, H1 MV mean value | holds for the coefficients | holds (bounded coefficients) | holds | holds | holds | n/a or holds | (c)-input only |
 | M3 dlVP / Landau dominance | fails at `σ > 1` | holds | holds | holds | holds | holds | (a)/(b) |

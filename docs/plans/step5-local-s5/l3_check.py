@@ -72,10 +72,13 @@ if __name__ == "__main__":
         br = 3 + 4 * mp.re(c_ofe(m) * mp.expj(-m * t0 * mp.log(p))) + mp.cos(2 * m * t0 * mp.log(p))
         print(f"  {m}  {mp.nstr(c_ofe(m), 6):>10}  {mp.nstr(br, 6)}")
     print("sigma | p-part(O-FE) | p-part(chi) | total D (O-FE) | total D (chi)")
-    for sg in ["1.001", "1.01", "1.05", "1.2", "1.5"]:
+    for sg in ["1.001", "1.01", "1.05", "1.2", "1.5", "1.55", "1.6", "2.0", "2.9", "3.0"]:
         sg = mp.mpf(sg)
         print(f"  {mp.nstr(sg, 4):>6} {mp.nstr(local_dvp(c_ofe, sg, t0), 6):>12} {mp.nstr(local_dvp(c_chi, sg, t0), 6):>10}"
               f" {mp.nstr(total_dvp(sg, t0, True), 6):>14} {mp.nstr(total_dvp(sg, t0, False), 6):>12}")
+    r1 = mp.findroot(lambda x: total_dvp(x, t0, True), (mp.mpf("1.5"), mp.mpf("1.55")), solver="anderson")
+    r2 = mp.findroot(lambda x: total_dvp(x, t0, True), (mp.mpf("2.8"), mp.mpf("2.9")), solver="anderson")
+    print(f"total D (O-FE) < 0 on ({mp.nstr(r1, 5)}, {mp.nstr(r2, 5)}) (sign changes located by root finding)")
     print("Rankin-square local series at p (partial sums M=50,100,200); diverges iff sigma <= 2*b0 = 1.6:")
     for sg in ["1.7", "1.6", "1.5", "1.1"]:
         sg = mp.mpf(sg)

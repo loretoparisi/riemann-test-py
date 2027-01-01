@@ -27,8 +27,9 @@ Strand L4 looks at the explicit-formula and local-distribution side of this ques
   is (c).
 - Once (S5) holds at every prime, the degree-1 classification leaves exactly one function, `L(s,χ₋₄)` itself. No
   control exists in that class, and any further zero constraint *is* GRH for `χ₋₄`, which is (e).
-- On Weil's side, the per-prime unitary bound plus the archimedean term proves positivity only up to support `a ≈ 0.58`, where the
-  Weil form is already prime-free or nearly so. Beyond that the deficit grows like `e^a`.
+- On Weil's side, the per-prime unitary bound plus the archimedean term is numerically positive (float Rayleigh–Ritz, not a
+  proof) only up to support `a ≈ 0.58`, where the Weil form is already prime-free or nearly so. Beyond that the deficit
+  grows like `e^a`.
 
 ## 1. The blindness lemma
 ### 1.1 The FE-compatible local modifications
@@ -59,8 +60,9 @@ lie on `Re s = 1/2`.
 
 (3) **The new zeros are line-type.**
 - Each root `α = p^{β}e^{iφ}` contributes the zeros `s = β + i(φ + 2πk)/log p`, `k ∈ ℤ`: a full vertical arithmetic progression.
-- So `G` has `≍ T log p/π` zeros up to height `T` off the line whenever some `β ≠ 1/2`.
+- So `G` has `≍ T log p/π` zeros with `|γ| ≤ T` off the line whenever some `β ≠ 1/2`.
 - The Riemann–von Mangoldt count for `G` exceeds that for `L` by exactly `(T/π) log N + O(1)`, the conductor increase.
+  (All counts here are over `|γ| ≤ T`, both signs of the height, hence `T/π` rather than `T/2π`.)
 
 (4) **The explicit formula splits locally.** For every even `f ∈ C_c^∞` (or Gaussian), the zeros of `P_p(p^{-s})`
 satisfy their own **local explicit formula**:
@@ -170,18 +172,29 @@ every `p` gives, for `f = g * g̃` with `supp g ⊂ [−a, a]`, is
 Here `W_arch(f) = (log(q/π) + ψ(b))f(0) + ∫_0^∞ K(f(0) − f)`. The right-hand side is concave in the coefficient vector
 `c(n) ∈ [−1, 1]`, so its infimum over the box is attained at a sign vertex.
 
-Numerics (`l4_check.py` §B): piecewise-constant `g`, tent kernels, `N = 40…120`, thresholds stable to `10⁻³`, float.
+Numerics (`l4_check.py` §B): piecewise-constant `g` on `N` cells, tent kernels, float, uncertified.
+- **What `λ_min` is.** `λ_min` is the smallest eigenvalue of the Gram matrix of the form on the `N`-dimensional subspace of
+  step functions. By Rayleigh–Ritz it is an **upper bound** on the infimum of the (normalised) form over all `g` with
+  `supp g ⊂ [−a, a]`. A negative `λ_min` is therefore a genuine (float) witness of negativity, but a positive `λ_min` is only
+  numerical evidence of positivity, not a proof. Correspondingly `a*` (the first `a` with `λ_min < 0`) is an **upper
+  estimate** of the true threshold; it decreases slightly as `N` grows.
+- Thresholds: `a*(A1) = 0.4645` (N = 60) and `0.4643` (N = 90); `a*(A3) = 0.5822` (N = 60) and `0.5819` (N = 90).
+- **`a*` is not the F4 constant.** F4.1 gives a *provable* lower bound `c(a)` for the form, positive only for
+  `a ≤ a₀ = 0.22414`. `a*` is the discretised eigenvalue threshold under worst-case unitary signs. The two are different
+  quantities; on `(0.22414, a*)` positivity is only float evidence.
 
 | model | prime data | `a*` (first `a` with `inf λ < 0`) |
 | --- | --- | --- |
-| true `χ₋₄` | exact | none found up to `a = 1`; `λ_min ≈ 1.4·10⁻³` at `a = 1`, at the discretisation floor (cf. F4 table) |
-| A1 | `c(n) ∈ [−1,1]` independently for every prime power, `p = 2` free (O7-like) | **0.4643** (prime-free up to `log 2/2 = 0.3466`) |
+| true `χ₋₄` | exact | none found up to `a = 1`; `λ_min ≈ 1.4·10⁻³` at `a = 1` (N = 60) and `7.8·10⁻⁴` (N = 90). This is the discretisation floor falling with `N`; F4's `3·10⁻⁴` is the same floor at a finer grid |
+| A1 | `c(n) ∈ [−1,1]` independently for every prime power, `p = 2` free (O7-like) | **0.4645** (N = 60), 0.4643 (N = 90) (prime-free up to `log 2/2 = 0.3466`) |
 | A2 | multiplicative unitary `c(p^m) = cos(mθ_p)`, `p = 2` free | = A1, since A2 = A1 for `a < log 4/2` |
-| A3 | as A2 with `c(2^m) = 0` (conductor 4 forces ramification at 2) | **0.5819** (prime-free up to `log 3/2 = 0.5493`) |
+| A3 | as A2 with `c(2^m) = 0` (conductor 4 forces ramification at 2) | **0.5822** (N = 60), 0.5819 (N = 90) (prime-free up to `log 3/2 = 0.5493`) |
 
-- So per-prime unitarity proves positivity only slightly beyond the prime-free range: up to `a ≈ 0.58` with the conductor
-  constraint at 2.
-- That range contains one prime (3), and the FE alone already gives positivity up to `0.549` (Lemma F4.1/F4.2, blocked by DH).
+- So per-prime unitarity keeps the form numerically positive (float Rayleigh–Ritz) only slightly beyond the prime-free
+  range: up to `a ≈ 0.58` with the conductor constraint at 2.
+- That range contains one prime (3). Below `a = log 3/2 = 0.5493` the A3 form is prime-free, i.e. the FE alone determines
+  it (F4.2, blocked by DH). But a *proof* of positivity from the FE is known only for `a ≤ 0.22414` (F4.1); on
+  `(0.22414, 0.5493)` the FE-only form is only numerically positive.
 - The numerical value `λ(A3, 0.55) = 0.0691` vs `λ(χ, 0.55) = 0.0698` shows that the adversary's sign at 3 barely matters at
   the edge. The positive margin comes from the FE.
 
@@ -213,9 +226,11 @@ Numerics (`l4_check.py` §B): piecewise-constant `g`, tent kernels, `N = 40…12
 - Result: in the FE world the only fakes are `𝒢` (line-type, killed by density). In the unitary-but-no-FE world the fakes
   are O7/O8 (the explicit formula is unavailable). Their intersection is `{L(s,χ₋₄)}`: there is no control, and no proof.
 
-## 3. Numerics summary (`l4_check.py`, about 2 s, float, uncertified)
+## 3. Numerics summary (`l4_check.py`, about 2.5 s, float, uncertified)
 - §A: the local explicit formula for O-FE (`p = 3`, `β₀ = 0.8`) holds to `2·10⁻¹⁶`.
-- §B: the unitary-worst-case Weil thresholds are `a*(A1) = 0.4643` and `a*(A3) = 0.5819`. They are stable for `N = 40, 60, 90, 120`.
+- §B: the unitary-worst-case Weil thresholds (discretised Rayleigh–Ritz, so upper estimates of the true thresholds) are
+  `a*(A1) = 0.4645`, `a*(A3) = 0.5822` at `N = 60`, and `a*(A1) = 0.4643`, `a*(A3) = 0.5819` at `N = 90`.
+  `λ_min(χ₋₄)` at `a = 1` is `1.4·10⁻³` (N = 60) and `7.8·10⁻⁴` (N = 90), the discretisation floor.
 - §C: for the tent, the worst-case deficit grows like `e^a` (`−2.2, −25.7, −112, −373, −1108` at `a = 1…5`), while the true
   `W` stays at `0.2…0.39`.
 
@@ -242,12 +257,21 @@ Numerics (`l4_check.py` §B): piecewise-constant `g`, tent kernels, `N = 40…12
      BV/large sieve/BDH, and dlVP/Stechkin/Siegel/Goldfeld/Deuring–Heilbronn.
 2. **The only non-blind unconditional input is zero density** (mollifier `μ_F ≪ n^ε` at every prime power). It kills every
    FE-compatible fake, because they are all line-type. Its output is (c) and it is blind to `o(T)` off-line zeros.
-3. **Weil's side.** The pointwise unitary bound at every `p` plus the archimedean term proves positivity only for support
-   `a ≤ 0.5819`, with `p = 2` ramified (`0.4643` if it is not), float. The prime-free, FE-only range ends at `0.5493`. Beyond
-   that the deficit is `≍ −e^a` [PROVED-here]. The worst case is realised only by no-FE (O7/O8-type) data. With FE + (S5) at every
+3. **Weil's side.** The pointwise unitary bound at every `p` plus the archimedean term is numerically positive (float
+   Rayleigh–Ritz, an upper estimate, not a proof) only for support `a < a*`, with `a* = 0.5822` (N = 60) / `0.5819` (N = 90)
+   when `p = 2` is ramified, and `0.4645` / `0.4643` if it is not. The prime-free, FE-only range ends at `0.5493`, and
+   provable positivity (F4.1) is known only for `a ≤ 0.22414`, a different quantity. At large support the deficit is
+   `≍ −e^a` [PROVED-here]. The worst case is realised only by no-FE (O7/O8-type) data. With FE + (S5) at every
    prime the function *is* `L(s,χ₋₄)`, so the fake data cannot carry an FE.
 4. **Landing class.** What per-prime unitarity adds beyond the FE is exactly (c): it excludes the line-type fakes `𝒢`.
    Anything stronger concerns a set of zeros that no local datum can plant or detect. For fixed support that is (d), and for
    full support or square-root cancellation it is (e).
    - Stated structurally: under FE + (S5) everywhere, the axioms determine `L(s,χ₋₄)` uniquely. So "axioms ⇒ zero-free
      strip" is literally quasi-GRH for `χ₋₄`, and no local-to-global leverage remains.
+5. **Two further families, neither escapes** [PROVED-lit, from memory].
+   - **Levinson–Conrey positive proportion** (mollifier + approximate FE; Levinson 1974, Conrey 1989, and the
+     Dirichlet-L analogues). It uses `μ_F ≪ n^ε` at every prime power and the FE, so it is non-blind in the sense of §2.1,
+     but it produces a positive proportion of zeros **on** the line. It excludes no off-line zero: class (c).
+   - **Platt-type GRH verification to finite height** (rigorous interval-arithmetic zero counting for Dirichlet
+     L-functions, Platt 2013/2016). It confirms all zeros with `|γ| ≤ T₀` lie on the line for each fixed `T₀`. That is a
+     finite-height statement: class (d), silent beyond `T₀`, and it uses the specific function, not (S5).

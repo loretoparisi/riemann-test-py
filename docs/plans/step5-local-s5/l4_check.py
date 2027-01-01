@@ -146,12 +146,13 @@ if __name__ == "__main__":
     for a in (0.30, 0.34, 0.36, 0.40, 0.45, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90, 1.00):
         r = section_b(a)
         print(f"B. a={a:.2f} pp<=e^2a={r['pp']}: lmin chi={r['chi']:.4f}  A1={r['A1']:.4f}  A3={r['A3']:.4f}")
-    t1 = threshold("A1", 0.3466, 0.6)
-    t3 = threshold("A3", 0.5493, 1.0)
-    print(f"B. thresholds (N=60): a*(A1) = {t1:.4f} (log2/2 = {math.log(2)/2:.4f}); "
-          f"a*(A3) = {t3:.4f} (log3/2 = {math.log(3)/2:.4f})")
-    r80 = section_b(t1 + 0.01, 90)
-    print(f"B. N=90 check at a*(A1)+0.01: A1={r80['A1']:.4f}")
+    for NN in (60, 90):
+        t1 = threshold("A1", 0.3466, 0.6, N=NN)
+        t3 = threshold("A3", 0.5493, 1.0, N=NN)
+        print(f"B. thresholds (N={NN}): a*(A1) = {t1:.4f} (log2/2 = {math.log(2)/2:.4f}); "
+              f"a*(A3) = {t3:.4f} (log3/2 = {math.log(3)/2:.4f})")
+    r90 = section_b(1.0, 90)
+    print(f"B. N=90 at a=1.00: lmin chi={r90['chi']:.2e} (discretisation floor; cf. N=60 above)")
     for a in (1.0, 2.0, 3.0, 4.0, 5.0):
         arch, worst, true = section_c(a)
         print(f"C. tent a={a}: arch={arch:.3f}  worst unitary odd prime side={worst:.3f}  "

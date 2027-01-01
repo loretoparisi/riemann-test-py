@@ -4,7 +4,7 @@ Research-scout note, 1 Jan 2027. Theory only: no Lean change, no PR, not committ
 `docs/plans/step5-fe-euler/f1-selberg-class-converse.md` (branch `box/step5-fe-euler`; "F1" below, rows "F1.n").
 Citations marked [from memory] were not re-checked against the source, and their exact hypotheses may be off.
 
-Labels: [PROVED-lit] (with reference), [PROVED-here] (with proof), [HEURISTIC], [CONJ].
+Labels: [PROVED-lit] (with reference), [PROVED-here] (with proof), [COND X] (proved assuming conjecture X), [HEURISTIC], [CONJ].
 
 ## 0. Question
 Hexley's scout question, restricted to strand L2. Does any known unconditional result from the degree-classification
@@ -33,7 +33,7 @@ degree-1 `F ∈ S` forces something at an individual Euler factor".
 | 6 | `S_1 = {ζ(s+iθ), L(s+iθ,χ)}`, `χ` primitive | KP 1999; Soundararajan 2005 [PROVED-lit] | **y, at finitely many primes**: after EP + periodicity force `a(n)n^{iθ} = χ(n)` for `(n,q) = 1`, the Euler factors at `p \| q` are modified by an FE-compatible multiplier, and (S5) with `θ < 1/2` kills it (Lemma L2.1) [from memory on how exactly the published proofs phrase this step; the lemma itself is PROVED-here] | none beyond F1.4. It removes **local** zeros only |
 | 7 | Strong multiplicity one: `F, G ∈ S` with `a_F(p) = a_G(p)` (or `F_p = G_p`) for all but finitely many `p` ⇒ `F = G` | M. R. Murty – V. K. Murty, C. R. Acad. Sci. 319 (1994) [PROVED-lit, from memory] | **y, at the finitely many exceptional primes** (same mechanism as Lemma L2.1); (S4)/(S5) also enter at the other primes | none. It compares two functions and says nothing about where the zeros of either lie |
 | 8 | Strong multiplicity one with a sparse or mean-square exceptional set | KP, C. R. Acad. Sci. 332 (2001); Soundararajan, Canad. Math. Bull. 47 (2004) [from memory; exact hypotheses uncertain] | **n** (averages over `p`): the proofs run through `σ = 1` prime-sum or mean-value arguments | none ((b)-strength tools) |
-| 9 | Polynomial Euler product results: the form of `F_p` (degree `∂_F`; `∂_F ≥ d_F`?; `∂_F = d_F` conjectured); linear independence and unique factorisation in subclasses | Kaczorowski–Molteni–Perelli, *Linear independence in the Selberg class*, C. R. Math. Rep. Acad. Sci. Canada (1999); *Unique factorization results for semigroups of L-functions* (2002); *A converse theorem for Dirichlet L-functions*, Comment. Math. Helv. 85 (2010) [from memory] | **partly**: they use (S4)/(S5) locally to control the shape of `F_p` (for example a Cauchy–Hadamard argument as in F1 §0), and SOC or `σ = 1` averages for independence | none. The outputs are algebraic statements about local factors, whose zeros (S5) already puts in `σ ≤ θ` |
+| 9 | Polynomial Euler product results: the form of `F_p` (degree `∂_F`; `∂_F ≥ d_F`?; `∂_F = d_F` conjectured); linear independence and unique factorisation in subclasses | Kaczorowski–Molteni–Perelli, *Linear independence in the Selberg class*, C. R. Math. Rep. Acad. Sci. Canada (1999); *Unique factorization results for semigroups of L-functions* (2002); *A converse theorem for Dirichlet L-functions*, Comment. Math. Helv. 85 (2010) [from memory] | **partly**: they use (S4)/(S5) locally to control the shape of `F_p` (for example a Cauchy–Hadamard argument as in F1 §0), and SOC or `σ = 1` averages for independence [COND SOC: the independence / unique-factorisation results that use the Selberg orthonormality conjecture are conditional on it] | none. The outputs are algebraic statements about local factors, whose zeros (S5) already puts in `σ ≤ θ` |
 | 10 | Hamburger (1921), Bochner, Chandrasekharan–Narasimhan: a ζ-type FE + finite order + one pole ⇒ `F = cζ` | Hamburger, Math. Z. 10 (1921) [PROVED-lit] | **n**: no Euler product is used at all; per-prime data never enters | none. It identifies `F`, as in F1.1 |
 | 11 | "Local–global zero statement": off-line zero of `F ∈ S_1` ⇒ a defect at some individual `F_p` | — | — | **no such result is known** (§2.5). The statement "all `F_p` unitary ⇒ no off-line zero" is GRH for `S_1` [CONJ] |
 | 12 | Nearest relatives of #11: Connes' semilocal trace formula for a finite set of places; Weil/Burnol/Haran local distributions `W_v`; the Bombieri–Lagarias prime-by-prime split of the Li coefficients | Connes, Selecta 1999; Connes–Consani, Selecta 2021 (archimedean place, support `⊂ [2^{-1/2}, 2^{1/2}]`); Burnol (1998–2002); Haran (1990); Bombieri–Lagarias, JNT 77 (1999) [from memory] | **y** in form: each `W_p` is written from `α_j(p)` alone | the proved part is (d): the support is below `log 2`, so the prime side is empty and DH blocks it (F4.2). The full statement is (e) (Weil/Li positivity). No per-prime positivity that adds up to a zero statement is known |
@@ -74,13 +74,24 @@ Then `H ≡ 1`.
    `b(p^m) = (Σ_k s_k^m − Σ_i r_i^m)/m`.
 2. (S5) for both `F` and `G` gives `|b(p^m)| ≪ p^{mθ}`. By Newton's identities and Cauchy–Hadamard (the generating
    function `log H_p` has singularities exactly at the `1/r_i` and `1/s_k`), this gives `max(|r_i|, |s_k|) ≤ p^θ`.
-3. A zero or pole of `1 − r p^{-s}` has `Re s = log|r|/log p ≤ θ`. Since the `log p` (`p ∈ E`) are ℚ-linearly
-   independent, the zero and pole sets of `H` are the unions of those of the `H_p(p^{-s})`. So all zeros and poles of
-   `H` lie in `σ ≤ θ`.
-4. Dividing the two FEs gives `H(s) = c (Q/Q')^{1−2s} \bar H(1−s)`. So the zero/pole set is symmetric under
+3. A zero or pole of `1 − r p^{-s}` has `Re s = log|r|/log p ≤ θ`. The zero and pole sets of `H` are contained in the
+   union of those of the `H_p(p^{-s})` (cancellation can only remove points). So all zeros and poles of `H` lie in
+   `σ ≤ θ`.
+4. Dividing the two FEs gives `H(s) = c (Q′/Q)^{1−2s} \bar H(1−s)`. So the zero/pole set is symmetric under
    `σ ↦ 1 − σ`, and lies in `σ ≥ 1 − θ` as well.
-5. Since `θ < 1/2 < 1 − θ`, `H` has no zeros and no poles. A rational function in `p^{-s}` with no zeros or poles, and
-   with value 1 at `X = 0`, is `≡ 1`. ∎
+5. Since `θ < 1/2 < 1 − θ`, `H` has no zeros and no poles. `H` is a product over several primes, not a rational
+   function of a single `p^{-s}`, so a zero of `H_p(p^{-s})` could a priori cancel a pole of `H_q(q^{-s})`. This does not
+   happen at infinitely many points:
+   - every root `r` of the numerator or denominator of `H_p` gives a vertical progression
+     `s = log|r|/log p + i(arg r + 2πk)/log p`, `k ∈ ℤ`, of zeros or poles of `H_p(p^{-s})` (in lowest terms, zeros and
+     poles of `H_p` do not cancel among themselves);
+   - two such progressions for distinct primes `p ≠ q` meet in at most one point: two common points would give
+     `2π(k−k′)/log p = 2π(l−l′)/log q` with `k ≠ k′`, i.e. `log q/log p ∈ ℚ`, contradicting the ℚ-linear independence of the
+     `log p`;
+   - there are finitely many progressions in total, so if some `H_p` is non-constant, infinitely many points of one of its
+     progressions are uncancelled zeros or poles of `H`. Contradiction.
+
+   Hence every `H_p` is a rational function with no zeros or poles and `H_p(0) = 1`, i.e. `H_p ≡ 1`, and `H ≡ 1`. ∎
 
 **Sharpness [PROVED-here].**
 - At `θ = 1/2` the lemma fails. `G(s) = ζ(s)(1 − p^{1/2−s})` satisfies
@@ -127,7 +138,7 @@ The same argument covers O8″: there `P_d` is not even self-reciprocal, so `F_d
 - **Polynomial Euler product / KMP (row 9).** The local-shape results derive the form of `F_p` from (S4)/(S5). This is
   a Cauchy–Hadamard argument on each `p`-series, which is per prime but purely local.
   - The converse theorem for Dirichlet L-functions (KMP 2010) and the independence / unique factorisation results
-    identify functions or factorisations.
+    (the latter [COND SOC] where they rely on Selberg orthonormality) identify functions or factorisations.
   - None of them constrains `Z_glob`.
 - **Hamburger (row 10)** uses no Euler product. Per-prime data never enters, and the output is `F = cζ`.
   - The "per-prime" versions in the literature, such as Hamburger-type theorems for `L(s,χ)` with a prescribed
@@ -152,8 +163,10 @@ factor `F_p` violates (S5) or unitarity" [absence: to the best of my knowledge].
 - **Proved:** only `S = {∞}` with support in `[2^{-1/2}, 2^{1/2}]` (Connes–Consani 2021). There the prime side is empty,
   so DH is not excluded (F4.2), and the outcome is (d).
 - No individual finite `W_p` has a sign on the relevant cone that is both proved and useful. The full sum is the
-  criterion itself (e). [HEURISTIC: an individual `W_p` restricted to `f` supported in `(−log p, log p)` vanishes
-  identically, so per-prime positivity is empty at small support and sign-indefinite at large support.]
+  criterion itself (e). (Trivially, an individual `W_p` vanishes on `f` supported in `(−log p, log p)`, since it only
+  samples `f(m log p)`, `m ≥ 1`; at larger support it is `−2Σ_m Λ(p^m)Re(…)p^{−m/2}f(m log p)`, whose sign follows that of
+  `f(m log p)` and is indefinite on `f = g * g̃`. So per-prime positivity is empty at small support and sign-indefinite at
+  large support.)
 - The Bombieri–Lagarias arithmetic formula splits the Li coefficients `λ_n` into an archimedean term and a sum over
   primes. Its individual prime terms have no sign, and `λ_n ≥ 0 ∀n` ⇔ RH. This is (e).
 
