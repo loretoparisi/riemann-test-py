@@ -701,3 +701,13 @@ import RiemannLab
 #print axioms RiemannLab.finSpec_landau_norm_le_of_abs_re
 #print axioms RiemannLab.finSpec_landau_norm_le_of_norm
 #print axioms RiemannLab.finSpec_landau_fin
+#print axioms RiemannLab.summable_subtype_of_finset_bdd
+#print axioms RiemannLab.rpow_neg_two_eq_inv_sq
+#print axioms RiemannLab.LFunction_summable_order_rpow
+#print axioms RiemannLab.LFunction_summable_order_norm_rpow
+#print axioms RiemannLab.LFunction_summable_order_div_norm_sq
+#print axioms RiemannLab.LFunction_summable_zeros_norm_rpow
+#print axioms RiemannLab.LFunction_summable_zeros_div_norm_sq
+#print axioms RiemannLab.riemannZeta_summable_order_rpow
+#print axioms RiemannLab.riemannZeta_summable_order_norm_rpow
+#print axioms RiemannLab.riemannZeta_summable_order_div_norm_sq

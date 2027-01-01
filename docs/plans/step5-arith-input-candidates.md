@@ -640,3 +640,31 @@ density statement and says nothing about the location of the zeros (not RH or GR
 Numbers (`tests/test_step5_zero_sum_rpow.py`, evidence): over the first 200 zeros of `ζ` and their
 conjugates, `∑ (1 + |γ|)^{−1−ε} = 0.289` (`ε = 1/2`) and `0.039` (`ε = 1`), against the Lean
 constants `≈ 5018` and `≈ 3432` (truncated at `|k| ≤ 2·10⁶`).
+
+## 17. Status update, 1 Jan 2027: `Summable` zero sums and the Hadamard sum `∑ m(ρ)/|ρ|²` (CLASSICAL batch)
+
+New Lean file `ZeroSumSummable.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `summable_subtype_of_finset_bdd`: uniform bounds on finite sums of a nonnegative weight over
+  points with property `P` give `Summable` over the subtype `{u // P u}`.
+* `LFunction_summable_order_rpow`, `LFunction_summable_order_norm_rpow`: for `χ ≠ 1` mod `N`
+  and every `ε > 0`, `u ↦ m(u) (1 + |Im u|)^{−1−ε}` and `u ↦ m(u) |u|^{−1−ε}` are `Summable` over
+  the strip `1/4 ≤ Re u ≤ 1` (`m(u)` the order of the zero, `0` off the zeros).
+* `LFunction_summable_order_div_norm_sq`: the Hadamard sum `∑ m(ρ)/|ρ|²` converges.
+* `LFunction_summable_zeros_norm_rpow`, `LFunction_summable_zeros_div_norm_sq`: the same without
+  multiplicity, over the distinct zeros in `1/4 ≤ Re ρ ≤ 1` (uses `m(ρ) ≥ 1`, `ZeroMult.lean`).
+* `riemannZeta_summable_order_rpow`, `riemannZeta_summable_order_norm_rpow`,
+  `riemannZeta_summable_order_div_norm_sq`: the same for `ζ` over `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`.
+
+Proof: the finite-set bounds of §16 (`ZeroSumRpow.lean`) and `summable_of_sum_le`; `ε = 1` gives
+the exponent 2.
+
+**Honesty.** Classical (Hadamard; the convergence exponent of the zeros is at most 1), newly
+formalised, unconditional. A packaging of §16 as genuine `Summable` statements; a density
+statement that says nothing about the location of the zeros. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_zero_sum_summable.py`, evidence): over the first 200 zeros of `ζ` and
+their conjugates, `∑ 1/|ρ|² = 0.04207`; adding the Riemann–von Mangoldt tail estimate `0.00413`
+gives `0.04620`, against the classical value `2 + γ − log 4π = 0.046191…`; the Lean constant is
+`≈ 85793`.

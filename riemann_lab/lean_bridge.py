@@ -1359,6 +1359,24 @@ PROVED = {
         "CLASSICAL (finite-spectrum Landau lemma): for finitely many alpha_i in C and R > 0, if Re sum alpha_i^m <= C R^m for all m >= 1 then |alpha_i| <= R; Pringsheim-style proof via the generating function, no simultaneous approximation. The amplification step of the function-field RH proof; the number-field analogue is the existing Landau theorem, so this is not progress on RH/GRH",
     "RiemannLab.finSpec_landau_norm_le_of_norm":
         "CLASSICAL: the two-sided form, |sum alpha_i^m| <= C R^m for all m >= 1 implies |alpha_i| <= R",
+    "RiemannLab.summable_subtype_of_finset_bdd":
+        "uniform bounds on finite sums of a nonnegative weight over points with property P give Summable over the subtype {u // P u}",
+    "RiemannLab.LFunction_summable_order_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, u -> m(u) (1+|Im u|)^(-1-eps) is Summable over the strip 1/4 <= Re u <= 1 (m = order of the zero of L(s, chi))",
+    "RiemannLab.LFunction_summable_order_norm_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, u -> m(u)/|u|^(1+eps) is Summable over 1/4 <= Re u <= 1",
+    "RiemannLab.LFunction_summable_order_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 mod N, sum m(rho)/|rho|^2 over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.LFunction_summable_zeros_norm_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, sum |rho|^(-1-eps) over the distinct zeros of L(s, chi) with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.LFunction_summable_zeros_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum, distinct zeros): sum 1/|rho|^2 over the zeros of L(s, chi), chi != 1, with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.riemannZeta_summable_order_rpow":
+        "CLASSICAL, unconditional: for eps > 0, u -> m(u) (1+|Im u|)^(-1-eps) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_summable_order_norm_rpow":
+        "CLASSICAL, unconditional: for eps > 0, u -> m(u)/|u|^(1+eps) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_summable_order_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum): sum m(rho)/|rho|^2 over the zeros of zeta with 1/4 <= Re rho <= 1, |Im rho| >= 9 is Summable",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
