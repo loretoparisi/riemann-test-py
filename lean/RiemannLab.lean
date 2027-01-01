@@ -800,6 +800,8 @@ import RiemannLab.OmegaPsiZero
 import RiemannLab.OmegaPsiOrder
 import RiemannLab.Chi4PickTruncAllHeights
 import RiemannLab.Chi4PickTruncCertWindow
+import RiemannLab.Chi4PickTruncCertWindowGen
+import RiemannLab.Chi4PickTruncCertWindow153
 import RiemannLab.DirichletPickTruncAllHeights
 import RiemannLab.ZeroCountRect
 import RiemannLab.EdgeBoxCount
