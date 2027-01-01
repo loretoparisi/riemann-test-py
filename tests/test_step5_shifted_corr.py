@@ -242,3 +242,122 @@ def test_s3_P3_plancherel(s3):
         pl = p3["planted"][b]
         assert abs(pl["slope_planted"] - pl["predicted_slope"]) < 0.06
     assert p3["planted"]["0.6"]["slope_planted"] < 0.1  # range too short at beta = 0.6
+
+
+# ---------------------------------------------------------------- S4 controls O8', O8, O8''
+O8_PATH = ROOT / "docs" / "plans" / "step5-shifted-corr" / "o8_controls_results.json"
+
+
+@pytest.fixture(scope="module")
+def o8():
+    with open(O8_PATH) as fh:
+        return json.load(fh)
+
+
+def _dconv(a, b, n):
+    c = np.zeros(n + 1)
+    for d in range(1, n + 1):
+        if a[d] != 0:
+            c[d::d][: n // d] += a[d] * b[1 : n // d + 1]
+    return c
+
+
+def _dinv(a, n):
+    inv, acc = np.zeros(n + 1), np.zeros(n + 1)
+    for d in range(1, n + 1):
+        inv[d] = 1.0 / a[1] if d == 1 else -acc[d] / a[1]
+        if inv[d] != 0 and 2 * d <= n:
+            acc[2 * d :: d] += inv[d] * a[2 : n // d + 1]
+    return inv
+
+
+def test_o8prime_json(o8):
+    assert "uncertified" in o8["label"] and o8["xmax"] == 10 ** 7
+    xs = o8["x_grid"]
+    for b, d in o8["O8prime"].items():
+        b0 = float(b)
+        assert d["max_abs_f_n_le_1e6"] <= 1 + 1e-12 and d["max_abs_muF_n_le_1e6"] <= 1 + 1e-12
+        assert d["sieve_vs_convolution_maxdiff_f"] < 1e-12 and d["sieve_vs_inverse_maxdiff_muF"] < 1e-12
+        assert d["max_abs_LambdaF_over_Lambda"] <= 1 + 1e-12
+        assert abs(d["dpsi_over_xb0"][-1] + 1 / b0) < 0.01 * (1 / b0)
+        for h, r in d["transfer_ratio"].items():
+            assert max(r) < 0.01  # bound holds with > 100x slack
+        for h in ("2", "6"):
+            v = d["dC_over_xb0"][h]
+            assert abs(v[-1] / v[xs.index(10 ** 6)] - 1) < 0.02
+        # smoothed partial sums reproduce the exact continuation and its sign change at b0
+        for row in d["F_real_axis"]["rows"]:
+            assert abs(row["smoothed"][-1] - row["exact"]) < 1e-5
+        sg = [(r["sigma"] - b0, r["smoothed"][-1]) for r in d["F_real_axis"]["rows"]]
+        assert all(v < 0 for s, v in sg if s < -1e-9) and all(v > 0 for s, v in sg if s > 1e-9)
+
+
+def test_o8_json(o8):
+    D2 = {"0.6": 0.62, "0.75": 0.85, "0.9": 1.39}  # s4 values = partial sums at x = 1e7
+    for b, d in o8["O8"].items():
+        b0 = float(b)
+        assert d["max_abs_E1"] <= 1.0
+        assert d["max_abs_LambdaF_minus_abs_Lambdachi"] == 0.0
+        assert abs(d["D2"][-1] - D2[b]) < 0.01
+        assert abs(d["dpsi_over_xb0"][-1] + 1 / b0) < 0.01 * (1 / b0)
+        assert all(max(r) < 0.01 for r in d["transfer_ratio"].values())
+        assert all(1.0 < c < 1.25 for c in d["countS_over_asymp"])
+        rows = d["F_real_axis"]["rows"]
+        for r in rows:
+            if r["euler_with_tail"] is not None and r["sigma"] - b0 >= 0.05:
+                assert abs(r["smoothed"][-1] / r["euler_with_tail"] - 1) < 0.02
+            if r["sigma"] < b0 - 1e-9:
+                assert r["smoothed"][-1] < 0
+    # at b0 = 0.9 the partial sum 1.39 is not the limit (tail ~ E1((1-b0) log x) ~ 0.085)
+    assert o8["O8"]["0.9"]["D2_limit_est"] > 1.45
+
+
+def test_o8pp_json(o8):
+    exp = {"2": 0.6942, "3": 0.8791, "4": 0.9468, "5": 0.9752, "8": 0.9971}
+    for dd, e in o8["O8pp"].items():
+        assert abs(e["beta0"] - exp[dd]) < 1e-4
+        assert max(e["F_abs_at_zeros"]) < 1e-25 and min(e["L_abs_at_zeros"]) > 0.1
+        assert e["max_re_other_zeros"] < 0 and e["periodic"] and e["period_sum"] == 0
+        assert e["max_abs_f"] == 1.0 and e["not_periodic_mod_half"]
+    assert abs(o8["O8pp"]["2"]["beta0"] - math.log2((1 + 5 ** 0.5) / 2)) < 1e-12
+
+
+def test_o8pp_exact_small():
+    """Exact (integers): f_d = chi * c_d is periodic mod 2^{d+2}, |f_d| <= 1, period sums 0; root of P_d."""
+    import mpmath as mp
+
+    n0 = 4096
+    chi = _chi(np.arange(n0 + 1)).astype(float)
+    for d in (2, 3, 4, 8):
+        c = np.zeros(n0 + 1)
+        c[1] = 1
+        for k in range(1, d + 1):
+            c[2 ** k] = -1
+        f = _dconv(chi, c, n0).astype(np.int64)
+        per = 2 ** (d + 2)
+        assert np.array_equal(f[1 + per :], f[1 : n0 + 1 - per])
+        assert f[1 : per + 1].sum() == 0 and np.max(np.abs(f)) == 1
+        z = mp.findroot(lambda t: 1 - sum(t ** k for k in range(1, d + 1)), 0.6)
+        b0 = -mp.log(z, 2)
+        for k in (0, 1):
+            s = b0 + 2j * mp.pi * k / mp.log(2)
+            assert abs(1 - sum(mp.power(2, -j * s) for j in range(1, d + 1))) < 1e-12
+
+
+def test_o8prime_bounds_small_exact():
+    """n <= 1e4: f = chi * (mu_K n^{b0-1}), mu_K = (1*chi)^{-1}, by literal convolution; |f| <= 1, |mu_F| <= 1."""
+    n0 = 10 ** 4
+    chi = _chi(np.arange(n0 + 1)).astype(float)
+    one = np.ones(n0 + 1)
+    one[0] = 0
+    muK = _dinv(_dconv(one, chi, n0), n0)
+    assert muK[5] == -2 and muK[25] == 1 and muK[9] == -1 and muK[2] == -1 and muK[3] == 0
+    nn = np.arange(1, n0 + 1, dtype=float)
+    for b0 in (0.6, 0.75, 0.9):
+        g = np.zeros(n0 + 1)
+        g[1:] = muK[1:] * nn ** (b0 - 1)
+        f = _dconv(chi, g, n0)
+        assert np.max(np.abs(f[1:])) <= 1 + 1e-12
+        assert abs(f[2] + 2 ** (b0 - 1)) < 1e-12 and abs(f[5] - (1 - 2 * 5 ** (b0 - 1))) < 1e-12
+        muF = _dinv(f, 3000)
+        assert np.max(np.abs(muF[1:])) <= 1 + 1e-9

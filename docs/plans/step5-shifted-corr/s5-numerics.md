@@ -129,3 +129,21 @@ Definitions: f = Lambda chi, f~ = f + Lambda 1_odd b, b(n) = -2 n^{b0-1} cos(6.0
 | predicted 2 b0 - 1 | 0 (\|s\| < 0.1) | 0.2 | 0.5 | 0.8 |
 
 - R_true fluctuates in [0.15, 0.63] with no trend. At b0 = 0.6 the planted slope 0.068 is below the 0.1 threshold: this range is too short to separate 0 from 0.2 (the b-part alone has slope 0.19; top-half fit 0.24).
+
+## O8 control checks
+
+Script `o8_controls_check.py` (18 s, peak RSS 0.98 GB), data `o8_controls_results.json`; tests 13-17 in `tests/test_step5_shifted_corr.py`. Uncertified floats (mpmath 30 digits for L-values/roots). chi = chi_{-4}, x <= 1e7, h in {2,4,6}, b0 in {0.6, 0.75, 0.9}.
+Computed: O8' f = chi * (mu_K n^{b0-1}) with mu_K := Dirichlet inverse of 1*chi (coefficients of 1/zeta_K, K = Q(i)); f, mu_F by multiplicative sieve from the s4 local tables, equal to the literal convolution / Dirichlet inverse to 6e-16 for n <= 2000 (and independently in the tests to n <= 1e4). O8: greedy S as in s4 §3(a).
+
+**O8' (1) bounds: CONFIRMED.** max|f| = 1, max|mu_F| = 1 on n <= 1e6 (equality at f(1), mu_F(p) = 1 for p = 3 mod 4; min mu_F = -0.992 / -0.937 / -0.498); |Lambda_F| <= Lambda to 1e7.
+**psi: CONFIRMED.** (psi_F - psi_chi)/x^{b0} at 1e7 = -1.6664 / -1.3332 / -1.1110 vs -1/b0 = -1.6667 / -1.3333 / -1.1111.
+**(C_F - C_chi)/x^{b0} stable: PARTIAL.** s4's b0 = 0.75 numbers reproduced (h=2: 3.50 -> 3.54; h=4: -3.28 -> -3.41; h=6: 7.01 -> 7.03, x = 1e6 -> 1e7). h = 2, 6 move < 1% from 1e6 to 1e7 at every b0; **h = 4 drifts** monotonically from 1e5 to 1e7: -4.13 -> -4.35 (0.6), -3.11 -> -3.41 (0.75), -1.82 -> -2.27 (0.9, +10% per decade from 1e6). Order x^{b0} confirmed; a constant limit for h = 4 is not established at this range.
+**Transfer bound: CONFIRMED** with slack: |C_F - C_chi| / (8 log^2(x+h) x^{b0}/b0) <= 0.005 at all x, h, b0 (0.0010-0.0025 at 1e7).
+**Real-axis zero: CONFIRMED (genuine check; exact F known).** Smoothed sums S_N(sigma) = sum f(n) n^{-sigma} e^{-n/N}, N = 1e6, match L(sigma)/zeta_K(sigma+1-b0) to <= 3e-6 on sigma in [b0-0.08, b0+0.2]; sign change at b0 (S_N(b0) = 1.3e-6 / 1.6e-6 / 1.8e-6, shrinking ~ 1/N).
+
+**O8 (2) greedy S: CONFIRMED.** max|#S - T1| = 1.0 (< 1); |S(1e7)| = 930 / 8094 / 74292; #S / (x^{b0}/(2 b0 log x)) = 1.13 / 1.10 / 1.08 at 1e7, decreasing slowly (1/log x correction). |Lambda_F| = |Lambda chi| exactly.
+**psi: CONFIRMED.** -1.6679 / -1.3324 / -1.1102 at 1e7 (s4 numbers reproduced). **Transfer: CONFIRMED** (ratio <= 0.0055). **dC stable: CONFIRMED** to ~3% from 1e6 to 1e7 (h=2 at 1e7: 4.41 / 3.64 / 2.95 as in s4; h=6 at b0 = 0.6 moves 9.76 -> 8.36 from 1e5 to 1e6).
+**D(f,chi)^2: PARTIAL.** s4's 0.62 / 0.85 / 1.39 are the **partial sums at x = 1e7** (0.6202 / 0.8455 / 1.3905; at 1e5: 0.619 / 0.834 / 1.304). Tail estimate E1((1-b0) log x) gives limits ~0.620 / 0.849 / **1.475**: for b0 = 0.9 the quoted 1.39 is not D(f,chi;inf)^2.
+**Real-axis zero (heuristic): sign change VISIBLE.** For sigma > b0 the Euler product L(sigma) prod_{p in S} (1-p^{-sigma})/(1+p^{-sigma}) with the E1(a log x) tail matches S_N to < 0.7% (sigma >= b0+0.05; at b0+0.02 within 0.1-2.2%, S_N still converging). S_N(sigma) < 0 for sigma = b0 - 0.02..0.08 and S_N(b0) = 2e-5 / 6.6e-4 / 1.2e-3 (N = 1e6, shrinking with N): linear crossing at b0 - 0.0006 (0.9), within 4e-4 of b0 (0.75). Below b0 S_N is not N-converged for b0 >= 0.75 (e.g. -0.180, -0.184, -0.186 at sigma = 0.82, N = 1e5, 3e5, 1e6), consistent with the uncontrolled e^G.
+
+**O8'' (3): CONFIRMED.** Real roots beta0(d) = 0.69424 (= log2 phi to 1e-16), 0.87915, 0.94678, 0.97523, 0.99713 (d = 2,3,4,5,8). |F_d(beta0 + 2 pi i k/log 2)| <= 2e-30 for k = 0,1,2 with |L| in [0.43, 1.60] there (the zero is from P_d). Other roots of P_d have |X| >= 1.056, so their zeros have Re s <= -0.078. f_d = chi * c_d (literal convolution, n <= 2e4): periodic mod 2^{d+2}, not mod 2^{d+1}, period sum 0, max|f_d| = 1.
