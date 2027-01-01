@@ -60,6 +60,15 @@ must be known to at least about 56 digits to place the midpoint. We used 100 dig
 One caveat: finiteness of C(a) and C(b) assumes that no zero of f lies exactly on the lines Re w = 2a−1 or 2b−1 at some
 large height. The set of α where this happens is countable, and any zero high up adds less than e^{−πg/2} to C.
 
+*Review correction:* the exceptional set is not just the countable set of lines through zeros. C_f(α) can also be
+infinite when infinitely many high zeros approach the line Re w = 2α−1 fast enough (a limsup set, possibly uncountable).
+What is true, and enough, is that this set is Lebesgue-null. Since N_f(T) ≪ T log T (f is a fixed combination of two
+L-functions), Borel–Cantelli gives, for a.e. α, |2α−1−β_ρ| ≥ γ_ρ^{−2} for all but finitely many zeros ρ. The local
+factorisation log|f(w)| ≥ Σ_{|γ−t|<1} log|w−ρ| − O(log t) then gives |1/f| ≤ e^{O(log² t)} on that line, which
+|Γ|² dominates. The violation holds on an open set of pairs (a, b), the ones with a, b near the wide nodes and
+|(a+b)/2 − α*| < 2e-55. So almost every such pair is a rigorous violating triple with C(a), C(b), C(m) all finite,
+up to the numerics. The specific printed nodes are finite only "almost surely", not provably.
+
 ## Barrier statement
 
 Let 𝒜 be the class of functions D with these properties:
@@ -81,5 +90,16 @@ Two further points about this barrier:
   because of the factor e^{−πg/2} at g ≈ 85.7. Every test on nodes at spacing of about 1e-3 passes for f, just as it does
   for L (table, rows 3–5). A hypothetical proof of PickHypF through finite-precision or "generic node" arguments would
   therefore also "prove" it for f.
+* *Review correction (scope of the barrier).* The barrier blocks only arguments that are **uniform over 𝒜**, that is,
+  arguments that would apply verbatim to every conductor q. It does **not** block an argument that uses (i)–(iv) with
+  q = 4 exactly. For q = 4 these data already determine the function. An odd-type FE forces odd coefficients, and an
+  odd 4-periodic a with a(1) = 1 must be χ₋₄ (a(0) = a(2) = 0 and a(3) = −a(1)). Without the periodicity assumption,
+  the Kaczorowski–Perelli classification of the degree-1 extended Selberg class gives the same uniqueness: odd
+  parity, conductor 4, a(1) = 1 ⇒ D = L(s,χ₋₄). There is no Davenport–Heilbronn analogue at conductor 4, because it
+  needs two primitive characters of the same parity mod q. The DH example therefore needs q = 5, and f does **not**
+  have the same conductor as L(s,χ₋₄). So the correct conclusion is this: a valid proof must use some property that
+  separates L(s,χ₋₄) from f. That can be multiplicativity (the Euler product). It can also be the exact conductor-4
+  data, which by the uniqueness above carry the Euler product implicitly. The step "(i)–(iv) cannot prove PickHypF" is
+  valid only with q left free.
 * **It is consistent with the Lean equivalence.** The direction "off-line zero ⇒ ¬PickHypF" uses only analytic data, so
   it applies to f, and f confirms it. The barrier concerns the other direction, proving PickHypF itself.

@@ -29,8 +29,16 @@ def test_gamma_energy_closed_form():
 
 
 def test_gamma_not_pointwise_logconvex():
-    d2 = A5.gamma_pointwise_logconvex(sig=(0.1,), ys=(0.5, 10.0))
-    assert d2["0.1,0.5"] > 0 and d2["0.1,10"] < 0
+    # d^2/dsigma^2 log|Gamma(sigma+iy)|^2 = 2 Re psi'(sigma+iy) = 2 sum_n ((n+sigma)^2 - y^2)/((n+sigma)^2 + y^2)^2:
+    # positive only in a thin band |y| < ~sigma around y = 0 (the n = 0 term), negative already at y = 0.5 > sigma.
+    # (The earlier expectation d2(0.1, 0.5) > 0 was wrong: the value is -5.08.)
+    d2 = A5.gamma_pointwise_logconvex(sig=(0.1,), ys=(0.05, 0.5, 10.0))
+    assert d2["0.1,0.05"] > 0
+    assert d2["0.1,0.5"] < 0 and d2["0.1,10"] < 0
+    # independent check of the closed form against the partial-fraction series
+    n = np.arange(200000) + 0.1
+    series = 2 * np.sum((n * n - 0.25) / (n * n + 0.25) ** 2)
+    assert d2["0.1,0.5"] == pytest.approx(series, rel=1e-4)
 
 
 def test_pair_energy_closed_form_and_sign_rule():
@@ -49,9 +57,25 @@ def test_spike_amplitude_positive_and_matches():
     m = A5.FEModel(0.7, "sym2")
     A = A5.spike_amplitude(m)
     assert A > 0
-    d = 1e-3
-    c = A5.C(m, m.astar() + d, Y=30.0, n_gl=16)
-    assert d * c == pytest.approx(A, rel=0.05)
+    # C(alpha* +- d) = A/d + B0(+-) + O(d) with a regular part B0 ~ 0.1 >> A ~ 1e-5, so d*C(alpha* + d) is NOT close
+    # to A at d = 1e-3 (it is ~1e-4). Eliminate B0 with two distances on the same side: (C(d2) - C(d1))/(1/d2 - 1/d1)
+    # = A + O(B1 d1 d2).
+    a0 = m.astar()
+    d1, d2 = 2e-4, 1e-4
+    B = {}
+    for sgn in (1, -1):
+        c1, c2 = (A5.C(m, a0 + sgn * d, Y=30.0, n_gl=16) for d in (d1, d2))
+        assert (c2 - c1) / (1 / d2 - 1 / d1) == pytest.approx(A, rel=2e-3)
+        assert d1 * c1 > 2 * A                              # even at d = 2e-4 the naive d*C is ~3A, not A
+        B[sgn] = 2 * (c2 - A / d2) - (c1 - A / d1)          # regular part extrapolated to alpha*
+    assert 0.05 < B[1] < 0.2 and 0.05 < B[-1] < 0.2
+    # the regular part jumps across alpha* by 4 Re(conj(r) h0) (A4 local form; r, h0 from a circle around s0)
+    s0 = (1 - complex(m.beta0, A5.GAMMA1)) / 2
+    th = 2 * np.pi * (np.arange(64) + 0.5) / 64
+    z = s0 + 1e-3 * np.exp(1j * th)
+    r, h0 = np.mean((z - s0) * m.H(z)), np.mean(m.H(z))
+    assert abs(r) ** 2 == pytest.approx(A, rel=1e-9)
+    assert B[-1] - B[1] == pytest.approx(4 * (np.conj(r) * h0).real, rel=1e-3)
 
 
 def test_straddle_fails_one_sided_passes():

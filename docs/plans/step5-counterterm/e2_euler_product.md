@@ -42,6 +42,12 @@ information sits in the limit P -> infinity.
 
 ## (B) A bounded approximant at one point gives a zero-free half-plane. Proved, unconditional.
 
+*Review note:* hypotheses (i) and (ii) are used below but never defined in this note. Read them as
+(i) C_P(alpha) -> C(alpha) for every alpha in (3/4, 1) with C(alpha) < infinity, and (ii) limsup_P C_P(a) <= C(a) at
+every such a. The reviewer checked steps 1–6 of the proof below and found them correct, with no use of GRH. The
+ingredients are unconditional: the Mertens/PNT-in-AP limit 1/L_P(1) -> 1/L(1); (A); the sub-mean-value property;
+Montel/Vitali; and the identity theorem applied to the meromorphic H.
+
 **Lemma.** Let a be in (3/4, 1). If sup_P C_P(a) < infinity (for any of the variants), then L(w, chi) != 0 on
 Re w > 2a - 1. Also C(alpha) <= liminf C_P(alpha) on (a, 1).
 
@@ -59,7 +65,9 @@ Re w > 2a - 1. Also C(alpha) <= liminf C_P(alpha) on (a, 1).
 
 **Corollary.** If L has a zero beta0 + i gamma0 with beta0 > 1/2, then sup_P C_P(a) = infinity for every
 a < alpha* = (1 + beta0)/2. This includes all the points where C(a) is finite, which is every a except the countably
-many lines that carry zeros.
+many lines that carry zeros. *Review correction:* the exceptional set where C(a) = infinity is Lebesgue-null and contains those
+lines, but it need not be countable. High zeros that approach a line fast enough also make C infinite there. See the
+matching correction in `e1_davenport_heilbronn.md`. The corollary is unaffected.
 
 So an off-line zero does **not** leave C_P(alpha*) bounded while C(alpha*) = infinity. Instead the approximants blow
 up on the whole interval to the left of alpha*. Their pointwise limit is still log-convex in [0, infinity] (it is

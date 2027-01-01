@@ -90,6 +90,10 @@ Pick (midpoint log-convexity where finite) on (3/4, 1):
   - With a zeta zero (a branch point of B), the Plancherel proof breaks. Numerically, no violation was seen. This is
     unproved either way.
 - Neither is unconditional. Neither makes C-Pick easier: E_A needs more, and E_B detects less.
+- *Review correction (minor):* "finite except at alpha*" in the table above should read "finite off a Lebesgue-null set
+  that contains the lines alpha*". High zeros accumulating near a line can also make the energy infinite (see the E1
+  review correction). This does not affect the Pick equivalences: the converse directions need only one interior
+  blow-up line with finite values at almost every nearby node.
 
 ## 4. Numerical tests with planted zeros (`riemann_lab/t3_pick.Model` factor; beta0 = 0.845, gamma = 1, alpha* = 0.9225)
 
