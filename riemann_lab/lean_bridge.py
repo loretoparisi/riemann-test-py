@@ -1485,6 +1485,82 @@ PROVED = {
         "CLASSICAL, unconditional, finite-height: enlarged window (2Y <= 153 or explicit ZFR) from the certified box of height 153 (Cert/M41); not PickHypF, not GRH",
     "RiemannLab.countertermTrunc_pick_ge_chi4_cert153_full_window":
         "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 76, full node window (3/4, 1), explicit K, no hypotheses; not PickHypF, not GRH",
+    "RiemannLab.posWidth_max_eq":
+        "CLASSICAL, elementary: the maximum of B/(t+1) - A/t over t > 0 is attained at t = sqrt A / (sqrt B - sqrt A), where it equals (sqrt B - sqrt A)^2",
+    "RiemannLab.posWidth_341_eq":
+        "CLASSICAL: 3 + 4 cos t + cos 2t = 2 (1 + cos t)^2 (real form of the 3-4-1 inequality)",
+    "RiemannLab.posWidth_P2_expand":
+        "CLASSICAL: expansion of P2(t) = (1 + cos t)(1/2 + cos t)^2 as the cosine polynomial 5/4 + 2 cos t + cos 2t + (1/4) cos 3t",
+    "RiemannLab.finSpec_hasSum_genfun":
+        "CLASSICAL (finite-spectrum Landau lemma): closed form of the generating function sum (C R^m - Re sum alpha_i^m) z^m",
+    "RiemannLab.finSpec_landau_norm_le_of_abs_re":
+        "CLASSICAL (finite-spectrum Landau lemma): the two-sided corollary, |Re sum alpha_i^m| <= C R^m for all m >= 1 implies |alpha_i| <= R",
+    "RiemannLab.finSpec_landau_fin":
+        "CLASSICAL (finite-spectrum Landau lemma): specialisation to a family indexed by Fin n",
+    "RiemannLab.rpow_neg_two_eq_inv_sq":
+        "elementary: x^(-(1+1)) = (x^2)^(-1) for x >= 0",
+    "RiemannLab.norm_le_mul_norm_sub_of_le":
+        "elementary: |u| <= (1 + |s|/delta) |s - u| when |s - u| >= delta > 0",
+    "RiemannLab.sub_one_le_norm_sub":
+        "points of the strip 1/4 <= Re u <= 1 stay at distance >= Re s - 1 from s",
+    "RiemannLab.quarter_sub_le_norm_sub":
+        "points of the strip 1/4 <= Re u <= 1 stay at distance >= 1/4 - Re s from s",
+    "RiemannLab.exists_dist_strip":
+        "a point with Re s > 1 or Re s < 1/4 is at positive distance from the strip 1/4 <= Re u <= 1",
+    "RiemannLab.re_inv_sub_eq":
+        "Re 1/(s - u) = (Re s - Re u)/|s - u|^2",
+    "RiemannLab.re_inv_sub_nonneg":
+        "Re 1/(s - u) >= 0 when Re u <= Re s",
+    "RiemannLab.cosPoly_continuous":
+        "CLASSICAL, elementary: a cosine polynomial P(t) = sum_{k<=n} a_k cos(k t) is continuous",
+    "RiemannLab.cosPoly_integral_cos_int":
+        "CLASSICAL, elementary: int_0^{2 pi} cos(m x) dx = 2 pi [m = 0] for m in Z",
+    "RiemannLab.cosPolySharpAll_sum_cos_node":
+        "CLASSICAL, elementary (discrete orthogonality): sum_{j<n+2} cos(m (2j+1) pi/(n+2)) = 0 for 0 < m < n + 2",
+    "RiemannLab.cosPolySharpAll_quadrature":
+        "CLASSICAL, elementary (positive quadrature identity): for n >= 1, sum_{j<n+2} (cos h - cos t_j) P(t_j) = (n+2)(a_0 cos h - a_1/2), h = pi/(n+2)",
+    "RiemannLab.cosPolySharpAll_weight_nonneg":
+        "CLASSICAL, elementary: the quadrature weights cos(pi/(n+2)) - cos(t_j) are nonnegative",
+    "RiemannLab.cosPolySharpAll_coeff_one_le":
+        "CLASSICAL, elementary (sharp Fejer-Egervary-Szasz, every degree): one-sided bound a_1 <= 2 cos(pi/(n+2)) a_0 for a nonnegative cosine polynomial of degree n >= 1",
+    "RiemannLab.cosPolySharpAll_width_const_le":
+        "CLASSICAL, elementary: the width constant (sqrt a_1 - sqrt a_0)^2 / C is at most (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0 / C",
+    "RiemannLab.cosPolySharpAll_sq_add_sq":
+        "CLASSICAL, elementary: the squared modulus of the extremal exponential sum, written as a cosine polynomial",
+    "RiemannLab.cosPolySharpAll_eigen_sum":
+        "CLASSICAL, elementary (eigenvector identity): sum_{k<n} c_k c_{k+1} = cos(pi/(n+2)) sum_{k<n+1} c_k^2 for the extremal coefficients",
+    "RiemannLab.cosPolySharpAll_wit_nonneg":
+        "CLASSICAL, elementary: the extremal cosine polynomial of degree n is nonnegative",
+    "RiemannLab.cosPolySharpAll_wit_zero_pos":
+        "CLASSICAL, elementary: the constant coefficient of the extremal cosine polynomial is positive",
+    "RiemannLab.cosPolySharpAll_wit_one":
+        "CLASSICAL, elementary: the first coefficient of the extremal cosine polynomial attains 2 cos(pi/(n+2)) times its constant coefficient",
+    "RiemannLab.PolyaVinogradov.pv_geom_norm_le":
+        "CLASSICAL: geometric sums on the unit circle, |sum_{n<H} z^n| <= 2/|1 - z| for |z| = 1, z != 1",
+    "RiemannLab.PolyaVinogradov.pv_inv_chord_le":
+        "CLASSICAL (chord bound): for 0 < k < N, 2/|1 - e(k/N)| <= (N/2)(1/k + 1/(N-k))",
+    "RiemannLab.PolyaVinogradov.pv_harmonic_sum_le":
+        "CLASSICAL: sum_{0<k<N} (1/k + 1/(N-k)) <= 2 H_N",
+    "RiemannLab.PolyaVinogradov.pv_interval_exp_sum_le":
+        "CLASSICAL: for a != 0 in ZMod N, |sum_{n<H} e(a(M+n))| <= (N/2)(1/k + 1/(N-k)) with k = a.val",
+    "RiemannLab.LOneBound.rpow_neg_le_inv":
+        "elementary: n^(-sigma) <= 1/n for sigma >= 1",
+    "RiemannLab.LOneBound.term_eq_lterm":
+        "the Dirichlet series term chi(n) n^(-sigma) agrees with the L-series term",
+    "RiemannLab.LOneBound.sum_block_char_eq_zero":
+        "CLASSICAL: sum_{r<N} chi(kN + r) = 0 for a nontrivial character mod N",
+    "RiemannLab.LOneBound.norm_block_le":
+        "CLASSICAL (block bound): for k >= 1, |sum_{r<N} chi(kN+r)(kN+r)^(-sigma)| <= N((kN)^(-sigma) - ((k+1)N)^(-sigma))",
+    "RiemannLab.LOneBound.norm_partial_le":
+        "CLASSICAL (partial sums): for sigma >= 1 and every K, |sum_{n < N(K+1)} chi(n) n^(-sigma)| <= H_N + N(N^(-sigma) - ((K+1)N)^(-sigma))",
+    "RiemannLab.LFunction_chi4_ne_zero_box_gen_or_explicit":
+        "CLASSICAL, finite-height: L(w, chi_{-4}) != 0 on lo <= Re w, |Im w| <= T when 1/2 < lo and either T <= T0 (zero-free box certified to height T0) or lo lies right of the explicit zero-free region",
+    "RiemannLab.joint_zero_finset":
+        "CLASSICAL: the zeros of L(., chi) in closedBall (4 + i tau0) (77/20) form a finite set of cardinality <= log(10 N (|tau0| + 8) Z(3/2)) / log(78/77)",
+    "RiemannLab.joint_bound_of_sep":
+        "CLASSICAL: a height tau in [tau0 - 1/2, tau0 + 1/2] far from the zeros of L(., chi) near 4 + i tau0 is good: L(sigma + i tau, chi) != 0 and |1/L| <= exp(joint_goodExp2 chi tau0) on 1/4 <= sigma <= 3",
+    "RiemannLab.joint_edge_bound_of_good_height":
+        "CLASSICAL: edge bound at a joint good height, on both edges Im w = +-tau, for every chi != 1",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}
@@ -1582,6 +1658,42 @@ def classify(axioms: dict[str, set[str]]) -> dict:
             "open": [n for n in OPEN if n in axioms and "sorryAx" in axioms[n]]}
 
 
+_PRINT_AXIOMS = re.compile(r"^\s*#print\s+axioms\s+(\S+)\s*$", re.M)
+
+
+def audit_file_names(path: Path | None = None) -> list[str]:
+    """Names listed by a `#print axioms` line in lean/Audit.lean, in file order."""
+    text = (path or LEAN_DIR / "Audit.lean").read_text()
+    return _PRINT_AXIOMS.findall(text)
+
+
+def registry_consistency(audit_names: list[str] | None = None) -> list[str]:
+    """Both directions between the registry (PROVED, OPEN) and the `#print axioms` lines of Audit.lean:
+    every registered name must have an audit line, and every audited name must be registered.
+    Needs no Lean toolchain. Returns the list of problems (empty when consistent)."""
+    names = audit_file_names() if audit_names is None else list(audit_names)
+    registered = set(PROVED) | set(OPEN)
+    printed = set(names)
+    problems = []
+    for n in PROVED:
+        if n not in printed:
+            problems.append(f"{n}: registered as proved but has no #print axioms line in Audit.lean")
+    for n in OPEN:
+        if n not in printed:
+            problems.append(f"{n}: registered as open but has no #print axioms line in Audit.lean")
+    seen = set()
+    for n in names:
+        if n not in registered:
+            problems.append(f"{n}: audited in Audit.lean but not registered in PROVED or OPEN")
+        if n in seen:
+            problems.append(f"{n}: audited more than once in Audit.lean")
+        seen.add(n)
+    both = set(PROVED) & set(OPEN)
+    for n in sorted(both):
+        problems.append(f"{n}: registered both as proved and as open")
+    return problems
+
+
 def audit(timeout: int = 1800) -> dict:
     lake = find_lake()
     if lake is None:
@@ -1589,6 +1701,9 @@ def audit(timeout: int = 1800) -> dict:
     r = _run([lake, "env", "lean", "Audit.lean"], timeout)
     out = r.stdout + r.stderr
     res = classify(parse_axioms(out))
+    reg = registry_consistency()
+    res["problems"] = res["problems"] + reg
+    res["ok"] = res["ok"] and not reg
     res.update({"skipped": False, "raw": out, "returncode": r.returncode})
     res["ok"] = res["ok"] and r.returncode == 0
     return res

@@ -1,3 +1,6 @@
+"""Numerical companion of the sharp width lemma of the de la Vallee Poussin method
+(lean/RiemannLab/PositivityWidth.lean): max_{t>0} (B/(t+1) - A/t) = (sqrt B - sqrt A)^2, the width constants
+kappa for the 3-4-1 and P2 positivity polynomials, and their sharpness. Evidence, not proof."""
 import numpy as np
 
 from riemann_lab import step5_positivity_width as pw

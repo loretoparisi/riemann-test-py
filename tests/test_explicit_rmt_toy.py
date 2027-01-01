@@ -1,3 +1,10 @@
+"""Checks for the explicit formula (riemann_lab.explicit_formula), the toy trace formula
+(riemann_lab.toy_trace) and the GUE spacing statistics of the zeta zeros (riemann_lab.rmt).
+
+The explicit formula residual vanishes on the first 60 zeros and becomes large when an off-line zero is
+injected or a zero is removed; the toy trace formula agrees on its spectral, geometric and matrix sides;
+the nearest-neighbour spacings of the zeros in [10^4, 1.1*10^4] are closer to GUE than to GOE or Poisson.
+Numerical evidence only."""
 import numpy as np
 import pytest
 

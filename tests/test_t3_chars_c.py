@@ -1,6 +1,7 @@
 """Fast checks for Track 3 chars batch C (cached JSON + small recomputations); numerical evidence only."""
 import copy
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -42,14 +43,37 @@ def test_error_model_synthetic_laplace():
     assert p["gl32_within_err"]
 
 
+def _assert_reproduced(new, old, path="summary"):
+    """Compare a recomputed analysis with the stored one.
+
+    Eigenvalues are computed by the platform's BLAS/LAPACK, so the last bits differ between CPUs even
+    with the same Python, numpy and scipy versions. Floating-point values agree to 1e-10 relative or
+    1e-14 absolute (below the scaled error bars used by the analysis); every verdict, flag, count and
+    key must still match exactly.
+    """
+    if isinstance(old, dict):
+        assert isinstance(new, dict) and new.keys() == old.keys(), path
+        for k in old:
+            _assert_reproduced(new[k], old[k], f"{path}.{k}")
+    elif isinstance(old, (list, tuple)):
+        assert isinstance(new, (list, tuple)) and len(new) == len(old), path
+        for i, (a, b) in enumerate(zip(new, old)):
+            _assert_reproduced(a, b, f"{path}[{i}]")
+    elif isinstance(old, float):
+        assert isinstance(new, (float, int)) and not isinstance(new, bool), path
+        assert math.isclose(new, old, rel_tol=1e-10, abs_tol=1e-14), (path, new, old)
+    else:
+        assert new == old, (path, new, old)
+
+
 @pytest.mark.parametrize("label", CC.LABELS_C)
 def test_json_consistent(label):
     r = _load(label)
     s = r["summary"]
     assert r["rules"]["base"] == [CC.Y_BASE, 24] and r["complex_character"] == (label in CC.COMPLEX)
-    # the stored analysis is reproduced exactly from the cached C values
+    # the stored analysis is reproduced from the cached C values, up to rounding of the last bits
     r2 = CC.analyse(copy.deepcopy(r))
-    assert r2["summary"] == s
+    _assert_reproduced(r2["summary"], s)
     floor = s["eps_Y"] + s["mp_dev"] + CC.EPS0
     for p in r["pick"]:
         lam, err = p["lambda_min_scaled"], p["err_bound"]
@@ -72,6 +96,10 @@ def test_recompute_small_pick_chi13_1():
     Cf = lambda a: cache.setdefault(a, T.counterterm(m, a, Y=CC.Y_BASE))
     P = CC.pick_exact(Cf, rec["nodes"])
     stored = dict((float(a), c) for a, c in r["C24"])
-    assert all(cache[a] == stored[a] for a in cache)
+    # recomputation agrees with the stored values to rounding error (bit-identical only on the same platform)
+    assert cache
+    for a in cache:
+        assert math.isclose(cache[a], stored[a], rel_tol=1e-13, abs_tol=0.0), (a, cache[a], stored[a])
     lam = float(np.linalg.eigvalsh(CC.scaled(P))[0])
-    assert lam == rec["lambda_min_scaled"] and lam > rec["err_bound"]
+    assert abs(lam - rec["lambda_min_scaled"]) <= rec["err_bound"]
+    assert lam > rec["err_bound"]

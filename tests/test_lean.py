@@ -67,6 +67,7 @@ def test_lean_Mt_is_M_minus_inverse_L1():
     assert abs(B.Mt_direct(chi, x) - (complex(ser(x)) - complex(hlr.inv_L1(chi)))) < 1e-9
 
 
+@pytest.mark.lean
 @pytest.mark.skipif(B.find_lake() is None or not (B.LEAN_DIR / ".lake" / "build").exists(),
                     reason="lake not installed or lean/ not built")
 def test_lean_audit():
@@ -77,3 +78,23 @@ def test_lean_audit():
 def test_parse_axioms_primed_name():
     ax = B.parse_axioms("'RiemannLab.grh_of_finiteNorms'' depends on axioms: [propext, Quot.sound]\n")
     assert ax["RiemannLab.grh_of_finiteNorms'"] == {"propext", "Quot.sound"}
+
+
+def test_registry_matches_audit_file_both_ways():
+    """Every registered proved/open theorem has a `#print axioms` line in lean/Audit.lean, and every
+    audited name is registered. Pure text check, no Lean toolchain needed."""
+    assert B.registry_consistency() == []
+    names = B.audit_file_names()
+    assert set(B.PROVED) <= set(names)
+
+
+def test_registry_consistency_detects_both_directions():
+    names = B.audit_file_names()
+    proved = next(iter(B.PROVED))
+    missing = [n for n in names if n != proved]
+    probs = B.registry_consistency(missing)
+    assert any(proved in p and "no #print axioms" in p for p in probs)
+    probs = B.registry_consistency(names + ["RiemannLab.not_registered_anywhere"])
+    assert any("not_registered_anywhere" in p and "not registered" in p for p in probs)
+    probs = B.registry_consistency(names + [proved])
+    assert any(proved in p and "more than once" in p for p in probs)

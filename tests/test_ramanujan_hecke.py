@@ -1,3 +1,7 @@
+"""Checks for the Ramanujan x Masullo investigation (riemann_lab.ramanujan, hecke and related modules):
+primitive Dirichlet characters and their L-functions, the explicit formula for chi mod 5, Euler products,
+Nicolas's primorial criterion, Ramanujan's Master Theorem and the Mellin transforms, Hardy spaces, the
+Hardy-Littlewood series against the zero expansion, Ramanujan sums, tau and Delta. Numerical evidence only."""
 import math
 
 import mpmath as mp
