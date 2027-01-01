@@ -1421,6 +1421,10 @@ PROVED = {
         "CLASSICAL, elementary: for each 1 <= n <= 4 an explicit nonnegative cosine polynomial attains a_1 = 2 cos(pi/(n+2)) a_0, so the constant is optimal",
     "RiemannLab.cosPolySharp_width_num_le":
         "CLASSICAL, elementary: for such P with 1 <= n <= 4 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.cosPolySharpAll_abs_coeff_one_le":
+        "CLASSICAL, elementary (sharp Fejer-Egervary-Szasz, every degree): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t and n >= 1 then |a_1| <= 2 cos(pi/(n+2)) a_0, by the positive quadrature sum_j (cos h - cos t_j) P(t_j) = (n+2)(a_0 cos h - a_1/2), t_j = (2j+1)pi/(n+2); sharpness for n >= 5 not formalised",
+    "RiemannLab.cosPolySharpAll_width_num_le":
+        "CLASSICAL, elementary: for such P with n >= 1 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0 in every degree; real analysis only, not progress on RH/GRH or PickHypF",
     "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights":
         "CLASSICAL, unconditional, finite-height: for real chi != 1 mod N with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit dVP threshold; explicit K; not PickHypF, not GRH",
     "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights'":

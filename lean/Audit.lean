@@ -738,3 +738,10 @@ import RiemannLab
 #print axioms RiemannLab.cosPoly_coeff_zero_nonneg
 #print axioms RiemannLab.cosPoly_abs_coeff_le
 #print axioms RiemannLab.cosPoly_width_num_le
+#print axioms RiemannLab.cosPolySharpAll_sum_cos_node
+#print axioms RiemannLab.cosPolySharpAll_quadrature
+#print axioms RiemannLab.cosPolySharpAll_weight_nonneg
+#print axioms RiemannLab.cosPolySharpAll_coeff_one_le
+#print axioms RiemannLab.cosPolySharpAll_abs_coeff_one_le
+#print axioms RiemannLab.cosPolySharpAll_width_num_le
+#print axioms RiemannLab.cosPolySharpAll_width_const_le
