@@ -1,3 +1,6 @@
+"""Checks for the zeta zero machinery (riemann_lab.zeta, riemann_lab.zeros): the first zero, the numpy
+Riemann-Siegel Z against mpmath, Gram points, the zero counts N(100) = 29 and N(1000) = 649, zero finding in
+[100, 130], and the verification that all zeros in [1000, 1200] are on the critical line."""
 import mpmath as mp
 import numpy as np
 import pytest

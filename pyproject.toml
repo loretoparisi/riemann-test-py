@@ -15,3 +15,9 @@ rigorous = ["python-flint"]   # Arb ball arithmetic for li_rigorous (falls back 
 
 [tool.setuptools]
 packages = ["riemann_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "lean: needs the Lean toolchain (lake) and a built lean/; run by the python-lean CI job",
+]

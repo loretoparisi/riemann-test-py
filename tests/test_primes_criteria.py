@@ -1,3 +1,6 @@
+"""Checks for the prime-counting and arithmetic criteria in riemann_lab.primes and riemann_lab.criteria:
+pi(x) and its explicit formula, Schoenfeld's bound, Robin's and Lagarias's inequalities, Mertens' function
+and Li's coefficients, on small ranges. Numerical evidence only."""
 import numpy as np
 import pytest
 
