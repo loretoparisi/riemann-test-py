@@ -796,3 +796,12 @@ import RiemannLab
 #print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights
 #print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights'
 #print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_all_heights
+#print axioms RiemannLab.MertensFirst.log_factorial_eq_sum_vonMangoldt
+#print axioms RiemannLab.MertensFirst.mertensSum_sub_log_mem
+#print axioms RiemannLab.MertensFirst.abs_mertensSum_sub_log_le
+#print axioms RiemannLab.MertensFirst.mertensSum_floor_sub_log_mem
+#print axioms RiemannLab.MertensFirst.mertensSum_sub_log_isBigO
+#print axioms RiemannLab.MertensPrimeTail.sum_vonMangoldt_div_sub_primes_le
+#print axioms RiemannLab.MertensPrimeTail.sum_vonMangoldt_div_sub_primes_nonneg
+#print axioms RiemannLab.MertensFirst.primeMertensSum_sub_log_mem
+#print axioms RiemannLab.MertensFirst.primeMertensSum_sub_log_isBigO
