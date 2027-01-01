@@ -183,7 +183,9 @@ def decomposition(model, alpha):
 
 
 def gamma_pointwise_logconvex(sig=(0.02, 0.1, 0.2, 0.24), ys=(0.5, 1.0, 2.0, 5.0, 10.0, 20.0)):
-    """d^2/dsigma^2 log|Gamma(sigma+iy)|^2 = 2 Re psi'(sigma+iy): sign table (negative = pointwise log-concave)."""
+    """d^2/dsigma^2 log|Gamma(sigma+iy)|^2 = 2 Re psi'(sigma+iy): sign table (negative = pointwise log-concave).
+    Positive only for |y| < ~sigma (the n = 0 term of 2 sum_n ((n+sigma)^2 - y^2)/((n+sigma)^2 + y^2)^2), negative for
+    every y in the default table (y >= 0.5 > sigma)."""
     return {f"{s:g},{y:g}": float(2 * mp.re(mp.psi(1, mp.mpc(s, y)))) for s in sig for y in ys}
 
 
