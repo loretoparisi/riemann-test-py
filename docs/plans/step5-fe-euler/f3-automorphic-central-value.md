@@ -25,7 +25,8 @@ Every local-positivity argument below has the same three inputs:
 - **(E) Euler positivity at `σ > 1`.** This is a nonnegative cosine polynomial `P(θ) = Σ_k a_k cos kθ`, applied
   prime by prime. For unitary Satake parameters `χ(p)p^{−it} = e^{iθ_p}` it gives
   `Σ_k a_k · (−Re L'/L)(σ + ikt, χ^k) = Σ_n Λ(n) n^{−σ} P(θ_n) ≥ 0`.
-  The same holds for any `|f(p)| ≤ 1`, because the `k = 0` term dominates.
+  The same holds for any `|f(p)| ≤ 1`: for `|z| < 1`, `Σ_k a_k Re z^k` is the Poisson (harmonic) extension of `P` to the
+  disc, hence ≥ 0, and `|z| = 1` is `P` itself.
 - **(H) Hadamard and FE.** For primitive `L` of conductor `q`, with `Q = q(|t|+2)`:
   `−Re L'/L(s) = ½ log Q − Σ_ρ Re 1/(s−ρ) + O(1)`, and `Re 1/(s−ρ) ≥ 0` for `Re s > Re ρ`.
   This is the only place the FE (the Γ-factor, order 1, and the conductor) enters.
@@ -39,8 +40,8 @@ Keep one zero `ρ = β + iγ` and discard the rest. With `σ = 1 + δ` and `η =
 §19 of `step5-arith-input-candidates.md`) gives `(√a₁ − √a₀)² ≤ (√2 − 1)² a₀ ≈ 0.1716 a₀` for every nonnegative cosine
 polynomial of any degree. The sharp Fejér–Egerváry–Szász version (`a₁ ≤ 2a₀ cos(π/(n+2))`) is not formalised.
 
-So the width is (bounded numerator) / (bound for the discarded log-derivative). The `log Q` is intrinsic, for three
-reasons [PROVED-here, elementary]:
+So the width is (bounded numerator) / (bound for the discarded log-derivative). The `log Q` is intrinsic to this scheme, for three
+reasons (1 and 2 elementary [PROVED-here]; the conclusion of 3 is a heuristic about the scheme, not a theorem):
 1. **Only `σ > 1` is usable.** (E) is coefficientwise positivity, so it holds only where the Dirichlet series converges.
    By Landau's lemma the positive series has its real singularity at `σ = 1` (the pole (P)), so it cannot be continued
    with its sign into the strip.
@@ -55,8 +56,8 @@ reasons [PROVED-here, elementary]:
      Vinogradov–Korobov regions arise, with `B = (log t)^{2/3}(log log t)^{1/3}`: outcome (b).
    - Even under GRH, `L'/L(1+it) = Ω(log log t)` [PROVED-lit, from memory], so the method would give width
      `≍ 1/log log t`, not a fixed strip.
-   - A fixed strip `Re s > β` needs `B = O_β(1)`, which is false. Local Euler-product positivity therefore cannot give
-     a fixed strip, whatever the quality of its input. This is stronger than "the input is missing".
+   - A fixed strip `Re s > β` needs `B = O_β(1)`, which is false. So this local Euler-product positivity scheme
+     should not give a fixed strip, whatever the quality of its input [heuristic about the scheme, not PROVED].
 
 **Controls for the mechanism.**
 - **DH.** (H) holds. (E) fails, since DH has zeros in `σ > 1` [PROVED-lit, Davenport–Heilbronn 1936] and
@@ -93,8 +94,9 @@ reasons [PROVED-here, elementary]:
 - **The GL(1) reduction** [PROVED-here].
   - For χ Dirichlet, every isobaric `Π = ⊕ χ^{k_j}|·|^{it_j}` has `L(s,Π×Π̃) = Π_{j,l} L(s + i(t_j−t_l), χ^{k_j−k_l})`.
   - Its log-coefficients are `Λ(n)|Σ_j χ^{k_j}(n) n^{−it_j}|²`, a squared trigonometric polynomial in `θ_n`.
-  - By Fejér–Riesz every nonnegative cosine polynomial is such a square. So, for Dirichlet characters,
-    **Rankin–Selberg positivity is exactly dlVP positivity**: the same cone, the same numerator bound, nothing new.
+  - By Fejér–Riesz every nonnegative cosine polynomial is `|q|²` for some trigonometric polynomial `q`, but isobaric Π only
+    give `q` with nonnegative integer coefficients. So, for Dirichlet characters, **Rankin–Selberg positivity is a subcone
+    of dlVP positivity**: the same numerator bound, nothing new.
   - For χ₋₄, the GL(2) objects in reach are dihedral CM forms from Hecke characters of ℚ(i). Their angles are those of
     the Gaussian primes, which again gives trigonometric positivity in `(θ_p, arg π_p)`, the multi-variable case of
     p2 §4 (not formalised).
@@ -103,7 +105,7 @@ reasons [PROVED-here, elementary]:
   - `D_γ` has nonnegative coefficients and a double pole at 1.
   - A zero `β + iγ` of `L(s,χ₋₄)` is a **real** double zero of `D_γ` at β. So complex zeros become real zeros of a
     positive family.
-  - But `Q_{D_γ} ≍ (|γ|+2)⁴`, so the GHL lemma gives back (a), with width `≍ 1/log(|γ|+2)`. This is the mechanism of
+  - But `Q_{D_γ} ≍ (|γ|+2)²` on the real axis, so the GHL lemma gives back (a), with width `≍ 1/log(|γ|+2)`. This is the mechanism of
     §1 seen from the family side.
 - **Class:** (a), and (b) for exceptional zeros.
 - **Controls:** fails for DH (no Π). **Does not escape.**
@@ -150,7 +152,7 @@ reasons [PROVED-here, elementary]:
 - **Ingredients:** the Euler products and FEs of `L(E,s)` and `L(E⊗χ_D,s)`, plus a central zero of high order.
   Mechanism: if χ_D has a near-Siegel zero, χ_D pretends to be `λ`-like, which forces the central zero of
   `L(E,s)L(E⊗χ_D,s)` to be lower than its actual order.
-- **Consequence:** effective `1 − β ≫ (log D)^{1−ε}/√D` for a real zero. That is (b), and much weaker than (a).
+- **Consequence:** since `L(1,χ_{−D}) ≪ (1 − β) log² D`, effective `1 − β ≫ (log D)^{−1−ε}/√D` for a real zero. That is (b), and much weaker than (a).
 - **Why it is structurally (b)** [PROVED-here]. The leverage is the near-identity `χ_D ≈ −1` on small primes, which a
   zero at fixed distance `1 − β ≍ 1` does not create.
 - **Controls:** DH has no Euler product and O7 has no FE, so both are outside the hypotheses. But the conclusion is
@@ -247,7 +249,7 @@ functorial positivity is exactly the dlVP cone (Fejér–Riesz, §2.2), so the h
 **Nearest misses:**
 1. **Goldfeld's lemma.** It is the only interior-point use of Euler positivity with the FE (convexity). It is intrinsically
    real-axis, because the smoothed positive sum has a sign only at real `s`. Its complexification through `D_γ`
-   reintroduces the conductor `(|γ|+2)⁴`, which gives (a).
+   reintroduces the conductor `(|γ|+2)²`, which gives (a).
 2. **Weil positivity at intermediate fixed support.** This is open, not proved. It is finite-information, so at best (d),
    and the proved small-support case is DH-blind.
 

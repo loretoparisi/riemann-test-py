@@ -17,8 +17,7 @@ near `σ = 1`; (c) zero density or family averages; (d) finite certified windows
   under GRH. Every one-point and mean-square statistic moves by the same amount for a genuine zero as for the 1-bounded
   controls.
 
-Numerics: `f4_check.py` runs in about 4 s. `tests/test_step5_fe_euler.py` (F4 block) gives 3 passed; the log is in
-`/workspace/claude-loop/logs/fe-euler-f4-pytest.log`.
+Numerics: `f4_check.py` runs in about 4 s. Tests: the F4 block of `tests/test_step5_fe_euler.py` (3 tests).
 
 ## 1. Normalisation (used throughout)
 Let χ be real and primitive mod q, with parity `a ∈ {0,1}`, and put `b = 1/4 + a/2`. Let `f` be even, real and compactly supported,
@@ -38,23 +37,25 @@ Gaussian `f` with widths `s = 0.4, 0.5, 0.7`, the two sides agree to `5·10⁻¹
 ### 2.1 What is proved for small support
 **Lemma F4.1 (elementary small-support positivity)** [PROVED-here].
 - Setting: `g ∈ L²(−a,a)` and `f = g * g̃`, where `g̃(u) = ḡ(−u)`. Assume `2a < log 2`, so the prime sum is empty.
+  For complex `g`, `f` is Hermitian; its odd imaginary part cancels in `W` (the zeros of real χ are symmetric under
+  `γ ↦ −γ`), so the formula is applied to `Re f`.
 - Define `c(a) = log(q/π) + ψ(b) + ∫_{2a}^∞ K`.
 - Claim: `W(f) ≥ c(a)·‖g‖₂²`.
 
 *Proof.*
-1. `f(0) = ‖g‖²` and `|f(u)| ≤ f(0)` by Cauchy–Schwarz. So the integrand `K(f(0) − f)` is ≥ 0 on `[0, 2a]`.
+1. `f(0) = ‖g‖²` and `|Re f(u)| ≤ |f(u)| ≤ f(0)` by Cauchy–Schwarz. So the integrand `K(f(0) − Re f)` is ≥ 0 on `[0, 2a]`.
 2. On `[2a, ∞)` we have `f = 0`, so the integral there is `f(0)∫_{2a}^∞ K`.
 3. Since `∫_{2a}^∞ K ~ log(1/2a)`, we get `c(a) > 0` for small `a`. ∎
 
-For χ₋₄, `c(a) ≥ 0` exactly for `a ≤ a₀ = 0.22414` (float). The true minimum of the form, computed with piecewise-constant `g`
-and tent kernels at N = 80 and 160 (float, uncertified), is:
+For χ₋₄, `c(a) ≥ 0` exactly for `a ≤ a₀ = 0.22414` (float). The discretised minimum `λ_min(a)` of the form, computed with piecewise-constant `g`
+and tent kernels at N = 80 and 160 (float, uncertified), is a Rayleigh–Ritz **upper** bound on the infimum of the form:
 
 | `a` | 0.1 | 0.2 | 0.3 | 0.3466 (= log 2/2) | 0.5 | 1.0 | 2.0 | 3.0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c(a)` | 0.681 | 0.090 | −0.215 | — | — | — | — | — |
 | `λ_min(a)` | 1.556 | 0.911 | 0.554 | 0.433 | 0.140 | 3·10⁻⁴ | 2·10⁻⁴ | 2·10⁻⁴ |
 
-For `a ≥ 1` the minimum is at the discretisation floor; it falls with N. This is expected: a Paley–Wiener function of type
+For `a ≥ 1` the computed value is at the discretisation floor and falls with N, so the infimum is at most about `2·10⁻⁴`. This is expected: a Paley–Wiener function of type
 `a ≥ 1` can concentrate in the zero-free gap `|r| < 6.02`. So, for χ₋₄, the form is already essentially degenerate at `a ≈ 1`,
 and no uniform positivity margin survives that a perturbation argument could use.
 
@@ -96,7 +97,7 @@ values `Λχ(n)`, `n ≤ e^{2a}`, and becomes a finite computation: outcome (d),
 - (⇒, local form) [PROVED-here as a sketch, assuming ρ₀ is the only off-line zero within `O(1)` of `t₀`]. Suppose
   `ρ₀ = 1/2 + τ + it₀` with `τ > 0`, so the pair is `γ = t₀ ∓ iτ`.
   1. Take `g(u) = e^{−it₀u}(φ(u − a + w) − φ(u + a − w))`, where `φ ≥ 0` is a bump of width `w`. Then the pair contributes
-     `2Re[ĝ(t₀−iτ) conj ĝ(t₀+iτ)] ≈ −4 sinh²(τ(a−w))‖φ‖₁²`.
+     `2Re[ĝ(t₀−iτ) conj ĝ(t₀+iτ)] ≈ −8 sinh²(τ(a−w))‖φ‖₁²`.
   2. The on-line zeros contribute `≲ w^{−1} log t₀ · ‖φ‖₁²` (about `w^{−1}` units of zero density `(1/2π)log t₀`), and the
      mirror pair at `−t₀` contributes `O(e^{−c t₀ w})`.
   3. So `W < 0` as soon as `a ≳ (2τ)^{−1} log(C log t₀) + w`.

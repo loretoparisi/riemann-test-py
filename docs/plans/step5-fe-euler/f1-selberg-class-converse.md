@@ -14,9 +14,9 @@ three groups:
 - results near `σ = 1` or zero-density results, (b) and (c);
 - conditional or GRH-equivalent results, (e).
 
-One new control, **O-FE** (§2), shows that multiplicativity, periodicity, the exact FE and real-axis positivity still
-permit a vertical line of zeros at any `Re s = β₀ < 1`. What excludes it is only the quantitative local axiom: Ramanujan,
-or `θ < 1/2`, at the single prime involved.
+One new control, **O-FE** (§2), shows that multiplicativity, periodicity, the exact FE, real-axis positivity on `(−1, ∞)`
+and even the Ramanujan bound (S4) (its coefficients are bounded) still permit a vertical line of zeros at any
+`Re s = β₀ < 1`. What excludes it is only the quantitative local axiom (S5), `θ < 1/2`, at the single prime involved.
 
 ## 0. The class and its axioms
 `S` (Selberg 1989, [PROVED-lit] definitions; surveys: Kaczorowski–Perelli, *The Selberg class: a survey*, 1999;
@@ -36,7 +36,9 @@ number `> 1` lie in `S#_1` or `S#_2`, not in `S`.
 - Since `Σ_m h_m X^m = ∏(1 − α_j X)^{-1}` has no numerator to cancel a pole, Cauchy–Hadamard gives `limsup |a(p^m)|^{1/m} = max_j |α_j|`.
 - So `max_j |α_j| ≤ p^ε` for every ε.
 
-In this sense (S4) + (S5) is the axiomatic form of ingredient (i).
+The remark needs the local factor to be the reciprocal of a polynomial. If the factor has a numerator, as in O-FE (§2),
+where `α, β` with `|α|, |β| > 1` are roots of a numerator, the coefficients can stay bounded and (S4) says nothing about
+them. Then only (S5) sees them. In this sense (S4) + (S5), and (S5) in particular, is the axiomatic form of ingredient (i).
 
 ## 1. Survey: what Euler product + FE force
 
@@ -88,41 +90,49 @@ Fix a prime `p ∤ 4` and `β₀ ∈ (1/2, 1)`. Put `α = −p^{β₀}` and `β 
 
 - **Exact FE.** `P(p^{-(1−s)}) = p^{2s−1} P(p^{-s})`, by comparing coefficients. So
   `Λ_G(s) = (36/π)^{(s+1)/2} Γ((s+1)/2) G(s)` (for `p = 3`) satisfies `Λ_G(s) = Λ_G(1−s)`.
-  - Numerically, `Λ_G(s)/Λ_G(1−s) = 1 ± 10^{-31}` at `s = 0.3+2.1i` and `s = 0.9−5.7i` (mpmath, 30 digits, `β₀ = 0.8`).
+  - Numerically, `|Λ_G(s)/Λ_G(1−s) − 1| ≤ 4·10^{-31}` at `s = 0.3+2.7i`, `0.9−11.2i` and `1.7+0.4i` (mpmath, 30 digits, `β₀ = 0.8`).
 - **Arithmetic.** The coefficients `g = χ₋₄ * c`, with `c` supported on `{1, p, p²}`, are multiplicative and periodic mod `4p²`.
   `G` is entire of order 1, in `S#_1` (degree 1, conductor `4p²`).
-- **Euler product.** `G` has an Euler product in which every local factor is unitary except the one at `p`, where
-  `|α| = p^{β₀} > 1`. So (S4) fails: `a(p^m) ≍ p^{mβ₀}`. So does (S5): `b(p^m) ≍ p^{mβ₀}/m` with `θ = β₀ > 1/2`.
+- **Euler product.** `G` has an Euler product in which every local factor is unitary except the one at `p`, which is
+  `P(p^{-s})/(1 − χ₋₄(p)p^{-s})`. Its non-unitary roots `α, β` (`|α| = p^{β₀} > 1`) are roots of a numerator.
+  - (S4) **holds**: `g` is periodic mod `4p²`, hence bounded. For `p = 3`, `β₀ = 0.8`:
+    `g(3^m) = 2.654, 0.346, −0.346, 0.346, …` for `m = 1, 2, 3, 4, …`.
+  - (S5) **fails**: `b(p^m) = b_χ(p^m) − (α^m + β^m)/m`, so `|b(p^m)| ≍ p^{mβ₀}/m`, with `θ = β₀ > 1/2`.
+  - So O-FE is a stronger control than a Ramanujan violation: bounded coefficients alone do not exclude it.
 - **Zeros.** `G` has zeros on the vertical lines `Re s = β₀` and `Re s = 1 − β₀`, at `s = β₀ + iπ(2k+1)/log p`.
   - At `k = 0` (`β₀ = 0.8`, `p = 3`): `|P| ≈ 6·10^{-32}` and `|L| ≈ 1.33`.
-  - There is **no real zero**: `P(p^{-σ}) = (1 + p^{β₀−σ})(1 + p^{1−β₀−σ}) > 0`. So `G(σ) > 0` on `(0,1)`, and real-axis
-    positivity holds, as for O8c.
-- **Λ side.** `Λ_G = Λχ₋₄ + log p · 1_{p^m}(α^m + β^m)` has `|Λ_G(n)| ≤ 2Λ(n)` except on the single prime `p`.
-  - For every `β` there are only finitely many exceptional `n ≤ x`, about `log x`, but their weight there is `≍ x^{β₀}`.
+  - There is **no real zero in `(−1, ∞)`**: `P(p^{-σ}) = (1 + p^{β₀−σ})(1 + p^{1−β₀−σ}) > 0` for every real `σ`, and
+    `L(σ,χ₋₄) > 0` on `(−1, ∞)`. So `G(σ) > 0` on `(−1, ∞)`, and real-axis positivity holds there, as for O8c. The only
+    real zeros of `G` are the trivial zeros `−1, −3, …` of `L(s,χ₋₄)`; the completed `Λ_G` has no real zero.
+- **Λ side.** `Λ_G(p^m) = Λχ₋₄(p^m) − log p · (α^m + β^m)` at the powers of `p`, and `Λ_G = Λχ₋₄` elsewhere, so
+  `|Λ_G(n)| ≤ Λ(n)` except on the powers of the single prime `p`.
+  - For every `x` there are only finitely many exceptional `n ≤ x`, about `log x`, but their weight there is `≍ x^{β₀}`.
   - So `ψ_G(x) = ψ(x,χ₋₄) + O(x^{β₀})` with an oscillating `x^{β₀}` term. A power saving below `x^{β₀}` detects it, which is type A, as it should be.
 
 **Consequence.** O-FE satisfies everything DH satisfies, and in addition multiplicativity, a (non-unitary) Euler product,
 periodicity and real-axis positivity. It also satisfies everything `L(s,χ₋₄)` satisfies "away from one prime".
 
-An escaping input must therefore use the unitary bound `|α_j(p)| ≤ 1` at each individual prime, quantitatively.
+An escaping input must therefore use the local axiom at each individual prime, quantitatively: every Euler factor is
+`1/∏_j(1 − α_j(p)p^{-s})` with `|α_j(p)| ≤ 1` (equivalently, Λ-coefficients `≪ p^{mθ}` with `θ < 1/2`).
+- Bounded coefficients alone (Ramanujan, (S4)) do not exclude O-FE.
 - It cannot be an asymptotic or averaged statement over `p → ∞`: those are blind to one prime.
 - It cannot be a statement "up to finitely many Euler factors".
-- This refines the S4 verdict: the FE does not distinguish O-FE from `L(s,χ₋₄)`. Only (S4)/(S5) does.
+- This refines the S4 verdict: the FE does not distinguish O-FE from `L(s,χ₋₄)`. Only (S5) does; (S4) does not.
 - This is exactly why `S` insists on `θ < 1/2`. Then every local factor is zero-free on `σ > θ`, and the planted local zeros are forced into `σ ≤ θ < 1/2`. But that is a statement about local factors only.
 
 ## 3. Checks against the controls
 | Result | DH | O7 | O8 / O8′ / O8″ / O8c | O-FE | Beurling | Outcome |
 | --- | --- | --- | --- | --- | --- | --- |
-| Degree classification, converse (rows 1–6) | fails or is excluded (DH is in `S#_1 \ S`) | n/a (no FE) | n/a (no FE) | n/a: O-FE is not in `S` (Ramanujan fails) | n/a | escapes, but yields no zero constraint |
+| Degree classification, converse (rows 1–6) | fails or is excluded (DH is in `S#_1 \ S`) | n/a (no FE) | n/a (no FE) | n/a: O-FE is not in `S` ((S5) fails; (S4) holds) | n/a | escapes, but yields no zero constraint |
 | σ = 1 non-vanishing, regions (rows 8–9) | DH has zeros in `σ > 1` | holds for O7 on `σ = 1` | holds | holds | holds (BDV) | (a)/(b) |
-| Zero density (row 10) | **fails** for DH | n/a | holds (a single planted zero, or a planted pair) | **fails** (`N(β₀,T) ≈ T log p/π ≍ T` zeros on `Re s = β₀`) | holds for DMV/BDV (Révész) | (c); blind to finitely many zeros |
+| Zero density (row 10) | **fails** for DH | n/a | holds (a single planted zero, or a planted pair) | **fails** (`≈ T log p/π ≍ T` zeros with `|γ| ≤ T` on `Re s = β₀`, i.e. `T log p/(2π)` with `0 < γ ≤ T`) | holds for DMV/BDV (Révész) | (c); blind to finitely many zeros |
 | SOC (row 11) | n/a | holds (`D(f,χ₋₄) < ∞`) | holds | holds (one prime) | holds (Beurling analogue) | (b) |
 | Bombieri–Hejhal, Li / Weil, Bagchi (13, 16) | — | — | — | — | — | (e) |
 | Linear combinations in `σ > 1` (14) | detects DH | no | no | no | no | `σ > 1` only |
 
 Remark on O-FE and zero density. O-FE has `≍ T` zeros on `Re s = β₀` up to height `T`, so a density bound with
 `N(σ,T) = o(T)` at `σ = β₀` would exclude it.
-- The Selberg-class density theorem does not apply, because O-FE violates (S4).
+- The Selberg-class density theorem does not apply, because O-FE violates (S5) (it satisfies (S4)).
 - And a Landau-type qualitative conclusion would still need the bound at every `β₀`. It gives at most (c) for genuine `S` members.
 - Density theorems therefore separate DH and O-FE from `S`, but not the single-zero controls (O8′, O8c).
 - Those controls, in turn, are not in `S`. What matters is that the conclusion of a density theorem is consistent with
@@ -164,7 +174,7 @@ zeros with `Re s ≤ 1 − δ` that fails for the controls.
 - **Zero density in `S`** (c) is the one analytic result that uses EP and FE jointly and fails for DH and O-FE. It is
   quantitative, so it is compatible with finitely many exceptional zeros and cannot give `ZeroFreeRe`.
 - **Bombieri–Hejhal, Li/Weil positivity, Bagchi recurrence** are COND or GRH-equivalent (e).
-- **New control O-FE** (§2): exact FE + multiplicativity + periodicity + real-axis positivity + a vertical line of zeros
+- **New control O-FE** (§2): exact FE + multiplicativity + periodicity + bounded coefficients (S4) + real-axis positivity on `(−1, ∞)` + a vertical line of zeros
   at `Re s = β₀`. It shows that the only ingredient separating `L(s,χ₋₄)` from a counterexample is the **quantitative unitary
   bound at each individual prime**. Statements averaged over primes, or holding "up to finitely many Euler factors", are blind to it.
 

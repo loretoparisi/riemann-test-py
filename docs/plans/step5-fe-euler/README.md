@@ -52,9 +52,10 @@ None escapes.
   - Rankin–Selberg and functorial lifts reduce, for Dirichlet characters, to the same cosine-polynomial cone.
 - **Explicit formula (F4).**
   - Below support log 2 the prime side is empty. Positivity there depends on the FE only, so DH blocks it [PROVED-here, F4.2].
-  - At fixed support a, the argument only excludes off-line zeros at large height relative to the offset, which is (d).
+  - At fixed support a, the argument only excludes off-line zeros that are low relative to their offset: τ > log(C log T)/(2a)
+    up to height T, i.e. at a fixed offset δ only heights T ≲ exp(e^{2aδ}/C). That is (d).
   - At full support it is Weil's criterion.
-  - The numerical Weil-form minimum λ_min(a) collapses to the discretisation floor (about 2·10⁻⁴) for a ≥ 1 (float).
+  - The numerical Weil-form minimum λ_min(a) (a Rayleigh–Ritz upper bound on the infimum) collapses to the discretisation floor (about 2·10⁻⁴) for a ≥ 1 (float).
   - The mean-square bound `∫_X^{2X}|ψ(x,χ)|² ≪ X^{2θ+1}` is equivalent, up to log⁴ X, to no zeros with β > θ [PROVED-here, F4.3]. That is (e).
 - **The undecided window.** The window `[x^{2β₀−1}, x^{β₀})` exists only for individual shifted correlations C(h), where a control
   moves the main term linearly and a genuine zero moves it only quadratically. Linear and mean-square statistics have no window.
@@ -63,19 +64,25 @@ None escapes.
 
 ### New control O-FE (F1 §2) [PROVED-here, elementary; folklore]
 `G(s) = L(s,χ₋₄)(1 + p^{β₀−s})(1 + p^{1−β₀−s})`, with p ∤ 4 prime and β₀ ∈ (1/2, 1).
-- It is multiplicative and periodic mod 4p².
+- It is multiplicative and periodic mod 4p², so its coefficients are bounded and the Ramanujan bound (S4) holds.
 - It is entire.
-- It is positive on the real axis.
+- It is positive on (−1, ∞). Its only real zeros are the trivial zeros −1, −3, … of L(s,χ₋₄).
 - It has an exact FE with conductor 4p² and root number +1.
-- It has a vertical line of zeros on `Re s = β₀` (about T log p/π of them up to height T), reflected to `Re s = 1 − β₀`.
+- It has a vertical line of zeros on `Re s = β₀` (about T log p/π of them with |γ| ≤ T), reflected to `Re s = 1 − β₀`.
 
-Only the Ramanujan bound (or θ < 1/2) at that single prime excludes it. An escaping input must therefore use the unitary
-bound `|α_p| ≤ 1` **at every individual prime, quantitatively**. Statements averaged over primes, or holding up to finitely
-many Euler factors, cannot see the difference. This refines the S4 verdict: the FE alone does not separate O-FE from
+Only the Selberg axiom (S5) at that single prime excludes it: the log-coefficients satisfy `|b(p^m)| ≍ p^{mβ₀}/m`, because
+the non-unitary roots `−p^{β₀}`, `−p^{1−β₀}` are roots of a numerator, not of the reciprocal of the local factor. An escaping
+input must therefore use the local axiom **at every individual prime, quantitatively**: each Euler factor is
+`1/∏_j(1 − α_j p^{−s})` with `|α_j| ≤ 1` (equivalently, Λ-coefficients `≪ p^{mθ}` with `θ < 1/2`). Bounded coefficients
+alone (Ramanujan) do not exclude O-FE, which makes it a stronger control. Statements averaged over primes, or holding up
+to finitely many Euler factors, cannot see the difference. This refines the S4 verdict: the FE alone does not separate O-FE from
 `L(s,χ₋₄)`.
 
-Check: `tests/test_step5_fe_euler.py::test_f1_ofe_functional_equation_and_planted_zeros` at p = 3, β₀ = 0.8, with mpmath
-at 30 digits. It tests the FE at 3 points to within 1e-25, the planted zeros and their reflections, and real-axis positivity.
+Checks at p = 3, β₀ = 0.8 in `tests/test_step5_fe_euler.py`:
+- `test_f1_ofe_functional_equation_and_planted_zeros` (mpmath, 30 digits): the FE at 3 points to within 1e-25, the planted
+  zeros and their reflections, and positivity on (−1, ∞).
+- `test_f1_ofe_ramanujan_holds_selberg_fails`: the coefficients up to 2000 are multiplicative, periodic mod 36 and bounded,
+  so (S4) holds, while `|b(3^m)|·m/3^{0.8m} → 1`, so (S5) fails.
 
 ### Nearest misses (none escapes)
 1. **Goldfeld's lemma (F3).** It is the only classical argument that evaluates a positive Euler sum at an interior β < 1
@@ -87,5 +94,5 @@ at 30 digits. It tests the FE at 3 points to within 1e-25, the planted zeros and
    pointwise zero-freeness, which is type A or (e).
 
 ## Tests
-`tests/test_step5_fe_euler.py`: 4 tests (3 from F4, 1 for O-FE); see the iteration report for counts and log paths.
+`tests/test_step5_fe_euler.py`: 5 tests (3 from F4, 2 for O-FE).
 `f4_check.py` runs in about 4 s.

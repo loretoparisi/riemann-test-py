@@ -51,7 +51,7 @@ with `β > 1/2 + δ`: the statement `N(σ,T) = 1` for all `T ≥ T₀` is consis
 
 | Result | Status | Class |
 | --- | --- | --- |
-| Hardy–Littlewood (1918): `∫_0^T |ζ(½+it)|² = T log T + (2γ−1−log 2π)T + E(T)`, with `E(T) ≪ T^{1/2+ε}` (Balasubramanian, later `T^{131/416}`, Huxley–Watt), and the analogue for fixed `χ` mod `q` | [PROVED-lit] | no zero information; (c) via Littlewood's lemma: Bohr–Landau `N(σ,T) = O(T)` |
+| Hardy–Littlewood (1918): `∫_0^T |ζ(½+it)|² = T log T + (2γ−1−log 2π)T + E(T)`, with `E(T) ≪ T^{1/2} log T` classically, later `T^{27/82+ε}` (Balasubramanian) and `T^{131/416+ε}` (Huxley) [from memory], and the analogue for fixed `χ` mod `q` | [PROVED-lit] | no zero information; (c) via Littlewood's lemma: Bohr–Landau `N(σ,T) = O(T)` |
 | Ingham (1926) 4th moment `~ T log⁴T/(2π²)`; Heath-Brown (1979) full main term, `E₂(T) ≪ T^{7/8+ε}`, then Ivić–Motohashi `T^{2/3}`; Motohashi's spectral formula | [PROVED-lit] | (c): it feeds Ingham's density `3(1−σ)/(2−σ)` |
 | Heath-Brown (1978) `∫_0^T |ζ(½+it)|^{12} ≪ T² log^{17} T` | [PROVED-lit] | (c): Huxley-type density near `σ = 3/4`; its Dirichlet-L analogue via Huxley's large values |
 | Twisted moments: Balasubramanian–Conrey–Heath-Brown (1985) `∫|ζ|²|A|²`, Conrey's mollifier length `θ = 4/7`; twisted 4th moment (Hughes–Young 2010; Bettin–Bui–Li–Radziwiłł 2020) | [PROVED-lit] | input to §2 (existence) and to (c) |
@@ -71,8 +71,8 @@ This is insensitive to the zeros of `F`: it holds for O8′ on `σ > β₀`, and
 **Controls.**
 - **DH.** It satisfies every moment statement, up to constants. It is a fixed combination of `L(s,χ₅)` and
   `L(s,χ̄₅)`, so upper bounds follow by the triangle inequality. The second moment asymptotic holds with main term
-  `((1+κ²)/2)·(4/5)·T log T` [PROVED-here, sketch: the cross terms `∫ L(χ₅) L̄(χ̄₅)` have no diagonal, since
-  `χ₅ ≠ χ̄₅`]. So **moments fail the DH test**: they cannot separate a function with off-line zeros.
+  `((1+κ²)/2)·(4/5)·T log T` [PROVED-here, sketch: the cross terms `∫ L(χ₅) L̄(χ̄₅)` have diagonal `T·Σ χ₅²(n)/n`, which is `O(T)`
+  because `χ₅² ≠ χ₀`, so it does not reach the `T log T` main term]. So **moments fail the DH test**: they cannot separate a function with off-line zeros.
 - **O8′.** Its moments on `σ > β₀` are as above, and the planted zero is invisible. Moments on `σ = 1/2` are not
   unconditionally available, because `1/ζ_K(3/2 − β₀ + it)` is in the strip. That is a failure of the method, not a
   contradiction.
@@ -131,8 +131,9 @@ Bohr–Landau/Selberg density (§3), because it does not even force `N_off = o(N
 - the upper bound follows from Littlewood's lemma and the mean square, which is Bohr–Landau. Bohr–Landau uses only
   mean values, so it holds for DH.
 
-So DH **violates** Selberg's `T^{1−(σ−1/2)/4}`, Carlson/Ingham/Huxley/Guth–Maynard and the density hypothesis for every
-`σ ∈ (1/2, 1)`. For Huxley, for instance, `12(1−σ)/5 < 1` exactly when `σ > 7/12`. These theorems really use the
+So DH **violates** Selberg's `T^{1−(σ−1/2)/4}`, Carlson/Ingham/Huxley/Guth–Maynard and the density hypothesis, each on
+the range of `σ` where its bound is `o(T)`: for every `σ ∈ (1/2, 1)` for Selberg and the density hypothesis, but only for
+`σ > 7/12` for Huxley (`12(1−σ)/5 < 1` exactly when `σ > 7/12`) and `σ > 17/30` for Guth–Maynard. These theorems really use the
 Euler product: the mollifier fails for DH, because `μ_DH` is not bounded (`σ*(1/DH) > 1`). **Bohr–Landau does not
 discriminate**, because it holds for DH.
 
@@ -207,16 +208,17 @@ Does any F2 estimate supply such an error?
   `ψ(x,χ) ≪ x·exp(−c(log x)^{3/5}(log log x)^{-1/5})`, which is above every `x^{β₀}`.
 - **Short intervals and averages.** Density theorems give the PNT in intervals `[x, x + x^{θ}]` (Huxley
   `θ > 7/12`, Guth–Maynard `θ > 17/30`), and the mean square over `x` in almost all intervals `θ > 1/6` (Selberg and
-  Huxley type). In every case the error is a `h·exp(−c(log x)^{1/3})` or log-power saving relative to the main term,
-  **never a power saving**, because the zeros near `Re s = 1` permitted by (b) dominate. Relative to `x`, these errors
-  are `≥ x^{1−ε}·(small)`, which is far above `x^{β₀}`.
-- **Averaged binary correlations** `Σ_{h≤H} |Σ_{n≤x} Λ(n)Λ(n+h) − 𝔖(h)x|²`, for `H ≥ x^{1/6+ε}` (Mikawa;
-  Matomäki–Radziwiłł–Tao 2019 for smaller `H`): log-power savings only [PROVED-lit, from memory]. Power savings here are
+  Huxley type). In every case the error is `h·exp(−c(log x)^{1/3})`, with `h = x^{θ}`, or a log-power saving relative to the main
+  term `h`, **never a power saving**, because the zeros near `Re s = 1` permitted by (b) dominate. A zero at `β₀` shifts
+  the count in `[x, x+h]` by only `≍ h·x^{β₀−1}`, far below these errors.
+- **Averaged binary correlations** `Σ_{h≤H} |Σ_{n≤x} Λ(n)Λ(n+h) − 𝔖(h)x|²`, for `H ≥ x^{1/3+ε}` (Mikawa;
+  Matomäki–Radziwiłł–Tao 2019 for `H ≥ x^{8/33+ε}`): log-power savings only [PROVED-lit, from memory]. Power savings here are
   known only under density-type or GRH-type hypotheses [COND].
-- **Mean square of `ψ(x,χ)` over `x`.** By Plancherel, `∫_1^∞ |ψ(x,χ)|² x^{-2σ-1} dx < ∞` holds if and only if `L`
-  has no zero with `Re s > σ`. That is (e).
+- **Mean square of `ψ(x,χ)` over `x`.** By Plancherel, `∫_1^∞ |ψ(x,χ)|² x^{-2σ-1} dx < ∞` holds for every `σ > θ`
+  if and only if `L` has no zero with `Re s > θ`. At the boundary `σ = θ` itself it can fail (for example at `σ = 1/2`
+  under GRH, since then the mean square of `ψ` is `≍ x`). That is (e).
 - Verdict for the window: **no F2 estimate gives an unconditional error inside `[x^{2β₀−1}, x^{β₀})` for the prime sums
-  or correlations of a fixed `χ`**. All unconditional errors are `x^{1−o(1)}`. The window stays undecided, and no
+  or correlations of a fixed `χ`**. All unconditional errors are the main term times `x^{−o(1)}` (so `x^{1−o(1)}` for the long sums). The window stays undecided, and no
   known technique enters it.
 
 ## 8. Control matrix
