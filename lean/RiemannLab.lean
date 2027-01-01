@@ -799,6 +799,7 @@ import RiemannLab.Chi4ZFRExplicit
 import RiemannLab.OmegaPsiZero
 import RiemannLab.OmegaPsiOrder
 import RiemannLab.Chi4PickTruncAllHeights
+import RiemannLab.DirichletPickTruncAllHeights
 import RiemannLab.ZeroCountRect
 import RiemannLab.EdgeBoxCount
 import RiemannLab.ZeroSumRpow
