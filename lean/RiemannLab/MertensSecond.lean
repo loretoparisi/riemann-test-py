@@ -19,6 +19,9 @@ nonnegative weights `1/log n - 1/log (n+1)` telescoping to at most `1/log 2`; th
 `1 - log n / log (n+1)` is compared with `log log (n+1) - log log n` through
 `1 - 1/y ≤ log y ≤ y - 1`, with error at most `(log (1 + 1/n))² / log² 2 ≤ 2 (1/n - 1/(n+1)) / log² 2`.
 Everything is proved by induction on `n ≥ 2`.
+
+Mathlib has only the weaker divergence statement `not_summable_one_div_on_primes`
+(`Mathlib/NumberTheory/SumPrimeReciprocals.lean`); it has no Mertens second theorem.
 -/
 
 open Finset Real
@@ -111,7 +114,7 @@ theorem log_sub_log_mem {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   rw [this]
   linarith
 
-/-- `0 ≤ log (n+1) - log n ≤ 1/n` for `n ≥ 1`. -/
+/-- `log (n+1) - log n ≤ 1/n` for `n ≥ 1`. -/
 theorem log_succ_sub_log_le {n : ℕ} (hn : 1 ≤ n) :
     Real.log ((n : ℝ) + 1) - Real.log n ≤ 1 / n := by
   have hnr : (0 : ℝ) < n := by exact_mod_cast hn

@@ -1480,7 +1480,7 @@ PROVED = {
     "RiemannLab.MertensFirst.primeMertensSum_sub_log_isBigO":
         "CLASSICAL, unconditional: sum_{p<=n} log p/p = log n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensSecond.abelRem_mem":
-        "CLASSICAL, elementary (Abel-summation remainder for Mertens' second theorem): for n >= 2, G(n) = sum_{p<=n} 1/p - A(n)/log n lies in [loglog n - loglog 2 - 3(1/log 2 - 1/log n) - (1 - 2/n)/log^2 2, loglog n - loglog 2 + (log 4 + 4)(1/log 2 - 1/log n)], A(n) = sum_{p<=n} log p/p",
+        "CLASSICAL, elementary (Abel-summation remainder for Mertens' second theorem): for n >= 2, G(n) = sum_{p<=n} 1/p - A(n)/log n lies in [loglog n - loglog 2 - 3(1/log 2 - 1/log n) - (1 - 2/n)/log^2 2, loglog n - loglog 2 + (log 4 + 4)(1/log 2 - 1/log n)], A(n) = sum_{p<=n} log p/p; unconditional; not PickHypF, not GRH",
     "RiemannLab.MertensSecond.primeRecipSum_sub_loglog_mem":
         "CLASSICAL, unconditional (Mertens' second theorem, explicit): for n >= 2, 1 - loglog 2 - (3 + 1/log 2)/log 2 <= sum_{p<=n} 1/p - loglog n <= 1 - loglog 2 + (log 4 + 4)/log 2; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensSecond.mertensSecond_consts_le":
