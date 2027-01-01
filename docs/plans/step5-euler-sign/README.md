@@ -16,14 +16,14 @@ This is evidence and classification only. It is not a proof of anything about GR
 | Landau's theorem on nonnegative Euler-product series built from zeta and L | `landau_nonneg.md` | BLIND | Every structural nonnegative F has its first real singularity at s = 1 (pole); GRH-equivalent only in the structural form |
 | Li / Keiper coefficients, prime-power part | `li_coeffs.md` | GRH-EQUIVALENT (all n); prime part alone FALSE (sign change at n = 4); finite n BLIND | DH passes `lambda_n >= 0` for n up to about 3e5 |
 | Pólya / Turán / Mertens-type sign of `sum_{n<=x} lambda(n) chi(n)` | `polya_turan.md` | Growth form GRH-EQUIVALENT (Landau one-sided, closed); sign form numerically indicated FALSE (uncertified); Turán form FALSE | One-sided prime-sum criterion of the closed type |
-| Weil explicit-formula form on test functions of bounded support | `weil_support.md` | GRH-EQUIVALENT (all supports, Weil); BLIND at each fixed support | chi(2) = 0 only stretches the prime-free range to log 3; the small-support sign comes from the Gamma factor, and DH has it too; the support needed to see a planted zero grows like log(gamma0) |
+| Weil explicit-formula form on test functions of bounded support | `weil_support.md` | GRH-EQUIVALENT (all supports, Weil); BLIND at each fixed support (heuristic, numerical) | chi(2) = 0 only stretches the prime-free range to log 3; small-support positivity there is an uncertified conjecture (Galerkin), comes from the Gamma factor, and DH has it too; the support needed to see a planted zero grows like log(gamma0) |
 | Theta kernel (`theta_chi = eta^3`) / Pólya / de Bruijn–Newman | `theta_kernel.md` | CLOSED: kernel positivity BLIND; `Lambda_chi <= 0` GRH-EQUIVALENT | The DH kernel and planted-zero kernels are also positive and log-concave; the heat flow sees the zero only through Lambda |
 | Chebyshev bias (`sum_p chi(p) e^{-p/x} -> -inf` iff GRH, Hardy–Littlewood / Landau 1918) | reviewer note, no module | Closed type (Landau one-sided prime sum) | The "sign" is the prime-square main term from chi² = chi_0, the same as in `polya_turan.md` |
 
 ## Common mechanism
 
-Every exact positivity found here (the nonnegative coefficients of zeta_{Q(i)}, `eta^3 > 0`, the archimedean Weil
-term, the real-axis signs) is either a statement about coefficients or the Gamma factor, which DH shares or mimics, or
+Every exact positivity found here (the nonnegative coefficients of zeta_{Q(i)}, `eta^3 > 0`, the conjectural
+small-support positivity of the archimedean Weil term, the real-axis signs) is either a statement about coefficients or the Gamma factor, which DH shares or mimics, or
 a global positivity whose unconditional proof is GRH itself (Weil, Li, Lagarias/de Branges, de Bruijn–Newman,
 Landau one-sided). The Euler product enters only through (i) `|b(n)| <= Lambda(n)` and support on prime powers, and
 (ii) `chi(2) = 0`, `chi(3) = -1`. Neither survives passage into `Re s <= 1` without a zero-free half-plane or a
