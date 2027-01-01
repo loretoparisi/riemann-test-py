@@ -806,3 +806,4 @@ import RiemannLab.PositivityWidth
 import RiemannLab.FiniteSpectrumLandau
 import RiemannLab.ZeroSumSummable
 import RiemannLab.ZeroSumHadamard
+import RiemannLab.CosPolyCoeff

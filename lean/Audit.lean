@@ -730,3 +730,11 @@ import RiemannLab
 #print axioms RiemannLab.riemannZeta_order_re_inv_sub_le_tsum
 #print axioms RiemannLab.riemannZeta_summable_norm_order_inv_sub_add_inv
 #print axioms RiemannLab.riemannZeta_summable_order_inv_sub_add_inv
+#print axioms RiemannLab.cosPoly_continuous
+#print axioms RiemannLab.cosPoly_integral_cos_int
+#print axioms RiemannLab.cosPoly_integral_cos_mul_cos
+#print axioms RiemannLab.cosPoly_integral
+#print axioms RiemannLab.cosPoly_integral_mul_cos
+#print axioms RiemannLab.cosPoly_coeff_zero_nonneg
+#print axioms RiemannLab.cosPoly_abs_coeff_le
+#print axioms RiemannLab.cosPoly_width_num_le

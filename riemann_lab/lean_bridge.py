@@ -1403,6 +1403,18 @@ PROVED = {
         "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, sum m(rho)|1/(s-rho) + 1/rho| over 1/4 <= Re rho <= 1, |Im rho| >= 9 converges (zeta)",
     "RiemannLab.riemannZeta_summable_order_inv_sub_add_inv":
         "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, u -> m(u)(1/(s-u) + 1/u) is Summable in C over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.cosPoly_integral_cos_mul_cos":
+        "CLASSICAL, elementary (orthogonality): int_0^{2 pi} cos(k x) cos(j x) dx = pi [k = j] for naturals k and j >= 1",
+    "RiemannLab.cosPoly_integral":
+        "CLASSICAL, elementary: int_0^{2 pi} P = 2 pi a_0 for P(t) = sum_{k<=n} a_k cos(k t)",
+    "RiemannLab.cosPoly_integral_mul_cos":
+        "CLASSICAL, elementary: int_0^{2 pi} P(x) cos(j x) dx = pi a_j for 1 <= j <= n",
+    "RiemannLab.cosPoly_coeff_zero_nonneg":
+        "CLASSICAL, elementary: if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t then a_0 >= 0",
+    "RiemannLab.cosPoly_abs_coeff_le":
+        "CLASSICAL, elementary (nonnegative cosine polynomials): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t then |a_j| <= 2 a_0 for 1 <= j <= n (not the sharp Fejer-Egervary-Szasz bound 2 a_0 cos(pi/(n+2)))",
+    "RiemannLab.cosPoly_width_num_le":
+        "CLASSICAL, elementary: for such P with n >= 1 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt 2 - 1)^2 a_0, so the width constant of posWidth_width is at most (3 - 2 sqrt 2) a_0 / C for every degree; real analysis only, not progress on RH/GRH or PickHypF",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -695,3 +695,32 @@ Numbers (`tests/test_step5_zero_sum_hadamard.py`, evidence, `s = 2`): over the f
 `ζ` and their conjugates, `∑ Re 1/(s − ρ) = 0.06288` (+ tail `0.00620` = `0.06908`) against the
 Hadamard-product value `0.069066`; `∑ (1/(s − ρ) + 1/ρ) = 0.07972` (100 zeros), `0.08392` (200
 zeros), + tail `0.00826` = `0.09218`, against `0.092162`.
+
+## 19. Status update, 1 Jan 2027: coefficient bounds for nonnegative cosine polynomials, `|a_j| ≤ 2 a₀` (CLASSICAL batch)
+
+New Lean file `CosPolyCoeff.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound), for `P(θ) = ∑_{k=0}^{n} a_k cos(kθ)` (`cosPoly a n`):
+
+* `cosPoly_integral_cos_int`, `cosPoly_integral_cos_mul_cos`: `∫₀^{2π} cos(mx) dx = 2π [m = 0]`
+  (`m ∈ ℤ`) and `∫₀^{2π} cos(kx) cos(jx) dx = π [k = j]` for `j ≥ 1`.
+* `cosPoly_integral`, `cosPoly_integral_mul_cos`: `∫₀^{2π} P = 2π a₀`, and
+  `∫₀^{2π} P(x) cos(jx) dx = π a_j` for `1 ≤ j ≤ n`.
+* `cosPoly_coeff_zero_nonneg`, `cosPoly_abs_coeff_le`: if `P(θ) ≥ 0` for every real `θ`, then
+  `a₀ ≥ 0` and `|a_j| ≤ 2 a₀` for every `1 ≤ j ≤ n`.
+* `cosPoly_width_num_le`: if moreover `n ≥ 1` and `a₀ ≤ a₁`, then
+  `(√a₁ − √a₀)² ≤ (√2 − 1)² a₀`. With `A = a₀`, `B = a₁` in `posWidth_width` (§ on
+  `PositivityWidth.lean`), no nonnegative cosine polynomial of any degree gives a width constant
+  above `(3 − 2√2) a₀ / C ≈ 0.1716 a₀ / C`.
+
+Proof: integrate `P(θ)(1 ± cos jθ) ≥ 0` over `[0, 2π]` and use orthogonality.
+
+**Honesty.** Classical, newly formalised, unconditional, elementary real analysis. It is the easy
+bound; the sharp Fejér–Egerváry–Szász bound `a₁ ≤ 2 a₀ cos(π/(n+2))` is not formalised. Nothing
+about zeros of `ζ` or `L(s, χ)`: it only bounds what the positivity-polynomial step of de la Vallée
+Poussin's method can give. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_cos_poly_coeff.py`, evidence): `a₁/a₀ = 4/3` (3-4-1) and `8/5` (`P₂`);
+the normalised width numerators `(√a₁ − √a₀)²/a₀` are `0.0239` and `0.0702`, below the Lean bound
+`0.1716`. A grid LP for `max a₁/a₀` at degree `n = 1, 2, 3, 4, 6` gives `1, 1.41421, 1.61803,
+1.73205, 1.84776`, matching `2 cos(π/(n+2))` to `10⁻⁵`; the Fejér kernel has `a₁/a₀ = 2n/(n+1) → 2`,
+so the constant `2` of `cosPoly_abs_coeff_le` cannot be lowered uniformly in `n`.
