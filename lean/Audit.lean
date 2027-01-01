@@ -790,3 +790,9 @@ import RiemannLab
 #print axioms RiemannLab.countertermTrunc_pick_ge_chi4_cert_window
 #print axioms RiemannLab.chi4_cert_window_contains_explicit
 #print axioms RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window
+#print axioms RiemannLab.cosPolySharp_abs_coeff_one_le
+#print axioms RiemannLab.cosPolySharp_sharp
+#print axioms RiemannLab.cosPolySharp_width_num_le
+#print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights
+#print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights'
+#print axioms RiemannLab.dirichlet_countertermTrunc_pick_ge_all_heights
