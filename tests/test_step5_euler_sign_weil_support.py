@@ -46,3 +46,20 @@ def test_dh_detected_on_modulated_subspace():
     assert W.lam_curve(4.0, 20, family="chi4", omega=85.7) > 0.9
     b = W.b_dh(60)
     assert abs(b[6]) > 1.9  # not supported on prime powers
+
+
+def test_small_support_is_blind_and_chi3_sign():
+    a = math.log(3)
+    lam_true = W.lam_curve(a, 28)
+    for pl in [(0.8, 8.0), (0.6, 8.0), (0.6, 20.0)]:
+        # a planted off-line zero only raises lambda_min on the prime-free range
+        assert W.lam_curve(a, 28, planted=[pl]) >= lam_true - 1e-9
+    assert W.lam_curve(a, 16, family="dh") == pytest.approx(0.2088, abs=5e-4)  # DH passes too
+    S, A, P = W.weil_matrices(1.2, 28)
+    assert W.lam_min(S, A + P) > 0.03        # true chi(3) = -1
+    assert W.lam_min(S, A - P) < -0.04       # hypothetical chi(3) = +1 breaks positivity
+
+
+def test_lam_min_singular_gram_fallback():
+    # modulated basis with omega * a small has a numerically singular Gram matrix
+    assert math.isfinite(W.lam_curve(0.5, 12, omega=8.0))

@@ -169,8 +169,16 @@ def zero_matrix(a: float, N: int, zeros, omega: float = 0.0) -> np.ndarray:
 
 
 def lam_min(S, Q) -> float:
-    """Smallest generalised eigenvalue Q c = lam S c (S ~ identity for the Legendre basis)."""
-    L = np.linalg.cholesky(S)
+    """Smallest generalised eigenvalue Q c = lam S c (S ~ identity for the Legendre basis).
+    If S is numerically singular (modulated basis with omega * a small: P_k sin(omega x) nearly
+    polynomial), restrict to the range of S (eigenvalues > 1e-10 * max)."""
+    try:
+        L = np.linalg.cholesky(S)
+    except np.linalg.LinAlgError:
+        w, V = np.linalg.eigh(S)
+        keep = w > 1e-10 * w.max()
+        T = V[:, keep] / np.sqrt(w[keep])
+        return float(np.linalg.eigvalsh(T.T @ Q @ T)[0])
     Li = np.linalg.inv(L)
     return float(np.linalg.eigvalsh(Li @ Q @ Li.T)[0])
 
