@@ -51,14 +51,15 @@ Consistency of the explicit formula for f = cos^2(pi x/a), comparing the arithme
 | 2.0 | -0.3224 | +6.5e-7 | -0.0992 | +3.5e-5 |
 | 2.5 | -0.4384 | +1.4e-11 | -0.2153 | +9.6e-10 |
 
-- For chi4, the archimedean form alone is positive up to **a_arch ~ 1.209**, which is beyond log 3. So on the whole
-  prime-free range, W = A > 0, with margin 0.0696 at a = log 3.
+- For chi4, the Galerkin value of the archimedean form turns negative at about 1.21-1.22 (**a_arch ~ 1.209**), which is
+  beyond log 3. This is uncertified float evidence: Galerkin values are upper bounds for the infimum, so a positive
+  value certifies nothing. On the prime-free range the computed margin is 0.0696 at a = log 3 (N = 16, 28, 40 agree).
 - For DH (q = 5), a_arch ~ 1.69.
 - For a > a_arch, the chi4 form stays positive only because of the n = 3 term. If chi(3) = -1 is flipped to +1
   (W = A - P), the form goes negative: lambda_min = +0.0161 at a = 1.15, -0.0463 at 1.2, -0.182 at 1.3 and -0.435
   at 1.5. The true values are +0.0486, +0.0344, +0.0163 and +0.0020.
-- The true lambda_min collapses towards 0 like exp(-c a^2) (about 1e-16, the noise floor, at a = 3). This is the
-  expected behaviour of a nonnegative form whose kernel grows as zeros are resolved.
+- Empirical fit: the true lambda_min collapses towards 0 like exp(-c a^2); at a = 3 the value (about 1e-16) is float
+  noise.
 
 (b) Planted zeros, Legendre span, N = 38:
 
@@ -72,8 +73,9 @@ Consistency of the explicit formula for f = cos^2(pi x/a), comparing the arithme
 | 2.5 | +6.7e-13 | **-8.1e-5** | **-8.9e-3** | +3.6e-11 | +9.6e-12 | +5.3e-10 |
 | 3.0 | -2.6e-16 | **-1.27e-2** | **-0.180** | **-2.1e-8** | **-4.2e-5** | +1.8e-15 |
 
-On the prime-free range, and well beyond it, a planted zero raises lambda_min. The planted quadruple contributes
-about 4|fhat(gamma0)|^2 > 0 when the support is too short to resolve it.
+In every tested case, on the prime-free range and well beyond it, a planted zero raised lambda_min (not a theorem:
+the added rank-2 term is indefinite in general). For small delta*a the planted quadruple contributes approximately
+4|fhat(gamma0)|^2 > 0 when the support is too short to resolve it.
 
 (c) Detection support a_det(beta0, gamma0) = first a with lambda_min < -1e-6. Grid step 0.25 (0.1 at large gamma),
 bisection to 0.02. Legendre span ("leg") and the span modulated at Omega = gamma0 with N = 20 ("mod"). Both are upper
@@ -94,9 +96,12 @@ bounds for the true threshold.
 
 - On the span modulated at Omega = 85.7, N = 20: the DH form has lambda_min = +1.45 at a = 3, +0.456 at 3.5, -0.671
   at 4 and -1.31 at 4.5. On the same span, true chi4 gives +1.71, +1.31, +1.04 and +0.031.
-- The planted (0.8, 87) gives +0.121 at a = 4.5, +0.061 at 5 and -0.038 at 5.5.
-- DH is detected earlier than a zero planted at the same height. DH's off-line pair replaces on-line zeros, whereas
-  the planted model adds 4 zeros on top of the full true set.
+- The planted (0.8, 85.7) gives +0.121 at a = 4.5, +0.061 at 5 and -0.038 at 5.5.
+- DH is detected earlier than a zero planted at the same height. Heuristic explanation: DH's off-line pair replaces
+  on-line zeros, whereas the planted model adds 4 zeros on top of the full true set.
+- Caveat: the DH explicit formula was not checked against the DH zeros (only chi4 has a zero-sum consistency check),
+  and the DH zero sum includes its zeros with Re s > 1. So "positive" for DH means "no negative direction was found
+  on these spans".
 
 Empirically, **a_det ~ log gamma0 + O(1)**, growing as beta0 -> 1/2. The mechanism: fhat is of exponential type a/2.
 While the local zero density (1/2 pi) log(q gamma0 / 2 pi) exceeds the Nyquist density a/(2 pi), the on-line zeros
@@ -104,30 +109,34 @@ near gamma0 form a sampling set. Then sum |fhat(gamma_j)|^2 dominates the plante
 a < log(2 gamma0/pi) roughly (= 1.63, 2.54, 3.23, 4.00 and 4.56 for the five heights). So each fixed support a is
 blind to off-line zeros above height ~ (pi/2) e^a. This is a heuristic consistent with the table, not a proved bound.
 
-## Verdict: GRH-EQUIVALENT (union over supports); each fixed support is BLIND
+## Verdict: GRH-EQUIVALENT (union over supports); each fixed support is BLIND (heuristic, numerical)
 
-- (iii) "W(f) >= 0 for every f in C_c(R)" (all a) is exactly Weil's criterion for L(s, chi_{-4}), which is equivalent
+- (iii) "W(f) >= 0 for every f in C_c^infinity(R)" (or any class where the explicit formula holds; the Legendre
+  basis with jumps at the endpoints is used here without a separate justification) (all a) is exactly Weil's criterion for L(s, chi_{-4}), which is equivalent
   to GRH for chi_{-4} (Weil 1952; Bombieri 2000; L is entire, so there are no pole terms). It is GRH-EQUIVALENT, not new.
-- (i) For a < log 3, W = A, and A >= 0 there is an unconditional statement: a positivity of the Gamma-factor
-  distribution, margin 0.0696 at a = log 3, extending up to a_arch ~ 1.209. It is the conductor-4 analogue of the
-  Yoshida / Connes-Consani small-support positivity for zeta, where the prime-free range is a < log 2.
+- (i) For a < log 3, W = A. "A >= 0 for a <= log 3" is an unconditional **conjecture**, the conjectural conductor-4
+  analogue of the Yoshida / Connes-Consani small-support positivity for zeta (prime-free range a < log 2). It is
+  supported only by uncertified float Galerkin values (margin 0.0696 at a = log 3; sign change near 1.21). GRH implies
+  it (W = A there); an unconditional proof would need Connes-Consani-type analysis.
   - chi(2) = 0 is what stretches the prime-free range from log 2 to log 3. But the sign itself is archimedean: it
     depends only on q and parity, not on the Euler product.
-  - DH lacks nothing here. Its archimedean form is even more positive (q = 5, a_arch ~ 1.69). Its full W is positive
-    up to a ~ 3.7 on the modulated span and positive on the Legendre span through a = 3, despite b(2) != 0 and
+  - DH lacks nothing here. Its archimedean form is even more positive (q = 5, a_arch ~ 1.69). No negative direction
+    of its full W was found up to a ~ 3.7 on the modulated span and positive on the Legendre span through a = 3, despite b(2) != 0 and
     non-prime-power b(n). So small-support positivity does not separate chi_{-4} from DH. It is not an Euler-product
     sign.
-  - The one coefficient-level sign seen is chi(3) = -1. With chi(3) = +1 the form would fail at a = 1.2. This says
-    that GRH constrains the first coefficients (Odlyzko-Serre / explicit-formula type). It does not detect zeros.
-- (ii) A planted zero at (beta0, gamma0) is invisible for a below about log gamma0 (table c). A planted zero only
-  increases lambda_min on the prime-free range, so any fixed support is BLIND to zeros high enough.
+  - The one coefficient-level sign seen is chi(3) = -1. With chi(3) = +1 the form would fail at a = 1.2. The flipped form
+    is not the explicit formula of any L-function; this is an illustration, not a result (GRH constrains the first
+    coefficients, Odlyzko-Serre type). It does not detect zeros.
+- (ii) A planted zero at (beta0, gamma0) is invisible for a below about log gamma0 (table c). In every tested case a
+  planted zero increased lambda_min on the prime-free range, so, heuristically, any fixed support is BLIND to zeros
+  high enough (not proved).
   - Positivity on [-a, a] for fixed a is, heuristically, a finite check: verified GRH up to height ~ C e^a plus the
     sampling argument. It carries no information about zeros above that height.
 - No NEW-UNCONDITIONAL-AND-DETECTS input.
 
 ## Lean target?
 
-The only unconditional statement is A_{4,odd}(f) >= 0 for supp f in [-a/2, a/2], with a <= log 3. As a Lean target
+The only candidate unconditional statement (a conjecture here, see (i)) is A_{4,odd}(f) >= 0 for supp f in [-a/2, a/2], with a <= log 3. As a Lean target
 it is plausible but hard, and of low value because it is BLIND. It would need:
 - the archimedean Weil distribution formalised: psi(3/4) and the improper integral with a (g(0) - g(u)) singularity
   at 0;
