@@ -36,15 +36,17 @@ How the saving was fitted: theta is the least-squares slope of log(running max |
 - **There is no clean power law.** The saving swings a lot from one h to the next, and log factors are mixed into it.
 - This is consistent with E(h;x) = x^{1/2+o(1)}, i.e. heuristic saving 1/2 minus logs, but it does not determine it.
 
-## 3. Averaged variance V(x,H) = sum_{h<=H} |C(h;x) - pred(h) x|^2
+## 3. Averaged squared error W(x,H) = sum_{h<=H} |C(h;x) - pred(h) x|^2
 
-| H | V at x=1e4 | 1e5 | 1e6 | 1e7 | exp V | exp rms E | exp V/(H x log^2 x) |
+(Renamed from V after review: this W is not the Fejér variance V of S1 3.1/S3 §4.)
+
+| H | W at x=1e4 | 1e5 | 1e6 | 1e7 | exp W | exp rms E | exp W/(H x log^2 x) |
 |---|---|---|---|---|---|---|---|
 | x^{1/3} | 1.87e6 | 1.22e8 | 3.85e9 | 1.28e11 | 1.60 | 0.63 | 0.11 |
 | x^{1/2} | 8.91e6 | 6.66e8 | 3.72e10 | 1.82e12 | 1.79 | 0.64 | 0.13 |
 
 - The rms of E over even h <= x^{1/2} is 422, 2.05e3, 8.63e3 and 3.39e4 at x = 1e4 to 1e7.
-- V grows like H * x^{1+o(1)}, i.e. rms E is about x^{1/2} * log^{~2} x per lag. This is square-root cancellation at best, with no extra saving from averaging over h.
+- W grows like H * x^{1+o(1)}, i.e. rms E is about x^{1/2} * log^{~2} x per lag. This is square-root cancellation at best, with no extra saving from averaging over h.
 - Signed average A(x,H) = sum_{h<=H} E(h;x) at x = 1e7 (exact rewriting: A = sum_{n<=x} a(n)(psi(n+H,chi) - psi(n,chi)) - main term):
   - -2.62e5 for H = 215;
   - -6.41e5 for H = 3162.
@@ -71,7 +73,7 @@ The fitted exponents of |S|/x lie around -0.4 to -0.6, i.e. |S| is roughly x^{1/
 - The m*m part of the shift matches 2 x^{2b-1}/(2b-1) to within 15%.
 - Observed fluctuation: rms E over even h, 3.46e4 for H = x^{1/3} and 3.39e4 for H = x^{1/2}.
 
-| b, g | Delta_2 | rms Delta / rms E (H=x^{1/3}) | (H=x^{1/2}) | V~/V (x^{1/2}) | \|A shift\|/sqrt(V) (x^{1/2}) |
+| b, g | Delta_2 | rms Delta / rms E (H=x^{1/3}) | (H=x^{1/2}) | W~/W (x^{1/2}) | \|A shift\|/sqrt(W) (x^{1/2}) |
 |---|---|---|---|---|---|
 | 0.6, 6.02 | 450 | 0.011 | 0.0093 | 1.000 | 0.73 |
 | 0.6, 10 | 192 | 0.0044 | 0.0039 | 1.000 | 0.30 |
@@ -86,8 +88,8 @@ Reading (all numbers uncertified floats; the model is heuristic):
    - b = 0.6: invisible (0.004 to 0.011 at 1e7, and shrinking);
    - b = 0.75: borderline (about 0.36, log factors);
    - b = 0.9: visible (about 29).
-2. **Power saving versus zero exclusion.** Relative to the main term x, the shift is x^{2b-2}. So an estimate E(h;x) << x^{1-delta} only excludes zeros with b > 1 - delta/2. Even the optimal delta = 1/2, which is far beyond anything unconditional, reaches only b > 3/4. A power saving in a binary correlation cannot reach 1/2 < b <= 3/4.
-3. **Averaging over h (A).** The h-sum adds the planted shift coherently, so it is more sensitive: it sees b = 0.75 at about 28 sqrt(V). But A is exactly sum_n a(n)(psi(n+H,chi) - psi(n,chi)), a short-interval chi-twisted PNT quantity. A power-saving bound on A is already zero-density or zero-free-region information about L(s,chi) itself, so using it to exclude zeros is circular.
+2. **Power saving versus zero exclusion.** Relative to the main term x, the shift is x^{2b-2}. So an estimate E(h;x) << x^{1-delta} only excludes zeros with b > 1 - delta/2. Even the optimal delta = 1/2, which is far beyond anything unconditional, reaches only b > 3/4. A power saving in a binary correlation *for individual h* cannot reach 1/2 < b <= 3/4; the Fejér average over h does reach every b > 1/2 (S3 §4).
+3. **Averaging over h (A).** The h-sum adds the planted shift coherently, so it is more sensitive: it sees b = 0.75 at about 28 sqrt(W). But A is exactly sum_n a(n)(psi(n+H,chi) - psi(n,chi)), a short-interval chi-twisted PNT quantity. A power-saving bound on A *would be* a short-interval zero-free or zero-density statement about L(s,chi) itself, i.e. a reformulation of type (e) that no unconditional method gives.
 4. **The twist brings nothing new.** By the identity in section 2, any unconditional power-saving estimate for the chi_{-4}-twisted binary correlation is the same as one for the untwisted odd twin correlation. That is the open Hardy-Littlewood problem, and it makes no reference to L(s,chi).
 
 ## S3 prediction checks

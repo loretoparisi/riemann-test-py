@@ -30,7 +30,9 @@ C_{χn^{it}}(h; x) = (J_χ(h)/q) Σ_{n≤x} w(n) + O(q(1+|t|h)) = (x/q) J_χ(h) 
 Σ_{n≤x} Λ(n) χ(n) conj χ(n+h) = Σ_{a mod q} χ(a) conj χ(a+h) ψ(x; q, a) = φ(q)^{-1} Σ_ψ c_ψ(h) ψ(x, ψ),
 with c_ψ(h) = Σ_a χ(a) conj χ(a+h) conj ψ(a).
 - A power saving here is exactly a power-saving PNT in progressions mod q. That is two-sided and GRH-strength (outcome (e)).
-- General rule: a correlation sees zeros only if at least one factor is a "denominator" function (Λχ, μχ or λχ, i.e. the
+- For χ = χ₋₄ itself, c_ψ(h) ≠ 0 only for principal ψ (χ(a)conj χ(a+h) is supported on odd a with a+h odd and depends
+  only on h mod 4), so this mixed correlation is a PNT for ζ in progressions mod 4 and does not involve L(s, χ₋₄) at all.
+- General rule [COND]: a correlation sees zeros only if at least one factor is a "denominator" function (Λχ, μχ or λχ, i.e. the
   coefficients of L'/L, 1/L or L(2s)/L(s)).
 
 **1.4 Numerator functions do have power savings, with no zero content.** [PROVED-classical]
@@ -46,8 +48,8 @@ with c_ψ(h) = Σ_a χ(a) conj χ(a+h) conj ψ(a).
 
 Fixed h: no asymptotic is known for Σ μ(n)μ(n+1), Σ λ(n)λ(n+1) or Σ Λ(n)Λ(n+2). These are the Chowla and Hardy–Littlewood
 conjectures [CONJ]. The best fixed-h results are non-trivial upper bounds without an asymptotic:
-- Harman–Pintz–Wolke (1985): |Σ λ(n)λ(n+1)| ≤ (1 − δ)x [from memory].
-- Matomäki–Radziwiłł (2015): Σ λ(n)λ(n+1) ≤ (1 − δ)x, and sign patterns [from memory].
+- Harman–Pintz–Wolke (1985): |Σ λ(n)λ(n+1)| ≤ x − x/(log x)^{7+ε}, a saving of only about x/(log x)^{7+ε} [from memory].
+- Matomäki–Radziwiłł (2015): |Σ λ(n)λ(n+1)| ≤ (1 − δ)x, and sign patterns [from memory].
 
 | Result | Statement | Saving | Range in h |
 |---|---|---|---|
@@ -55,12 +57,13 @@ conjectures [CONJ]. The best fixed-h results are non-trivial upper bounds withou
 | Matomäki–Radziwiłł–Tao, ANT 2015 (averaged Chowla/Elliott) | Σ_{h≤H} \|Σ_{n≤x} λ(n)λ(n+h)\| = o(Hx); the Elliott version needs f non-pretentious | about log log H/log H + (log log x)^{-c} [from memory] | H → ∞ |
 | Tao, Forum Math. Pi 2016 (log two-point Elliott) | Σ_{x/ω<n≤x} f(n) conj g(n+h)/n = o(log ω) if inf_{\|t\|≤Ax, q≤A} D(f, χ n^{it}; x) → ∞ | o(1) only | fixed h, logarithmic weights |
 | Helfgott–Radziwiłł 2021; Pilatte 2023 | quantitative log two-point Chowla | (log log x)^{-c}, then (log x)^{-c} [from memory] | fixed h, logarithmic weights |
-| Tao–Teräväinen, Duke 2019 and later | odd-order log Chowla; structure of log correlations (pretentious main terms) | o(1) | fixed h, logarithmic weights |
+| Tao–Teräväinen, JTNB 2018 (odd-order log Chowla); Duke 2019 (structure of log correlations) | odd-order log Chowla; structure of log correlations (pretentious main terms) | o(1) | fixed h, logarithmic weights |
 | Klurman, Compositio 2017 | for pretentious f, g: C = x · Euler-product main term + o(x) | o(1) | fixed h |
 | Lavrik 1961; Mikawa 1992 | Σ_{h≤H} \|Σ_{n≤x} Λ(n)Λ(n+h) − 𝔖(h)x\|² ≪ H x²(log x)^{-A}: Lavrik for H = x, Mikawa for H ≥ x^{1/3+ε} | (log x)^{-A} | long ranges [from memory] |
 | Matomäki–Radziwiłł–Tao, Proc. LMS 2019 (Λ, d_k correlations I) | Σ_{h≤H} \|C_Λ(h) − 𝔖(h)x\| ≪_A H x(log x)^{-A} | (log x)^{-A} | x^{8/33+ε} ≤ H ≤ x^{1−ε} [from memory] |
 | Matomäki–Radziwiłł–Tao, Math. Ann. 2019 (part II) | d_k·d_l correlations in short ranges of h; Λ only for longer ranges | o(1) or log-power | H ≥ (log x)^{C_k} [from memory] |
 | Montgomery–Vaughan, Acta Arith. 1975 (Goldbach) | the number of exceptional n ≤ x is ≪ x^{1−δ} | a power saving, but in the COUNT of exceptions | all even n ≤ x |
+| Heath-Brown, Proc. LMS 1983 ("Prime twins and Siegel zeros") | a Siegel zero β₁ → 1 implies Σ_{n≤x} Λ(n)Λ(n+2) ~ 𝔖(2)x in a range of x | asymptotic, conditional on the zero | fixed h; classic zero ⇒ correlation implication, works only as β → 1, i.e. outcome (b) [from memory] |
 | Titchmarsh divisor problem (Fouvry 1985; Bombieri–Friedlander–Iwaniec 1986) | Σ_{p≤x} d(p−1) = main + O(x(log x)^{-A}) | (log x)^{-A} | — [from memory] |
 
 - The twist by χ is free: Λχ(n) conj Λχ(n+h) splits into twin-prime counts in residue classes mod q, with a χ-twisted
@@ -89,9 +92,10 @@ H² ∫_1^x y^{2β−2} dy ≍ H² x^{2β−1}/(2β−1) to V (for β > 1/2).
 - The contributions of distinct zeros are almost orthogonal in L² (Plancherel in the Mellin variable), and V is a positive
   quadratic form, so different zeros cannot cancel each other. This is the key difference from the one-sided linear sums of
   types A, B and E.
-- On the Fourier side, the same term sits on the arcs a/r with q | r, as the cross term of the main character with the
-  principal-character piece of S. Its size is x^β/|ρ| per shift h, with an arithmetic factor in h. So
-  Σ_{h≤H} |C(h) − 𝔐(h)x|² ≳ H x^{2β}/|ρ|² unless there is arithmetic cancellation in h.
+- On the Fourier side, the same term sits on the arcs a/r with q | r. It is quadratic in the zero (the disjointness lemma
+  of S3 §3; S5 P2 check ΔC ≈ 𝔖Z₁): per shift h it is about 𝔖(h)·2x^{2β−1}/(2β−1), not x^β/|ρ|. So
+  Σ_{h≤H} |C(h) − 𝔐(h)x|² ≳ H x^{4β−2} unless there is arithmetic cancellation in h. (The argument in 3.3 uses the
+  Fejér form H² x^{2β−1}, which is consistent with this.)
 - Model main terms for V:
   - about H x log(x/H) in the random model [CONJ] (Goldston–Montgomery / Montgomery–Soundararajan);
   - ≪ H x^{1+ε} under GRH [COND] (Selberg-type).
@@ -101,8 +105,9 @@ H² ∫_1^x y^{2β−2} dy ≍ H² x^{2β−1}/(2β−1) to V (for β > 1/2).
 - Then V = (main) + O(H² x^{1−δ}), and the zero term H² x^{2β−1} is excluded once 2β − 1 > 1 − δ, i.e. β > 1 − δ/2.
 - The converse holds up to ε: a zero-free strip Re s > 1 − δ/2 gives such bounds by the explicit formula.
 - Rigorous version (proportional windows H = δ′y): if ∫_X^{2X} |ψ(y(1+δ′), χ) − ψ(y, χ)|² dy ≪ X^{2σ₀+1+ε} for all X, then
-  y^{-σ}(ψ(ye^{δ′}) − ψ(y)) ∈ L²(dy/y) for every σ > σ₀. Its Mellin transform −(L′/L)(s)(e^{δ′s} − 1)/s is therefore analytic
-  on Re s > σ₀, so L(s, χ) has no zeros there (δ′ chosen so that e^{δ′ρ} ≠ 1). [PROVED-classical in method:
+  y^{-σ}(ψ(y(1+δ′)) − ψ(y)) ∈ L²(dy/y) for every σ > σ₀. Its Mellin transform −(L′/L)(s)((1+δ′)^s − 1)/s is therefore
+  analytic on Re s > σ₀, so L(s, χ) has no zeros there ((1+δ′)^ρ ≠ 1 is automatic, since (1+δ′)^s = 1 only on Re s = 0
+  and Re ρ > 0). [PROVED-classical in method:
   Plancherel / Paley–Wiener on a strip.]
 - This long-range statement is an L² form of ψ(x, χ) ≪ x^{σ₀+ε}: two-sided and GRH-equivalent up to ε (outcome (e)). The
   short-range exponent bookkeeping β > 1 − δ/2 is [COND], only a heuristic.
@@ -138,8 +143,9 @@ None excludes a fixed β < 1.
     So f has the same o(1) correlation behaviour as χ₋₄ [PROVED-classical, by the statements; the transfer of hypotheses is
     checked for Klurman, MR and MRT-Elliott, which are stated for general f; from memory on the exact conditions].
   - (ii) Its prime function Λ_f(p^k) = f(p)^k log p satisfies |Λ_f| ≤ Λ and has an Euler product. It also has
-    ψ_f(y) − ψ(y, χ₋₄) = −(c/β) y^β (1 + O(1/|γ|)) + lower-order terms, an x^β drift exactly like a zero.
-  - The short-interval drift −cH y^{β−1}(1 + cos(γ log y)) puts H² x^{2β−1} into V_{Λ_f}. So O7 **violates** every
+    ψ_f(y) − ψ(y, χ₋₄) = −(c/(2β)) y^β (1 + O(β/|γ|)) + lower-order terms (the factor ½ is the density of split primes),
+    an x^β drift exactly like a zero.
+  - The short-interval drift −(c/2)H y^{β−1}(1 + cos(γ log y)) (as in p1-twist-nit §5) puts H² x^{2β−1} into V_{Λ_f}. So O7 **violates** every
     power-saving statement of 3.3 and **satisfies** every log-power statement: x^β = o(x(log x)^{-A}).
   - Whether the MRT Λ-correlation proof transfers verbatim to Λ_f is [COND], and I expect yes. Its major-arc input needs only
     log-precision for F_f(s, ψ) = L(s, χ₋₄ψ)G_ψ(s) near Re s = 1, and G_ψ is regular there. Its Type I/II input uses only

@@ -7,7 +7,7 @@ Background: `step5-pretentious/` (O6 = DH, O7 = fake χ, O-Beurling) and `step5-
 
 Beurling systems have no `n+1`, so they cannot test additive inputs. The right control for an additive input is a
 function **on ℤ** that shares the relevant data with `χ₋₄` and has a zero at a fixed `β₀ < 1`. §1 treats DH, §2 shows
-an absolutely convergent Euler perturbation cannot plant such a zero, §3 builds the controls O8, O8′, O8″, §4 checks the
+an absolutely convergent Euler perturbation cannot plant such a zero, §3 builds the controls O8, O8′, O8″ (plus the reviewer's O8c), §4 checks the
 correlation theorems on them, and §5 gives the verdict.
 
 ## 1. DH (O6) on the additive side
@@ -66,18 +66,22 @@ Local values, with `u = p^{β₀−1}`:
 Its properties:
 - **Bounds.** `f` is real and multiplicative, and `|f| ≤ 1` and `|μ_F| ≤ 1`. The `p ≡ 1` entry for `μ_F` is squeezed
   between `−k u^{k−1}(1−u)`, which is `≥ −((k−1)/k)^{k−1} ≥ −1`, and `u^k ≤ 1`.
-- **Log-derivative.** `Λ_F(n) = Λ(n)[χ₋₄(n) − (1 + χ₋₄(n)) n^{β₀−1}]`, with `|Λ_F| ≤ Λ` (checked numerically to 10⁷).
+- **Log-derivative.** `Λ_F(n) = Λ(n)[χ₋₄(n) − (1 + χ₋₄(n)) n^{β₀−1}]`, with `|Λ_F| ≤ Λ` [PROVED-here: exactly, since
+  `Λ_F(p^k)/log p` takes only the values `1 − 2p^{k(β₀−1)}` (split `p`, and inert `p` with `k` even), `−1` (inert `p`,
+  `k` odd) and `−2^{k(β₀−1)}` (`p = 2`), all in `[−1, 1]`; also checked numerically to 10⁷].
 - **Pretentious distance.** `D(f, χ₋₄; ∞) < ∞`.
 - **Continuation and zeros.** `F` is meromorphic on ℂ and has a **simple zero at `β₀`**:
   `F(s) ~ (4/π) L(β₀,χ₋₄)(s − β₀)`. This uses `L(β₀,χ₋₄) > 0` and `Res_{w=1} ζ_K = π/4`.
 - **Holomorphy.** `F` is holomorphic on `Re s ≥ β₀` and on a de la Vallée Poussin-type neighbourhood of the real ray
   `(β₀ − δ, ∞)`, since `ζ_K(w) ≠ 0` for `Re w ≥ 1` and for real `w ∈ (0,1)`.
-- **Poles.** The only poles are at `ρ_K − 1 + β₀`, where `ρ_K` runs over the zeros of `ζ_K`. They lie in
-  `Re s < β₀`, and at `Re s = β₀ − 1/2` if ζ and `L(·,χ₋₄)` satisfy GRH.
+- **Poles.** The only poles are at `ρ_K − 1 + β₀`, where `ρ_K` runs over the zeros of `ζ_K`: the nontrivial ones, which lie
+  in `Re s < β₀` (at `Re s = β₀ − 1/2` if ζ and `L(·,χ₋₄)` satisfy GRH), and the trivial ones `w = −1, −2, …`, which give
+  poles at `s = β₀ − 2, β₀ − 3, …`.
 - **Growth.** `F` has polynomial growth on `Re s ≥ β₀`, because `1/ζ_K(1+it) ≪ log^c |t|`.
 - **No FE.** The two reflections `s ↔ 1−s` and `s ↔ 2β₀−1−s` are incompatible for `β₀ < 1`. The coefficients are
   not periodic, and the Satake parameter `u` is not unitary. (A complex pair `β₀ ± iγ` can be planted by dividing
-  by `ζ_K(s+1−β₀−iγ) ζ_K(s+1−β₀+iγ)`. Then `|f(p)| ≤ 1 + 4u ≤ 5`, so `f` is only divisor-bounded.)
+  by `ζ_K(s+1−β₀−iγ) ζ_K(s+1−β₀+iγ)`. Then `|f(p)| ≤ 1 + 4u ≤ 5`, so `f` is only divisor-bounded, and MR/MRT no longer
+  apply verbatim. The 1-bounded complex-pair control is O8c below.)
 
 **O8 (sign-flip, completely multiplicative, values in {0, ±1})** [PROVED-here, modulo [from memory] facts].
 Let `S` be a subset of the split primes `p ≡ 1 (4)`, and define `f` completely multiplicative with:
@@ -104,11 +108,32 @@ Then `log F − log L = −2 Σ_{p∈S} p^{-s} + (holomorphic on Re s > β₀/3)
 
 O8 is a "fake real character":
 - `f ∈ {0, ±1}`, `μ_F = μf`, `Λ_F = ±Λχ₋₄`, and `|Λ_F| = |Λχ₋₄|`.
-- `D(f, χ₋₄; ∞)² = 2 Σ_{p∈S} 1/p < ∞`; numerically 0.62, 0.85 and 1.39 for `β₀ = 0.6, 0.75, 0.9`.
+- `D(f, χ₋₄; ∞)² = 2 Σ_{p∈S} 1/p < ∞`. The partial sums at `x = 10⁷` are 0.62, 0.85 and 1.39 for `β₀ = 0.6, 0.75, 0.9`;
+  with the tail estimate (S5, O8 checks) the limits are ≈ 0.620, 0.849 and **1.475** (the 1.39 at `β₀ = 0.9` is not
+  `D(f,χ₋₄;∞)²`).
 - `S` is sparse: `#S(x) ~ x^{β₀}/(2β₀ log x)`.
 
 O8 supersedes O7: the zero is honest and simple rather than branch-type, the continuation is global on `Re s > 1/2`
 (slit neighbourhoods are no longer needed), and the values are those of a character.
+
+**Caveat: O8, O8′ and O8(b) plant only a real zero.** For `χ₋₄` a real zero in `(1/2, 1)` is already excluded
+elementarily, since `L(σ,χ₋₄) > 0` for `σ > 0` (alternating series). So O8/O8′ are controls for the *class of inputs*
+(they show that class-3/4 theorems alone cannot exclude a zero at `β₀`), not for `χ₋₄` itself: they do not refute
+"class-3 theorem + `L(σ) > 0` ⇒ no complex zeros". O7's complex pair is branch-type, and the complex O8′ variant is not
+1-bounded. O8c closes this gap.
+
+**O8c (greedy sign-flip on split and inert primes, complex pair) — proposed by the independent reviewer**
+[reviewer sketch, following the proof of O8(a); not independently re-derived in this note]. Fix `β₀ ∈ (1/2, 1)` and
+`γ ≠ 0`. Take `f` completely multiplicative with `f(p) ∈ {±χ₋₄(p)}` (so `|f| ≤ 1`, `f` real). A greedy flips split primes
+(`f − χ = −2`) or inert primes (`f − χ = +2`) so that `Σ_{p≤x}(f−χ)(p)` tracks the target
+`−Σ_{p≤x}(1+χ(p))·2p^{β₀−1}cos(γ log p)` with bounded error `E`.
+- The proof of O8(a) then gives `F = L(s,χ₋₄)·[ζ_K(s+1−β₀−iγ) ζ_K(s+1−β₀+iγ)]^{−1}·e^{G}`, with `G` holomorphic on
+  `Re s > 1/2`.
+- So `F` has **simple zeros at `β₀ ± iγ`**, `F(σ) > 0` on the real axis (no real zero), `|f| ≤ 1`, and `D(f,χ₋₄) < ∞`.
+  MR, MRT and the other class-3 theorems apply verbatim, and the transfer lemma of §4 applies with the same
+  `x^{β₀}` bound.
+- Reviewer float check (uncertified, not committed; `x ≤ 10⁷`, `β₀ = 0.75`, `γ = 10`): `max|E| = 3.6`, `D² = 0.79`, and
+  `(ψ_F − ψ_χ)/x^{β₀} = −0.179, −0.003, 0.170` at `10⁵, 10⁶, 10⁷`, against `−2Re(x^ρ/ρ)/x^{β₀} = −0.171, 0.000, 0.171`.
 
 **O8″ (periodic, bad 2-factor, entire)** [PROVED-here]. Define `F_d(s) = L(s,χ₋₄) · P_d(2^{-s})`, with
 `P_d(X) = 1 − X − X² − … − X^d`. Then:
@@ -131,10 +156,18 @@ O8 supersedes O7: the zero is honest and simple rather than branch-type, the con
 - Tao–Teräväinen.
 - Klurman's asymptotics for correlations of *pretentious* functions, which apply because `f` pretends to `χ₋₄`.
 
-The same holds for `μ_F`, which is bounded by 1. For O8 the Vaughan identity `Λf = (μf) * (f log)` holds because `f` is
-completely multiplicative. So the minor-arc bounds `Σ_{n≤x} Λ_F(n) e(nα) ≪ x^{1−δ}` hold with the same power saving:
-the factors `f(m)f(n)` are absorbed into the type I/II coefficients [PROVED-classical, transfer routine].
-O8′ is blocked too, through quantification over bounded multiplicative functions.
+The same holds for `μ_F`, which is bounded by 1.
+
+**Minor arcs** [PROVED-here, from the transfer bound below and Vaughan's theorem]. (An earlier draft absorbed `f` into the
+Vaughan Type I/II coefficients. That is wrong as argued: `Λ_g = μ_g * (g log)` holds for any `g` with `g(1) = 1`, but the
+Type I inner sums `Σ_e f(e) log e · e(deα)` are then no longer geometric, and for bounded multiplicative `f` they get only
+Montgomery–Vaughan log savings; only the Type II part transfers verbatim.) Instead use the difference bound directly:
+`Σ_{n≤x} |Λ_F − Λχ| ≤ 2.08 x^{β₀}/β₀` for O8′ and `≍ x^{β₀}/β₀` for O8 (below), so
+
+  `Σ_{n≤x} Λ_F(n) e(nα) = Σ_{n≤x} Λχ(n) e(nα) + O(x^{β₀}/β₀)`
+
+uniformly in α. With Vaughan's `≪ x^{1−δ/2}(log x)^4` for `Λχ` on `x^δ ≤ q ≤ x^{1−δ}`, the controls satisfy the minor-arc
+bound with saving `min(δ/2, 1 − β₀)`. This is still a power saving, which is all that class 4 needs.
 
 **Transfer lemma for Λ-correlations** [PROVED-here]. For O8′, `|Λ_F − Λχ| ≤ 2Λ(n) n^{β₀−1}` and `|Λ_F| ≤ Λ`. So, for
 `C_F(h;x) = Σ_{n≤x} Λ_F(n) Λ_F(n+h)`:
@@ -145,11 +178,22 @@ For O8, `Σ_{n≤x} |Λ_F − Λχ| = 2 Σ_{p∈S, p≤x} log p + O(√x) ≍ x^
 statement about Λχ-correlations, averaged or not, whose error term is `≥ x^{β₀} log² x` holds for the control**.
 
 Numerics (`x = 10⁷`, float, uncertified):
-- `(C_F − C_χ)/x^{β₀}` is stable in `x`: `3.50 → 3.54` (h=2), `−3.28 → −3.41` (h=4) and `7.01 → 7.03` (h=6) for O8′
-  at `β₀ = 0.75`; for O8 at h=2 it is `4.41`, `3.64` and `2.95` for `β₀ = 0.6, 0.75, 0.9`.
-- So the gap really is of order `x^{β₀}`. It is visible only at power accuracy `x^{β}` with `β < β₀`.
+- `(C_F − C_χ)/x^{β₀}` for O8′ at `β₀ = 0.75`, `x = 10⁶ → 10⁷`: `3.50 → 3.54` (h=2), `−3.28 → −3.41` (h=4) and
+  `7.01 → 7.03` (h=6). It is stable for h = 2, 6 only; the h = 4 ratio drifts (S5, O8 checks: about +10% per decade at
+  `β₀ = 0.9`). For O8 at h=2 it is `4.41`, `3.64` and `2.95` for `β₀ = 0.6, 0.75, 0.9`.
+- So the gap of the *control* is of order `x^{β₀}`, and the control is visible only at power accuracy `x^{β}` with
+  `β < β₀` (see the remark below: this is a property of the control, not of a genuine zero).
 - `(ψ_F − ψ_χ)/x^{β₀} → −1/β₀`: `−1.3324` against `−1.3333` (O8′), and `−1.6679`, `−1.3324`, `−1.1102` (O8) against
   `−1.667`, `−1.333`, `−1.111`.
+
+**Remark: the 1-bounded controls are louder than a genuine zero** [PROVED-here for the sign; numerics as above].
+- For real `f`, `(f−χ)(p)χ(p) ≤ 0` pointwise. So `Λ_F − Λχ` has a coherent `χ`-twisted part of mass `≍ x^{β₀}`, which
+  pairs *linearly* with the twin main term: `ΔC_F(h) ∝ −ε(h)𝔖(h)x^{β₀}`. The values `3.5 / −3.3 / 7.0` above show exactly
+  this sign pattern.
+- A genuine zero at `β₀` moves `C(h)` only *quadratically*, by `≍ 𝔖(h)x^{2β₀−1}` (S3 §2–3, S5 P2).
+- So an error level between `x^{2β₀−1}` and `x^{β₀}` would kill every 1-bounded control without excluding the zero. The
+  controls decide only for statements with error `≥ x^{β₀} log² x`; statements with error in `[x^{2β₀−1}, x^{β₀})` are
+  not decided by them. This does not affect the verdict, because every known unconditional error is log-power.
 
 **What would beat O8 and O8′.**
 - One needs a Λχ- or μχ-statement with error `≤ x^{β}`, `β < β₀`, together with a deduction that is false for the
@@ -172,10 +216,14 @@ The additive-shift inputs fall into five classes. Each is blocked, or reduces to
 3. **Correlation, short-interval and mean-value theorems for bounded multiplicative functions** (Halász, MT,
    Matomäki–Radziwiłł, MRT, Tao log-Elliott, Tao–Teräväinen, Klurman). **Blocked verbatim by O8** (real,
    completely multiplicative, values in {0, ±1}) and by **O8′** (`|f|, |μ_F| ≤ 1`). Both have a simple zero at any
-   chosen `β₀ ∈ (1/2, 1)`; O8 also has the same zeros as `L(s,χ₋₄)` in its smooth-target version (b).
+   chosen `β₀ ∈ (1/2, 1)`; O8 also has the same zeros as `L(s,χ₋₄)` in its smooth-target version (b), for `β₀ < 11/12`.
+   These plant a real zero, which `L(σ,χ₋₄) > 0` already excludes; the complex-pair case (a class-3 theorem combined with
+   real-axis positivity) is blocked by the reviewer's **O8c** (simple zeros at `β₀ ± iγ`, `|f| ≤ 1`, no real zero).
 4. **Λχ/μχ correlations or exponential sums with error `≥ x^{β₀} log² x`**, including every log-power-saving
-   Hardy–Littlewood or Chowla average and the power-saving minor arcs. **Blocked by O8 and O8′** through the
-   transfer lemma and the Vaughan identity.
+   Hardy–Littlewood or Chowla average and the power-saving minor arcs. **Blocked by O8, O8′ and O8c** through the
+   transfer lemma and the difference bound `O(x^{β₀}/β₀)` (minor-arc saving `min(δ/2, 1−β₀)`). Note that the controls are
+   louder than a genuine zero (linear `x^{β₀}` versus quadratic `x^{2β₀−1}`, §4 remark): errors in `[x^{2β₀−1}, x^{β₀})`
+   are not decided by them, but no such unconditional error is known.
 5. **Power savings below `x^{β₀}` for Λχ/μχ** (pointwise or major-arc). Not known unconditionally. The major-arc part
    is literally type A. The pointwise Hardy–Littlewood part is open at GRH strength or beyond.
 
@@ -187,6 +235,6 @@ lack is:
 
 An escaping input must therefore use, at once, the Euler product with unitary local factors at every prime, and the
 FE or periodicity of `L(s,χ)` itself, in a power-saving estimate on the Λ/μ side. No such unconditional shifted-
-correlation theorem is known. **NEGATIVE** for S4: the controls are decisive for classes 1–4, and class 5 is type A or
-open. O8′ is fully explicit and deterministic with polynomial growth on `Re s ≥ β₀`. It is the recommended numerical
+correlation theorem is known. **NEGATIVE** for S4: the controls are decisive for classes 1–4 (for inputs that also use
+real-axis positivity, via O8c), and class 5 is type A or open. O8′ is fully explicit and deterministic with polynomial growth on `Re s ≥ β₀`. It is the recommended numerical
 control.

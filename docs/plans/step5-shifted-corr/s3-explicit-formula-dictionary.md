@@ -97,7 +97,8 @@ So items 2 (averaged) and 3 are the **same object**.
 - To get a linear (sign-carrying) appearance of ρ₀, one must pair S with something that has a main term on the μ(q) ≠ 0 arcs.
   For χ₋₄ itself nothing does (§2). Twisting by ψ₀ brings back the one-point sum ψ(x,χ), which is §1, type A.
 - **General weights.** A K with mass at a/q, q ≥ 2 (for example w(h) = 1_{q|h}) adds the arcs a/q, which carry L(s,χψ̄) for all
-  ψ mod q with nonnegative weights |τ(ψ)|²/φ(q)².
+  ψ mod q with nonnegative weights |τ(ψ)|²/φ(q)². This diagonalisation needs K(a/q+η) to be independent of a (a coprime to
+  q), which holds e.g. for w = 1_{q|h}; for general K the weights are a Hermitian form in ψ, not a diagonal one.
   - So weighted correlations are nonnegative mixtures of mean squares of L'/L over a family, and bounding them requires
     quasi-GRH for the **whole family**.
   - That is stronger, not weaker: the "fixed nonnegative mixtures" loophole, dead in §8.1 of the candidates note.
@@ -107,12 +108,17 @@ So items 2 (averaged) and 3 are the **same object**.
 
 ## 6. The minimal estimate that would exclude β₀ > β
 Fix β ∈ (1/2, 1). The weakest correlation-type statement that this dictionary shows sufficient is
-  (MS_β): Σ_{|h|<δx}(δx−|h|) Σ_{n≤x} Λχ(n)Λχ(n+h) ≪ x^{2β+1}, i.e. ∫_x^{2x}|ψ((1+δ)y,χ) − ψ(y,χ)|² dy ≪ x^{2β+1},
-for one fixed δ > 0 and all large x (§4, Plancherel).
+  (MS_β): ∫_x^{2x}|ψ((1+δ)y,χ) − ψ(y,χ)|² dy ≪ x^{2β+1}
+for one fixed δ > 0 and all large x (multiplicative windows). Expanding the square, this is a correlation sum of Λχ with
+shifts 0 < h ≤ δn (shift length proportional to n). **The Plancherel proof of §4 is for this multiplicative form.**
+- It is *not* identical to the Fejér fixed-window form Σ_{|h|<δx}(δx−|h|) Σ_{n≤x} Λχ(n)Λχ(n+h) (S1 3.1(ii)), which is
+  Σ_m|ψ(m+δx,χ) − ψ(m,χ)|² for the sequence truncated at x: constant windows H = δx, plus the diagonal HΣΛ². The Fejér
+  form ≈ the multiplicative form up to ε via Saffari–Vaughan averaging over δ [COND].
 - With shift length H = x^θ, the analogue is V(x,H) ≪ Hx^{1+ε} + H²x^{2β−1+ε} [heuristic form].
 - Comparison with type A, (A_β): ψ(y,χ) ≤ C y^β.
   - (A_β) ⇒ ZeroFreeRe β ⇒ (MS_{β+ε}), and (MS_β) ⇒ ZeroFreeRe β ⇒ (A_{β+ε}). **They are equivalent up to ε.**
-  - Formally, the two-sided pointwise bound implies both. Neither one-sided (A_β) nor (MS_β) implies the other without an ε loss.
+  - Formally, the two-sided pointwise bound implies both. Neither one-sided (A_β) nor (MS_β) implies the other without an ε loss
+    [COND: not proved here].
   - An individual-h asymptotic C(h) = ε(h)𝔖(h)x + O(x^{2β−1}) is **strictly stronger** (it contains a twin-prime asymptotic),
     and it needs a power saving x^{2−2β} ≥ x^{1/2} for β ≤ 3/4.
 - Controls:
@@ -134,6 +140,13 @@ Planted ("prime-planted") model: f̃(n) = Λχ₋₄(n) + Λ(n)1_{n odd}·b(n), 
   - C_true(h) ≈ ε(h)𝔖(h)x alternates in sign, with C_true(2)/C_true(4) ≈ −1.
   - Linear cross terms ≲ x^{β₀−1/2+ε} ≈ 10³.
   - A failure of the ratio pattern or of the sign independence would falsify the §2 disjointness lemma.
+- **Erratum (after the S3 prediction checks, S5 "## S3 prediction checks").** The P1/P2 constants above are corrected by S5
+  and should not be used as stated: the "±10% for H ≤ x/60", "cross term ≤ 10% at β₀ = 0.6", "linear cross terms ≲ 10³" and
+  "H* ≈ 1.5·10⁵" figures were refuted. The corrections are: (i) the h = 0 diagonal contributes (log x − 1)HZ₁, which was
+  missing from P1; (ii) the H²Z₁ form fails at large H (window failure), so P1 holds only for small H; (iii) the cross term
+  carries a missing log x factor. Moreover **γ₀ = 6.0209 is the first true ordinate of L(s,χ₋₄)**, so the planted zero at
+  β₀ = 0.6 interferes with a true zero and spoils the β₀ = 0.6 test; it should be rerun with a non-coincident ordinate,
+  e.g. γ₀ = 8.
 - **P3 (no power growth in the true data; Plancherel criterion).** Let R(x) = ∫_x^{2x}|ψ(1.1y,χ) − ψ(y,χ)|² dy / x².
   - On true data, R should show no power trend for x ∈ [10⁵, 10⁷]: a log-log slope |s| < 0.1 (GRH level ≍ const·log²-type).
   - The planted data should show slope ≈ 2β₀ − 1 (0.5 at β₀ = 0.75; 0.8 at β₀ = 0.9).

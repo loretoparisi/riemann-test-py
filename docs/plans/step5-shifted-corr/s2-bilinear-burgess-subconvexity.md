@@ -27,6 +27,8 @@ The first term is always larger, since `x^β/q ≤ x q^{−1/2}` holds for all `
 with relative size `x^{β−1} q^{−1/2}`, and the zero is *never* visible there. The zero is visible only for `q ≤ x^{o(1)}`, i.e.
 on the major arcs, where the input is Siegel–Walfisz (`(log x)^{−A}`). [PROVED-here from the classical explicit formula
 for `ψ(x,χψ)` and the Gauss-sum expansion of `e(na/q)`.]
+(The restriction `(q,q₀) = 1` here and in §3 is for simplicity. S3 §2 puts the zero on every squarefree `q`, including
+`2‖q` for `q₀ = 4`, with the same weight `μ(q)/φ(q)` at leading order; the conclusions are unchanged.)
 
 ## 1. Growth bounds never exclude a fixed-β zero (the Lindelöf barrier)
 
@@ -34,7 +36,7 @@ Inputs (ii), and (i) in its L-function form, output bounds `|L(σ+it,χ)| ≪ (q
 - Weyl/Hardy–Littlewood `μ(1/2) ≤ 1/6` [PROVED-classical]; Huxley `32/205`; Bourgain (decoupling, 2017) `13/84 ≈ 0.1548` [from memory].
 - For fixed `χ` the same `t`-exponents hold, because `L(s,χ) = q₀^{−s} Σ_b χ(b) ζ(s, b/q₀)` and the Hurwitz exponential
   sums obey the same van der Corput / decoupling bounds. [PROVED-classical]
-- Hybrid bounds: Heath-Brown (1978), `(q|t|)^{3/16+ε}`-type; Petrow–Young (2020), Weyl in `q` for all `q`. [from memory]
+- Hybrid bounds: Heath-Brown (1978), `(q|t|)^{3/16+ε}`-type; Petrow–Young (2020), Weyl in `q` for cube-free `q`; all `q` in Petrow–Young (2023). [from memory]
 
 **1a. The DH transfer.** Let `χ` be a complex character mod 5 and `f = ((1−iκ)/2)L(s,χ) + ((1+iκ)/2)L(s,χ̄)`, with κ the
 Davenport–Heilbronn constant. [PROVED-here] By the triangle inequality:
@@ -63,7 +65,7 @@ Any valid deduction must use the Euler product in a step *other than* G.
    - The width tends to 0 [PROVED-here]:
      - `θ ≤ 1/2` necessarily;
      - `φ(t) ≥ log|L(1+it,χ)| − O(1)`, and `log|L(1+it,χ)| = Ω(log log t)` (Bohr–Landau/Littlewood Ω-results, [from memory]);
-     - so `θ/φ ≪ 1/log log t → 0`.
+     - so `θ/φ ≪ 1/log log t → 0` along a sequence of `t` (the Ω-result controls `φ` only along a sequence).
    - This gives (a) for classical φ and (b) for Vinogradov–Korobov φ. The latter is already closed as an input.
 
 **Burgess-specific point.** For a *fixed* modulus `q₀` the Burgess theorem is empty, since `H` is compared with `q₀^{1/4}`.
@@ -111,7 +113,8 @@ This is a **genuine power saving** `x^{−δ/2}` when `x^δ ≤ q ≤ x^{1−δ}
 The bilinear mechanism: Type II sums `Σ_{m~M} Σ_{n~N} a_m b_n e(mnα)` (arbitrary bounded `a, b`) by Cauchy–Schwarz plus
 geometric sums; Type I sums need `Σ_n e(mnα)` over an interval.
 - The Euler product enters only through the *combinatorial* identity `Λ = μ * log`, or Heath-Brown's identity. That identity
-  does not see zeros. It holds for every multiplicative `g` with `Λ_g = μ_g * (g·log)`.
+  does not see zeros. It holds for every `g` with `g(1) = 1`, with `Λ_g = μ_g * (g·log)`. (For non-character `g` the Type I
+  inner sums are no longer geometric, so only the Type II part transfers verbatim; see S4 §4.)
 
 **Do the major arcs escape? Yes, by §0.**
 - For `|η| ≤ 1/x` and `(q,q₀) = 1`, a zero ρ of `L(s,χ)` contributes `μ(q)x^ρ/(φ(q)ρ)` to `S(a/q + η)`.
@@ -166,7 +169,7 @@ The **power savings** they deliver:
   auxiliary curves and does not transfer (O1/O3/O4, closed).
 - **Weyl / van der Corput / Bourgain subconvexity**: a growth bound. DH satisfies the identical bound (§1a), so it cannot
   exclude a fixed-β zero. With the Euler product, even Lindelöf is *equivalent* to an `o(log T)` zero count (Backlund),
-  giving (c). Via Landau's 3-4-1 theorem it gives only width `≪ 1/log log t`, i.e. (a)/(b).
+  giving (c). Via Landau's 3-4-1 theorem it gives only width `≪ 1/log log t` (→ 0 along a sequence of `t`), i.e. (a)/(b).
 - **Vaughan / Heath-Brown Type I/II and Vinogradov minor arcs**: a real power saving, but only for `x^δ ≤ q ≤ x^{1−δ}`.
   There a fixed-β zero has relative size `x^{β−1}q^{−1/2}` (§0), so the bound is blind to it. The major arcs carry the
   zero, and a power saving there is `ψ(x,χ) ≪ x^{1−δ}`, which is (e), type A. The L² combination gives at most (c).
