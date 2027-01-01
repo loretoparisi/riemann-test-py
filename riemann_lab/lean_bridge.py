@@ -1479,6 +1479,18 @@ PROVED = {
         "CLASSICAL, unconditional (Mertens' first theorem, prime form, explicit): for n >= 1, -3 <= sum_{p<=n} log p/p - log n <= log 4 + 4; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensFirst.primeMertensSum_sub_log_isBigO":
         "CLASSICAL, unconditional: sum_{p<=n} log p/p = log n + O(1); not PickHypF, not GRH",
+    "RiemannLab.MertensSecond.abelRem_mem":
+        "CLASSICAL, elementary (Abel-summation remainder for Mertens' second theorem): for n >= 2, G(n) = sum_{p<=n} 1/p - A(n)/log n lies in [loglog n - loglog 2 - 3(1/log 2 - 1/log n) - (1 - 2/n)/log^2 2, loglog n - loglog 2 + (log 4 + 4)(1/log 2 - 1/log n)], A(n) = sum_{p<=n} log p/p",
+    "RiemannLab.MertensSecond.primeRecipSum_sub_loglog_mem":
+        "CLASSICAL, unconditional (Mertens' second theorem, explicit): for n >= 2, 1 - loglog 2 - (3 + 1/log 2)/log 2 <= sum_{p<=n} 1/p - loglog n <= 1 - loglog 2 + (log 4 + 4)/log 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensSecond.mertensSecond_consts_le":
+        "CLASSICAL, numerical: the two explicit Mertens-second constants lie in [-10, 10]",
+    "RiemannLab.MertensSecond.abs_primeRecipSum_sub_loglog_le":
+        "CLASSICAL, unconditional: |sum_{p<=n} 1/p - loglog n| <= 10 for n >= 2; not PickHypF, not GRH",
+    "RiemannLab.MertensSecond.primeRecipSum_sub_loglog_isBigO":
+        "CLASSICAL, unconditional: sum_{p<=n} 1/p = loglog n + O(1); not PickHypF, not GRH",
+    "RiemannLab.MertensSecond.primeRecipSum_floor_sub_loglog_mem":
+        "CLASSICAL, unconditional: for real x >= 2, L - log 2 <= sum_{p<=x} 1/p - loglog x <= U with the constants of primeRecipSum_sub_loglog_mem; not PickHypF, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
         "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov":

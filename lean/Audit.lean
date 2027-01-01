@@ -805,3 +805,9 @@ import RiemannLab
 #print axioms RiemannLab.MertensPrimeTail.sum_vonMangoldt_div_sub_primes_nonneg
 #print axioms RiemannLab.MertensFirst.primeMertensSum_sub_log_mem
 #print axioms RiemannLab.MertensFirst.primeMertensSum_sub_log_isBigO
+#print axioms RiemannLab.MertensSecond.abelRem_mem
+#print axioms RiemannLab.MertensSecond.primeRecipSum_sub_loglog_mem
+#print axioms RiemannLab.MertensSecond.mertensSecond_consts_le
+#print axioms RiemannLab.MertensSecond.abs_primeRecipSum_sub_loglog_le
+#print axioms RiemannLab.MertensSecond.primeRecipSum_sub_loglog_isBigO
+#print axioms RiemannLab.MertensSecond.primeRecipSum_floor_sub_loglog_mem
