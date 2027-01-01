@@ -822,3 +822,4 @@ import RiemannLab.DirichletPickTruncJoint
 import RiemannLab.MertensPrimeTail
 import RiemannLab.MertensFirst
 import RiemannLab.MertensSecond
+import RiemannLab.MertensThird

@@ -1491,6 +1491,30 @@ PROVED = {
         "CLASSICAL, unconditional: sum_{p<=n} 1/p = loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensSecond.primeRecipSum_floor_sub_loglog_mem":
         "CLASSICAL, unconditional: for real x >= 2, L - log 2 <= sum_{p<=x} 1/p - loglog x <= U with the constants of primeRecipSum_sub_loglog_mem; not PickHypF, not GRH",
+    "RiemannLab.MertensThird.neg_log_one_sub_inv_mem":
+        "CLASSICAL, elementary: for real p >= 2, 0 <= -log(1 - 1/p) - 1/p <= 1/(p-1) - 1/p",
+    "RiemannLab.MertensThird.eulerCorrSum_le":
+        "CLASSICAL, elementary (telescoping): for n >= 1, sum_{p<=n} (1/(p-1) - 1/p) <= 1 - 1/n",
+    "RiemannLab.MertensThird.primeLogEulerSum_sub_primeRecipSum_mem":
+        "CLASSICAL, elementary: for n >= 1, 0 <= sum_{p<=n} -log(1 - 1/p) - sum_{p<=n} 1/p <= 1",
+    "RiemannLab.MertensThird.mertensProd_pos":
+        "CLASSICAL, elementary: P(n) = prod_{p<=n} (1 - 1/p)^{-1} > 0",
+    "RiemannLab.MertensThird.log_mertensProd":
+        "CLASSICAL, elementary: log P(n) = sum_{p<=n} -log(1 - 1/p)",
+    "RiemannLab.MertensThird.primeLogEulerSum_sub_loglog_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem, logarithmic form, explicit): for n >= 2, L <= sum_{p<=n} -log(1 - 1/p) - loglog n <= U + 1 with L = 1 - loglog 2 - (3 + 1/log 2)/log 2, U = 1 - loglog 2 + (log 4 + 4)/log 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThird.log_mertensProd_sub_loglog_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem, explicit): for n >= 2, L <= log prod_{p<=n} (1 - 1/p)^{-1} - loglog n <= U + 1 with L = 1 - loglog 2 - (3 + 1/log 2)/log 2, U = 1 - loglog 2 + (log 4 + 4)/log 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThird.mertensProd_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem, multiplicative form): for n >= 2, e^L log n <= prod_{p<=n} (1 - 1/p)^{-1} <= e^{U+1} log n; not PickHypF, not GRH",
+    "RiemannLab.MertensThird.mertensProd_inv_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem, inverse form): for n >= 2, e^{-(U+1)}/log n <= prod_{p<=n} (1 - 1/p) <= e^{-L}/log n; not PickHypF, not GRH",
+    "RiemannLab.MertensThird.mertensThird_consts_le":
+        "CLASSICAL, numerical: the explicit Mertens-third constants satisfy -10 <= L and U + 1 <= 11",
+    "RiemannLab.MertensThird.abs_log_mertensProd_sub_loglog_le":
+        "CLASSICAL, unconditional: |log prod_{p<=n} (1 - 1/p)^{-1} - loglog n| <= 11 for n >= 2; not PickHypF, not GRH",
+    "RiemannLab.MertensThird.log_mertensProd_sub_loglog_isBigO":
+        "CLASSICAL, unconditional: log prod_{p<=n} (1 - 1/p)^{-1} = loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
         "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov":

@@ -811,3 +811,15 @@ import RiemannLab
 #print axioms RiemannLab.MertensSecond.abs_primeRecipSum_sub_loglog_le
 #print axioms RiemannLab.MertensSecond.primeRecipSum_sub_loglog_isBigO
 #print axioms RiemannLab.MertensSecond.primeRecipSum_floor_sub_loglog_mem
+#print axioms RiemannLab.MertensThird.neg_log_one_sub_inv_mem
+#print axioms RiemannLab.MertensThird.eulerCorrSum_le
+#print axioms RiemannLab.MertensThird.primeLogEulerSum_sub_primeRecipSum_mem
+#print axioms RiemannLab.MertensThird.mertensProd_pos
+#print axioms RiemannLab.MertensThird.log_mertensProd
+#print axioms RiemannLab.MertensThird.primeLogEulerSum_sub_loglog_mem
+#print axioms RiemannLab.MertensThird.log_mertensProd_sub_loglog_mem
+#print axioms RiemannLab.MertensThird.mertensProd_mem
+#print axioms RiemannLab.MertensThird.mertensProd_inv_mem
+#print axioms RiemannLab.MertensThird.mertensThird_consts_le
+#print axioms RiemannLab.MertensThird.abs_log_mertensProd_sub_loglog_le
+#print axioms RiemannLab.MertensThird.log_mertensProd_sub_loglog_isBigO
