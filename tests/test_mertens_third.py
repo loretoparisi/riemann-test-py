@@ -87,6 +87,8 @@ def test_mertens_third_all_n(sums):
     assert np.abs(diff).max() <= 11
     # the true range is much tighter: record it
     assert 0.5 < diff.min() and diff.max() < 1.1
+    # Mertens' third theorem: the difference tends to Euler's gamma
+    assert abs(diff[-1] - float(mp.euler)) < 0.01
 
 
 def test_multiplicative_and_inverse_forms(sums):
@@ -100,7 +102,7 @@ def test_multiplicative_and_inverse_forms(sums):
 
 
 def test_direct_product_small_n():
-    """Exact rational products for small n (sympy primes), against the Lean bounds."""
+    """High-precision (50-digit mpmath) products for small n (sympy primes), against the Lean bounds."""
     mp.mp.dps = 50
     prod = mp.mpf(1)
     for n in range(2, 3000):
