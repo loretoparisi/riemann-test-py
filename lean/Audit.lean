@@ -469,6 +469,15 @@ import RiemannLab
 #print axioms RiemannLab.finAE_of_ne_one
 #print axioms RiemannLab.grh_iff_pickHypF
 #print axioms RiemannLab.grh_iff_finPropHypE
+#print axioms RiemannLab.convexOn_Ioo_of_midpoint
+#print axioms RiemannLab.continuousOn_Ioo_of_midpoint
+#print axioms RiemannLab.pickHypF_of_pickPSDGuarded
+#print axioms RiemannLab.pickPSDGuarded_of_grh
+#print axioms RiemannLab.grh_iff_pickPSDGuarded
+#print axioms RiemannLab.pickHypF_iff_pickPSDGuarded
+#print axioms RiemannLab.convexOn_countertermE_of_pickHypF
+#print axioms RiemannLab.continuousOn_countertermE_of_pickHypF
+#print axioms RiemannLab.countertermE_zero_or_logConvex_of_pickHypF
 #print axioms RiemannLab.FinAEI.j1
 #print axioms RiemannLab.FinAEI.j2
 #print axioms RiemannLab.FinAEI.j3'

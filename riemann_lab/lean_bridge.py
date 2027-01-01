@@ -899,6 +899,24 @@ PROVED = {
         "N(45) = 17 for L(s, chi_-4)",
     "RiemannLab.finAE_of_ne_one":
         "unconditional: chi != 1 => C_E(alpha) < oo for a.e. alpha in (3/4, 1) (FinAE chi)",
+    "RiemannLab.convexOn_Ioo_of_midpoint":
+        "Sierpinski: a measurable midpoint-convex f : R -> R is convex on (a, b) (general lemma, unconditional)",
+    "RiemannLab.continuousOn_Ioo_of_midpoint":
+        "Sierpinski corollary: a measurable midpoint-convex f is continuous on (a, b)",
+    "RiemannLab.pickHypF_of_pickPSDGuarded":
+        "unconditional, every chi: multi-node guarded Pick PSD => PickHypF chi",
+    "RiemannLab.pickPSDGuarded_of_grh":
+        "chi != 1: GRH(chi) => multi-node guarded Pick PSD",
+    "RiemannLab.grh_iff_pickPSDGuarded":
+        "chi primitive, != 1: GRH(chi) <=> PickPSDGuarded chi (a reformulation; not proved)",
+    "RiemannLab.pickHypF_iff_pickPSDGuarded":
+        "chi primitive, != 1: PickHypF <=> PickPSDGuarded (two-node <=> multi-node, through GRH; a reformulation)",
+    "RiemannLab.convexOn_countertermE_of_pickHypF":
+        "chi primitive, != 1: PickHypF => C_E convex on (3/4, 1) (conditional on a GRH-equivalent hypothesis)",
+    "RiemannLab.continuousOn_countertermE_of_pickHypF":
+        "chi primitive, != 1: PickHypF => C_E continuous on (3/4, 1) (conditional on a GRH-equivalent hypothesis)",
+    "RiemannLab.countertermE_zero_or_logConvex_of_pickHypF":
+        "chi primitive, != 1: PickHypF => C_E == 0 on (3/4, 1), or C_E > 0 and log C_E convex there (conditional)",
     "RiemannLab.grh_iff_pickHypF":
         "chi primitive, != 1: GRH(chi) <=> PickHypF chi (a reformulation with a single named hypothesis; PickHypF is not proved)",
     "RiemannLab.LSeries.summable_of_taylor_nonneg":

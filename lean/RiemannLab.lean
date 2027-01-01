@@ -261,6 +261,9 @@ import RiemannLab.Cert.M7Chi4Thin16
 import RiemannLab.Cert.M7Chi4Thin17
 import RiemannLab.Cert.M7
 import RiemannLab.FinAEUncond
+import RiemannLab.MidpointConvex
+import RiemannLab.PickMultiNode
+import RiemannLab.PickRegularity
 import RiemannLab.LandauNonneg
 import RiemannLab.LandauZeroFree
 import RiemannLab.LandauTail
