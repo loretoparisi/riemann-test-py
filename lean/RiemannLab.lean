@@ -808,3 +808,4 @@ import RiemannLab.FiniteSpectrumLandau
 import RiemannLab.ZeroSumSummable
 import RiemannLab.ZeroSumHadamard
 import RiemannLab.CosPolyCoeff
+import RiemannLab.CosPolySharp
