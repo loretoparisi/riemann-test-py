@@ -1377,6 +1377,32 @@ PROVED = {
         "CLASSICAL, unconditional: for eps > 0, u -> m(u)/|u|^(1+eps) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
     "RiemannLab.riemannZeta_summable_order_div_norm_sq":
         "CLASSICAL, unconditional (Hadamard sum): sum m(rho)/|rho|^2 over the zeros of zeta with 1/4 <= Re rho <= 1, |Im rho| >= 9 is Summable",
+    "RiemannLab.re_inv_sub_le":
+        "for Re s > 1 and 1/4 <= Re u <= 1: Re 1/(s-u) <= (Re s - 1/4)(1 + |s|/(Re s - 1))^2/|u|^2",
+    "RiemannLab.norm_inv_sub_add_inv_le":
+        "for |s-u| >= delta > 0 and u != 0: |1/(s-u) + 1/u| <= |s|(1 + |s|/delta)/|u|^2",
+    "RiemannLab.summable_order_re_inv_sub_of":
+        "general form: if sum_P m(u)/|u|^2 converges on P inside 1/4 <= Re u <= 1, then u -> m(u) Re 1/(s-u) is Summable on P for Re s > 1",
+    "RiemannLab.order_re_inv_sub_le_tsum_of":
+        "general form: for Re s > 1 the tsum of m(u) Re 1/(s-u) over P is >= 0 and >= each single term m(rho)(sigma-beta)/|s-rho|^2",
+    "RiemannLab.summable_norm_order_inv_sub_add_inv_of":
+        "general form: if sum_P m(u)/|u|^2 converges and |s-u| >= delta > 0 on P, then m(u)|1/(s-u) + 1/u| is Summable on P",
+    "RiemannLab.LFunction_summable_order_re_inv_sub":
+        "CLASSICAL, unconditional (de la Vallee Poussin positive zero sum): for chi != 1 mod N and Re s > 1, u -> m(u) Re 1/(s-u) is Summable over 1/4 <= Re u <= 1 (terms >= 0)",
+    "RiemannLab.LFunction_order_re_inv_sub_le_tsum":
+        "CLASSICAL, unconditional: for chi != 1 and Re s > 1, sum_u m(u) Re 1/(s-u) over 1/4 <= Re u <= 1 is >= 0 and >= m(rho)(sigma-beta)/|s-rho|^2 for every rho",
+    "RiemannLab.LFunction_summable_norm_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 and Re s > 1 or Re s < 1/4, sum m(rho)|1/(s-rho) + 1/rho| over 1/4 <= Re rho <= 1 converges",
+    "RiemannLab.LFunction_summable_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 and Re s > 1 or Re s < 1/4, u -> m(u)(1/(s-u) + 1/u) is Summable in C over 1/4 <= Re u <= 1",
+    "RiemannLab.riemannZeta_summable_order_re_inv_sub":
+        "CLASSICAL, unconditional: for Re s > 1, u -> m(u) Re 1/(s-u) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_order_re_inv_sub_le_tsum":
+        "CLASSICAL, unconditional: for Re s > 1, the zeta positive zero sum over 1/4 <= Re u <= 1, |Im u| >= 9 is >= 0 and >= each term m(rho)(sigma-beta)/|s-rho|^2",
+    "RiemannLab.riemannZeta_summable_norm_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, sum m(rho)|1/(s-rho) + 1/rho| over 1/4 <= Re rho <= 1, |Im rho| >= 9 converges (zeta)",
+    "RiemannLab.riemannZeta_summable_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, u -> m(u)(1/(s-u) + 1/u) is Summable in C over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

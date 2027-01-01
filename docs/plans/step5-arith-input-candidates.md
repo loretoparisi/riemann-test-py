@@ -668,3 +668,30 @@ Numbers (`tests/test_step5_zero_sum_summable.py`, evidence): over the first 200 
 their conjugates, `∑ 1/|ρ|² = 0.04207`; adding the Riemann–von Mangoldt tail estimate `0.00413`
 gives `0.04620`, against the classical value `2 + γ − log 4π = 0.046191…`; the Lean constant is
 `≈ 85793`.
+
+## 18. Status update, 1 Jan 2027: the positive zero sum `∑ m(ρ) Re 1/(s − ρ)` and the Hadamard sum `∑ m(ρ)(1/(s − ρ) + 1/ρ)` (CLASSICAL batch)
+
+New Lean file `ZeroSumHadamard.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `re_inv_sub_le`: for `σ = Re s > 1`, `1/4 ≤ Re u ≤ 1`,
+  `0 ≤ Re 1/(s − u) ≤ (σ − 1/4)(1 + |s|/(σ − 1))²/|u|²`; `norm_inv_sub_add_inv_le`:
+  `|1/(s − u) + 1/u| ≤ |s|(1 + |s|/δ)/|u|²` when `|s − u| ≥ δ > 0`.
+* `LFunction_summable_order_re_inv_sub`, `LFunction_order_re_inv_sub_le_tsum`: for `χ ≠ 1` and
+  `Re s > 1`, `u ↦ m(u) Re 1/(s − u)` is `Summable` over `1/4 ≤ Re u ≤ 1`, its sum is `≥ 0` and
+  `≥ m(ρ)(σ − β)/|s − ρ|²` for every `ρ` (the positive zero sum of de la Vallée Poussin).
+* `LFunction_summable_norm_order_inv_sub_add_inv`, `LFunction_summable_order_inv_sub_add_inv`:
+  for `Re s > 1` or `Re s < 1/4`, `∑ m(ρ)(1/(s − ρ) + 1/ρ)` converges absolutely in `ℂ`.
+* `riemannZeta_…`: the same four for `ζ` over `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`; general forms
+  `summable_order_re_inv_sub_of`, `order_re_inv_sub_le_tsum_of`,
+  `summable_norm_order_inv_sub_add_inv_of` for any zero set with `∑ m(u)/|u|² < ∞`.
+
+Proof: comparison with the Hadamard sum `∑ m(ρ)/|ρ|²` of §17, using `|u| ≤ (1 + |s|/δ)|s − u|`.
+
+**Honesty.** Classical, newly formalised, unconditional. Convergence statements only; nothing
+about the location of the zeros. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_zero_sum_hadamard.py`, evidence, `s = 2`): over the first 200 zeros of
+`ζ` and their conjugates, `∑ Re 1/(s − ρ) = 0.06288` (+ tail `0.00620` = `0.06908`) against the
+Hadamard-product value `0.069066`; `∑ (1/(s − ρ) + 1/ρ) = 0.07972` (100 zeros), `0.08392` (200
+zeros), + tail `0.00826` = `0.09218`, against `0.092162`.
