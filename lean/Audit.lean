@@ -682,3 +682,15 @@ import RiemannLab
 #print axioms RiemannLab.riemannZeta_strip_sum_order_le
 #print axioms RiemannLab.LFunction_edgeBox_card_le
 #print axioms RiemannLab.riemannZeta_edgeBox_card_le
+#print axioms RiemannLab.gramCutoffPSD_of_tendsto
+#print axioms RiemannLab.gramCutoff_two_of_tendsto
+#print axioms RiemannLab.gramCutoffGram_quadForm
+#print axioms RiemannLab.gramCutoffGram_psd
+#print axioms RiemannLab.gramCutoff_norm_sq_integral_mul_conj_le
+#print axioms RiemannLab.truncGramH_line_memLp
+#print axioms RiemannLab.truncGram_integrable
+#print axioms RiemannLab.truncGram_psd
+#print axioms RiemannLab.truncGram_norm_sq_le
+#print axioms RiemannLab.truncGram_cutoff_removal
+#print axioms RiemannLab.truncGram_pick_of_tendsto
+#print axioms RiemannLab.counterterm_gram_psd_of_tendsto
