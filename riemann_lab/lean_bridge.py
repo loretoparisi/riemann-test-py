@@ -1333,6 +1333,158 @@ PROVED = {
         "CLASSICAL, unconditional (short box at the edge): for every chi mod N, 1/2 <= |T|, 0 < r <= 1/18, the zeros of L(s, chi) with Re >= 1 - r and |Im - T| <= r number at most 5 + 5r + (640/7) r (log(11N+1) + log 2 + log(|T|+3) + log(1+1/r) + 1); O(1) at r = 1/log T; not a zero-free region",
     "RiemannLab.riemannZeta_edgeBox_card_le":
         "CLASSICAL, unconditional: the N = 1 case of LFunction_edgeBox_card_le for zeta (log 12 in place of log(11N+1))",
+    "RiemannLab.hardy_theorem":
+        "CLASSICAL, unconditional (Hardy 1914): for every T there is t > T with zeta(1/2 + i t) = 0; Hardy's theta/Mellin argument with a one-sided moment contradiction; not RH (says nothing about zeros off the line)",
+    "RiemannLab.hardy_theorem_infinite":
+        "CLASSICAL, unconditional (Hardy 1914): the set of t with zeta(1/2 + i t) = 0 is infinite",
+    "RiemannLab.hardy_theorem_hardyZ":
+        "CLASSICAL, unconditional (Hardy 1914): Mathlib's hardyZ has arbitrarily large zeros",
+    "RiemannLab.hardyDecay":
+        "unconditional: |Lambda(1/2 + i t)| <= 4 Gamma(1/4) sqrt 2 (1 + |t|)^2 exp(-pi |t| / 4)",
+    "RiemannLab.hardyPhi_zero_imag":
+        "unconditional (Riemann's theta formula + Mellin inversion): (1/2pi) int Lambda(1/2 + i t) e^{i u t} dt = e^{-u/2} theta(e^{-2u}) - 2 cosh(u/2), given hardyDecay",
+    "RiemannLab.hardyPhi_eq_hardyG":
+        "unconditional (analytic continuation): (1/2pi) int Lambda(1/2 + i t) e^{z t} dt = e^{iz/2} theta(e^{2iz}) - 2 cos(z/2) on |Re z| < pi/4",
+    "RiemannLab.tendsto_iteratedDeriv_hardyGTheta_cusp":
+        "unconditional: every derivative of e^{iz/2} theta(e^{2iz}) tends to 0 as z = phi increases to pi/4 (theta vanishes to infinite order at the cusp i)",
+    "RiemannLab.hardy_of_inputs":
+        "unconditional reduction: decay + the theta identity + the cusp limits imply Hardy's theorem (one-sided moment argument)",
+    "RiemannLab.sum_order_mul_weight_le_tsum":
+        "grouping by unit windows, general weight: w(t) <= W(k) on [k, k+1] and window bounds B(k) give sum m(u) w(Im u) <= sum_k W(k) B(k)",
+    "RiemannLab.LFunction_sum_order_rpow_bdd":
+        "CLASSICAL, unconditional: for chi != 1 mod N and every eps > 0, sum m(rho) (1+|gamma|)^(-1-eps) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges (uniform bound C over all finite sets; convergence exponent <= 1)",
+    "RiemannLab.LFunction_sum_order_norm_rpow_bdd":
+        "CLASSICAL, unconditional: for chi != 1 mod N and every eps > 0, sum m(rho)/|rho|^(1+eps) over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 converges",
+    "RiemannLab.riemannZeta_sum_order_rpow_bdd":
+        "CLASSICAL, unconditional: for every eps > 0, sum m(rho) (1+|gamma|)^(-1-eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
+    "RiemannLab.riemannZeta_sum_order_norm_rpow_bdd":
+        "CLASSICAL, unconditional: for every eps > 0, sum m(rho)/|rho|^(1+eps) over the zeros of zeta with 1/4 <= Re rho <= 1, |gamma| >= 9 converges",
+    "RiemannLab.posWidth_width":
+        "CLASSICAL, elementary: if B/(delta+eta) <= A/delta + C for all delta > 0 (0 < A < B, C > 0), then eta >= (sqrt B - sqrt A)^2 / C (sharp width lemma of the de la Vallee Poussin method; with C ~ log gamma this is exactly the c/log gamma barrier, not a fixed-beta region)",
+    "RiemannLab.posWidth_max_le":
+        "CLASSICAL, elementary: B/(t+1) - A/t <= (sqrt B - sqrt A)^2 for t > 0",
+    "RiemannLab.posWidth_341_nonneg":
+        "CLASSICAL: 3 + 4 cos t + cos 2t = 2 (1 + cos t)^2 >= 0 (real form of the 3-4-1 inequality)",
+    "RiemannLab.posWidth_P2_nonneg":
+        "CLASSICAL: (1 + cos t)(1/2 + cos t)^2 = 5/4 + 2 cos t + cos 2t + (1/4) cos 3t >= 0, nonnegative coefficients with a1 > a0",
+    "RiemannLab.posWidth_kappa_341":
+        "CLASSICAL, elementary: width constant (2 - sqrt 3)^2 / C for the 3-4-1 polynomial",
+    "RiemannLab.posWidth_kappa_P2":
+        "CLASSICAL, elementary: width constant (sqrt 2 - sqrt 5 / 2)^2 / C for P2",
+    "RiemannLab.finSpec_landau_norm_le":
+        "CLASSICAL (finite-spectrum Landau lemma): for finitely many alpha_i in C and R > 0, if Re sum alpha_i^m <= C R^m for all m >= 1 then |alpha_i| <= R; Pringsheim-style proof via the generating function, no simultaneous approximation. The amplification step of the function-field RH proof; the number-field analogue is the existing Landau theorem, so this is not progress on RH/GRH",
+    "RiemannLab.finSpec_landau_norm_le_of_norm":
+        "CLASSICAL: the two-sided form, |sum alpha_i^m| <= C R^m for all m >= 1 implies |alpha_i| <= R",
+    "RiemannLab.summable_subtype_of_finset_bdd":
+        "uniform bounds on finite sums of a nonnegative weight over points with property P give Summable over the subtype {u // P u}",
+    "RiemannLab.LFunction_summable_order_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, u -> m(u) (1+|Im u|)^(-1-eps) is Summable over the strip 1/4 <= Re u <= 1 (m = order of the zero of L(s, chi))",
+    "RiemannLab.LFunction_summable_order_norm_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, u -> m(u)/|u|^(1+eps) is Summable over 1/4 <= Re u <= 1",
+    "RiemannLab.LFunction_summable_order_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 mod N, sum m(rho)/|rho|^2 over the zeros of L(s, chi) with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.LFunction_summable_zeros_norm_rpow":
+        "CLASSICAL, unconditional: for chi != 1 mod N and eps > 0, sum |rho|^(-1-eps) over the distinct zeros of L(s, chi) with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.LFunction_summable_zeros_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum, distinct zeros): sum 1/|rho|^2 over the zeros of L(s, chi), chi != 1, with 1/4 <= Re rho <= 1 is Summable",
+    "RiemannLab.riemannZeta_summable_order_rpow":
+        "CLASSICAL, unconditional: for eps > 0, u -> m(u) (1+|Im u|)^(-1-eps) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_summable_order_norm_rpow":
+        "CLASSICAL, unconditional: for eps > 0, u -> m(u)/|u|^(1+eps) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_summable_order_div_norm_sq":
+        "CLASSICAL, unconditional (Hadamard sum): sum m(rho)/|rho|^2 over the zeros of zeta with 1/4 <= Re rho <= 1, |Im rho| >= 9 is Summable",
+    "RiemannLab.re_inv_sub_le":
+        "for Re s > 1 and 1/4 <= Re u <= 1: Re 1/(s-u) <= (Re s - 1/4)(1 + |s|/(Re s - 1))^2/|u|^2",
+    "RiemannLab.norm_inv_sub_add_inv_le":
+        "for |s-u| >= delta > 0 and u != 0: |1/(s-u) + 1/u| <= |s|(1 + |s|/delta)/|u|^2",
+    "RiemannLab.summable_order_re_inv_sub_of":
+        "general form: if sum_P m(u)/|u|^2 converges on P inside 1/4 <= Re u <= 1, then u -> m(u) Re 1/(s-u) is Summable on P for Re s > 1",
+    "RiemannLab.order_re_inv_sub_le_tsum_of":
+        "general form: for Re s > 1 the tsum of m(u) Re 1/(s-u) over P is >= 0 and >= each single term m(rho)(sigma-beta)/|s-rho|^2",
+    "RiemannLab.summable_norm_order_inv_sub_add_inv_of":
+        "general form: if sum_P m(u)/|u|^2 converges and |s-u| >= delta > 0 on P, then m(u)|1/(s-u) + 1/u| is Summable on P",
+    "RiemannLab.LFunction_summable_order_re_inv_sub":
+        "CLASSICAL, unconditional (de la Vallee Poussin positive zero sum): for chi != 1 mod N and Re s > 1, u -> m(u) Re 1/(s-u) is Summable over 1/4 <= Re u <= 1 (terms >= 0)",
+    "RiemannLab.LFunction_order_re_inv_sub_le_tsum":
+        "CLASSICAL, unconditional: for chi != 1 and Re s > 1, sum_u m(u) Re 1/(s-u) over 1/4 <= Re u <= 1 is >= 0 and >= m(rho)(sigma-beta)/|s-rho|^2 for every rho",
+    "RiemannLab.LFunction_summable_norm_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 and Re s > 1 or Re s < 1/4, sum m(rho)|1/(s-rho) + 1/rho| over 1/4 <= Re rho <= 1 converges",
+    "RiemannLab.LFunction_summable_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for chi != 1 and Re s > 1 or Re s < 1/4, u -> m(u)(1/(s-u) + 1/u) is Summable in C over 1/4 <= Re u <= 1",
+    "RiemannLab.riemannZeta_summable_order_re_inv_sub":
+        "CLASSICAL, unconditional: for Re s > 1, u -> m(u) Re 1/(s-u) is Summable over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.riemannZeta_order_re_inv_sub_le_tsum":
+        "CLASSICAL, unconditional: for Re s > 1, the zeta positive zero sum over 1/4 <= Re u <= 1, |Im u| >= 9 is >= 0 and >= each term m(rho)(sigma-beta)/|s-rho|^2",
+    "RiemannLab.riemannZeta_summable_norm_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, sum m(rho)|1/(s-rho) + 1/rho| over 1/4 <= Re rho <= 1, |Im rho| >= 9 converges (zeta)",
+    "RiemannLab.riemannZeta_summable_order_inv_sub_add_inv":
+        "CLASSICAL, unconditional (Hadamard sum): for Re s > 1 or Re s < 1/4, u -> m(u)(1/(s-u) + 1/u) is Summable in C over 1/4 <= Re u <= 1, |Im u| >= 9 (zeta)",
+    "RiemannLab.cosPoly_integral_cos_mul_cos":
+        "CLASSICAL, elementary (orthogonality): int_0^{2 pi} cos(k x) cos(j x) dx = pi [k = j] for naturals k and j >= 1",
+    "RiemannLab.cosPoly_integral":
+        "CLASSICAL, elementary: int_0^{2 pi} P = 2 pi a_0 for P(t) = sum_{k<=n} a_k cos(k t)",
+    "RiemannLab.cosPoly_integral_mul_cos":
+        "CLASSICAL, elementary: int_0^{2 pi} P(x) cos(j x) dx = pi a_j for 1 <= j <= n",
+    "RiemannLab.cosPoly_coeff_zero_nonneg":
+        "CLASSICAL, elementary: if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t then a_0 >= 0",
+    "RiemannLab.cosPoly_abs_coeff_le":
+        "CLASSICAL, elementary (nonnegative cosine polynomials): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t then |a_j| <= 2 a_0 for 1 <= j <= n (not the sharp Fejer-Egervary-Szasz bound 2 a_0 cos(pi/(n+2)))",
+    "RiemannLab.cosPoly_width_num_le":
+        "CLASSICAL, elementary: for such P with n >= 1 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt 2 - 1)^2 a_0, so the width constant of posWidth_width is at most (3 - 2 sqrt 2) a_0 / C for every degree; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.cosPolySharp_abs_coeff_one_le":
+        "CLASSICAL, elementary (sharp Fejer-Egervary-Szasz, small degree): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t and 1 <= n <= 4 then |a_1| <= 2 cos(pi/(n+2)) a_0",
+    "RiemannLab.cosPolySharp_sharp":
+        "CLASSICAL, elementary: for each 1 <= n <= 4 an explicit nonnegative cosine polynomial attains a_1 = 2 cos(pi/(n+2)) a_0, so the constant is optimal",
+    "RiemannLab.cosPolySharp_width_num_le":
+        "CLASSICAL, elementary: for such P with 1 <= n <= 4 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.cosPolySharpAll_abs_coeff_one_le":
+        "CLASSICAL, elementary (sharp Fejer-Egervary-Szasz, every degree): if P(t) = sum_{k<=n} a_k cos(k t) >= 0 for all real t and n >= 1 then |a_1| <= 2 cos(pi/(n+2)) a_0, by the positive quadrature sum_j (cos h - cos t_j) P(t_j) = (n+2)(a_0 cos h - a_1/2), t_j = (2j+1)pi/(n+2); sharpness for n >= 5 not formalised",
+    "RiemannLab.cosPolySharpAll_width_num_le":
+        "CLASSICAL, elementary: for such P with n >= 1 and a_0 <= a_1, (sqrt a_1 - sqrt a_0)^2 <= (sqrt(2 cos(pi/(n+2))) - 1)^2 a_0 in every degree; real analysis only, not progress on RH/GRH or PickHypF",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights":
+        "CLASSICAL, unconditional, finite-height: for real chi != 1 mod N with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit dVP threshold; explicit K; not PickHypF, not GRH",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_real_all_heights'":
+        "CLASSICAL, unconditional: same for real chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness",
+    "RiemannLab.dirichlet_countertermTrunc_pick_ge_all_heights":
+        "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included), at every Y >= 0 the truncated Pick form is >= -(1/pi) Gamma(sigma0)^2 (M + |C_chi|)^2 e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit threshold, M from compactness (not explicit); not PickHypF, not GRH",
+    "RiemannLab.joint_exists_good_height":
+        "CLASSICAL, unconditional, finite-height: for chi != 1 mod N and every tau0 there is one tau in [tau0-1/2, tau0+1/2] with L(sigma+i tau, chi) != 0, L(sigma+i tau, chi^{-1}) != 0 and both |1/L| <= exp(joint_goodExp2 chi tau0) = exp(O(log^2(|tau0|+8))) for 1/4 <= sigma <= 3 (Jensen zero count on the union of both zero sets); not PickHypF, not GRH",
+    "RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights":
+        "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included) with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 >= 1/4 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k|, explicit K = (1/pi) Gamma(sigma0)^2 (exp(joint_goodExp2 chi (2 Y0)) + |C_chi|)^2; node window shrinks to alpha = 1; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights'":
+        "CLASSICAL, unconditional: same for every chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness; K explicit",
+    "RiemannLab.LFunction_chi4_ne_zero_box_cert_or_explicit":
+        "CLASSICAL, unconditional: L(w, chi_{-4}) != 0 on lo <= Re w, |Im w| <= T when 1/2 < lo and (T <= 91 (certificate Cert/M22) or lo right of the explicit zero-free threshold at height T)",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert_window":
+        "CLASSICAL, unconditional, finite-height: at a good height Y near every Y0 >= 1/4, truncated Pick form for chi_{-4} >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k| with explicit K on the enlarged window 1/2 < lo and (2Y <= 91 or lo > 1 - 1/(40000 log(2Y+3))); strictly larger than PR #127 for 2Y <= 91; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.chi4_cert_window_contains_explicit":
+        "CLASSICAL: every lo admissible in countertermTrunc_pick_ge_chi4_all_heights is admissible in the enlarged window",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window":
+        "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 45, at a good Y near Y0, the truncated Pick inequality for chi_{-4} holds for every node family in (3/4, 1) with explicit K and no hypotheses; not PickHypF, not GRH",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
+        "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov":
+        "CLASSICAL, unconditional (Polya-Vinogradov): for every primitive chi mod N > 1 and all M, H, |sum_{n<H} chi(M+n)| <= sqrt N (1 + log N)",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov_prime":
+        "CLASSICAL, unconditional: for every nontrivial chi mod a prime p (hence primitive) and all M, H, |sum_{n<H} chi(M+n)| <= sqrt p (1 + log p)",
+    "RiemannLab.cosPolySharpAll_sharp":
+        "CLASSICAL, elementary: for every n >= 1 the nonnegative cosine polynomial |sum_{k<=n} sin((k+1)pi/(n+2)) e^{ikt}|^2 attains a_1 = 2 cos(pi/(n+2)) a_0",
+    "RiemannLab.cosPolySharpAll_isLeast":
+        "CLASSICAL, elementary: 2 cos(pi/(n+2)) is the least rho with a_1 <= rho a_0 for every nonnegative cosine polynomial of degree n >= 1 (Fejer-Egervary-Szasz constant optimal)",
+    "RiemannLab.LOneBound.norm_LFunction_real_le_harmonic_add_one":
+        "CLASSICAL, unconditional: for every nontrivial Dirichlet character chi mod N and real sigma > 1, |L(sigma, chi)| <= H_N + 1 (block cancellation and telescoping)",
+    "RiemannLab.LOneBound.norm_LFunction_one_le_harmonic_add_one":
+        "CLASSICAL, unconditional: for every nontrivial chi mod N, |L(1, chi)| <= H_N + 1 (limit sigma -> 1+ by continuity)",
+    "RiemannLab.LOneBound.norm_LFunction_one_le_two_add_log":
+        "CLASSICAL, unconditional: for every nontrivial chi mod N, |L(1, chi)| <= 2 + log N; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_gen_window":
+        "CLASSICAL, unconditional given a certified zero-free box of height T0 for chi_{-4}: truncated Pick inequality at a good Y near Y0 with explicit K on the window (2Y <= T0 or lo right of the explicit ZFR); not PickHypF, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_gen_full_window":
+        "CLASSICAL: with a certified box of height T0, full node window (3/4, 1) for 1/4 <= Y0 <= T0/2 - 1/4, explicit K",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert153_window":
+        "CLASSICAL, unconditional, finite-height: enlarged window (2Y <= 153 or explicit ZFR) from the certified box of height 153 (Cert/M41); not PickHypF, not GRH",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert153_full_window":
+        "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 76, full node window (3/4, 1), explicit K, no hypotheses; not PickHypF, not GRH",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

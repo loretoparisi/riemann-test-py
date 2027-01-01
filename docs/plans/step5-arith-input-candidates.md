@@ -616,3 +616,111 @@ Numbers (`tests/test_step5_edge_box.py`, evidence): the bound at `r = min(1/18, 
 `≈ 77 log T` (more than 100 times larger at `10¹⁰⁰`); `|ζ'/ζ(1 + 1/18 + iT)| = 1.37, 1.12, 0.60`
 at `T = 14, 50, 100`, against the Lean centre bound `19`; the first 50 zeros lie on `Re = 1/2`, so
 the boxes are empty.
+
+## 16. Status update, 1 Jan 2027: convergence of `∑ m(ρ)/|ρ|^{1+ε}` (CLASSICAL batch)
+
+New Lean file `ZeroSumRpow.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `LFunction_sum_order_rpow_bdd`, `LFunction_sum_order_norm_rpow_bdd`: for `χ ≠ 1` mod `N` and
+  every `ε > 0` there is `C` with `∑_{u ∈ s} m(u) (1 + |Im u|)^{−1−ε} ≤ C` (resp. with weight
+  `|u|^{−1−ε}`, constant `5^{1+ε} C`) for every finite set `s` in `1/4 ≤ Re u ≤ 1`.
+* `riemannZeta_sum_order_rpow_bdd`, `riemannZeta_sum_order_norm_rpow_bdd`: the same for `ζ`
+  (zeros with `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`).
+* `sum_order_mul_weight_le_tsum`: grouping by unit windows for a general weight.
+
+Proof: the unit-window Jensen counts `B(k) = O(log |k|)` of `ZeroCountRect.lean`,
+`log x ≤ x^{ε/2}/(ε/2)`, `(1 + |t|)^{−p} ≤ 2^p (1 + |k|)^{−p}` on `[k, k + 1]`, and
+`∑_k (1 + |k|)^{−1−ε/2} < ∞`. This sharpens §15's predecessor `∑ m(ρ)/(1 + γ²) < ∞` to the
+classical statement that the convergence exponent of the zeros is at most 1.
+
+**Honesty.** Classical (Hadamard / Riemann–von Mangoldt), newly formalised, unconditional. It is a
+density statement and says nothing about the location of the zeros (not RH or GRH).
+
+Numbers (`tests/test_step5_zero_sum_rpow.py`, evidence): over the first 200 zeros of `ζ` and their
+conjugates, `∑ (1 + |γ|)^{−1−ε} = 0.289` (`ε = 1/2`) and `0.039` (`ε = 1`), against the Lean
+constants `≈ 5018` and `≈ 3432` (truncated at `|k| ≤ 2·10⁶`).
+
+## 17. Status update, 1 Jan 2027: `Summable` zero sums and the Hadamard sum `∑ m(ρ)/|ρ|²` (CLASSICAL batch)
+
+New Lean file `ZeroSumSummable.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `summable_subtype_of_finset_bdd`: uniform bounds on finite sums of a nonnegative weight over
+  points with property `P` give `Summable` over the subtype `{u // P u}`.
+* `LFunction_summable_order_rpow`, `LFunction_summable_order_norm_rpow`: for `χ ≠ 1` mod `N`
+  and every `ε > 0`, `u ↦ m(u) (1 + |Im u|)^{−1−ε}` and `u ↦ m(u) |u|^{−1−ε}` are `Summable` over
+  the strip `1/4 ≤ Re u ≤ 1` (`m(u)` the order of the zero, `0` off the zeros).
+* `LFunction_summable_order_div_norm_sq`: the Hadamard sum `∑ m(ρ)/|ρ|²` converges.
+* `LFunction_summable_zeros_norm_rpow`, `LFunction_summable_zeros_div_norm_sq`: the same without
+  multiplicity, over the distinct zeros in `1/4 ≤ Re ρ ≤ 1` (uses `m(ρ) ≥ 1`, `ZeroMult.lean`).
+* `riemannZeta_summable_order_rpow`, `riemannZeta_summable_order_norm_rpow`,
+  `riemannZeta_summable_order_div_norm_sq`: the same for `ζ` over `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`.
+
+Proof: the finite-set bounds of §16 (`ZeroSumRpow.lean`) and `summable_of_sum_le`; `ε = 1` gives
+the exponent 2.
+
+**Honesty.** Classical (Hadamard; the convergence exponent of the zeros is at most 1), newly
+formalised, unconditional. A packaging of §16 as genuine `Summable` statements; a density
+statement that says nothing about the location of the zeros. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_zero_sum_summable.py`, evidence): over the first 200 zeros of `ζ` and
+their conjugates, `∑ 1/|ρ|² = 0.04207`; adding the Riemann–von Mangoldt tail estimate `0.00413`
+gives `0.04620`, against the classical value `2 + γ − log 4π = 0.046191…`; the Lean constant is
+`≈ 85793`.
+
+## 18. Status update, 1 Jan 2027: the positive zero sum `∑ m(ρ) Re 1/(s − ρ)` and the Hadamard sum `∑ m(ρ)(1/(s − ρ) + 1/ρ)` (CLASSICAL batch)
+
+New Lean file `ZeroSumHadamard.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound):
+
+* `re_inv_sub_le`: for `σ = Re s > 1`, `1/4 ≤ Re u ≤ 1`,
+  `0 ≤ Re 1/(s − u) ≤ (σ − 1/4)(1 + |s|/(σ − 1))²/|u|²`; `norm_inv_sub_add_inv_le`:
+  `|1/(s − u) + 1/u| ≤ |s|(1 + |s|/δ)/|u|²` when `|s − u| ≥ δ > 0`.
+* `LFunction_summable_order_re_inv_sub`, `LFunction_order_re_inv_sub_le_tsum`: for `χ ≠ 1` and
+  `Re s > 1`, `u ↦ m(u) Re 1/(s − u)` is `Summable` over `1/4 ≤ Re u ≤ 1`, its sum is `≥ 0` and
+  `≥ m(ρ)(σ − β)/|s − ρ|²` for every `ρ` (the positive zero sum of de la Vallée Poussin).
+* `LFunction_summable_norm_order_inv_sub_add_inv`, `LFunction_summable_order_inv_sub_add_inv`:
+  for `Re s > 1` or `Re s < 1/4`, `∑ m(ρ)(1/(s − ρ) + 1/ρ)` converges absolutely in `ℂ`.
+* `riemannZeta_…`: the same four for `ζ` over `1/4 ≤ Re u ≤ 1`, `|Im u| ≥ 9`; general forms
+  `summable_order_re_inv_sub_of`, `order_re_inv_sub_le_tsum_of`,
+  `summable_norm_order_inv_sub_add_inv_of` for any zero set with `∑ m(u)/|u|² < ∞`.
+
+Proof: comparison with the Hadamard sum `∑ m(ρ)/|ρ|²` of §17, using `|u| ≤ (1 + |s|/δ)|s − u|`.
+
+**Honesty.** Classical, newly formalised, unconditional. Convergence statements only; nothing
+about the location of the zeros. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_zero_sum_hadamard.py`, evidence, `s = 2`): over the first 200 zeros of
+`ζ` and their conjugates, `∑ Re 1/(s − ρ) = 0.06288` (+ tail `0.00620` = `0.06908`) against the
+Hadamard-product value `0.069066`; `∑ (1/(s − ρ) + 1/ρ) = 0.07972` (100 zeros), `0.08392` (200
+zeros), + tail `0.00826` = `0.09218`, against `0.092162`.
+
+## 19. Status update, 1 Jan 2027: coefficient bounds for nonnegative cosine polynomials, `|a_j| ≤ 2 a₀` (CLASSICAL batch)
+
+New Lean file `CosPolyCoeff.lean` (0 sorry/admit/new axiom/native_decide; axioms propext,
+Classical.choice, Quot.sound), for `P(θ) = ∑_{k=0}^{n} a_k cos(kθ)` (`cosPoly a n`):
+
+* `cosPoly_integral_cos_int`, `cosPoly_integral_cos_mul_cos`: `∫₀^{2π} cos(mx) dx = 2π [m = 0]`
+  (`m ∈ ℤ`) and `∫₀^{2π} cos(kx) cos(jx) dx = π [k = j]` for `j ≥ 1`.
+* `cosPoly_integral`, `cosPoly_integral_mul_cos`: `∫₀^{2π} P = 2π a₀`, and
+  `∫₀^{2π} P(x) cos(jx) dx = π a_j` for `1 ≤ j ≤ n`.
+* `cosPoly_coeff_zero_nonneg`, `cosPoly_abs_coeff_le`: if `P(θ) ≥ 0` for every real `θ`, then
+  `a₀ ≥ 0` and `|a_j| ≤ 2 a₀` for every `1 ≤ j ≤ n`.
+* `cosPoly_width_num_le`: if moreover `n ≥ 1` and `a₀ ≤ a₁`, then
+  `(√a₁ − √a₀)² ≤ (√2 − 1)² a₀`. With `A = a₀`, `B = a₁` in `posWidth_width` (§ on
+  `PositivityWidth.lean`), no nonnegative cosine polynomial of any degree gives a width constant
+  above `(3 − 2√2) a₀ / C ≈ 0.1716 a₀ / C`.
+
+Proof: integrate `P(θ)(1 ± cos jθ) ≥ 0` over `[0, 2π]` and use orthogonality.
+
+**Honesty.** Classical, newly formalised, unconditional, elementary real analysis. It is the easy
+bound; the sharp Fejér–Egerváry–Szász bound `a₁ ≤ 2 a₀ cos(π/(n+2))` is not formalised. Nothing
+about zeros of `ζ` or `L(s, χ)`: it only bounds what the positivity-polynomial step of de la Vallée
+Poussin's method can give. Not RH or GRH, not `PickHypF`.
+
+Numbers (`tests/test_step5_cos_poly_coeff.py`, evidence): `a₁/a₀ = 4/3` (3-4-1) and `8/5` (`P₂`);
+the normalised width numerators `(√a₁ − √a₀)²/a₀` are `0.0239` and `0.0702`, below the Lean bound
+`0.1716`. A grid LP for `max a₁/a₀` at degree `n = 1, 2, 3, 4, 6` gives `1, 1.41421, 1.61803,
+1.73205, 1.84776`, matching `2 cos(π/(n+2))` to `10⁻⁵`; the Fejér kernel has `a₁/a₀ = 2n/(n+1) → 2`,
+so the constant `2` of `cosPoly_abs_coeff_le` cannot be lowered uniformly in `n`.
