@@ -23,10 +23,10 @@ one-sided prime-sum bound, and it must fail for Davenport–Heilbronn.
 ## Mechanism
 - **Classical identity.** `D_t(x)² = log log x − log|L(1 + 1/log x + it, χ)| + O(1)`, uniformly in `t`.
 - **What a zero contributes.** A zero `β + iγ` moves `D_t(x)²` only by `≍ x^{β−1}/(|1 + it − ρ| log x)`, which tends to 0 for every `β < 1`.
-- **What the tools can see.** Every known pretentious inequality has error at least `(log x)^{-A}`: the triangle inequality, repulsion, Halász, Granville–Harper–Soundararajan, and Koukoulopoulos's PNT. At that accuracy the distance sees only zeros within about `1/log(q(|t|+2))` of `Re s = 1`, which is (a) or (b).
-- **Strengthening D.** Pushing `D` to accuracy `x^{β−1}` is a power-saving prime-sum bound. One-sided, it is exactly type A, since the weights `1 − Re χ(p)p^{−it}` are nonnegative. At `t = 0` for `χ₋₄` it is literally type B: `D(χ₋₄, 1; x)² = 1/2 + 2 Σ_{p≡3 (4), p≤x} 1/p + o(1)`, the inert-prime weight. Two-sided, it is (e).
+- **What the tools can see.** Every known pretentious inequality has error at least `(log x)^{-A}`: the triangle inequality, repulsion, Halász, the Granville–Soundararajan (2003) Lipschitz estimates, and Koukoulopoulos's PNT. At that accuracy the distance sees only zeros within about `1/log(q(|t|+2))` of `Re s = 1`, which is (a) or (b).
+- **Strengthening D.** Pushing `D` to accuracy `x^{β−1}` is a power-saving prime-sum bound. One-sided, it is type A in the sense of `step5-arith-input-candidates.md` §1 and §8.1 (Landau's lemma on the raw series alone says nothing below `Re s = 1`), since the weights `1 − Re χ(p)p^{−it}` are nonnegative. At `t = 0` for `χ₋₄` it is literally type B: `D(χ₋₄, 1; x)² = 1/2 + 2 Σ_{p≡3 (4), p≤x} 1/p` exactly, the inert-prime weight. Two-sided, it is (e).
 - **Smaller conductor.** For `ψ ≠ 1`, `D(χ, ψ n^{it})` is governed by `L(s, (χψ̄)*)`, a different L-function, so it does not see `L(s, χ)` at all. The pairing-positivity contradiction needs `1 − β < a₀(√r − 1)²/(C log(q(|γ|+2)))`.
-  - The numerator is at most `(√2 − 1)² ≈ 0.1716`, by the coefficient bound `|a_j| ≤ 2a₀` already proved in `CosPolyCoeff.lean`.
+  - The numerator is at most `(√2 − 1)² a₀ ≈ 0.1716 a₀`. For one-variable cosine polynomials with `a₀ ≤ a₁` this is `cosPoly_width_num_le` in `CosPolyCoeff.lean` (from `|a_j| ≤ 2a₀`). The multi-character polynomial of p2 §4 uses the same classical Fourier bound, but that case is not formalised.
   - So at fixed `β` this is only a finite height window (d), and at fixed height it is (a).
 - **Controls.** The numerator bound and the controls below are the strongest reason for the verdict:
   - **O6 (Davenport–Heilbronn).** DH has a functional equation but no Euler product. D is undefined for DH. Its honest analogue fails for DH only at `σ ≥ 1`, so this says nothing about `1/2 < β < 1`.
@@ -34,7 +34,7 @@ one-sided prime-sum bound, and it must fail for Davenport–Heilbronn.
     - `f(p) = χ₋₄(p)` for `p ≢ 1 (mod 4)`;
     - `f(p) = 1 − c p^{β−1}(1 + cos(γ log p))` for `p ≡ 1 (mod 4)`.
     
-    Then `|f| ≤ 1` and `D(f, χ₋₄; ∞) < ∞`, so `f` satisfies every pretentious statement `χ₋₄` does, up to O(1). Yet its Dirichlet series has branch-type zeros at `β` and `β ± iγ`. It has an Euler product but no functional equation. Any valid input must therefore use **both** the Euler product and the functional equation, or the additive structure of ℤ.
+    Then `|f| ≤ 1` and `D(f, χ₋₄; ∞) < ∞`, so `f` satisfies every pretentious statement `χ₋₄` does, up to O(1). Yet, for `c ∈ (0, 1]` and `β < 1`, its Dirichlet series has branch-type zeros at `β` and `β ± iγ`, on slit neighbourhoods (a local continuation only; see p1 §5). It has an Euler product but no functional equation. Any valid input must therefore use **both** the Euler product and the functional equation, or the additive structure of ℤ.
   - **O-Beurling (p3).** The DMV/BDV systems have an Euler product and `N(x) = cx + O(x^θ)`, with `θ < 1` (in BDV `θ = 1/2 + ε`), but zeros with `β_k → 1`. Pretentious inequalities that use only multiplicativity and the regularity of `N(x)` hold for them, so they cannot imply a strip.
     - Halász's theorem for Beurling integers is attributed to Zhang (1987). The citation is from memory and the hypotheses are unchecked.
     - The Granville–Soundararajan Lipschitz estimates for Beurling integers are [COND].

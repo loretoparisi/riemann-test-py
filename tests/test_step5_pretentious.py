@@ -119,7 +119,8 @@ def test_D2_grows_like_loglog(res):
 
 
 def test_planted_offline_zero_shift(res):
-    """Model shift x^{beta-1}/((1-beta)log x): invisible (< 5% of natural t-fluctuation)
+    """Analytic model term, not data (no zero is planted in the computed D).
+    Model shift x^{beta-1}/((1-beta)log x): invisible (< 5% of natural t-fluctuation)
     for beta <= 0.75 at x >= 1e5; decreasing in x; -> 0 for every beta < 1."""
     for k in XS[1:]:
         for b in ("0.6", "0.75"):

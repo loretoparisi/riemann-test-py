@@ -11,7 +11,7 @@ D(f, g; x)² = Σ_{p≤x} (1 − Re f(p) ḡ(p))/p. Put L = log(q(|t| + 2)).
 - χψ̄ is a character mod lcm(q, q'). Let (χψ̄)* be the primitive character inducing it, conductor
   q* with q/q' ≤ q* ≤ lcm(q, q'); since ψ ≠ χ, (χψ̄)* is non-principal unless ψ = χ.
 - [PROVED-classical] For x ≥ 2 and L(1+it, (χψ̄)*) ≠ 0 (always true):
-  D(χ, ψ n^{it}; x)² = log log x − log|L(1 + it, (χψ̄)*)| + O_{q}(1/log x) + O(Σ_{p | qq'} 1/p),
+  D(χ, ψ n^{it}; x)² = log log x − log|L(1 + it, (χψ̄)*)| + A + O_{q}(1/log x) + O(Σ_{p | qq'} 1/p), with A an absolute constant (Mertens' M plus the prime-power constant),
   and the tail is, by the explicit formula for ψ(u, (χψ̄)*),
   Σ_{p>x} (χψ̄)*(p) p^{−1−it} = Σ_{ρ* zero of L(s,(χψ̄)*)} x^{ρ*−1−it} / ((ρ* − 1 − it) log x) + (lower order).
 - Consequence [PROVED-classical, elementary]: **zeros of L(s, χ) do not enter D(χ, ψ n^{it}; x) at
@@ -20,7 +20,7 @@ D(f, g; x)² = Σ_{p≤x} (1 − Re f(p) ḡ(p))/p. Put L = log(q(|t| + 2)).
   (trivial character, conductor 1), i.e. through D(χ, n^{it}; x). A "smaller-conductor" ψ ≠ 1
   transfers the question to a *different* character (χψ̄)*, of conductor ≥ q/q', whose zeros are
   unrelated to those of L(s, χ) (no Artin/Dedekind factorisation links them).
-- For χ₋₄ the only ψ of smaller conductor is ψ = 1, so the whole question is D(χ₋₄, n^{it}; x)
+- For χ₋₄ the characters of smaller conductor are ψ = 1 and ψ = χ₋₃ (conductor 3). ψ = χ₋₃ leads to the primitive character χ₁₂ = χ₋₄χ₋₃, a different L-function, so only ψ = 1 sees L(s, χ₋₄), and the question reduces to D(χ₋₄, n^{it}; x)
   (part 1); there (χ₋₄)² = 1, so the natural pairing is ζ³ L(·+it, χ₋₄)⁴ ζ(·+2it).
 
 ## 2. Size of the signal of one off-line zero
@@ -120,7 +120,7 @@ contradicted **iff**
 **NEGATIVE.** Pretentious distance to characters of smaller conductor gives no unconditional
 constraint on zeros of L(s, χ) with real part bounded away from 1. (i) For ψ ≠ 1,
 D(χ, ψ n^{it}; x) involves only zeros of L(s, (χψ̄)*), a different primitive character of
-conductor ≥ q/q'; zeros of L(s, χ) are invisible (for χ₋₄ only ψ = 1 exists, reducing to part 1).
+conductor ≥ q/q'; zeros of L(s, χ) are invisible (for χ₋₄, ψ = χ₋₃ sees only L(s, χ₁₂), so only ψ = 1 matters, reducing to part 1).
 (ii) For ψ = 1, an off-line zero ρ = β+iγ shifts D² by O(x^{β−1}/((|γ−t|+1) log x)), while all
 known pretentious inequalities have errors ≥ (log x)^{−A}; making the error o(x^{β−1}) is a
 power-saving one-sided prime-sum bound, i.e. type A/A' (GRH-equivalent up to ε: (e)).

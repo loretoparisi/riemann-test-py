@@ -22,7 +22,7 @@ D_t(x)² := D(χ n^{-it}, 1; x)² = Σ_{p≤x} (1 − Re χ(p)p^{-it})/p.
 ## 2. What a zero ρ = β + iγ does to D (explicit formula, exponents)
 
 - The tail is T_t(x) := Σ_{p>x} χ(p)p^{-1-it} = ∫_x^∞ u^{-1-it} dθ_χ(u)/log u.
-  The explicit formula gives θ_χ(u) = −Σ_ρ u^ρ/ρ + O(log² u).
+  The explicit formula gives ψ_χ(u) = −Σ_ρ u^ρ/ρ + O(log² u); for real χ, θ_χ(u) = ψ_χ(u) − √u + O(u^{1/3}) (prime squares), which is the O(x^{−1/2}) floor below.
 - Each zero contributes about ∫_x^∞ u^{ρ-2-it}/log u du = x^{ρ−1−it}/((1 + it − ρ) log x)·(1+O(1/log x)).
 - Therefore **[PROVED-classical, standard]**
   D_t(x)² − log log x − A_t = Re Σ_ρ x^{ρ−1−it}/((1+it−ρ) log x) − E_ζ(x) + O(x^{-1/2}).
@@ -51,7 +51,7 @@ Re s > β (§4).
 | --- | --- | --- |
 | Triangle inequality / repulsion D(χ,n^{it₁}) + D(χ,n^{it₂}) ≥ D(n^{it₁},n^{it₂}) ≈ √(log log x) | L(1+it,χ) ≠ 0; width c/log(q(|t|+2)); Siegel-type for real χ | (a). It is the pretentious 3-4-1 |
 | Halász: Σ_{n≤x}χ(n)n^{-it} ≪ x(1+M)e^{-M} + x/T, with M = min_{|τ|≤T} D² | M ≤ 2 log log x + O(1) always, so the saving is ≥ (log x)^{-2}(log log x) | log-power: β = 1 |
-| Granville–Harper–Soundararajan Lipschitz: S(x)/x vs (x/w)^{it}S(w)/w, error (log(2x/w)/log x)^{1−2/π+o(1)} | a log-scale modulus of continuity | β = 1 |
+| Granville–Soundararajan (2003) Lipschitz: S(x)/x vs (x/w)^{it}S(w)/w, error (log(2x/w)/log x)^{1−2/π+o(1)} | a log-scale modulus of continuity | β = 1 |
 | GHS / Montgomery–Halász mean values, large sieve | averages over t or χ | (c) zero density, only quantitative |
 | Koukoulopoulos pretentious PNT, error x·exp(−c√log x) | the input is |L(σ_x+it)|^{-1} ≪ log(|t|+2), i.e. the classical region | (a) |
 | Pretentious routes to Vinogradov–Korobov | need exponential-sum bounds for n^{it} (Korobov–Vinogradov) | (b) |
@@ -90,7 +90,7 @@ Then |f| ≤ 1, and:
   up to O(1) holds for f if and only if it holds for χ₋₄.
 - For Re s > β, log F(s) = log L(s,χ₋₄) − (c/2)[P(s+1−β) + ½P(s+1−ρ) + ½P(s+1−ρ̄)] + H(s).
   - P is the prime zeta function, P(w) = −log(w−1) + holomorphic near w = 1.
-  - The factor ½ is the density of p ≡ 1 (4); H (prime powers, χ₋₄ half) is holomorphic on Re s > 1/2.
+  - The factor ½ is the density of p ≡ 1 (4); Only a local statement is claimed (holomorphy of H on all of Re s > 1/2 would be GRH-flavoured): F = L(s, χ₋₄)·G(s), where G continues along slits from Re s > 1 to neighbourhoods of β and β ± iγ, and there G ~ (s−β)^{c/2}(s−ρ)^{c/4}(s−ρ̄)^{c/4} times a nonzero holomorphic factor (this uses only that ζ and L(·, χ₋₄) do not vanish at 1 + iγ, 1 + 2iγ, and that P_χ is holomorphic near w = 1). Conditions: c ∈ (0, 1], β < 1.
 - Hence F(s) = Σ f(n)n^{-s} ~ (s−β)^{c/2}(s−ρ)^{c/4}(s−ρ̄)^{c/4}·(nonzero). So **F vanishes at
   s = β and at ρ = β ± iγ**, as a branch-type zero, and β can be taken arbitrarily close to 1.
 
