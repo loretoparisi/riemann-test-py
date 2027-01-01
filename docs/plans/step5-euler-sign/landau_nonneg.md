@@ -7,7 +7,8 @@ Code: `riemann_lab/step5_euler_sign_landau_nonneg.py`. Test: `tests/test_step5_e
 ## Candidate
 
 Find F(s) = sum c(n) n^{-s} such that (a) c(n) >= 0 provably, (b) F is singular at every zero rho of L(s, chi_{-4})
-with Re rho > 1/2, and (c) F has no real singularity in (1/2, 1]. Then Landau's theorem gives sigma_c(F) <= 1/2, so F is
+with Re rho > 1/2 *by construction* (F = Phi(zeta, L) for a fixed construction Phi, e.g. F = G/L with G fixed, so
+that (b) is structural and not vacuous: under GRH, F = zeta(2s) satisfies a literal reading of (a)-(c)), and (c) F has no real singularity in (1/2, 1]. Then Landau's theorem gives sigma_c(F) <= 1/2, so F is
 analytic in Re s > 1/2, and by (b) there are no zeros there: GRH for chi_{-4}. Searched family (real exponents):
 
     F = zeta(s)^a L(s)^b zeta(2s)^e L(2s)^f (1 - 2^{-s})^{c2} (1 - 3^{1-s})^{d3}.
@@ -30,12 +31,12 @@ and (a, b) != (0, 0). Then:
    P_p(x) >= 1 on [0, R_p) (Pringsheim). So (1 - 3^{1-s})^{d} with d > 0 is excluded, and numerically every such row fails.
    Likewise F - eps*zeta (subtracting the pole) has c(p) = -eps < 0 at p = 1 mod 4 for F = zeta/L.
 5. If (a, b) = (0, 0), the remaining factors zeta(ks)^e L(ks)^f, k >= 2, are singular only at rho/k or at 1/k, never at
-   rho itself. The rescaled problem G(ks) has the same obstruction (G needs its own a_1 >= |b_1| > 0).
+   rho itself. The rescaled problem G(ks) has the same obstruction: the singularity moves to 1/k, or nonnegativity again forces a_1 >= |b_1| > 0.
 
 So within every Euler-product construction, conditions (a) and (b) force a real singularity at some s >= 1.
 
-**General remark (why this is GRH-equivalent and not merely blocked).** For any F with (a), (b) and (c), Landau gives
-GRH. Conversely, producing such an F while proving (a) and (c) unconditionally is exactly as hard as proving GRH. The
+**General remark (why this is GRH-equivalent and not merely blocked).** For any F with (a), (b) (structural, as above) and (c), Landau
+gives GRH. Without the structural reading of (b) the equivalence is only tautological. Conversely, producing such an F while proving (a) and (c) unconditionally is exactly as hard as proving GRH. The
 natural candidate is zeta(s)/L(s) minus its pole part, which is not a Dirichlet series with nonnegative coefficients
 (item 4). No candidate outside the Euler-product family is provided here.
 
@@ -65,7 +66,7 @@ Real-axis picture of F = zeta/D on (1/2, 1]:
 
 In all four cases min_{sigma in [0.52, 0.98]} D(sigma) > 0.6 (true 0.673, planted 0.615 / 0.663, DH 0.830). So the only
 real singularity in (1/2, 1] is the pole at s = 1, with a positive residue. The Landau data (sigma_c = 1, one real
-singularity at 1) are identical with and without an off-line zero, and the planted zero leaves no trace on the real axis.
+singularity at 1) are qualitatively identical (sigma_c = 1, a single positive pole at 1) with and without an off-line zero, and the planted zero leaves no trace on the real axis.
 (A planted model is not a Dirichlet series, so "its coefficients" are not even defined. The criterion only sees the
 coefficient sequence, and that sequence is the same.)
 
@@ -81,7 +82,7 @@ This does not matter, because the obstruction is still visible empirically. Amon
 [-3, 3], n <= 600), 100 of 625 are nonnegative (87 with b != 0), and all of them have a >= |b| and a > 0. zeta/f_DH is
 not nonnegative, but **zeta^2/f_DH has c(n) >= 0 for all n <= 3000 (min = 1)**. It is singular at the off-line DH zero
 0.8085 + 85.699i, and it does not contradict Landau only because its double pole at s = 1 makes sigma_c = 1. This is
-the cleanest demonstration of blindness: a function with a real off-line zero passes "nonnegative coefficients +
+the cleanest demonstration of blindness: a function with a genuine (verified) off-line zero passes "nonnegative coefficients +
 singular at the zeros" exactly as zeta^2/L does.
 
 ## Verdict: BLIND

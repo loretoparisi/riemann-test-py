@@ -22,8 +22,9 @@ negative wherever G is positive. The Pick / Hermite-Biehler statement is
    in Re s > 1/2. This is the Lagarias criterion, equivalently the de Branges/Hermite-Biehler property of
    E(z) = Lam(1/2 - iz). For any sigma0 in (1/2, 1), HB_sigma0 is equivalent to "no zero with beta > sigma0", which is a
    zero-free half-plane (already CLOSED).
-2. **HB_1 holds unconditionally** (Hadamard product, plus beta < 1 for every zero). This rests on the
-   non-vanishing of L on Re s = 1, i.e. on the Euler product. It is a zero-free half-plane statement.
+2. **HB_1 holds unconditionally** (Hadamard product). It needs only that L has no zeros in Re s > 1, which
+   follows from the absolutely convergent Euler product; zeros with beta = sigma0 are allowed (item 1). It is a
+   (trivial) zero-free half-plane statement.
 3. **Euler product plus archimedean factor only, no zeros.** |L'/L(s)| <= E(sigma) := sum_{n odd} Lambda(n) n^{-sigma}
    = -zeta'/zeta(sigma) - log 2/(2^sigma - 1). So Re G > 0 wherever
    A(s) = (1/2)log(4/pi) + (1/2) Re psi((s+1)/2) > E(sigma). Define sigma1(t) as the infimum of such sigma:
@@ -32,8 +33,8 @@ negative wherever G is positive. The Pick / Hermite-Biehler statement is
    |---|---|---|---|---|---|
    | sigma1(t) | 2.2823 | 1.5649 | 1.3271 | 1.1828 | 1.0985 |
 
-   sigma1(t) > 1 at every height and tends to 1 only like 1 + ~2/log t. **The smallest sigma0 provable uniformly from
-   the Euler product and the archimedean factor alone is 2.2823** (at t = 0). Without zero information nothing can
+   sigma1(t) > 1 at every height and tends to 1 only like 1 + ~2/log t. **The absolute-value majorant |L'/L| <= E(sigma) gives sigma1(t); at t = 0 this bound is not sharp** (item 5
+   proves L'/L(sigma) > 0 on the real axis directly). Without zero information nothing can
    be said for sigma <= 1: the series does not converge absolutely there.
 4. **No local Pick structure.** Each local log-derivative d/ds log (1 - chi(p)p^{-s})^{-1} is periodic in t with period
    2 pi/log p. Its real part ranges over [-log p p^{-sigma}/(1 + p^{-sigma}), log p p^{-sigma}/(1 - p^{-sigma})], up to
@@ -81,12 +82,12 @@ Grid for (i)-(ii): sigma in {0.52, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0, 1.2}, t in 0.2
 - The half-plane Pick/Herglotz property of the completed log-derivative holds for sigma0 = 1/2 exactly when GRH holds
   (item 1). For 1/2 < sigma0 < 1 it is exactly a zero-free half-plane.
 - Unconditionally:
-  - sigma0 = 1 via Hadamard (needs beta < 1, a zero-free-line input);
-  - sigma0 = 2.2823 uniformly, or sigma1(t) -> 1+, via the Euler product plus Gamma alone.
+  - sigma0 = 1 via Hadamard (needs only no zeros in Re s > 1, which is trivial);
+  - the absolute-value majorant gives sigma1(t) (2.2823 at t = 0, not sharp there; -> 1+ as t grows).
   - Neither bound reaches below 1. Each local Euler factor has mean-zero real log-derivative, so no local Pick sign can
     be multiplied or summed into a global one.
 - The real-axis signs (-L'/L(sigma) < 0 for sigma > 0; Lam increasing on (1/2, inf), via eta^3 > 0) are unconditional
-  and Lean-provable, but BLIND: the planted zeros and the true DH zero leave them intact.
+  and plausibly Lean-provable, but BLIND: the planted zeros and the true DH zero leave them intact.
 - A planted zero (0.8, 8) and the DH zero both produce the same signature, Re G < 0 on (1/2, beta0) at height gamma,
   and this is visible only to the GRH-equivalent statement.
 - No NEW-UNCONDITIONAL-AND-DETECTS candidate. No Lean statement is proposed. The only clean Lean target would be

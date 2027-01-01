@@ -19,8 +19,8 @@ main term c sqrt(x), with c = 1/(2 L(1/2, chi_{-4})) = 0.748849. The statement i
 - (P) implies GRH(chi_{-4}) by Landau's theorem. If L_chi has eventually one sign, then F(s) = L(2s,chi_0)/L(s,chi) is
   holomorphic for Re s > sigma_c, and its first real singularity is s = 1/2. So L(s, chi) has no zero with Re s > 1/2
   (and no real zero). The weak form `>= -C sqrt(x)` gives the same conclusion by applying Landau to L_chi + C sqrt(x).
-  The converse fails: (P) is not implied by GRH. It is expected to be FALSE, as Polya's conjecture (Haselgrove 1958,
-  first failure at 906150257) and Turan's conjecture are.
+  The converse fails: (P) is not implied by GRH. It is expected to be FALSE, as Polya's conjecture (Haselgrove 1958 proved it fails;
+  the first counterexample, 906150257, is Tanaka 1980) and Turan's conjecture are.
 - (T) implies GRH(chi_{-4}) (Turan 1948 for zeta; the same proof works here). The hypothesis of (T) is false.
   Montgomery (1983) proved that the partial sums of zeta have zeros with Re s > 1 + c loglog N/log N. The same
   Kronecker/Bohr argument works for S_N, because chi(n) n^{-it} runs over the same torus as the odd-n partial sum of
@@ -70,8 +70,8 @@ R = L(2rho,chi_0)/(rho D'(rho)).
   happens at x = 415.
 - Rule of thumb: the oscillation grows like x^{beta0 - 1/2} relative to the main term. Finite data up to X can see a
   zero only if beta0 - 1/2 >~ log10((c + F)/(2|R|))/log10 X, where |R| ~ 1/(|rho| |L'(rho)|).
-  - With X = 10^9 this covers large-beta0, low-gamma zeros. Those are already excluded by the verified zero list and
-    the Lean zero-free region.
+  - With X = 10^9 this covers large-beta0, low-gamma zeros. Those are already excluded by the verified zero list (the
+    Lean de la Vallee Poussin region covers only beta0 near 1).
   - Zeros with beta0 - 1/2 < 0.05, or with large height, are invisible (x* = 10^12 up to 10^59).
 
 **(iii) DH control.** The DH coefficients a(n) are periodic mod 5 and not multiplicative. lambda(n) = (-1)^Omega(n) uses
@@ -88,7 +88,9 @@ Both are computed by Dirichlet inversion up to N = 4*10^6. For chi the same pipe
 | chi_{-4}, B | 0.60, 0.64, 0.66, 0.50 | 0.46 |
 
 The DH exponent of about 0.80 matches the off-line zero 0.8085 + 85.70i. DH also has zeros with Re s > 1
-(Saias–Weingartner 2009, periodic coefficients not of the form P(s) L(s,chi)), so its partial sums fail (T) too.
+(Davenport–Heilbronn 1936; Saias–Weingartner 2009 for general periodic coefficients not of the form P(s) L(s,chi)).
+Since the partial sums converge uniformly to f in sigma > 1, Hurwitz's theorem gives partial sums with zeros near those
+zeros, so they fail (T) too.
 There is no positive main term for DH, because f(2s) has no pole. The Polya sign question is empty for DH.
 
 ## Verdict
@@ -97,7 +99,9 @@ There is no positive main term for DH, because f(2s) has no pole. The Polya sign
 - (P) in its growth form L_chi(x) = O(x^{1/2+eps}), like (M), is GRH-equivalent. This is a Landau one-sided
   criterion, already closed under O6. It does detect planted zeros and DH, but only as GRH itself.
 - (P) in its strict sign form holds to 10^9, with a closest approach of 0.0163 sqrt(x) at x = 637054. It is
-  conditionally FALSE (Fejer mass 0.7503 > c = 0.7488 at T = 80, under LI). It is not provable and not a usable
+  numerically indicated (uncertified) to be conditionally FALSE (Fejer mass 0.7503 > c = 0.7488 at T = 80, a 0.2% margin;
+  needs certified r_gamma and explicit-formula error terms; the Kronecker/Ingham step needs GRH, simple zeros and LI for
+  gamma < 80). It is not provable and not a usable
   positivity.
 - (T) is FALSE as a hypothesis: there is an explicit torus zero for N = 800 at sigma = 1.01, and Montgomery's theorem
   covers large N. It is also blind, because its torus does not depend on the zeros of L, and DH fails it in the same

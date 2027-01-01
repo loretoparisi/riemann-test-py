@@ -90,8 +90,8 @@ in disguise, far weaker than the known numerical GRH verification for q = 4 (Pla
 
 ## VERDICT
 
-- lambda_n >= 0 for all n: **GRH-EQUIVALENT** (Li / Lagarias); the positivity mechanism is the Gamma factor plus
-  the functional equation, not the Euler product.
+- lambda_n >= 0 for all n: **GRH-EQUIVALENT** (Li / Lagarias); heuristically, the positivity mechanism is the Gamma factor plus
+  the functional equation, not the Euler product (the equivalence itself says nothing about where positivity comes from).
 - Prime-power part alone: **FALSE** (sign changes at n = 4).
 - lambda_n >= 0 for n <= n0: provable but **BLIND** beyond a parabolic low-height window
-  (beta - 1/2 >~ gamma^2 log N / N), passed identically by DH for n0 <= ~3e5. No new Lean statement proposed.
+  (beta - 1/2 >~ gamma^2 log N / N; heuristic, single-quadruple), passed identically by DH for n0 <= ~3e5. No new Lean statement proposed.

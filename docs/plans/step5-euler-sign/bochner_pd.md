@@ -4,7 +4,7 @@ Code: `riemann_lab/step5_euler_sign_bochner_pd.py`; test: `tests/test_step5_eule
 
 ## Candidate statements
 
-Let zeta_K = zeta * L(., chi_{-4}) (Dedekind zeta of Q(i)), Lambda_K = Lambda * (1 + chi_{-4}) >= 0.
+Let zeta_K = zeta * L(., chi_{-4}) (Dedekind zeta of Q(i)), Lambda_K(n) = Lambda(n)(1 + chi_{-4}(n)) >= 0.
 
 - (C1) For fixed sigma, t -> phi_sigma(t) = Re log zeta_K(sigma+it) (or psi_sigma(t) = Re(-zeta_K'/zeta_K)(sigma+it))
   is positive-definite: every Toeplitz matrix [phi_sigma(t_j - t_k)] is PSD.
@@ -25,7 +25,8 @@ Let zeta_K = zeta * L(., chi_{-4}) (Dedekind zeta of Q(i)), Lambda_K = Lambda * 
    (mixed-sign log coefficients), so at sigma > 1 PD separates zeta_K from DH only because DH is not a norm form,
    which is irrelevant to the zeros of L(chi_{-4}).
 3. Pole removal kills PD: (s-1) zeta_K is not PD even at sigma = 2 (log|s-1| grows; a PD function satisfies
-   |phi(t)| <= phi(0)). Any factor that removes the pole (s-1, 1-2^{1-s}, ...) brings negative log coefficients.
+   |phi(t)| <= phi(0)). Removing the pole fails either way: s - 1 is not a Dirichlet series (log|s - 1| is unbounded), and Dirichlet-series
+   factors such as 1 - 2^{1-s} bring negative log coefficients.
 4. 1/2 < sigma < 1 (C1): FALSE unconditionally, for every function in sight, zeros irrelevant:
    - PD forces |phi(t)| <= phi(0) = log|zeta_K(sigma)| < infinity, but log|zeta_K(sigma+it)| is unbounded above
      (Bohr-Courant 1914 denseness of zeta(sigma+it) for 1/2 < sigma <= 1; joint universality of zeta, L(chi_{-4}),
@@ -35,8 +36,8 @@ Let zeta_K = zeta * L(., chi_{-4}) (Dedekind zeta of Q(i)), Lambda_K = Lambda * 
 5. (C2) in the strip: K(s, s) = -zeta_K'/zeta_K(2 Re s) < 0 for 2 Re s in (1/2, 1) (values -3.29, -4.95, -20.85 at
    x = 0.55, 0.75, 0.95; for L(chi_{-4}) alone -0.399, -0.320, -0.259). A 1x1 minor is negative: not PSD, unconditionally.
 6. Bohr-Jessen / Jessen-Wintner variant (C3, B^2): for sigma > 1/2, log zeta_K(sigma+it) is B^2-almost periodic
-   unconditionally (uses only N(sigma, T) = o(T); Bohr-Jessen 1930-32, Borchsenius-Jessen 1948), with Bohr-Fourier
-   coefficients Lambda_K(n)/(n^sigma log n) >= 0. So "PD in the Besicovitch mean" holds unconditionally, but it is
+   unconditionally (Borchsenius-Jessen 1948, using N(sigma, T) = o(T) from Bohr-Landau / Carlson; Bohr-Jessen 1930-32 is the value distribution), with Bohr-Fourier
+   coefficients Lambda_K(n)/(n^sigma log n) >= 0. So "PD in the Besicovitch mean" (i.e. Bohr-Fourier coefficients >= 0, the same coefficient statement as item 1, not a new positivity) holds unconditionally, but it is
    BLIND: any set of zeros of density zero (in particular any finite set of off-line zeros, or even a zero-density-
    compatible infinite set) leaves the B^2 class and the coefficients unchanged. It cannot see beta0 = 0.8.
 
