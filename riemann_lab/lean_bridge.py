@@ -1431,6 +1431,12 @@ PROVED = {
         "CLASSICAL, unconditional: same for real chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness",
     "RiemannLab.dirichlet_countertermTrunc_pick_ge_all_heights":
         "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included), at every Y >= 0 the truncated Pick form is >= -(1/pi) Gamma(sigma0)^2 (M + |C_chi|)^2 e^{-pi Y} sum |xi_j xi_k||a_j-a_k| for nodes right of the explicit threshold, M from compactness (not explicit); not PickHypF, not GRH",
+    "RiemannLab.joint_exists_good_height":
+        "CLASSICAL, unconditional, finite-height: for chi != 1 mod N and every tau0 there is one tau in [tau0-1/2, tau0+1/2] with L(sigma+i tau, chi) != 0, L(sigma+i tau, chi^{-1}) != 0 and both |1/L| <= exp(joint_goodExp2 chi tau0) = exp(O(log^2(|tau0|+8))) for 1/4 <= sigma <= 3 (Jensen zero count on the union of both zero sets); not PickHypF, not GRH",
+    "RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights":
+        "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included) with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 >= 1/4 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k|, explicit K = (1/pi) Gamma(sigma0)^2 (exp(joint_goodExp2 chi (2 Y0)) + |C_chi|)^2; node window shrinks to alpha = 1; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights'":
+        "CLASSICAL, unconditional: same for every chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness; K explicit",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

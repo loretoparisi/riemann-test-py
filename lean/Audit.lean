@@ -745,3 +745,9 @@ import RiemannLab
 #print axioms RiemannLab.cosPolySharpAll_abs_coeff_one_le
 #print axioms RiemannLab.cosPolySharpAll_width_num_le
 #print axioms RiemannLab.cosPolySharpAll_width_const_le
+#print axioms RiemannLab.joint_zero_finset
+#print axioms RiemannLab.joint_bound_of_sep
+#print axioms RiemannLab.joint_exists_good_height
+#print axioms RiemannLab.joint_edge_bound_of_good_height
+#print axioms RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights
+#print axioms RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights'
