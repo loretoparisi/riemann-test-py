@@ -1333,6 +1333,22 @@ PROVED = {
         "CLASSICAL, unconditional (short box at the edge): for every chi mod N, 1/2 <= |T|, 0 < r <= 1/18, the zeros of L(s, chi) with Re >= 1 - r and |Im - T| <= r number at most 5 + 5r + (640/7) r (log(11N+1) + log 2 + log(|T|+3) + log(1+1/r) + 1); O(1) at r = 1/log T; not a zero-free region",
     "RiemannLab.riemannZeta_edgeBox_card_le":
         "CLASSICAL, unconditional: the N = 1 case of LFunction_edgeBox_card_le for zeta (log 12 in place of log(11N+1))",
+    "RiemannLab.hardy_theorem":
+        "CLASSICAL, unconditional (Hardy 1914): for every T there is t > T with zeta(1/2 + i t) = 0; Hardy's theta/Mellin argument with a one-sided moment contradiction; not RH (says nothing about zeros off the line)",
+    "RiemannLab.hardy_theorem_infinite":
+        "CLASSICAL, unconditional (Hardy 1914): the set of t with zeta(1/2 + i t) = 0 is infinite",
+    "RiemannLab.hardy_theorem_hardyZ":
+        "CLASSICAL, unconditional (Hardy 1914): Mathlib's hardyZ has arbitrarily large zeros",
+    "RiemannLab.hardyDecay":
+        "unconditional: |Lambda(1/2 + i t)| <= 4 Gamma(1/4) sqrt 2 (1 + |t|)^2 exp(-pi |t| / 4)",
+    "RiemannLab.hardyPhi_zero_imag":
+        "unconditional (Riemann's theta formula + Mellin inversion): (1/2pi) int Lambda(1/2 + i t) e^{i u t} dt = e^{-u/2} theta(e^{-2u}) - 2 cosh(u/2), given hardyDecay",
+    "RiemannLab.hardyPhi_eq_hardyG":
+        "unconditional (analytic continuation): (1/2pi) int Lambda(1/2 + i t) e^{z t} dt = e^{iz/2} theta(e^{2iz}) - 2 cos(z/2) on |Re z| < pi/4",
+    "RiemannLab.tendsto_iteratedDeriv_hardyGTheta_cusp":
+        "unconditional: every derivative of e^{iz/2} theta(e^{2iz}) tends to 0 as z = phi increases to pi/4 (theta vanishes to infinite order at the cusp i)",
+    "RiemannLab.hardy_of_inputs":
+        "unconditional reduction: decay + the theta identity + the cusp limits imply Hardy's theorem (one-sided moment argument)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -21,6 +21,8 @@ open Complex
 
 noncomputable section
 
+namespace RiemannLab
+
 /-- `θ(x) = Σ_{n∈ℤ} e^{-π n² x}` (for `Re x > 0`), via Mathlib's `jacobiTheta τ = Σ e^{π i n² τ}`. -/
 def hardyTheta (x : ℂ) : ℂ := jacobiTheta (I * x)
 
@@ -41,5 +43,7 @@ def hardyStrip : Set ℂ := {z : ℂ | |z.re| < Real.pi / 4}
 def HardyDecay : Prop :=
   ∃ C : ℝ, ∀ t : ℝ, ‖completedRiemannZeta (1 / 2 + t * I)‖ ≤
     C * (1 + |t|) ^ 2 * Real.exp (-(Real.pi / 4) * |t|)
+
+end RiemannLab
 
 end

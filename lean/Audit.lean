@@ -682,3 +682,11 @@ import RiemannLab
 #print axioms RiemannLab.riemannZeta_strip_sum_order_le
 #print axioms RiemannLab.LFunction_edgeBox_card_le
 #print axioms RiemannLab.riemannZeta_edgeBox_card_le
+#print axioms RiemannLab.hardy_theorem
+#print axioms RiemannLab.hardy_theorem_infinite
+#print axioms RiemannLab.hardy_theorem_hardyZ
+#print axioms RiemannLab.hardyDecay
+#print axioms RiemannLab.hardyPhi_zero_imag
+#print axioms RiemannLab.hardyPhi_eq_hardyG
+#print axioms RiemannLab.tendsto_iteratedDeriv_hardyGTheta_cusp
+#print axioms RiemannLab.hardy_of_inputs

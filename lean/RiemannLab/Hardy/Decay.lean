@@ -17,6 +17,8 @@ open Complex
 
 noncomputable section
 
+namespace RiemannLab
+
 private lemma hardyDecay_norm_s_le (t : ℝ) : ‖(1 / 2 + t * I : ℂ)‖ ≤ 1 + |t| := by
   refine (norm_add_le _ _).trans ?_
   have h1 : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
@@ -92,5 +94,7 @@ theorem hardyDecay : HardyDecay := by
         apply mul_le_mul_of_nonneg_right _ (by positivity); linarith
     _ = 4 * (Real.Gamma (1 / 4) * Real.sqrt 2) * (1 + |t|) ^ 2 * Real.exp (-(Real.pi / 4) * |t|) := by
         ring
+
+end RiemannLab
 
 end
