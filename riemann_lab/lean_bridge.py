@@ -1437,6 +1437,14 @@ PROVED = {
         "CLASSICAL, unconditional, finite-height: for every chi != 1 mod N (complex included) with a zero-free box 1-delta <= Re w, |Im w| <= 1/2 (hypothesis), at every height Y0 >= 1/4 there is Y in [Y0-1/4, Y0+1/4] with truncated Pick form >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k|, explicit K = (1/pi) Gamma(sigma0)^2 (exp(joint_goodExp2 chi (2 Y0)) + |C_chi|)^2; node window shrinks to alpha = 1; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights'":
         "CLASSICAL, unconditional: same for every chi != 1 with an ineffective delta > 0 from nonvanishing on Re s = 1 and compactness; K explicit",
+    "RiemannLab.LFunction_chi4_ne_zero_box_cert_or_explicit":
+        "CLASSICAL, unconditional: L(w, chi_{-4}) != 0 on lo <= Re w, |Im w| <= T when 1/2 < lo and (T <= 91 (certificate Cert/M22) or lo right of the explicit zero-free threshold at height T)",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert_window":
+        "CLASSICAL, unconditional, finite-height: at a good height Y near every Y0 >= 1/4, truncated Pick form for chi_{-4} >= -K e^{-pi Y} sum |xi_j xi_k||a_j-a_k| with explicit K on the enlarged window 1/2 < lo and (2Y <= 91 or lo > 1 - 1/(40000 log(2Y+3))); strictly larger than PR #127 for 2Y <= 91; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.chi4_cert_window_contains_explicit":
+        "CLASSICAL: every lo admissible in countertermTrunc_pick_ge_chi4_all_heights is admissible in the enlarged window",
+    "RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window":
+        "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 45, at a good Y near Y0, the truncated Pick inequality for chi_{-4} holds for every node family in (3/4, 1) with explicit K and no hypotheses; not PickHypF, not GRH",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

@@ -751,3 +751,7 @@ import RiemannLab
 #print axioms RiemannLab.joint_edge_bound_of_good_height
 #print axioms RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights
 #print axioms RiemannLab.joint_dirichlet_countertermTrunc_pick_ge_all_heights'
+#print axioms RiemannLab.LFunction_chi4_ne_zero_box_cert_or_explicit
+#print axioms RiemannLab.countertermTrunc_pick_ge_chi4_cert_window
+#print axioms RiemannLab.chi4_cert_window_contains_explicit
+#print axioms RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window
