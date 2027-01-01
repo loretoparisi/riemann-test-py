@@ -5,6 +5,8 @@ import RiemannLab.PickRegularity
 
 **Unconditional.** For every Dirichlet character `χ ≠ 1` and every `α < 1`,
 `𝓒ᴱ(α) = (1/2π) ∫⁻ |H(1-α+iy)|² dy > 0` (`countertermE_pos`).
+The positivity is in `[0, ∞]`: unconditionally it says `𝓒ᴱ(α) ≠ 0`; real-valued positivity
+needs finiteness, which is available only under GRH (equivalently `PickHypF`).
 
 Proof. On the line `s = 1 - α + iy` (so `Re s > 0`, `s ≠ 0`, `Γ(s+1) ≠ 0`),
 `H(s) = Γ(s+1)(φ(s) − φ(0))/s` with `φ(s) = 1/L(1−2s)`, and `φ(0) = 1/L(1) ≠ 0`; hence
@@ -66,7 +68,6 @@ lemma LFunction_eq_one_of_H_eq_zero (χ : DirichletCharacter ℂ N) (hχ : χ �
     · simp [sub_zero] at h; exact absurd h hs0
     · have h' : phi χ s = phi χ 0 := sub_eq_zero.mp h
       simp only [phi, mul_zero, sub_zero] at h'
-      have hne : (LFunction χ (1 - 2 * s))⁻¹ ≠ 0 := by rw [h']; exact inv_ne_zero hL1
       exact inv_injective h'
 
 /-- `L(·, χ)` is not constant: it has a trivial zero, while `L(1, χ) ≠ 0`. -/
