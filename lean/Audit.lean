@@ -752,6 +752,13 @@ import RiemannLab
 #print axioms RiemannLab.cosPolySharpAll_wit_one
 #print axioms RiemannLab.cosPolySharpAll_sharp
 #print axioms RiemannLab.cosPolySharpAll_isLeast
+#print axioms RiemannLab.PolyaVinogradov.pv_geom_norm_le
+#print axioms RiemannLab.PolyaVinogradov.pv_inv_chord_le
+#print axioms RiemannLab.PolyaVinogradov.pv_harmonic_sum_le
+#print axioms RiemannLab.PolyaVinogradov.pv_interval_exp_sum_le
+#print axioms RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic
+#print axioms RiemannLab.PolyaVinogradov.polyaVinogradov
+#print axioms RiemannLab.PolyaVinogradov.polyaVinogradov_prime
 #print axioms RiemannLab.joint_zero_finset
 #print axioms RiemannLab.joint_bound_of_sep
 #print axioms RiemannLab.joint_exists_good_height

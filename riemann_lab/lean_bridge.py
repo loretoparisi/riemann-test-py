@@ -1445,6 +1445,16 @@ PROVED = {
         "CLASSICAL: every lo admissible in countertermTrunc_pick_ge_chi4_all_heights is admissible in the enlarged window",
     "RiemannLab.countertermTrunc_pick_ge_chi4_cert_full_window":
         "CLASSICAL, unconditional, finite-height: for 1/4 <= Y0 <= 45, at a good Y near Y0, the truncated Pick inequality for chi_{-4} holds for every node family in (3/4, 1) with explicit K and no hypotheses; not PickHypF, not GRH",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
+        "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov":
+        "CLASSICAL, unconditional (Polya-Vinogradov): for every primitive chi mod N > 1 and all M, H, |sum_{n<H} chi(M+n)| <= sqrt N (1 + log N)",
+    "RiemannLab.PolyaVinogradov.polyaVinogradov_prime":
+        "CLASSICAL, unconditional: for every nontrivial chi mod a prime p (hence primitive) and all M, H, |sum_{n<H} chi(M+n)| <= sqrt p (1 + log p)",
+    "RiemannLab.cosPolySharpAll_sharp":
+        "CLASSICAL, elementary: for every n >= 1 the nonnegative cosine polynomial |sum_{k<=n} sin((k+1)pi/(n+2)) e^{ikt}|^2 attains a_1 = 2 cos(pi/(n+2)) a_0",
+    "RiemannLab.cosPolySharpAll_isLeast":
+        "CLASSICAL, elementary: 2 cos(pi/(n+2)) is the least rho with a_1 <= rho a_0 for every nonnegative cosine polynomial of degree n >= 1 (Fejer-Egervary-Szasz constant optimal)",
 }
 # no theorem is open any more; kept for the audit (a theorem listed here must use sorryAx)
 OPEN: dict[str, str] = {}

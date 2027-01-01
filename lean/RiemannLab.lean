@@ -812,5 +812,6 @@ import RiemannLab.CosPolyCoeff
 import RiemannLab.CosPolySharp
 import RiemannLab.CosPolySharpAll
 import RiemannLab.CosPolySharpAllExtremal
+import RiemannLab.PolyaVinogradov
 import RiemannLab.ZeroCountJoint
 import RiemannLab.DirichletPickTruncJoint
