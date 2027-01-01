@@ -811,5 +811,6 @@ import RiemannLab.ZeroSumHadamard
 import RiemannLab.CosPolyCoeff
 import RiemannLab.CosPolySharp
 import RiemannLab.CosPolySharpAll
+import RiemannLab.CosPolySharpAllExtremal
 import RiemannLab.ZeroCountJoint
 import RiemannLab.DirichletPickTruncJoint

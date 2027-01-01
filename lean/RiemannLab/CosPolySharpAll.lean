@@ -22,7 +22,7 @@ The proof is elementary (no Fejér–Riesz factorisation): with `N = n + 2`, `h 
 
 Hence `a₁ ≤ 2 cos(h) a₀`; applying this to `(−1)^k a_k` (that is `P(θ + π)`) gives `−a₁ ≤ 2 cos(h) a₀`.
 `cosPolySharpAll_width_num_le` is the corresponding bound on the de la Vallée Poussin width
-numerator. Sharpness in every degree is NOT formalised here (only `n ≤ 4`, `cosPolySharp_sharp`).
+numerator. Sharpness in every degree is `cosPolySharpAll_sharp` (`CosPolySharpAllExtremal.lean`).
 Real analysis only; nothing about zeros of `ζ` or `L(s, χ)`.
 -/
 

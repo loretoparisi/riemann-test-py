@@ -745,6 +745,13 @@ import RiemannLab
 #print axioms RiemannLab.cosPolySharpAll_abs_coeff_one_le
 #print axioms RiemannLab.cosPolySharpAll_width_num_le
 #print axioms RiemannLab.cosPolySharpAll_width_const_le
+#print axioms RiemannLab.cosPolySharpAll_sq_add_sq
+#print axioms RiemannLab.cosPolySharpAll_eigen_sum
+#print axioms RiemannLab.cosPolySharpAll_wit_nonneg
+#print axioms RiemannLab.cosPolySharpAll_wit_zero_pos
+#print axioms RiemannLab.cosPolySharpAll_wit_one
+#print axioms RiemannLab.cosPolySharpAll_sharp
+#print axioms RiemannLab.cosPolySharpAll_isLeast
 #print axioms RiemannLab.joint_zero_finset
 #print axioms RiemannLab.joint_bound_of_sep
 #print axioms RiemannLab.joint_exists_good_height
