@@ -9,16 +9,18 @@ an input that is easier to obtain than `PickHypF`.
 
 ## Why it carries no GRH information
 1. `PickHypF χ` (`CountertermPickF.lean`) is already exactly the guarded midpoint log-convexity
-   C(m)² ≤ C(m−h) C(m+h) for nodes in (3/4,1). Its infinitesimal limit h → 0 is g(m) ≥ 0. So the variance form is
+   C(m)² ≤ C(m−h) C(m+h) for nodes in (3/4,1), stated for the ENNReal integral `countertermE`; it agrees with the real
+   `counterterm` (used by the numerics) wherever |H|² is integrable on the line (`countertermE_eq_ofReal`). Its infinitesimal limit h → 0 is g(m) ≥ 0. So the variance form is
    the local (second-order) version of `PickHypF`, not a new criterion.
 2. The local version holds whether or not GRH holds. On each α-window J whose lines Re w = 2α−1 cross no zero, C
    restricted to J is again a Laplace transform of a nonnegative density (Plancherel on the line minus the residues
-   crossed; in Lean for the rightmost window: `normF_eq_counterterm_of_zeroFree`, `counterterm_pick_psd_of_zeroFree'`).
-   Hence g > 0 on every such window, including windows next to an off-line zero. At α* = (1+β₀)/2, g → +∞ (cusp),
+   crossed, with |f_J|² x^{1−2α} integrable on J; this inner-window step is a paper-level argument. In Lean only for the rightmost window: `normF_eq_counterterm_of_zeroFree`, `counterterm_pick_psd_of_zeroFree'`).
+   Hence g > 0 on every such window, including windows next to an off-line zero. At α* = (1+β₀)/2, g → +∞ like 1/δ² (δ = |α−α*|, a double pole),
    and it does not change sign.
 3. So an off-line zero is visible only through the **non-local** midpoint inequality with m − h < α* < m + h,
-   which is `PickHypF` itself (GRH ⇔ `PickHypF`, `grh_iff_pickHypF`). The x-side norm 𝓝(α) = ∫|f_χ|² x^{1−2α} dx is
-   log-convex unconditionally (Hölder), but 𝓝 < ∞ on (3/4,1) is again GRH (`grh_of_finiteNorms'`). Proving positivity
+   which is `PickHypF` itself (GRH ⇔ `PickHypF`, `grh_iff_pickHypF`). The x-side norm 𝓝(α) = ∫|M_χ|² x^{1−2α} dx is
+   log-convex unconditionally (Hölder), but finiteness on (3/4,1) already implies GRH (`grh_of_finiteNorms'`, one
+   direction; the converse holds by the GRH Laplace representation). Proving positivity
    of the density is the same as proving GRH. The direction is circular.
 
 ## Numerics (`riemann_lab/step5_variance.py`, L(s, χ₋₄), planted pair β₀ = 0.8, γ = 8, with FE mirror)
