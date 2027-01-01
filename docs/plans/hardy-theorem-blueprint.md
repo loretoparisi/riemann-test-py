@@ -1,5 +1,7 @@
 # Blueprint: Hardy's theorem in Lean (infinitely many zeros of ζ on Re s = 1/2)
 
+**Status (2027-01-01 11:35 Rome): complete, 0 sorry; `RiemannLab.hardy_theorem` depends only on propext, Classical.choice, Quot.sound.**
+
 Branch `box/hardy-theorem`. Shared definitions: `lean/RiemannLab/Hardy/Defs.lean` (do not edit).
 
 Numerical check (mpmath, 30 digits): (1/2π)∫Λ(1/2+it)e^{φt}dt = e^{iφ/2}θ(e^{2iφ}) − 2cos(φ/2)
