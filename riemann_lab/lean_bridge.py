@@ -1555,6 +1555,46 @@ PROVED = {
         "CLASSICAL, unconditional: sum_{p<=n, p=1 (4)} 1/p = (1/2) loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensSecondAP4.R3_sub_half_loglog_isBigO":
         "CLASSICAL, unconditional: sum_{p<=n, p=3 (4)} 1/p = (1/2) loglog n + O(1); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.prodAP_pos":
+        "CLASSICAL, elementary: P_a(n) = prod_{p<=n, p=a (4)} (1-1/p)^{-1} > 0; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.log_prodAP":
+        "CLASSICAL, elementary: log P_a(n) = sum_{p<=n, p=a (4)} -log(1-1/p); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.prodAP_eq_exp":
+        "CLASSICAL, elementary: P_a(n) = exp(sum_{p<=n, p=a (4)} -log(1-1/p)); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.logEulerAP_sub_R_mem":
+        "CLASSICAL, elementary: 0 <= sum_{p<=n, p=a (4)} (-log(1-1/p) - 1/p) <= 1 for n >= 1 (subset of the telescoping MertensThird.eulerCorrSum); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.logEulerAP_sub_half_loglog_mem_of":
+        "CLASSICAL, unconditional (general form): if |sum_{p<=m, p=a (4)} 1/p - (1/2) loglog m| <= C for all m >= 2, then -C <= log P_a(n) - (1/2) loglog n <= C + 1 for n >= 2; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.logEulerAP1_sub_half_loglog_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem for p = 1 mod 4, log form, explicit): -19 <= sum_{p<=n, p=1 (4)} -log(1-1/p) - (1/2) loglog n <= 20 for n >= 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThirdAP4.logEulerAP3_sub_half_loglog_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem for p = 3 mod 4, log form, explicit): -19 <= sum_{p<=n, p=3 (4)} -log(1-1/p) - (1/2) loglog n <= 20 for n >= 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThirdAP4.abs_log_prodAP1_sub_half_loglog_le":
+        "CLASSICAL, unconditional: |log prod_{p<=n, p=1 (4)} (1-1/p)^{-1} - (1/2) loglog n| <= 20 for n >= 2; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.abs_log_prodAP3_sub_half_loglog_le":
+        "CLASSICAL, unconditional: |log prod_{p<=n, p=3 (4)} (1-1/p)^{-1} - (1/2) loglog n| <= 20 for n >= 2; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.sqrt_eq_exp_half_log":
+        "elementary real analysis: sqrt x = exp((log x)/2) for x > 0",
+    "RiemannLab.MertensThirdAP4.prodAP_mem_of":
+        "CLASSICAL, elementary: L <= log P_a(n) - (1/2) loglog n <= U implies exp(L) sqrt(log n) <= P_a(n) <= exp(U) sqrt(log n) for n >= 2",
+    "RiemannLab.MertensThirdAP4.prodAP1_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem for p = 1 mod 4, explicit): exp(-19) sqrt(log n) <= prod_{p<=n, p=1 (4)} (1-1/p)^{-1} <= exp(20) sqrt(log n) for n >= 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThirdAP4.prodAP3_mem":
+        "CLASSICAL, unconditional (Mertens' third theorem for p = 3 mod 4, explicit): exp(-19) sqrt(log n) <= prod_{p<=n, p=3 (4)} (1-1/p)^{-1} <= exp(20) sqrt(log n) for n >= 2; not PickHypF, not ZeroFreeRe, not GRH",
+    "RiemannLab.MertensThirdAP4.tendsto_prodAP_of":
+        "CLASSICAL, elementary: if sum_{p<=n, p=a (4)} 1/p -> infinity then P_a(n) -> infinity",
+    "RiemannLab.MertensThirdAP4.tendsto_prodAP1_atTop":
+        "CLASSICAL, unconditional: prod_{p<=n, p=1 (4)} (1-1/p)^{-1} -> infinity; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.tendsto_prodAP3_atTop":
+        "CLASSICAL, unconditional: prod_{p<=n, p=3 (4)} (1-1/p)^{-1} -> infinity; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.tendsto_inv_prodAP1_zero":
+        "CLASSICAL, unconditional: prod_{p<=n, p=1 (4)} (1-1/p) -> 0; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.tendsto_inv_prodAP3_zero":
+        "CLASSICAL, unconditional: prod_{p<=n, p=3 (4)} (1-1/p) -> 0; not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.log_prodAP1_sub_half_loglog_isBigO":
+        "CLASSICAL, unconditional: log prod_{p<=n, p=1 (4)} (1-1/p)^{-1} = (1/2) loglog n + O(1); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.log_prodAP3_sub_half_loglog_isBigO":
+        "CLASSICAL, unconditional: log prod_{p<=n, p=3 (4)} (1-1/p)^{-1} = (1/2) loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov_harmonic":
         "CLASSICAL, unconditional (Polya-Vinogradov, harmonic form): for every primitive Dirichlet character chi mod N > 1 and all M, H in N, |sum_{n<H} chi(M+n)| <= sqrt N * H_N, via the Gauss-sum representation and the chord bound; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.PolyaVinogradov.polyaVinogradov":
