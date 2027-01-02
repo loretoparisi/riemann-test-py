@@ -63,6 +63,7 @@ For χ₋₄ and for O8c with every tested β₀, f' has no zero in [0.5001, 0.9
 This fits a local analysis [PROVED-here, heuristic first-order expansion; not a theorem].
 Near c = 1/2 + iγ_a, write f = ((s−c)² − ε²)·h. Then f' = 0 at s − c ≈ (ε²/2)·h'/h(c).
 On the line, Re Λ'/Λ = 0, so Re h'/h ≈ −(1/2)[log(4/π) + Re ψ(3/4 + iγ_a/2)]. This gives 1/2 − σ' ≈ (ε²/4)·log(qγ/(2π)) ≈ 0.3356·ε². The measured constant is 0.3356–0.3369.
+The first-order formula is valid only for small ε (relative to the spacing and to 1/log(qγ)): at γ = 30, ε = 0.25 (the S1 O8c control) it predicts σ' ≈ 0.454, while the actual F' zero is at σ' ≈ 0.393 (S1 §4).
 For ε = 0.01, the predicted 1/2 − σ' = 3.4e-5 is inside the gap (0.4999, 0.5), so the 0.4999-box misses it, as predicted.
 
 **Classification.**
@@ -71,7 +72,7 @@ For ε = 0.01, the predicted 1/2 − σ' = 3.4e-5 is inside the gap (0.4999, 0.5
 - The detected f' zero is an explicit function of the planted zero: σ' ≈ 1/2 − (ε²/4)·log(qγ/(2π)).
 - Verdict: **[REFORMULATION ≡ GRH]**. The criterion is not blind, but it detects nothing that is independent of the off-line zero.
 - Finite boxes are blind to small ε: a box ending at 1/2 − δ misses any ε ≲ 2√(δ / log(qγ/2π)), so it gives no quantitative information near the line.
-- It gives no unconditional constraint, because no unconditional theorem puts the zeros of L' in 0 < σ < 1/2 anywhere other than at the images of the zeros of L.
+- It gives no unconditional constraint, because no unconditional theorem puts the zeros of L' in 0 < σ < 1/2 anywhere other than near the critical line at the heights of the off-line zeros of L.
 
 ## 2. Argument and monotonicity: Re Λ'/Λ and ∂σ log|Λ| for σ ∈ (1/2, 1)
 
@@ -123,15 +124,15 @@ For O-FE, the 20 extra zeros match the expected 2·10 zeros of F, and the extra 
 Inside the window [γ_a, γ_b], S_P − S is a bounded O(1) bump (max|S| 1.44 vs 0.62).
 For O-FE, S_G − S = (1/π)·arg F is O(1) uniformly.
 So any bound of the form S(T) = O(log T), or S(T) ≤ c·log T, is **blind**: it holds for every planted control with the same constant up to O(1). [CITED: von Mangoldt/Backlund-type S(T) = O(log qT) bounds (from memory) use only the FE, the Hadamard product and growth, so they hold for O8c, O-FE and DH.]
-Outcome class: at best (c)/(d) (counting, finite window). It gives no zero constraint.
+Outcome class: structural (blind), as in S2. It gives no zero constraint.
 
 ## Summary table
 
 | criterion | detects O8c? | detects O-FE? | nature of the detection | class |
 |---|---|---|---|---|
-| Speiser f' zeros in 0 < σ < 1/2 | yes, if the box reaches within ~0.34ε² of 1/2 | yes, 10/10 | #f' zeros = #f zeros; location σ' = 1/2 − (ε²/4)·log(qγ/2π) | REFORMULATION ≡ GRH |
+| Speiser f' zeros in 0 < σ < 1/2 | yes, if the box reaches within ~0.34ε² of 1/2 (constant (1/4)log(qγ/2π) at γ ≈ 6.02; it grows with γ) | yes, 10/10 | #f' zeros = #f zeros; location σ' = 1/2 − (ε²/4)·log(qγ/2π) | REFORMULATION ≡ GRH |
 | Re Λ'/Λ > 0 (Lagarias) | yes; grid-limited, min ε = 0.006 / 0.001 / 0.05 on the three grids | yes | sign change only next to ρ₀ | REFORMULATION ≡ GRH |
 | \|Λ\| increasing in σ (Sondow–Dumitrescu) | same as above | yes | same quantity, integrated | REFORMULATION ≡ GRH |
-| S(T) = O(log T) | no: S_P ≡ S for T > γ_b | no: difference O(1) | blind | (c)/(d), rejected |
+| S(T) = O(log T) | no: S_P ≡ S for T > γ_b | no: difference O(1) | blind | structural (blind), rejected |
 
 **Conclusion for S4 [numerical, uncertified].** On the planted controls, no Speiser-type or argument-type criterion separates "detects off-line zeros" from "is the off-line zero". The sensitive criteria are exact reformulations, and the unconditional ones (S(T) bounds) are blind. None gives an unconditional input stronger than zero density. This is consistent with the FE-only nature of all these arguments, which also covers DH (S1).

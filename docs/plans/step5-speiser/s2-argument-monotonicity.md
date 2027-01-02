@@ -72,7 +72,7 @@ Consequences:
   Equivalently, Selberg's density N(σ,T) ≪ T^{1−(σ−1/2)/4} log T integrates to Σ ≪ T [CITED: Selberg 1946, (from memory)].
   Since N(T) ≍ T log T, this says the mean offset is ≪ 1/log T. **Class (c).**
 - **Is Σ(β−1/2) = o(T) known? No** (from memory). It is equivalent, by (L′), to ∫_0^T log|L(1/2+it)| dt = o(T).
-  It would need a mollified mean value → 1, i.e. θ → ∞. Equivalently, 100% of zeros would lie within o(1/log T) of the line.
+  Heuristically, via the BCH route it would need a mollified mean value → 1, i.e. θ → ∞. This implies that 100% of zeros would lie within o(1/log T) of the line.
   Selberg gives only "within Φ(T)/log T, Φ → ∞" for 100% of zeros.
   This is open and conjecturally true.
 
@@ -98,7 +98,7 @@ Consequences:
   in σ > 1, and for each 1/2 < σ₁ < σ₂ it has ≍_{σ₁,σ₂} T zeros with σ₁<β<σ₂, |γ|≤T.
   - Hence Σ_DH ≫ T, so DH violates "o(T)".
   - Whether Σ_DH ≪ T is, as far as I recall, not claimed in the literature. The unmollified bound gives ≪ T log log T.
-  - [CITED: Bombieri–Hejhal 1994, (from memory)] Under GRH for the components plus a pair-correlation hypothesis, 100% of
+  - [CITED: Bombieri–Hejhal, Duke Math. J. 80 (1995), (from memory)] Under GRH for the components plus a pair-correlation hypothesis, 100% of
     DH zeros lie on the line. So DH, like χ₋₄, has N(σ,T) = o(N(T)) conditionally: zero *proportion* does not separate.
 - **Conclusion for the weighted count.** The best conceivable unconditional statement here, Σ(β−½) = o(T), would
   separate DH and O-FE from χ₋₄. But it is (i) open and (ii) a weighted zero density (c), consistent with N(σ,T) ≍ T^{1−ε}
@@ -143,9 +143,9 @@ Hadamard with the pairing ρ ↔ 1−ρ̄ gives, for σ not a zero abscissa,
 - **Sondow–Dumitrescu 2010** [CITED, Period. Math. Hungar., (from memory)]: |ξ| is strictly increasing along horizontal
   half-lines in any open right half-plane free of zeros. RH ⇔ |ξ(σ+it)| is increasing in σ on σ > ½ for every t.
   Since ∂_σ log|Λ| = Re Λ'/Λ, this is the same as Lagarias [REFORMULATION ≡ GRH].
-- **Matiyasevich–Saidak–Zvengrowski 2014** [CITED, (from memory), details uncertain]: |ζ(σ+it)| is decreasing in σ on σ < 0
+- **Matiyasevich–Saidak–Zvengrowski 2014**, "Horizontal monotonicity of the modulus of the zeta function, L-functions, and related functions", Acta Arith. 166 (2014) [CITED, (from memory), details uncertain]: |ζ(σ+it)| is decreasing in σ on σ < 0
   for |t| ≥ 8, unconditionally (FE plus Stirling; no zero content). The monotonicity on 0 ≤ σ < ½ is ≡ RH.
-  No Dirichlet version is known to me.
+  The title indicates that the paper also treats L-functions (from memory); I have not checked the exact Dirichlet statement.
 - **Balazard–Saias–Yor 1999** [CITED, (from memory)]:
   (1/2π)∫_{Re s=½} log|ζ(s)| |ds|/|s|² = Σ_{β>½} log|ρ/(1−ρ)|, so RH ⇔ the integral is 0.
   This is the weighted Jensen form of (L′). A Dirichlet analogue (Sekatskii–Beltraminelli–Merlini, Volchkov-type criteria,

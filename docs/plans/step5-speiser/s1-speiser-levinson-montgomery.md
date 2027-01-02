@@ -22,8 +22,8 @@ RH ⇔ ζ′(s) ≠ 0 in 0 < σ < 1/2. The original proof is geometric, via the 
 **S1.2 Levinson–Montgomery 1974.** [CITED: N. Levinson, H. L. Montgomery, "Zeros of the derivatives of the Riemann zeta-function", Acta Math. 133 (1974) 49–65, from memory]
 - (i) An analytic proof of Speiser's theorem.
 - (ii) Unconditionally, N₁⁻(T) = N⁻(T) + O(log T).
-- (iii) ζ′ has no non-real zeros in σ ≤ 0. On the negative axis it has exactly one real zero between consecutive trivial zeros (stated for large |t|; the "all t" form is from memory and is also attributed to Spira).
-- (iv) Under RH, Σ_{γ′≤T}(β′ − 1/2) ~ (T/2π) log log T. This part is [COND RH].
+- (iii) ζ′ has no non-real zeros in σ ≤ 0. On the negative real axis it has exactly one real zero between consecutive trivial zeros (from memory; also attributed to Spira).
+- (iv) Σ_{γ′≤T}(β′ − 1/2) ~ (T/2π) log log T. The leading asymptotic is unconditional, since the zero term 2πΣ_{β>1/2}(β − 1/2) ≪ T (Selberg) is of lower order; only the exact lower-order terms need RH (from memory).
 
 **S1.3 Berndt 1970.** [CITED: B. C. Berndt, J. London Math. Soc. (2) 2 (1970), from memory]
 N₁(T) = (T/2π) log(T/4π) − T/2π + O(log T).
@@ -89,9 +89,9 @@ Both sides are unknown. A bound on either side is therefore equivalent, up to O(
 | C1 | Speiser: L′ ≠ 0 in 0<σ<1/2 | Speiser 1934, LM 1974 | ⇔ GRH | fails (1 zero, §4) | fails (10 zeros) | fails (1 zero) | REFORMULATION ≡ GRH |
 | C2 | LM identity N₁⁻ = N⁻ + O(log T) | LM 1974 | identity | holds (same proof) | holds | holds | reformulation, no content |
 | C3 | trivial N₁⁻ ≤ N₁ ≪ T log T (Berndt) | Berndt 1970, Yıldırım 1996 | none | holds | holds | holds | no content |
-| C4 | N₁⁻ = o(T log T), and "almost all ρ′ within φ(T)/log T of the line" | Ki–Lee (from memory), via LM + Selberg density | = Selberg density for L | fails (DH has ≍T off-line zeros) | fails | holds (finite) | (c) |
-| C5 | N₁⁻ ≤ (1−κ)N₁ with κ the proportion of L's zeros on the line | LM + Levinson–Conrey | positive proportion | fails | fails | holds | (c), rejected |
-| C6 | no non-real L′ zeros in σ ≤ 0 | LM (iii), Yıldırım, Spira | ⇔ no L zeros in σ ≥ 1 region | can fail (DH zeros in σ>1) | holds (numerics: 0 in σ<0) | holds | (a) |
+| C4 | N₁⁻ = o(T log T), and "almost all ρ′ within φ(T)/log T of the line" | Ki–Lee (from memory), via LM + Selberg density | = Selberg density for L | holds / open; does not separate (DH has ≫ T, ≪ T log log T off-line zeros, o(T log T)) | holds / open; does not separate (≍ T off-line zeros) | holds (finite) | (c) |
+| C5 | N₁⁻ ≤ (1−κ)N₁ with κ the proportion of L's zeros on the line | LM + Levinson–Conrey | positive proportion | holds / open; does not separate | holds / open; does not separate | holds | (c), rejected |
+| C6 | no non-real L′ zeros in σ ≤ 0 | LM (iii), Yıldırım, Spira | ⇐ no L zeros in σ ≥ 1 region | can fail (DH zeros in σ>1) | holds (numerics: 0 in σ<0) | holds | (a) |
 | C7 | distribution of β′ − 1/2 (Conrey–Ghosh, Soundararajan, Y. Zhang, Garaev–Yıldırım, Ki–Lee small-gap links) | from memory | conditional on RH, or about σ > 1/2 | — | — | — | [COND RH] |
 | C8 | Re Λ′/Λ > 0 on σ > 1/2 (Lagarias 1999); horizontal monotonicity of \|Λ\| (Sondow–Dumitrescu 2010; Matiyasevich–Saidak–Zvengrowski 2014) | from memory | ⇔ GRH; the unconditional parts hold only in zero-free regions | fails | fails | fails (near ρ₀) | REFORMULATION ≡ GRH / (a) |
 | C9 | S(T), S₁(T) = O(log T) via the argument principle | Littlewood, Backlund (FE + Jensen) | counts all zeros irrespective of β | holds (same proof) | holds | holds | no content |
@@ -103,10 +103,12 @@ Notes on the table.
 - **C6.** This is the one place where DH and χ₋₄ can differ and the Euler product is used. Its content, however, is the zero-free half-plane σ ≥ 1 transported by the FE: class (a).
 - **C8/C9.** These reduce to the Hadamard sum Σ_ρ Re 1/(s−ρ), where off-line zeros enter with a sign. They are equivalent to GRH, or carry no content.
 
-## 4. Numerics (s1_check.py; uncertified floats, total about 11 min CPU)
+## 4. Numerics (s1_check.py and s1_check_part4.py; uncertified floats)
+
+Run on 2027-01-02: `s1_check.py` took 4100 s of wall time (log `/workspace/claude-loop/logs/speiser-s1-20270102-0115.log`). `s1_check_part4.py` reruns only section [4] (O-FE, O8c) in 678 s (`speiser-s1-part4-20270102.log`). `s1_check_part4.py --root-only` gives the O8c F′ zero by findroot (`speiser-s1-o8c-root-20270102.log`), because the grid search `locate` misses it. Both runs exited 0.
 
 **FE checks, relative error |Λ(s) − Λ(1−s)|/|Λ(s)|.**
-- χ₋₄ and DH: ≤ 8·10⁻¹⁶ at s = 0.3+7.1i and 0.9+23.4i; 5·10⁻¹⁵ (χ₋₄) and 8·10⁻¹⁵ (DH) at s = −0.4+85i.
+- χ₋₄ and DH: ≤ 2.2·10⁻¹⁵ at s = 0.3+7.1i and 0.9+23.4i (at 0.9+23.4i: 1.5·10⁻¹⁵ for χ₋₄, 2.2·10⁻¹⁵ for DH); 5·10⁻¹⁵ (χ₋₄) and 8·10⁻¹⁵ (DH) at s = −0.4+85i.
 - O-FE (q = 36) and O8c: ≤ 2·10⁻¹⁵.
 - DH definition: f = ((1−iκ)/2)L(s,χ) + ((1+iκ)/2)L(s,χ̄), with χ mod 5, χ(2) = i and κ = tan θ = 0.284079043840. This is the same as sec θ/2·[e^{−iθ}L(s,χ) + e^{iθ}L(s,χ̄)].
 
@@ -134,7 +136,7 @@ Notes on the table.
 
 **O8c, ρ₀ = 0.75 + 30i, with its images 1−ρ̄₀, ρ̄₀, 1−ρ₀.**
 - The true zeros at t = 6.0209 and 10.2438 are removed, so Q is of degree 0 and the FE stays exact.
-- F′ has **1** zero in 0 < σ < 0.45 up to t = 60. It is located next to the planted zero 0.25+30i; the log gives the exact position (see "F′ zeros in [0.013, 0.5]×[28.517, 31.5]").
+- F′ has **1** zero in 0 < σ < 0.45 up to t = 60, at **0.392755 + 29.925964i** (uncertified; findroot on F′, |F′| ≈ 2·10⁻²⁴ at dps 20, `s1_check_part4.py --root-only`). It is at distance 0.161 from the reflected zero 0.25+30i and lies between it and the critical line, as for DH and as in S4.
 
 **Reading.** In every FE-control, each left off-line zero of F comes with a left zero of F′. This is exactly what §2 predicts from (H1)–(H3) alone. For χ₋₄ both counts are 0. Nothing in the mechanism can tell "0 because of the Euler product" from "0 by accident".
 

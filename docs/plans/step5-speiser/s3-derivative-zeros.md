@@ -26,14 +26,14 @@ where |ε| = 1 and γ_F is a Γ-factor times q^{s/2}. Then on σ = 1/2, away fro
 - Re Λ_F′/Λ_F = 0;
 - hence Re F′/F(1/2+it) = −Re γ_F′/γ_F(1/2+it) = −½ log(q|t|/2π) + O(1/|t|), which is < 0 for |t| ≥ t₀.
 
-In particular F′(1/2+it) ≠ 0 unless F(1/2+it) = 0. This is the whole engine behind Speiser and Levinson–Montgomery.
+In particular, for |t| ≥ t₀ (where Re γ_F′/γ_F(1/2+it) > 0), F′(1/2+it) ≠ 0 unless F(1/2+it) = 0. This is the whole engine behind Speiser and Levinson–Montgomery.
 
 The lemma uses **only the FE**. It therefore holds verbatim for:
 - DH;
 - O-FE, whose conductor 4p² enters through γ_G = p^{s}γ;
 - O8c, the FE-symmetric planted pair.
 
-Sanity check (`/workspace/claude-loop/logs/speiser-s3-sanity.{py,log}`, mpmath, 30 digits, uncertified):
+Sanity check (`s3_sanity_check.py` in this folder, copied from `/workspace/claude-loop/logs/speiser-s3-sanity.py`; log at `/workspace/claude-loop/logs/speiser-s3-sanity.log`; mpmath, 30 digits, uncertified):
 - Re L′/L(1/2+it, χ₋₄) = −Re γ′/γ agrees to all printed digits at t = 10, 25.3, 57.1.
 - For O-FE (p = 3, β₀ = 0.7), Re G′/G = −Re γ′/γ − log 3 agrees to all printed digits at the same heights.
 - L(1/2, χ₋₄) = 0.66769…
@@ -69,14 +69,14 @@ N₁(T) = (T/2π) log(T/4π) − T/2π + O(log T), unconditionally.
 - Outcome: no content about the zeros in the strip. Blind: DH′ has the same left-half-plane behaviour for |t| large.
 
 **1c. Levinson–Montgomery mean** [CITED: Levinson–Montgomery 1974, from memory, unconditional].
-- Statement: 2π Σ_{0<γ′≤T} (β′ − ½) = T log log(T/2π) + T(½ log 2 − log log 2) − 2π Li(T/2π)·(…) + O(log T).
+- Statement: 2π Σ_{0<γ′≤T} (β′ − ½) = T log log(T/2π) + T(½ log 2 − log log 2) + O(log T).
   I am not sure of the exact lower-order terms, nor whether the sum runs over all β′ or only over β′ > ½.
 - So the average of β′ − ½ is ~ log log γ′ / log γ′.
 - The proof applies Littlewood's lemma to 2^s ζ′(s)/(−log 2) on [½, b] × [0, T]. The zeros of ζ can enter only
   through ∫₀^T log|ζ(½+it)| dt = 2π Σ_{β>½, 0<γ≤T} (β − ½) + O(log T).
 - That sum is the Littlewood–Selberg statistic, ≪ T unconditionally (Selberg). It is a density-type quantity, class (c),
   and blind to finitely many zeros (S3.1).
-- For DH the same proof runs with DH's data, and DH's Σ(β − ½)⁺ ≍ T only shifts a lower-order O(T) term. This is a
+- For DH the same proof runs with DH's data, and DH's Σ(β − ½)⁺ ≫ T (upper bound ≪ T log log T). This is a
   possible non-blindness at **order T**, but it is a density statement, (c), and it cannot see one zero.
 - Outcome: (c) at best.
 
@@ -141,7 +141,7 @@ vertical spacing, not about the horizontal position of the zeros of L. Outcome: 
 
 The chain, from memory, with every step flagged:
 
-1. **Conrey–Iwaniec 2002** [CITED, Annals, "Spacing of zeros of Hecke L-functions and the class number problem"]. Suppose
+1. **Conrey–Iwaniec 2002** [CITED, Acta Arith. 103 (2002), from memory, "Spacing of zeros of Hecke L-functions and the class number problem"]. Suppose
    there is a real primitive χ_D with L(1, χ_D) ≤ (log D)^{−A}, i.e. an exceptional zero β_D with 1 − β_D tiny.
    - Then in a window of heights D^{c} ≤ T ≤ D^{C}, the zeros of ζ(s)L(s,χ_D) (and of ζ alone, under RH for ζ in the
      original) are spaced nearly at half-integer multiples of the mean spacing. This is the "Alternative Hypothesis" shape.
@@ -165,7 +165,7 @@ The chain, from memory, with every step flagged:
   - There is no known analogue in which a complex zero at β₀ < 1 − δ forces a rigid spacing pattern. One off-line zero
     changes Σ n^{−s}-type sums only by x^{β₀} in size and does not make the coefficients sparse.
   - A planted off-line pair (O8c) leaves the spacing statistics of ζ′ and L′ unchanged up to O(1) zeros (S3.1).
-  - DH has ≍ T off-line zeros and no Siegel-type zero. The link is silent there too.
+  - DH has ≍ T off-line zeros in each fixed strip ½ < σ₁ < β < σ₂ (from memory) and no Siegel-type zero. The link is silent there too.
 - (iv) Even in the ζ setting the input ("many ζ′ zeros near the line") is **unproved unconditionally**. The proven
   unconditional information on β′ − ½ is only the mean (1c) and "almost all" (1d). Neither gives the required proportion
   of zeros with (β′ − ½) log γ′ < ν for small ν.
@@ -179,7 +179,7 @@ Outcome: (b), and for a family only. For χ₋₄: no content.
 - **Laguerre–Pólya (LP)** [CITED, classical]. The LP class (uniform limits of real polynomials with only real zeros, i.e.
   real entire functions of genus ≤ 1 times e^{−az²}, a ≥ 0, with only real zeros) is closed under differentiation.
   - Ξ(t) = ξ(½+it) is real and even, of order 1. RH ⇔ Ξ ∈ LP, which implies that every Ξ^{(k)} has only real zeros.
-  - The converse (Ξ^{(k)} real-rooted ⇒ Ξ real-rooted) **fails in general**. Example: f = z² + 1 has f′′ real-rooted.
+  - The converse (Ξ^{(k)} real-rooted ⇒ Ξ real-rooted) **fails in general**. Example: f = z² + 1 has f′ = 2z real-rooted.
   - More to the point, derivatives of functions with finitely many non-real zeros are eventually real-rooted; see below.
 - **Pólya–Wiman / Fourier–Pólya** [CITED: Craven–Csordas–Smith 1987, Annals; Ki–Kim 2000, Duke, from memory].
   - Craven–Csordas–Smith: if f is real entire of order < 2 (genus ≤ 1) with only finitely many non-real zeros, then
@@ -196,7 +196,7 @@ Outcome: (b), and for a family only. For χ₋₄: no content.
   - These theorems state that differentiation or heat flow **destroys** information about non-real zeros: the
     conclusion holds for every f in a class defined only by order, reality and a strip condition.
   - The completed DH function is real on the line after normalisation by its root number. It has order 1 and zeros in a
-    bounded horizontal strip. So the same conclusion holds for Ξ_DH, which has ≍ T off-line zeros.
+    bounded horizontal strip. So the same conclusion holds for Ξ_DH, which has ≍ T off-line zeros in each fixed strip ½ < σ₁ < β < σ₂ (from memory).
   - O8c is a rational modification of Ξ inside the strip. O-FE is Ξ times an entire function of order 1 whose zeros lie
     on the two vertical lines Re s = β₀ and 1 − β₀. All of them satisfy the hypotheses.
   - So eventual real-rootedness of the derivatives is **blind** to every control [PROVED-here, by checking the
@@ -223,7 +223,7 @@ Outcome: (b), and for a family only. For χ₋₄: no content.
 | Spira / LM location σ ≤ 0, σ ≥ 3 | [CITED] uncond. | no | holds | holds | holds | no zero content |
 | LM mean Σ(β′ − ½) | [CITED] uncond. | no | analogue holds | blind | blind | (c) at best |
 | Ki–Lee almost all | [CITED] uncond. | only via density | — | blind | blind | (c) |
-| Conrey: Ξ^{(k)} proportion on the line | [CITED] uncond. | yes (mollifier) | fails (as density) | blind | blind | (c), rejected |
+| Conrey: Ξ^{(k)} proportion on the line | [CITED] uncond. | yes (mollifier) | unknown | blind | blind | (c), rejected |
 | Speiser / LM transfer | [CITED] uncond. | no | transfer holds | holds | holds | [REFORMULATION ≡ GRH] |
 | Soundararajan, Zhang, Ki gaps | [COND RH] | — | n/a | — | — | rejected |
 | Conrey–Iwaniec / Farmer–Ki Siegel link | [CITED], RH for ζ in parts | yes | silent | silent | silent | (b), family; empty for χ₋₄ |
