@@ -1538,7 +1538,7 @@ PROVED = {
     "RiemannLab.MertensSecondAP4.P_two_eq":
         "CLASSICAL, elementary: the only prime <= 2 is 2, so sum_{p<=2, p=a (4)} log p/p = log 2 * sum_{p<=2, p=a (4)} 1/p; not PickHypF, not GRH",
     "RiemannLab.MertensSecondAP4.G_mem_of":
-        "CLASSICAL, unconditional (Abel summation, general form): if |sum_{p<=m, p=a (4)} log p/p - (1/2) log m| <= K for all m >= 1, the Abel remainder G_a(n) = R_a(n) - P_a(n)/log n lies within K(1/log 2 - 1/log n) + (1 - 2/n)/(2 log^2 2) of (loglog n - loglog 2)/2; not PickHypF, not GRH",
+        "CLASSICAL, unconditional (Abel summation, general form): if |sum_{p<=m, p=a (4)} log p/p - (1/2) log m| <= K for all m >= 1, the Abel remainder G_a(n) = R_a(n) - P_a(n)/log n satisfies G_a(n) - (loglog n - loglog 2)/2 in [-K(1/log 2 - 1/log n) - (1 - 2/n)/(2 log^2 2), K(1/log 2 - 1/log n)] for n >= 2; not PickHypF, not GRH",
     "RiemannLab.MertensSecondAP4.R_sub_half_loglog_mem_of":
         "CLASSICAL, unconditional (general form): under |P_a(m) - (1/2) log m| <= K for m >= 1, 1/2 - loglog 2/2 - K/log 2 - 1/(2 log^2 2) <= sum_{p<=n, p=a (4)} 1/p - (1/2) loglog n <= 1/2 - loglog 2/2 + K/log 2 for n >= 2; not PickHypF, not GRH",
     "RiemannLab.MertensSecondAP4.consts_twelve_le":
