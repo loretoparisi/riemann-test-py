@@ -36,4 +36,4 @@ def test_c5_ofe_three_point_measure_vanishes_off_line():
 
 
 def test_c5_cos_sqrt_sections_have_nonreal_zeros():
-    assert c5_check.check_sections()
+    assert c5_check.check_sections() == list(range(3, 15))

@@ -1,7 +1,7 @@
 # c5: zero location through stability and hyperbolicity preservation
 
 Strand c5 of the Step 5 mechanism census. Brief: [BRIEF.md](BRIEF.md). No subagents, no Lean, no git. Numerics:
-`c5_check.py` (3 checks, about 4 s, mpmath at 30 digits, uncertified floats).
+`c5_check.py` (3 checks, about 4.5 s, mpmath at 30 digits, uncertified floats).
 
 **Honesty.** This is research evidence only. It is not progress on `PickHypF`, on `ZeroFreeRe` for any β < 1, or on GRH.
 Almost every citation is **(from memory)** and has not been re-checked against the source. Exact constants and the
@@ -38,7 +38,7 @@ converge to Ξ or is the Jensen family with n → ∞ (GORZ, closed), whose limi
 
 For (LC) the situation is worse. These theories act on entire functions, polynomials and measures. 𝓒ᴱ is built from 1/L.
 The meromorphic analogue of LP (real meromorphic functions with interlacing zeros and poles, i.e. Nevanlinna/Pick functions)
-carries a **positive** residue at every pole by definition. An off-line zero of L gives 1/L′ a signed residue, and this is
+carries a residue of **fixed sign** (negative for the convention Im f > 0 on the upper half-plane) at every pole. An off-line zero of L gives 1/L′ a signed residue, and this is
 exactly the recorded obstruction. So the Pick-function closure theorems cannot supply the missing positivity (§7).
 
 ---
@@ -76,8 +76,9 @@ exactly the recorded obstruction. So the Pick-function closure theorems cannot s
 
 ## 2. Borcea–Brändén classification of stability preservers
 
-- **[CITED, from memory: Borcea–Brändén, Invent. Math. 2009 "Pólya–Schur master theorems", Ann. Math. 2009 "The Lee–Yang
-  and Pólya–Schur programs I, II".]** A linear operator T on polynomials of degree ≤ n (with rank > 2) preserves real
+- **[CITED: Borcea–Brändén, Invent. Math. 177 (2009), 'The Lee–Yang and Pólya–Schur programs I'; CPAM 62
+  (2009), '… II'; Ann. Math. 170 (2009), 'Pólya–Schur master theorems for circular domains and their boundaries'
+  (from memory).]** A linear operator T on polynomials of degree ≤ n (with rank > 2) preserves real
   stability iff its symbol T[(z + w)^n] is real stable in (z, w), or the same holds for (z − w)^n. The transcendental
   version uses the symbol T[e^{−zw}], which must lie in the Laguerre–Pólya class in two variables. The versions for
   multi-affine polynomials give the Lee–Yang and Asano theorems as corollaries.
@@ -88,9 +89,10 @@ exactly the recorded obstruction. So the Pick-function closure theorems cannot s
   (each factor is). So it is "stable" there trivially, and the diagonal z_p = p^{−s} gives L ≠ 0 for σ > 1: class (a).
   Below σ = 1 the specialisation leaves the polydisk of absolute convergence, and the multivariate object has no
   continuation that detects zeros. That region belongs to the Bohr–Jessen / Bagchi torus picture, which is
-  CLOSED:value distribution. O-FE is also zero-free on the polydisk: its modified factor at p has roots |z_p| = p^{−β₀}
-  and p^{β₀−1}, which lie inside the unit polydisk. So the lift would see O-FE only by sending that single
-  factor to the polydisk boundary, which is the (S5) per-prime axiom (CLOSED:per-prime S5).
+  CLOSED:value distribution. O-FE is **not** zero-free on the polydisk: its modified factor at p vanishes at z_p = −p^{−β₀} and
+  z_p = −p^{β₀−1}, both inside the unit disk. So polydisk zero-freeness does separate O-FE, but only through the
+  per-prime bound |α_p| ≤ 1. That is exactly the (S5) axiom, CLOSED:per-prime S5. On the diagonal z_p = p^{−s} it
+  still gives only σ > 1, class (a).
 
 ## 3. Pólya–Schur multiplier sequences, Csordas–Varga, CZDS
 
@@ -109,7 +111,7 @@ exactly the recorded obstruction. So the Pick-function closure theorems cannot s
   - Set b_k = ∫u^{2k}Φ(u)du = ∫v^k dμ(v), where μ is the push-forward of Φ under v = u². This is a positive measure
     because Φ > 0.
   - Then J^{d,n}(X) = M[∫ v^n (1 + vX)^d dμ(v)], where M is the diagonal operator with the multiplier sequence
-    k ↦ k!4^k/(2k)!, i.e. Σ x^k/(2k)! = cosh√x, which is in LP⁺.
+    k ↦ k!4^k/(2k)!, i.e. Σ 4^k x^k/(2k)! = cosh(2√x), which is in LP⁺.
   - So J^{d,n} is a multiplier-sequence image of a **positive mixture** of real-rooted polynomials (1 + vX)^d.
   - Mixtures preserve real-rootedness only under a common interlacer (Fisk / Chudnovsky–Seymour, from memory).
     Polynomials (1 + vX)^d with d ≥ 2 and different v have none.
@@ -211,7 +213,7 @@ exactly the recorded obstruction. So the Pick-function closure theorems cannot s
   - Class (N) / CLOSED.
 - **(LC) angle: Pick/Nevanlinna closure.** Real meromorphic R-functions (Im f > 0 on the upper half-plane) are exactly
   the ratios with interlacing real zeros and poles. They are closed under positive combinations and under the
-  Chebotarev–Krein operations, and all their residues are positive. "−Ξ_χ′/Ξ_χ is an R-function" ⇔ all zeros of Ξ_χ real
+  Chebotarev–Krein operations, and all their residues have the same fixed (negative) sign. "−Ξ_χ′/Ξ_χ is an R-function" ⇔ all zeros of Ξ_χ real
   ⇔ GRH. This is the same HB_{1/2} statement, CLOSED:Euler-product sign (`hb_local.md`).
   - For 𝓒ᴱ one would need 1/L′ (or its completed form) to be an R-function, or a positive combination of them, across
     α_ρ. An off-line zero produces a residue of 1/L′ with no fixed sign, so it lies outside the cone by construction.
@@ -236,7 +238,7 @@ zero density and is unknown. I found no third route.
 | Newman Lee–Yang formulation | Φ du Lee–Yang ⇔ Ξ_χ real-rooted [CITED, from memory] | [REFORMULATION ≡ GRH] | — | O-FE kernel = Φ ∗ (non-LY three-point measure), check 2 |
 | Knauf spin chain | ζ(s−1)/ζ(s) ferromagnetic partition function [CITED, from memory] | (N) / CLOSED:Euler-product sign | n/a for χ₋₄ | coefficient positivity only; RH link is a reformulation |
 | Borcea–Brändén classification | complete list of linear stability preservers [CITED, from memory] | (N); route R1 ≡ GRH | all | needs an unknown LP seed |
-| Multivariate Euler lift | ∏(1 − χ(p)z_p)^{−1} zero-free on the polydisk [PROVED-here] | (a); below σ = 1 CLOSED:value distribution | O-FE (roots inside the polydisk), Beurling | diagonal leaves the polydisk at σ = 1 |
+| Multivariate Euler lift | ∏(1 − χ(p)z_p)^{−1} zero-free on the polydisk [PROVED-here] | (a); below σ = 1 CLOSED:value distribution | Beurling (O-FE fails, via per-prime S5 only) | diagonal leaves the polydisk at σ = 1 |
 | Pólya–Schur multiplier sequences | (γ(n)) multiplier sequence ⇔ GRH [CITED] | CLOSED:Jensen/LP | — | same as Jensen for all d |
 | CZDS, Csordas–Varga | ≤ non-real zeros; L_n ≥ 0 ∀n ⇔ GRH [CITED, from memory] | (N) / CLOSED:Laguerre (P5) | O-FE (Turán m ≤ 38, P2) | count route empty |
 | Jensen mixture / Schur–Szegő | J^{d,n} = M[∫v^n(1 + vX)^d dμ], μ ≥ 0 [PROVED-here] | (N) | O-FE, DH (positive kernels) | no common interlacer for d ≥ 2 |

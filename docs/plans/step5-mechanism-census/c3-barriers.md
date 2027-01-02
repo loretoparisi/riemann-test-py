@@ -69,9 +69,12 @@ that is therefore forced on a mechanism.
 ### B4. Non-tempered Euler products (EP + FE, Ramanujan/(S5) violated)
 - [PROVED-here, classical] Normalise the Eisenstein series `E_k` to the unitary axis. Then
   `L(s,E_k) = ζ(s + (k−1)/2)·ζ(s − (k−1)/2)` has an exact FE (s ↔ 1 − s), an Euler product of degree 2 with Satake
-  parameters `p^{±(k−1)/2}`, and zeros on the lines `Re s = 1/2 ± (k−1)/2`. The same holds for the Saito–Kurokawa spinor
+  parameters `p^{±(k−1)/2}`, and all its nontrivial zeros in the shifted strips
+  `|Re s − (1/2 ± (k−1)/2)| < 1/2` (on the lines `Re s = 1/2 ± (k−1)/2` under RH). For k ≥ 4 these strips miss
+  Re s = 1/2, so every zero is off-line unconditionally. The same holds for the Saito–Kurokawa spinor
   L-function `ζ(s−1/2)ζ(s+1/2)L(s,f)`, which is a genuine cuspidal automorphic object on GSp(4) [CITED: Saito–Kurokawa
-  lift; from memory]. Its zeros lie on Re s = 0 and Re s = 1.
+  lift; from memory]. The zeros of its ζ-factors lie in the open strips
+  −1/2 < Re s < 1/2 and 1/2 < Re s < 3/2, never on Re s = 1/2 (on Re s = 0 and Re s = 1 under RH).
 - O-FE (closed, `step5-fe-euler` F1 §2) is the degree-1, conductor-4p² version, with *bounded* coefficients (S4) but
   θ = β₀ > 1/2. L2.1 (`step5-local-s5`) shows that θ = 1/2 is sharp via `ζ(s)(1 − p^{1/2−s})`.
 - **Forced ingredient.** (I1′) the **quantitative unitary bound at every single prime**, `|α_p| ≤ 1` (for χ₋₄:
@@ -112,10 +115,10 @@ that is therefore forced on a mechanism.
   positivity valid uniformly in the Pick window. It cannot be a statistic.
 
 ### B8. Conditional implications between zero hypotheses (no unconditional content)
-- [CITED: Sarnak–Zaharescu, Duke 111 (2001), "Some remarks on Landau–Siegel zeros" (from memory)] If every `L(s,χ_D)`
+- [CITED: Sarnak–Zaharescu, Duke Math. J. 111 (2002), "Some remarks on Landau–Siegel zeros" (from memory)] If every `L(s,χ_D)`
   has all its nontrivial zeros either on the line or real, then there are no Landau–Siegel zeros (effective bound
   `h(D) ≫ D^{1/2}/log D`-type; exact form from memory). This is [COND]: it trades one zero hypothesis for another.
-- [CITED: Conrey–Iwaniec, Duke (2002), spacing of zeros ⇒ class numbers (from memory)] A small-gap hypothesis excludes
+- [CITED: Conrey–Iwaniec, Acta Arith. 103 (2002), spacing of zeros ⇒ class numbers (from memory)] A small-gap hypothesis excludes
   Siegel zeros; [COND]. Both concern real exceptional zeros of varying χ. For the fixed χ₋₄ there is no Siegel problem
   (`L(σ,χ₋₄) > 0`, elementary). They are (N) for (Z).
 - [CITED: Conrey–X.-J. Li, IMRN (2000), "A note on some positivity conditions related to zeta and L-functions" (from memory)]

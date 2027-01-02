@@ -178,9 +178,9 @@ y^{1/2} times a classical zero-free-region saving, and GRH ⇔ rate y^{3/4−ε}
   reinterpretations of the explicit formula. Their positivity is Weil positivity. **CLOSED: LP/Bochner/Weil.**
 - **(LC).** The resonances are not spectrum. No self-adjoint or contractive positivity reaches the
   residues at ρ/2, and the residue sign is free. The obstruction is the same.
-- **Controls.** The Lax–Phillips contraction bound holds for any scattering system, including de Branges
-  or model-space realisations of DH-type functions. It is satisfied by every control that is zero-free on
-  Re s ≥ 1.
+- **Controls.** The Lax–Phillips contraction bound holds for any scattering system. Its content
+  (β ≤ 1, regularity on the unitary line) is satisfied by every control that is zero-free on Re s ≥ 1 (O-FE, O8
+  with β₀ < 1, Beurling). DH, which has zeros in σ > 1, fails it only at class (a).
 
 ## 7. Cross-cutting observation
 

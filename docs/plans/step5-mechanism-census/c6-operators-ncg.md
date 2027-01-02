@@ -112,7 +112,7 @@ matters for the classification.
      de Branges' sufficient condition).
   3. **Nyman–Beurling lower bound.** Let d_N be the L²(0, ∞; dt/t²) distance from the indicator 1_{(0,1]}
      to the span of the ρ(θ/t) for the first N Möbius-type coefficients. Unconditionally,
-     liminf d_N² log N ≥ Σ_ρ m_ρ²/|ρ|². Here Báez-Duarte's theorem gives RH ⟺ d_N → 0.
+     liminf d_N² log N ≥ Σ_{Re ρ = 1/2} m_ρ²/|ρ|². Here Báez-Duarte's theorem gives RH ⟺ d_N → 0.
 - Zero content:
   - (1) reproduces the zero set: (N).
   - (2) is structure: (N).
@@ -123,8 +123,7 @@ matters for the classification.
 - Controls: (1) and (2) are built from the FE and the Mellin/Fourier structure. The analogous construction for
   DH gives its zero set, off-line zeros included, so DH satisfies them. (3) needs only the Hadamard
   product/zero multiplicities, so O-FE and O8 satisfy its analogue. **CLOSED:spectral** for (1)–(2) (the
-  de Branges item in spectral REPORT). (3) is [REFORMULATION ≡ GRH]; it is a Hilbert-space approximation
-  criterion in the LP/Bochner/Weil line, so CLOSED:LP/Bochner/Weil (s5new).
+  de Branges item in spectral REPORT). (3) is [REFORMULATION ≡ GRH]; CLOSED:Möbius/Liouville (M4, Nyman–Beurling–Báez-Duarte ≡ GRH).
 
 ## 6. Deninger: foliated dynamical systems (CLOSED:arithgeo)
 
@@ -209,7 +208,7 @@ matters for the classification.
 | Berry–Keating / Sierra xp | smooth N(T) from a regularised xp [CITED] | (N) + [CONJ] | DH, O-FE, O8 | CLOSED:spectral |
 | Bender–Brody–Müller | ψ_s(0) = 0 ⟺ ζ(s) = 0 (Hurwitz identity) [CITED 2017]; reality unproved | (N) + [CONJ ≡ RH] | DH (Hurwitz combination) | CLOSED:spectral |
 | Burnol co-Poisson / Sonine | all zeros as non-s.a. spectrum; Sonine = de Branges [CITED 2002–04] | (N) | DH, O-FE, O8 | CLOSED:spectral (de Branges) |
-| Burnol Nyman–Beurling bound / de Roton | liminf d_N² log N ≥ Σ m_ρ²/\|ρ\|² [CITED 2002]; d_N → 0 ⟺ RH | lower bound (N); criterion [REFORMULATION ≡ GRH] | O-FE, O8 (analogue) | CLOSED:LP/Bochner/Weil |
+| Burnol Nyman–Beurling bound / de Roton | liminf d_N² log N ≥ Σ_{Re ρ = 1/2} m_ρ²/\|ρ\|² [CITED 2002]; d_N → 0 ⟺ RH | lower bound (N); criterion [REFORMULATION ≡ GRH] | O-FE, O8 (analogue) | CLOSED:Möbius/Liouville (M4) |
 | Deninger foliated systems | conjectural; only geometric analogues proved [CITED 1998] | [CONJ] | n/a | CLOSED:arithgeo |
 | Meyer spectral realisation | all zeros (with multiplicity) = spectrum of C_K on a nuclear Fréchet space; character = explicit formula [CITED Meyer 2005] | (N) | DH, O-FE, O8 (same quotient construction, §7 remark) | no unitarity, no Re-s content; CLOSED:spectral (absorption) |
 | Lagarias HB_h for L(s, χ) | HB for h ≥ 1/2 [CITED 2006]; HB_h ⟺ zero-free Re s > 1/2 + h | (a) + [REFORMULATION] | all (trivial h) | no proof below h = 1/2 |

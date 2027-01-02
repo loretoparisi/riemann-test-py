@@ -36,8 +36,8 @@ survives the controls, and is not ≡ GRH.
 
 **i.2 Lapid's nonnegativity.**
 - [CITED: Lapid 2003, "On the nonnegativity of Rankin–Selberg L-functions at the center of symmetry" (from memory)]
-  L(½, π×π′) ≥ 0 for cuspidal π, π′ on GL_n, GL_m that are self-dual of *symplectic type* (π′ may also be
-  orthogonal, in the mixed-type version). The proof goes through periods, i.e. L(½) = |period|² up to positive
+  L(½, π×π′) ≥ 0 for cuspidal π, π′ on GL_n, GL_m, self-dual, with π symplectic and π′ orthogonal, so that π×π′ is of
+  symplectic type (from memory). The proof goes through periods, i.e. L(½) = |period|² up to positive
   factors.
 - Why it cannot reach off-line zeros of L(s,χ₋₄) [PROVED-here, elementary]:
   - The value L(β+iγ, χ₋₄) equals L(½, χ₋₄|·|^{β−½+iγ}).
@@ -168,11 +168,13 @@ survives the controls, and is not ≡ GRH.
 - The Euler product of L lifts to Π_p (1 − χ₋₄(p) p^{−s₀} z_p)^{−1}. This product is **zero-free** on the
   polydisc, because every local factor is.
 - The zeros of L(s) in the strip are invisible to the lift. They arise only on restriction to the Kronecker flow
-  z_p = p^{−it}, and for σ < 1 that restriction is not even in ℋ² / ℋ^∞ (the coefficients of L(s+σ) are not
+  z_p = p^{−it}, and for σ < 1 that restriction is not in ℋ^∞,
+  and for σ ≤ ½ not even in ℋ² (the coefficients of L(s+σ) are not
   square-summable for σ ≤ ½).
 - Cyclicity criteria (Nyman-type, in ℋ²) are **[REFORMULATION ≡ GRH]**, CLOSED:Möbius M4.
 - The polydisc positivity is per-prime, CLOSED:per-prime S5 / joint Euler product + FE.
-- O-FE has a lift of the same form with one modified local factor, so it passes.
+- O-FE's lift has one modified local factor, which vanishes inside the polydisk when s₀ < β₀. The separation
+  is the per-prime bound |α_p| ≤ 1, CLOSED:per-prime S5, with no strip content for L.
 
 **v.4 Helson's almost-sure theorem.**
 - [CITED: Helson 1969 (from memory)] For almost every random completely multiplicative unimodular f (Steinhaus),
@@ -230,7 +232,7 @@ survives the controls, and is not ≡ GRH.
 | Carlson uniqueness | exp-type < π vanishing on ℤ ⇒ 0 [CITED] | N | all | uniqueness, no zeros |
 | H² inner–outer on Re s > a | Blaschke condition [PROVED-here from N(T) ≪ T log T] | c | O8, O-FE | weaker than density |
 | Balazard–Saias–Yor outer-ness | integral = Σ log\|ρ/(1−ρ)\| [CITED]; = 0 ⇔ GRH | REF ≡ GRH | — | Jensen/Littlewood in H² form |
-| Bohr lift / ℋ² of Dirichlet series | lift zero-free on 𝔻^∞ [PROVED-here, per-factor] | N | O-FE, Beurling | zeros only on Kronecker restriction; cyclicity ≡ GRH |
+| Bohr lift / ℋ² of Dirichlet series | lift zero-free on 𝔻^∞ [PROVED-here, per-factor] | N | Beurling (O-FE fails, via per-prime S5 only) | zeros only on Kronecker restriction; cyclicity ≡ GRH |
 | Helson almost-sure zero-freeness | a.s. random f: no zeros Re s > ½ [CITED] | N | — | χ₋₄ is a null point; CLOSED:value-distribution |
 | Bohr u.a.p. | bounded ⇒ u.a.p. [CITED]; L unbounded for σ ≤ 1 | N / REF | DH, O-FE | u.a.p. of log L ⇒ zero-free (GRH-strength) |
 | Besicovitch B², B²-mean log-convexity | log L ∈ B² via density [CITED]; mean log-convexity [PROVED-here] | c / N | O8 | asymptotic mean, blind to finite plants |

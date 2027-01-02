@@ -51,8 +51,11 @@ content below Re s = 1 except through its proof's inputs (zero-free region near 
   x^{1/6+ε}); all intervals (x, x + x^{7/12+ε}] (Huxley; Baker–Harman–Pintz get primes in x^{0.525}).
   - Class **(c)**: the proofs *are* zero-density estimates (plus, for BHP, sieve: closed family).
   - By Lemma 0 the conclusions cannot exclude any single zero with β < 1.
-  - Controls: DH has no Λ; O-FE (p, β₀) perturbs Λ_G only on powers of one prime p, so short-interval counts over
-    x^{θ}-windows change by O(log p) = o(h): O-FE passes. Beurling: short intervals of generalized integers are
+  - Controls: DH has no Λ; O-FE (p, β₀) perturbs Λ_G only on powers of one prime p. Λ_G(p^m) differs from
+    Λχ₋₄(p^m) by ≍ p^{mβ₀} log p. Only the O(1) windows around some p^m ≍ x are affected. So O-FE passes the
+    almost-all statements. It fails the all-intervals statement for windows around p^m once β₀ > 7/12. That failure
+    is the density/per-prime content already recorded (c4 §4: N_G(β₀,T) ≍ T), class (c), not a new separation.
+    Beurling: short intervals of generalized integers are
     defined but the Beurling zero-density theory is what DMV/BDV violate near Re s = 1, i.e. the control fails only
     through a density/near-1 statement. Consistent with (c).
 
@@ -175,7 +178,7 @@ statements (§2.1), as the μ-version does in M3.
 
 | mechanism | unconditional statement (label) | class | controls that satisfy it | reason |
 |---|---|---|---|---|
-| Selberg/Huxley short intervals, Λχ₋₄ | almost all (x, x+x^{1/6+ε}], all (x, x+x^{7/12+ε}] have ~ expected primes in each class mod 4 [CITED (from memory)] | (c) | O-FE, O-BM(Λ); Beurling fails only via density | proof is zero density; Lemma 0 |
+| Selberg/Huxley short intervals, Λχ₋₄ | almost all (x, x+x^{1/6+ε}], all (x, x+x^{7/12+ε}] have ~ expected primes in each class mod 4 [CITED (from memory)] | (c) | O-FE (almost-all form only), O-BM(Λ); Beurling fails only via density | proof is zero density; Lemma 0 |
 | Selberg h ≫ log² x | almost all intervals [COND RH] | COND | — | conditional |
 | MR / MRT for μχ₋₄, λχ₋₄ | short/averaged cancellation o(1) [CITED, M3] | (N), CLOSED: Möbius/Liouville | O-BM | already classified |
 | MR-type for Λ (MRT, Teräväinen, Matomäki–Teräväinen) | almost primes / primes in almost all short intervals [CITED (from memory)] | (c), CLOSED: sieve | O-FE, O-BM(Λ) | density + sieve; Lemma 0 |
