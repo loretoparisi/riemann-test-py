@@ -1,6 +1,7 @@
 """Fast checks of the Track 3 chars driver (one label, few nodes) and of the saved batch results."""
 import numpy as np
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -62,7 +63,10 @@ def test_saved_results(label):
     redo = TC.reclassify(res)                           # verdicts recomputed from the stored C values
     for r, q in zip(res["pick"], redo):
         lam, e = r["lambda_min_scaled"], r["err_bound"]
-        assert q["lambda_min_scaled"] == lam and abs(q["err_bound"] - e) <= 1e-12 * e
+        # eigenvalues come from the platform BLAS/LAPACK, so the last bits differ between CPUs;
+        # agreement to 1e-10 relative is far below the error bars, and the verdict must match exactly
+        assert math.isclose(q["lambda_min_scaled"], lam, rel_tol=1e-10, abs_tol=1e-14), (q["lambda_min_scaled"], lam)
+        assert abs(q["err_bound"] - e) <= 1e-12 * e
         assert r["verdict"] == q["verdict"] == TC.verdict_of(lam, e)
         assert e >= r["err_frobenius"]                  # n max B >= ||B||_F >= ||B||_2
         assert r["verdict"] != "negative beyond error"  # true characters: no detected zero
