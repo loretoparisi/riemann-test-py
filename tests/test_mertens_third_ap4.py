@@ -27,6 +27,7 @@ AUDIT = ROOT / "lean" / "Audit.lean"
 NS = "RiemannLab.MertensThirdAP4"
 
 THEOREMS = [
+    "one_sub_inv_prime_pos",
     "prodAP_pos",
     "log_prodAP",
     "prodAP_eq_exp",
@@ -73,7 +74,8 @@ def tables():
     for a in (1, 3):
         sel = sieve & (idx % 4 == a)
         out[f"R{a}"] = np.cumsum(np.where(sel, 1.0 / m, 0.0))
-        out[f"E{a}"] = np.cumsum(np.where(sel, -np.log1p(-1.0 / m), 0.0))
+        mm = np.maximum(m, 2.0)  # avoid log1p(-1) at m = 1 (entry discarded)
+        out[f"E{a}"] = np.cumsum(np.where(sel, -np.log1p(-1.0 / mm), 0.0))
     return out
 
 

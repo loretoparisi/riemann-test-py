@@ -1555,6 +1555,8 @@ PROVED = {
         "CLASSICAL, unconditional: sum_{p<=n, p=1 (4)} 1/p = (1/2) loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensSecondAP4.R3_sub_half_loglog_isBigO":
         "CLASSICAL, unconditional: sum_{p<=n, p=3 (4)} 1/p = (1/2) loglog n + O(1); not PickHypF, not GRH",
+    "RiemannLab.MertensThirdAP4.one_sub_inv_prime_pos":
+        "elementary: 0 < 1 - 1/p for every prime p",
     "RiemannLab.MertensThirdAP4.prodAP_pos":
         "CLASSICAL, elementary: P_a(n) = prod_{p<=n, p=a (4)} (1-1/p)^{-1} > 0; not PickHypF, not GRH",
     "RiemannLab.MertensThirdAP4.log_prodAP":

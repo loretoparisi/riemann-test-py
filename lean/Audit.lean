@@ -843,6 +843,7 @@ import RiemannLab
 #print axioms RiemannLab.MertensSecondAP4.tendsto_R3_atTop
 #print axioms RiemannLab.MertensSecondAP4.R1_sub_half_loglog_isBigO
 #print axioms RiemannLab.MertensSecondAP4.R3_sub_half_loglog_isBigO
+#print axioms RiemannLab.MertensThirdAP4.one_sub_inv_prime_pos
 #print axioms RiemannLab.MertensThirdAP4.prodAP_pos
 #print axioms RiemannLab.MertensThirdAP4.log_prodAP
 #print axioms RiemannLab.MertensThirdAP4.prodAP_eq_exp
