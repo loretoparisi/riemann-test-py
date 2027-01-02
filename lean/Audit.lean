@@ -690,6 +690,16 @@ import RiemannLab
 #print axioms RiemannLab.hardyPhi_eq_hardyG
 #print axioms RiemannLab.tendsto_iteratedDeriv_hardyGTheta_cusp
 #print axioms RiemannLab.hardy_of_inputs
+#print axioms RiemannLab.hardy_theorem_chi4
+#print axioms RiemannLab.hardy_theorem_chi4_infinite
+#print axioms RiemannLab.chi4Xi_one_sub
+#print axioms RiemannLab.conj_chi4Xi_half
+#print axioms RiemannLab.chi4Xi_half_neg
+#print axioms RiemannLab.hardyChi4Decay
+#print axioms RiemannLab.hardyChi4Phi_zero_imag
+#print axioms RiemannLab.hardyChi4Phi_eq_hardyChi4G
+#print axioms RiemannLab.tendsto_iteratedDeriv_hardyChi4G_cusp
+#print axioms RiemannLab.hardyChi4_of_inputs
 #print axioms RiemannLab.sum_order_mul_weight_le_tsum
 #print axioms RiemannLab.LFunction_sum_order_rpow_bdd
 #print axioms RiemannLab.LFunction_sum_order_norm_rpow_bdd

@@ -1349,6 +1349,26 @@ PROVED = {
         "unconditional: every derivative of e^{iz/2} theta(e^{2iz}) tends to 0 as z = phi increases to pi/4 (theta vanishes to infinite order at the cusp i)",
     "RiemannLab.hardy_of_inputs":
         "unconditional reduction: decay + the theta identity + the cusp limits imply Hardy's theorem (one-sided moment argument)",
+    "RiemannLab.hardy_theorem_chi4":
+        "CLASSICAL, unconditional (Hardy 1914, for the odd character chi_-4 mod 4): for every T there is t > T with L(1/2 + i t, chi_-4) = 0; odd theta kernel + Mellin inversion + one-sided moment contradiction; not GRH (says nothing about zeros off the line), not PickHypF",
+    "RiemannLab.hardy_theorem_chi4_infinite":
+        "CLASSICAL, unconditional: the set of t with L(1/2 + i t, chi_-4) = 0 is infinite",
+    "RiemannLab.chi4Xi_one_sub":
+        "CLASSICAL, unconditional: Xi(1 - s) = Xi(s) for Xi(s) = 2^s Gamma_R(s+1) L(s, chi_-4) (functional equation, root number 1)",
+    "RiemannLab.conj_chi4Xi_half":
+        "CLASSICAL, unconditional: Xi(1/2 + i t) is real for real t",
+    "RiemannLab.chi4Xi_half_neg":
+        "CLASSICAL, unconditional: Xi(1/2 - i t) = Xi(1/2 + i t)",
+    "RiemannLab.hardyChi4Decay":
+        "unconditional: |Xi(1/2 + i t)| <= C (1 + |t|)^2 exp(-pi |t| / 4)",
+    "RiemannLab.hardyChi4Phi_zero_imag":
+        "unconditional (Mellin inversion for the odd theta kernel): (1/2pi) int Xi(1/2 + i t) e^{i u t} dt = 4 e^{-3u/2} psi(e^{-2u}), psi(w) = sum_n (n + 1/4) e^{-4 pi (n + 1/4)^2 w}, given hardyChi4Decay",
+    "RiemannLab.hardyChi4Phi_eq_hardyChi4G":
+        "unconditional (analytic continuation): (1/2pi) int Xi(1/2 + i t) e^{z t} dt = 4 e^{3iz/2} psi(e^{2iz}) on |Re z| < pi/4",
+    "RiemannLab.tendsto_iteratedDeriv_hardyChi4G_cusp":
+        "unconditional: every derivative of 4 e^{3iz/2} psi(e^{2iz}) tends to 0 as z = phi increases to pi/4 (psi(w + i) = e^{-i pi/4} psi(w), and psi vanishes to infinite order at 0)",
+    "RiemannLab.hardyChi4_of_inputs":
+        "unconditional reduction: decay + reality/evenness + the theta identity + the cusp limits imply Hardy's theorem for L(s, chi_-4) (one-sided moment argument)",
     "RiemannLab.sum_order_mul_weight_le_tsum":
         "grouping by unit windows, general weight: w(t) <= W(k) on [k, k+1] and window bounds B(k) give sum m(u) w(Im u) <= sum_k W(k) B(k)",
     "RiemannLab.LFunction_sum_order_rpow_bdd":
