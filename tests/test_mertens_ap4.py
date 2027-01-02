@@ -134,11 +134,17 @@ def test_mertens_mod4_all_n(tables):
 
 
 def test_identity_two_P(tables):
-    n = NMAX
-    prime_sum = tables["P1"][n] + tables["P3"][n] + math.log(2) / 2
-    assert abs(2 * tables["P1"][n] - (prime_sum - math.log(2) / 2 + tables["Bp"][n])) < 1e-8
-    assert abs(2 * tables["P3"][n] - (prime_sum - math.log(2) / 2 - tables["Bp"][n])) < 1e-8
-
+    # independent prime sum from the sieve: sum_{p<=n} log p / p at every n
+    lam = tables["lam"]
+    m = np.arange(len(lam), dtype=float)
+    m[0] = 1.0
+    isprime = np.zeros(len(lam), dtype=bool)
+    nz = np.nonzero(lam)[0]
+    isprime[nz] = np.abs(np.log(m[nz]) - lam[nz]) < 1e-12  # Lambda(n) = log n iff n is prime
+    prime_sum = np.cumsum(np.where(isprime, np.log(m) / m, 0.0))
+    e2 = np.where(np.arange(len(lam)) >= 2, math.log(2) / 2, 0.0)
+    assert np.max(np.abs(2 * tables["P1"] - (prime_sum - e2 + tables["Bp"]))) < 1e-8
+    assert np.max(np.abs(2 * tables["P3"] - (prime_sum - e2 - tables["Bp"]))) < 1e-8
 
 def test_lean_static():
     src = LEAN.read_text()

@@ -1516,11 +1516,11 @@ PROVED = {
     "RiemannLab.MertensThird.log_mertensProd_sub_loglog_isBigO":
         "CLASSICAL, unconditional: log prod_{p<=n} (1 - 1/p)^{-1} = loglog n + O(1); not PickHypF, not GRH",
     "RiemannLab.MertensAP4.abs_S_sub_pi_div_four_le":
-        "CLASSICAL, elementary (Leibniz remainder): for n >= 1, |sum_{m<=n} chi_{-4}(m)/m - pi/4| <= 1/n",
+        "CLASSICAL, unconditional (Leibniz remainder; value pi/4 from Mathlib): for n >= 1, |sum_{m<=n} chi_{-4}(m)/m - pi/4| <= 1/n; not PickHypF, not GRH",
     "RiemannLab.MertensAP4.A_mem":
-        "CLASSICAL, elementary (alternating series): -log 3/3 <= sum_{m<=n} chi_{-4}(m) log m/m <= 0",
+        "CLASSICAL, elementary (alternating series): -log 3/3 <= sum_{m<=n} chi_{-4}(m) log m/m <= 0; not PickHypF, not GRH",
     "RiemannLab.MertensAP4.A_eq_sum":
-        "CLASSICAL, elementary (log = Lambda * 1): sum_{m<=n} chi_{-4}(m) log m/m = sum_{d<=n} chi_{-4}(d) Lambda(d)/d * S(floor(n/d))",
+        "CLASSICAL, elementary (log = Lambda * 1): sum_{m<=n} chi_{-4}(m) log m/m = sum_{d<=n} chi_{-4}(d) Lambda(d)/d * S(floor(n/d)); not PickHypF, not GRH",
     "RiemannLab.MertensAP4.abs_B_le":
         "CLASSICAL, unconditional (Mertens-Dirichlet, von Mangoldt form, explicit): |sum_{d<=n} chi_{-4}(d) Lambda(d)/d| <= C_B = (4/pi)(log 3/3 + 2(log 4 + 4)); not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensAP4.abs_Bp_le":
@@ -1530,7 +1530,7 @@ PROVED = {
     "RiemannLab.MertensAP4.abs_P3_sub_half_log_le":
         "CLASSICAL, unconditional (Mertens' first theorem for p = 3 mod 4, explicit): for n >= 1, |sum_{p<=n, p=3 (4)} log p/p - (1/2) log n| <= C_1; not PickHypF, not ZeroFreeRe, not GRH",
     "RiemannLab.MertensAP4.C1_le_twelve":
-        "CLASSICAL, numerical: the explicit constant C_1 of the mod-4 Mertens theorem is at most 12",
+        "CLASSICAL, numerical: the explicit constant C_1 of the mod-4 Mertens theorem is at most 12; not PickHypF, not GRH",
     "RiemannLab.MertensAP4.abs_P1_sub_half_log_le_twelve":
         "CLASSICAL, unconditional: |sum_{p<=n, p=1 (4)} log p/p - (1/2) log n| <= 12 for n >= 1; not PickHypF, not GRH",
     "RiemannLab.MertensAP4.abs_P3_sub_half_log_le_twelve":

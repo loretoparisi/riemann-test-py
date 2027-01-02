@@ -7,14 +7,17 @@ import RiemannLab.MertensFirst
 # Mertens' first theorem in the progressions mod 4, with explicit constants
 
 CLASSICAL (Mertens 1874; Dirichlet's method). Unconditional. This is not RH, GRH or `PickHypF`,
-and it contains no information about zeros of `L(s, χ₋₄)` off the line `Re s = 1`.
+and it contains no information about zeros of `L(s, χ₋₄)`; the only analytic input is
+`L(1, χ₋₄) = π/4`.
 
 For every `n ≥ 1` and `a ∈ {1, 3}`,
 `|∑_{p ≤ n, p ≡ a (mod 4)} log p / p - (1/2) log n| ≤ C₁ ≤ 12`
 (`abs_P1_sub_half_log_le`, `abs_P3_sub_half_log_le`, `..._le_twelve`), where
 `C₁ = (log 4 + 4)/2 + log 2/4 + (C_B + 2)/2` and `C_B = (4/π)(log 3/3 + 2(log 4 + 4))`.
 
-Route (elementary, no complex analysis):
+Route (real-variable; no analytic continuation or zeros of `L(s, χ₋₄)` are used; the value `π/4`
+comes from Mathlib's `Real.tendsto_sum_pi_div_four`, proved via Abel's limit theorem and the
+complex arctan series):
 1. `|∑_{m ≤ y} χ₋₄(m)/m - π/4| ≤ 1/y` (Leibniz remainder, `MertensAP4/Leibniz.lean`);
 2. `-log 3/3 ≤ ∑_{m ≤ n} χ₋₄(m) log m / m ≤ 0` (alternating, `MertensAP4/Alt.lean`);
 3. `∑_{m ≤ n} χ(m) log m/m = ∑_{d ≤ n} χ(d)Λ(d)/d · S(⌊n/d⌋)` (`log = Λ * 1`, `MertensAP4/Conv.lean`);
