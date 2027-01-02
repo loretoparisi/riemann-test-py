@@ -806,6 +806,7 @@ import RiemannLab.DirichletPickTruncAllHeights
 import RiemannLab.ZeroCountRect
 import RiemannLab.EdgeBoxCount
 import RiemannLab.Hardy
+import RiemannLab.HardyChi4
 import RiemannLab.ZeroSumRpow
 import RiemannLab.PositivityWidth
 import RiemannLab.FiniteSpectrumLandau

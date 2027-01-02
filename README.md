@@ -37,6 +37,7 @@ families; it is not exhaustive.
 | L(σ, χ₋₄) > 0 for real σ > 0 | `LFunction_chi4_real_pos` | [`Chi4RealPos.lean`](lean/RiemannLab/Chi4RealPos.lean) |
 | Schmidt's oscillation theorem ψ(n) − n = Ω±(√n), and Landau–Ingham oscillations from a zero | `psi_sub_omega_pm_sqrt`, `frequently_psi_rpow_of_zero` | [`OmegaPsiHalf.lean`](lean/RiemannLab/OmegaPsiHalf.lean), [`OmegaPsiZero.lean`](lean/RiemannLab/OmegaPsiZero.lean) |
 | Hardy's theorem (1914): ζ has infinitely many zeros on the critical line | `hardy_theorem`, `hardy_theorem_infinite` | [`Hardy.lean`](lean/RiemannLab/Hardy.lean), [`Hardy/`](lean/RiemannLab/Hardy/) |
+| Hardy's theorem for L(s, χ₋₄): infinitely many zeros on the critical line (classical; not GRH) | `hardy_theorem_chi4`, `hardy_theorem_chi4_infinite` | [`HardyChi4.lean`](lean/RiemannLab/HardyChi4.lean), [`HardyChi4/`](lean/RiemannLab/HardyChi4/) |
 | Pólya–Vinogradov inequality | `PolyaVinogradov.polyaVinogradov` | [`PolyaVinogradov.lean`](lean/RiemannLab/PolyaVinogradov.lean) |
 | \|L(1, χ)\| ≤ 2 + log N for every nontrivial χ mod N | `LOneBound.norm_LFunction_one_le_two_add_log` | [`LOneBound.lean`](lean/RiemannLab/LOneBound.lean) |
 | Truncated Pick positivity for χ₋₄ at every height (finite height, not `PickHypF`) | `countertermTrunc_pick_ge_chi4_cert153_full_window` | [`Chi4PickTruncCertWindow153.lean`](lean/RiemannLab/Chi4PickTruncCertWindow153.lean) |
