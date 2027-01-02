@@ -1,3 +1,7 @@
+"""Numerical companion of the finite-spectrum Landau lemma (lean/RiemannLab/FiniteSpectrumLandau.lean):
+the generating-function closed form, boundedness of the one-sided ratio when the spectral radius is at most R,
+its growth when one eigenvalue lies outside, and the counterexample showing that the lower one-sided
+version is false. Evidence, not proof."""
 import numpy as np
 
 from riemann_lab.step5_finite_spectrum_landau import genfun_closed_form, genfun_series, one_sided_ratio

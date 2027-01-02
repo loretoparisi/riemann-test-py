@@ -9,7 +9,60 @@ in Lean, or a classical theorem), **conditional** (true under stated hypotheses,
 (floating-point evidence, not a certificate).
 
 Paper: [docs/paper/combined_norm.pdf](docs/paper/combined_norm.pdf) (arXiv style, with the Lean proof).
-Detailed results of every run: [docs/TESTS.md](docs/TESTS.md).
+Detailed results of every run: [docs/TESTS.md](docs/TESTS.md). Index of all notes: [docs/README.md](docs/README.md).
+
+## Status
+
+**RH and GRH are not proved in this repository.** What is proved in Lean is a set of equivalences and classical
+theorems. The central equivalence, `grh_iff_pickHypF`, says that GRH for a primitive character χ ≠ 1 is equivalent to
+the named hypothesis `PickHypF` (a log-convexity inequality for the counterterm). `PickHypF` is not proved, so neither
+is GRH. The truncated and finite-height Pick statements proved later are unconditional but do not imply `PickHypF`.
+
+Release: [v1.0 — verified lab of GRH criteria](https://github.com/loretoparisi/riemann-test-py/releases/tag/v1.0).
+
+## What is proved in Lean
+
+All entries are registered in `PROVED` in [`riemann_lab/lean_bridge.py`](riemann_lab/lean_bridge.py) and audited through
+[`lean/Audit.lean`](lean/Audit.lean): each depends only on Lean's three standard axioms. This list names the main
+families; it is not exhaustive.
+
+| Family | Main Lean names | Where |
+| --- | --- | --- |
+| Combined norm identity, and GRH(χ) ⟺ finite norms on (3/4, 1) | `combined_norm_identity_unconditional`, `grh_iff_finite_norm` | [`CombinedNormFull.lean`](lean/RiemannLab/CombinedNormFull.lean), [`GRHIff.lean`](lean/RiemannLab/GRHIff.lean) |
+| GRH(χ) ⟺ `PickHypF`, with `FinAE` proved unconditionally | `finAE_of_ne_one`, `grh_iff_pickHypF` | [`FinAEUncond.lean`](lean/RiemannLab/FinAEUncond.lean) |
+| Certified zero counts: N(375) = 185 for ζ, N(153) = 87 for L(s, χ₋₄) | `Cert.riemannZeta_zeros_im_le_375`, `Cert.LFunction_chi4_zeros_im_le_153` | [`lean/RiemannLab/Cert/`](lean/RiemannLab/Cert/) |
+| Landau's theorem for Dirichlet series with nonnegative coefficients, with poles, and the one-sided Mellin forms | `LSeries.abscissaOfAbsConv_le_of_differentiableOn_halfPlane`, `ne_zero_of_partialSum_le` | [`LandauNonneg.lean`](lean/RiemannLab/LandauNonneg.lean), [`LandauMellin.lean`](lean/RiemannLab/LandauMellin.lean), [`LandauMellinPoles.lean`](lean/RiemannLab/LandauMellinPoles.lean) |
+| One-sided bounds on prime sums ⇒ no zeros to the right of β (conditional bridges) | `riemannZeta_ne_zero_of_psi_le`, `zeroFree_chi4_of_psi_le` | [`LandauMellinPrimes.lean`](lean/RiemannLab/LandauMellinPrimes.lean) |
+| de la Vallée Poussin zero-free region, also in explicit form | `exists_zeroFree_riemannZeta`, `exists_zeroFree_LFunction`, `riemannZeta_zeroFree_explicit`, `LFunction_zeroFree_explicit` | [`ZeroFreeRegion.lean`](lean/RiemannLab/ZeroFreeRegion.lean), [`ZetaZFRExplicit.lean`](lean/RiemannLab/ZetaZFRExplicit.lean), [`ZFRExplicitDirichlet.lean`](lean/RiemannLab/ZFRExplicitDirichlet.lean) |
+| L(σ, χ₋₄) > 0 for real σ > 0 | `LFunction_chi4_real_pos` | [`Chi4RealPos.lean`](lean/RiemannLab/Chi4RealPos.lean) |
+| Schmidt's oscillation theorem ψ(n) − n = Ω±(√n), and Landau–Ingham oscillations from a zero | `psi_sub_omega_pm_sqrt`, `frequently_psi_rpow_of_zero` | [`OmegaPsiHalf.lean`](lean/RiemannLab/OmegaPsiHalf.lean), [`OmegaPsiZero.lean`](lean/RiemannLab/OmegaPsiZero.lean) |
+| Hardy's theorem (1914): ζ has infinitely many zeros on the critical line | `hardy_theorem`, `hardy_theorem_infinite` | [`Hardy.lean`](lean/RiemannLab/Hardy.lean), [`Hardy/`](lean/RiemannLab/Hardy/) |
+| Pólya–Vinogradov inequality | `PolyaVinogradov.polyaVinogradov` | [`PolyaVinogradov.lean`](lean/RiemannLab/PolyaVinogradov.lean) |
+| \|L(1, χ)\| ≤ 2 + log N for every nontrivial χ mod N | `LOneBound.norm_LFunction_one_le_two_add_log` | [`LOneBound.lean`](lean/RiemannLab/LOneBound.lean) |
+| Truncated Pick positivity for χ₋₄ at every height (finite height, not `PickHypF`) | `countertermTrunc_pick_ge_chi4_cert153_full_window` | [`Chi4PickTruncCertWindow153.lean`](lean/RiemannLab/Chi4PickTruncCertWindow153.lean) |
+
+The Python tests are numerical companions: each `tests/test_*.py` file says in its module docstring what it checks,
+and the companions of Lean files name the Lean file they support. Passing tests are floating-point evidence, not proofs.
+
+## Continuous integration
+
+Three checks run on every pull request and on every push to `main`:
+
+| Check | Workflow | What it does |
+| --- | --- | --- |
+| `pytest` | [tests.yml](.github/workflows/tests.yml) | The full Python suite, split into six shards balanced by measured file durations ([`.github/scripts/pytest_shard.py`](.github/scripts/pytest_shard.py)). The `pytest` job passes only if every shard passes. Tests marked `lean` are left to `python-lean`. |
+| `lean` | [lean.yml](.github/workflows/lean.yml) | `lake build` of the whole Lean project, with the certificate modules built one at a time to stay within memory, and cached builds. |
+| `python-lean` | [lean.yml](.github/workflows/lean.yml) | After `lean`, reusing its build cache: `python -m riemann_lab lean --skip-build` (axiom audit and numerical cross-checks), a check that every registered proved theorem has a `#print axioms` line in `lean/Audit.lean` and every audited name is registered, and the pytest tests marked `lean`. |
+
+Locally:
+
+```bash
+pip install -e .[test,rigorous] sympy
+pytest -q                          # full Python suite; the lean-marked audit test skips without a built lean/
+cd lean && lake build && cd ..     # Lean build (needs elan)
+python -m riemann_lab lean --skip-build   # axiom audit + numerical cross-checks
+pytest -q -m lean                  # the Lean-marked tests
+```
 
 ## Main results
 
@@ -64,16 +117,14 @@ right side is Masullo's line seminorm.
 | **numerical** | the four-way equality of the norm, the blow-up constant, the off-line-zero controls ([docs/TESTS.md](docs/TESTS.md)) |
 
 Run it: `python -m riemann_lab lean` (needs [elan](https://lean-lang.org); the first build downloads the Mathlib cache).
-The [Lean workflow](.github/workflows/lean.yml) runs the build, the axiom audit and the numerical cross-checks on
-every pull request that touches `lean/`. The audit fails if a theorem listed as proved picks up `sorryAx`, or if a
-theorem listed as open stops needing it.
+The Lean build and the axiom audit run on every pull request and every push to `main`; see [Continuous integration](#continuous-integration).
 
 ### 2. Tests
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Unit tests | `pytest -q` | 477 tests, all pass (the Lean audit test skips when lake is absent) |
-| Lean build + audit + numerics | `python -m riemann_lab lean` | PASS (531 proved, 0 open) |
+| Unit tests | `pytest -q` | 1213 tests collected: 1212 pass and 1 (the Lean audit test, marked `lean`) is left to the `python-lean` check |
+| Lean build + audit + numerics | `python -m riemann_lab lean` | run by the `python-lean` check; see [Continuous integration](#continuous-integration) |
 | Original checks | `python -m riemann_lab report` | zeros on the line in 3 windows to t = 10^6, Robin, Lagarias, Mertens, Li, Weil, GUE |
 | Extended criteria | `python -m riemann_lab extended` | 7/7 consistent |
 | Ramanujan × Masullo | `python -m riemann_lab ramanujan` | 8/8 consistent |
@@ -318,7 +369,7 @@ short consequence with a proof sketch, conditional where marked), *numerical ext
 
 ```bash
 pip install -e .[test,rigorous]   # numpy, scipy, mpmath, matplotlib (+ pytest, python-flint)
-pytest -q                   # 114 tests, ~2 min (the Lean audit test skips without lake)
+pytest -q                   # the full Python suite (tests marked `lean` need lake and a built lean/)
 python -m riemann_lab report --quick      # original checks, ~10 s
 python -m riemann_lab report              # bigger ranges, ~1 min
 python -m riemann_lab extended --quick    # new criteria with convergence verdicts, ~1.5 min

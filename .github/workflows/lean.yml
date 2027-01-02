@@ -3,9 +3,7 @@ name: Lean
 on:
   push:
     branches: [main]
-    paths: ["lean/**", "riemann_lab/lean_bridge.py", ".github/workflows/lean.yml"]
   pull_request:
-    paths: ["lean/**", "riemann_lab/lean_bridge.py", ".github/workflows/lean.yml"]
   workflow_dispatch:
 
 jobs:
@@ -58,9 +56,67 @@ jobs:
         with:
           path: lean/.lake/build
           key: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_attempt }}
+
+  # cross-checks of all proved theorems: the axiom audit, the registry/Audit.lean consistency check
+  # (both directions, also covered by a pytest test) and every pytest test marked `lean`.
+  # Reuses the build cache written by the lean job.
+  python-lean:
+    name: python-lean
+    needs: lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: lean/.lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: lean/.lake/build
+          key: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: riemannlab-build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+      # same memory-safe order as the lean job; a no-op when the cache restored a complete build
+      - name: Build certificate modules one at a time
+        working-directory: lean
+        run: |
+          mods=$(ls RiemannLab/Cert | sed -n 's/\.lean$//p' | sort -V)
+          for m in $(echo "$mods" | grep -E 'Zeta|Chi4') $(echo "$mods" | grep -vE 'Zeta|Chi4'); do
+            [ -f ".lake/build/lib/lean/RiemannLab/Cert/$m.olean" ] && continue
+            echo "::group::RiemannLab.Cert.$m"
+            lake build "RiemannLab.Cert.$m"
+            echo "::endgroup::"
+          done
+      - name: Build everything else
+        working-directory: lean
+        run: lake build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install numpy scipy mpmath
-      # axiom audit (proved vs sorry) + numeric cross-checks; fails if a proved theorem picks up sorryAx
-      - run: python -m riemann_lab lean --skip-build
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[test,rigorous]" sympy
+      # axiom audit: every PROVED name must be audited with only the standard axioms (no sorryAx),
+      # and the registry and the `#print axioms` lines of lean/Audit.lean must match in both directions
+      - name: Axiom audit of all proved theorems
+        run: python -m riemann_lab lean --skip-build
+      - name: Registry and Audit.lean agree in both directions
+        run: |
+          python - <<'PY'
+          from riemann_lab import lean_bridge as B
+          probs = B.registry_consistency()
+          print(f"PROVED {len(B.PROVED)}, OPEN {len(B.OPEN)}, audit lines {len(B.audit_file_names())}")
+          for p in probs:
+              print("problem:", p)
+          raise SystemExit(1 if probs else 0)
+          PY
+      - name: Lean-marked pytest tests
+        run: python -m pytest -q -rfE --durations=20 -rs -m lean

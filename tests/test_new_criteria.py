@@ -1,3 +1,6 @@
+"""Checks for the classical criteria implemented in riemann_lab: Turing's method, the de Bruijn-Newman
+heat flow, the Nyman-Beurling / Baez-Duarte distances, Weil's quadratic form, Li's coefficients with interval
+arithmetic, and the Riesz and Redheffer criteria. Numerical evidence only; nothing here proves RH."""
 import math
 
 import mpmath as mp
