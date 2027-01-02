@@ -116,7 +116,7 @@ zero constraint. The next control removes it.
 
 Fix β₀ ∈ (0, 1). Define S ⊂ {p ≡ 1 mod 4} greedily: go through the primes p ≡ 1 mod 4 in increasing order, keep a running
 sum A(p) = Σ_{q≤p, q≡1(4)} q^{β₀−1}, and put p in S iff #S(<p) < A(p). Then |#S(x) − A(x)| ≤ 1 for all x (induction).
-Let ψ be completely multiplicative, with ψ(2) = 0, ψ(p) = χ(p) for p ∉ S and ψ(p) = −χ(p) = +1 for p ∈ S.
+Let ψ be completely multiplicative, with ψ(2) = 0, ψ(p) = χ(p) for p ∉ S and ψ(p) = −χ(p) = −1 for p ∈ S (so f_S(p) = μ(p)ψ(p) = +1 there) (review fix: the original text said −χ(p) = +1; the script and the local factors in (ii) use ψ(p) = −1).
 Let f_S = μψ. Then:
 
 (i) f_S is multiplicative, supported on the odd squarefree integers (the same support as μχ), and ±1-valued there.
@@ -154,6 +154,18 @@ at x = 10³, 10⁴, 10⁵, 10⁶ and 10⁷. Meanwhile max_{y≤x} |M(y, χ₋₄
 C/(s − β₀) near β₀, because 2Σ_{p∈S} p^{−s} ≈ log ζ(s + 1 − β₀). So the planted singularity is a simple pole, and
 M_{f_S}(x) ∼ C′ x^{β₀}.
 
+(review fix) Precise status. [PROVED-here, review] Partial summation against #S(u) − A(u) = O(1) gives
+Σ_{p∈S} p^{−s} = Σ_{q≡1(4)} q^{β₀−1−s} + (holomorphic on σ > 0), and Σ_{q≡1(4)} q^{−w} = ½ log ζ(w) + ½ log L(w, χ) + (holomorphic on Re w > 1/2)
+on Re w > 1. Hence G_g(s) = ζ(s + 1 − β₀) L(s + 1 − β₀, χ) H(s), H holomorphic and non-vanishing on σ > σ* := max(0, β₀ − 1/2, β₀/3),
+so F = G_g/L continues **meromorphically** to σ > σ* with a **simple pole at s = β₀** (residue (π/4)H(β₀)/L(β₀, χ) ≠ 0).
+The asymptotic M_{f_S}(x) ∼ C′x^{β₀} is numerical only [not proved]; (iv) proves Ω(x^{β₀−ε}).
+The singularity is **real**. That suffices to show that the hypotheses cannot force holomorphy of Σ f(n)n^{−s} on any half-plane
+(for μχ this is exactly a zero-free half-plane). It does not by itself rule out hypotheses that also use real-axis positivity
+(L(σ) > 0 is elementary for χ₋₄, and f_S violates its analogue L_ψ(σ) > 0 near β₀⁺). For that, use the non-real ±1 version in
+M3 §3 (oscillating target; F = L·(s − ρ₀)(s − ρ̄₀)·H, F(σ) > 0 on the real axis), which the review checked numerically
+(`mobliou_review.py` item [7]). f_S and O-BM are the same mechanism (flip p ≡ 1 mod 4 with local density p^{β₀−1}): M6's L_ψ = 1/F
+has a simple zero at β₀ exactly like M3's F.
+
 **What B3 kills.** f_S is a bounded (±1) real multiplicative function on ℕ itself. It lies in the same pretentious class as μχ,
 because Σ_p |f_S(p) − μχ(p)|/p = 2Σ_{p∈S} 1/p < ∞. So every theorem of the form "for all multiplicative f: ℕ → [−1, 1] that
 are non-pretentious [and satisfy the classical error bound], conclusion C(f)" applies to f_S whenever it applies to μχ. This
@@ -183,7 +195,7 @@ region beyond the dVP shape. Any argument that uses only H_B is therefore class 
 | control | structure kept | M-bound that holds | singularity in σ < 1 |
 | --- | --- | --- | --- |
 | O-FE (B2) | exact FE, multiplicative, ℕ | KV shape | poles on σ = β₀ |
-| f_S (B3) | ℕ, multiplicative, ±1, same support as μχ, same pretentious class | KV shape | pole-type at β₀, any β₀ ∈ (0, 1) |
+| f_S (B3) | ℕ, multiplicative, ±1, same support as μχ, same pretentious class | KV shape | simple pole at real β₀, any β₀ ∈ (0, 1); meromorphic on σ > max(0, β₀−1/2, β₀/3) (review fix) |
 | DMV Beurling (B5) | μ_B(p) = −1 exactly, N(x) = Ax + O(x^θ), PNT | o(x), and dVP shape (from memory) | zeros β_k → 1 |
 | DH | exact FE, no Euler product | fails even o(x) (zeros in σ > 1) | zeros in σ > 1 |
 | O8 literal | none (rational factor (s−ρ₀)/(s−ρ₁) is not a Dirichlet series) | M undefined | planted. O-FE and f_S are its Dirichlet-series-preserving versions |

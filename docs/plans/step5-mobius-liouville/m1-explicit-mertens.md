@@ -42,6 +42,10 @@ So S-rates add nothing to M-rates. The rate family is the one Hexley already clo
 - If L(s, χ) had a zero ρ₀ = β₀ + iγ₀, the contrapositive of 2.2(⇒) gives M(x) ≠ O(x^θ) for every θ < β₀.
 - So B excludes a zero at β₀ only if B(x) = O(x^θ) for some θ < β₀. That is a power saving, so by 2.2 it is a zero-free
   half-plane statement, i.e. [REFORMULATION].
+- (review fix) Strictly, 2.2(⇒) proves only "B = O(x^θ), θ < β₀ ⇒ no zero at β₀". The converse "B not a power saving ⇒ B does
+  not exclude the zero" is not a theorem about χ₋₄ itself. It is certified by controls: O-FE, f_S (M6 B3) and O-BM (M3 §3) have a
+  singularity at β₀ and inherit every sub-power bound x·E(x) proved for M(x, χ₋₄) (M6 Lemma B1 transfer, with E(√x) in place of E(x)). For non-monotone B (small only on a sparse
+  sequence) the dichotomy is not claimed.
 - So a uniform-in-x bound with (Z) content at β ∈ (1/2, 1 − δ] does not exist unless it is a reformulation.
 - Applied to the real function a(n) and to one-sided bounds, the same holds by Landau's theorem on Dirichlet series with
   non-negative coefficients. That is the closed one-sided Landau/Pólya family [CITED: repo `LandauZeroFree.lean`, brief].
