@@ -833,3 +833,13 @@ import RiemannLab
 #print axioms RiemannLab.MertensAP4.C1_le_twelve
 #print axioms RiemannLab.MertensAP4.abs_P1_sub_half_log_le_twelve
 #print axioms RiemannLab.MertensAP4.abs_P3_sub_half_log_le_twelve
+#print axioms RiemannLab.MertensSecondAP4.P_two_eq
+#print axioms RiemannLab.MertensSecondAP4.G_mem_of
+#print axioms RiemannLab.MertensSecondAP4.R_sub_half_loglog_mem_of
+#print axioms RiemannLab.MertensSecondAP4.consts_twelve_le
+#print axioms RiemannLab.MertensSecondAP4.abs_R1_sub_half_loglog_le
+#print axioms RiemannLab.MertensSecondAP4.abs_R3_sub_half_loglog_le
+#print axioms RiemannLab.MertensSecondAP4.tendsto_R1_atTop
+#print axioms RiemannLab.MertensSecondAP4.tendsto_R3_atTop
+#print axioms RiemannLab.MertensSecondAP4.R1_sub_half_loglog_isBigO
+#print axioms RiemannLab.MertensSecondAP4.R3_sub_half_loglog_isBigO
