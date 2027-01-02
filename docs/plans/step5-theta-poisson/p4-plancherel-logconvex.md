@@ -115,7 +115,7 @@ each side**. The pole costs nothing for same-side pairs. For a straddling pair a
 b = α_ρ+h₂ the model gives 𝓒ᴱ(m)² ≈ 4S²/(h₂−h₁)² against 𝓒ᴱ(a)𝓒ᴱ(b) ≈ S²/(h₁h₂). So Pick **fails**
 exactly when (h₂−h₁)² < 4h₁h₂, i.e. h₂/h₁ ∈ (3−2√2, 3+2√2) ≈ (0.172, 5.83). The failure ratio is
 unbounded as m → α_ρ. So a weakened inequality 𝓒ᴱ(m)² ≤ K·𝓒ᴱ(a)𝓒ᴱ(b) still fails for every K, and
-with FinAE it is still ≡ GRH (same Steinhaus argument as `exists_pick_violation`).
+with FinAE it is still ≡ GRH (same Steinhaus argument as `exists_pick_violation`) [sketch, not formalised; review R4].
 
 **Numerics on O-FE** (p = 5, β₀ = 0.8; zeros 0.8 + i(2k+1)π/log 5; only the Re = 0.8 line falls in
 (3/4, 1), at α* = 0.9). Truncation |y| ≤ 20: the tail is about y^{2σ+1}e^{−πy} ≈ 1e−25 relative.
@@ -151,7 +151,7 @@ true for O-FE must exclude the straddling cone around every α_ρ.
 | Pick on ((1+σ_χ)/2, 1) with kernel f | N | all | domain defined by the zeros themselves; σ_χ unknown |
 | L² three-lines convexity between consecutive α_ρ | N | all | no zero content; holds for any meromorphic H with L² lines |
 | single α-independent kernel across α_ρ | REFORMULATION ≡ zero-free (≡ GRH on (3/4, 1)) | none unless zero-free | Prop. 4 |
-| full PickHypF (+ FinAE); also the K-weakened version | REFORMULATION ≡ GRH | fails for O-FE (39/91 grid pairs), O8c, DH | repo `grh_iff_pickHypF_finAE`; the ratio is unbounded |
+| full PickHypF (+ FinAE); also the K-weakened version [K-weakened: sketch, not formalised] | REFORMULATION ≡ GRH | fails for O-FE (39/91 grid pairs), O8c, DH | repo `grh_iff_pickHypF_finAE`; the ratio is unbounded |
 | Λ = Mellin θ_χ ⇒ log-convex ∫\|Λ\|² | N | O-FE (θ_G > 0), DH, all FE controls | about L, not 1/L |
 | θ_χ > 0 (η³ product) | N (real axis) | O-FE (θ_G > 0), O8c with real-free planting | only excludes real zeros |
 | 1/η³ positive coefficients | N | — | no Mellin strip; Mellin is not multiplicative |

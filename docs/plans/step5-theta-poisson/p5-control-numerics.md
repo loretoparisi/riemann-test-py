@@ -30,7 +30,7 @@ The uncompleted series Σ n a_G(n) e^{−πn²t/4} = θ(t) + Cp^{3/2}θ(p²t) + 
 - The real coefficients a(n) are 1, κ, −κ, −1, 0 for n ≡ 1, 2, 3, 4, 0 (mod 5).
 - θ_DH(t) = Σ n a(n) e^{−πn²t/5} and Λ_DH = (5/π)^wΓ(w) f(s).
 - The law θ_DH(1/t) = t^{3/2}θ_DH(t) was checked to < 10⁻¹² at 3 values of t, and the Mellin transform matches to about 10⁻³¹.
-- θ_DH > 0 on the grid, and it is positive on all of (0,∞) because it is positive on [1,∞) and satisfies the transformation law. Positivity on [1,∞) is immediate from the dominant first term: at t = 1 the first term is 0.53 and the others total less than 0.05 in absolute value. [numerical; an elementary tail bound would make it PROVED]
+- θ_DH > 0 on the grid, and it is positive on all of (0,∞) because it is positive on [1,∞) and satisfies the transformation law. Positivity on [1,∞) is immediate from the dominant first term: at t = 1 the first term is 0.53 and the others total less than 0.05 in absolute value. [PROVED-here, elementary, as in P2 §DH: the first-term dominance on [1,∞) follows from an elementary tail bound; the grid check is numerical]
 
 **O8c** (β₀ = 0.75, γ_a = 6.0209489047, γ_b = 10.2437703042, which are the first two zeros of L(s,χ₋₄)). Λ_P = ΛP, where P = ∏_{ρ∈{ρ₀, 1−ρ₀, ρ̄₀, 1−ρ̄₀}}(s − ρ) / [(s−ρ_a)(s−ρ̄_a)(s−ρ_b)(s−ρ̄_b)].
 - P = 1 + Σ_j A_j/(s − ρ_j). The function Λ/(s − ρ) has kernel g_ρ/2, with g_ρ(t) = t^{−a}∫_t^∞ θ(u)u^{a−1} du and a = (ρ+1)/2.

@@ -35,7 +35,7 @@ Strand P3 of the Step 5 theta / Poisson scout ([BRIEF](BRIEF.md)). Script: `p3_c
    - 1/(e^{πt/4}θ(t)) = ∏(1−qⁿ)^{−3} = Σ p₃(m)e^{−2πmt} is **CM** [PROVED-here; p₃ counts 3-coloured partitions];
    - θ itself is **not** CM and not monotone: it rises from 0 at t = 0+.
 
-   In u = log t the kernel is log-concave: numerically max (log Φ)″ = −0.97 on |u| ≤ 4. So **Φ is PF₂**.
+   In u = log t the kernel is log-concave: numerically max (log Φ)″ = −0.97 on |u| ≤ 4. So **Φ is PF₂** [numerical on |u| ≤ 4; for all u see the reviewer's sketch in REVIEW.md R2, not formalised].
 5. **Total positivity.** Φ is **not PF∞**. By Schoenberg's theorem [CITED: Schoenberg 1951 (from memory): Φ is PF∞ iff its bilateral Laplace transform is 1/Ψ with Ψ in the Laguerre–Pólya class, hence zero-free in its strip of convergence], PF∞ fails here because ∫Φe^{uz/2}du = Λ(1/2+z) is entire and has zeros. I did not compute the first order k at which PF_k fails.
 6. **Weight 3/2 structure.** η³ = Σχ₋₄(n) n q^{n²/8} is a *unary* weight-3/2 theta series. Its Shimura lift is Eisenstein [CITED (from memory): unary weight-3/2 theta series are the "non-cuspidal" part of the Shimura correspondence]. So the modular structure brings in no second L-function and no new Euler product beyond L(s,χ₋₄) itself.
 

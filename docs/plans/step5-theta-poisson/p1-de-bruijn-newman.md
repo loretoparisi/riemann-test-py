@@ -87,8 +87,8 @@ Method: track the planted zero z_k(0) = (2k+1)π/log 5 + 0.3i by Newton's method
 Reading:
 - Every t* is below δ²/2, consistent with de Bruijn. The pull from neighbours shortens collapse, and most strongly next to an L-zero.
 - The trend at these low heights fluctuates with the local zero configuration. The asymptotic τ ≈ δ/(c log T) decay is not visible yet.
-- Hence Λ_G ≈ 0.043 (ours), about 0.17 in Polymath scale [uncertified, lower estimate from k = 0].
-- That is below the trivial 1/8. So an unconditional bound "Λ_χ ≤ t₀" with t₀ ≥ 0.043 (ours) would be satisfied by this O-FE, which has infinitely many zeros on Re s = 0.8.
+- Hence Λ_G ≳ 0.043 (ours), about 0.17 in Polymath scale [uncertified lower estimate from the six pairs tracked]. Unconditionally only 0 < Λ_G ≤ 1/8 is known (de Bruijn).
+- That is below the trivial 1/8. So an unconditional bound "Λ_χ ≤ t₀" with t₀ ≥ 1/8 is provably satisfied by this O-FE. For 0.043 ≤ t₀ < 1/8 this is [COND GRH for χ₋₄ + heuristic tail] (review R1). The O-FE, which has infinitely many zeros on Re s = 0.8.
 - Larger p or other δ moves Λ_G, but for any t₀ > 0 a control with Λ < t₀ exists, for example O8c at large height.
 
 ## Verdict table
@@ -98,7 +98,7 @@ Reading:
 | Φ_χ > 0, even, super-exponential decay (η³ structure) | N | O-FE (Φ_G > 0 explicitly), O8/O8c-type modifications whenever Φ stays positive | Admissibility conditions for de Bruijn/Newman; they are FE-level and carry no zero content |
 | de Bruijn: strip \|Im z\| ≤ Δ ⇒ Λ_χ ≤ Δ²/2 | N (forward only) | all (DH, O-FE, O7, O8*, Beurling with FE) | Converts zero information into Λ; gives nothing back |
 | Λ_χ ≥ 0 (Rodgers–Tao / Dobner analogue) | N | all controls (they have Λ > 0) | A lower bound; excludes no off-line zero |
-| Λ_χ ≤ t₀ for an unconditional t₀ > 0 (Polymath-type) | (d) at best; N as a separator | O-FE (Λ_G ≈ 0.043 ours, uncertified), O8c at large height, DH (finite Λ) | Proved from finite-window verification plus FE-level asymptotics. Backwards it excludes at most δ ≳ t₀ log T, a finite window |
+| Λ_χ ≤ t₀ for an unconditional t₀ > 0 (Polymath-type) | (d) at best; N as a separator | O-FE (Λ_G ≤ 1/8 proved; ≈ 0.043 ours is an uncertified lower estimate), O8c at large height, DH (finite Λ) | Proved from finite-window verification plus FE-level asymptotics. Backwards it excludes at most δ ≳ t₀ log T, a finite window |
 | Λ_χ ≤ 0 | REFORMULATION ≡ GRH | none | Real-rootedness of H_0 |
 | Ki–Kim–Lee: for t > 0 only finitely many non-real zeros of H_t | N | O-FE, DH | Uses only the Dirichlet series and the FE; holds even with infinitely many off-line zeros at t = 0 |
 | Laguerre/Turán inequalities for H_t, t > 0 ⇒ (LC) for 𝓒ᴱ | N | — (no transport) | Heat flow acts on Ξ_χ, not on 1/L; at t = 0 ≡ GRH |
