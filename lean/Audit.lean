@@ -823,3 +823,13 @@ import RiemannLab
 #print axioms RiemannLab.MertensThird.mertensThird_consts_le
 #print axioms RiemannLab.MertensThird.abs_log_mertensProd_sub_loglog_le
 #print axioms RiemannLab.MertensThird.log_mertensProd_sub_loglog_isBigO
+#print axioms RiemannLab.MertensAP4.abs_S_sub_pi_div_four_le
+#print axioms RiemannLab.MertensAP4.A_mem
+#print axioms RiemannLab.MertensAP4.A_eq_sum
+#print axioms RiemannLab.MertensAP4.abs_B_le
+#print axioms RiemannLab.MertensAP4.abs_Bp_le
+#print axioms RiemannLab.MertensAP4.abs_P1_sub_half_log_le
+#print axioms RiemannLab.MertensAP4.abs_P3_sub_half_log_le
+#print axioms RiemannLab.MertensAP4.C1_le_twelve
+#print axioms RiemannLab.MertensAP4.abs_P1_sub_half_log_le_twelve
+#print axioms RiemannLab.MertensAP4.abs_P3_sub_half_log_le_twelve
