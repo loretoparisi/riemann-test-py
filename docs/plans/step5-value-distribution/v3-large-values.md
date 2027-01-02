@@ -64,7 +64,7 @@ a(σ) := |1−p^{β₀−σ}|·|1−p^{1−β₀−σ}| ≤ |F(σ+it)|, with a(�
 2. **Moments transfer.** ∫_T^{2T}|G|^{2k} ≤ A^{2k}∫_T^{2T}|L|^{2k}, and ≥ a^{2k}∫|L|^{2k} off the two lines.
 3. **Large values transfer.** max|G| ≥ a(σ)·max|L| off the two lines; on σ = β₀ use §1 Observation applied to G
    directly (G has bounded multiplicative periodic coefficients).
-4. **Yet G has ≍ T log p/π zeros on Re s = β₀ up to height T**, i.e. a full vertical line, for every β₀ ∈ (1/2,1).
+4. **Yet G has (log p/2π)·T + O(1) zeros on Re s = β₀ with 0 < γ ≤ T**, i.e. a full vertical line, for every β₀ ∈ (1/2,1).
 
 **Corollary (blindness).** No theorem whose hypothesis is a size condition stable under multiplication by a function
 bounded above (upper bounds, moments, Lindelöf, subconvexity) and whose conclusion is robust to ≪-constants can
@@ -89,7 +89,7 @@ mpmath, p = 3, β₀ = 0.8, grid of 8001 points t ∈ [1, 200], about 3 CPU minu
 | --- | --- | --- | --- | --- | --- | --- |
 | 0.60 | 4.05 (140.1) | 7.69 (195.2) | [0.087, 3.69] | 2.38 | 2.12 | 2.4e−2 |
 | 0.75 | 3.07 (140.1) | 5.07 (195.2) | [0.026, 3.18] | 1.96 | 1.91 | 1.5e−2 |
-| 0.80 | 2.84 (140.1) | 4.50 (195.2) | [0.0002, 3.03] | 1.87 | 1.84 | 4.7e−4 (zeros on this line) |
+| 0.80 | 2.84 (140.1) | 4.50 (195.2) | [0 (a(β₀) = 0; grid min 0.0002), 3.03] | 1.87 | 1.84 | 4.7e−4 (zeros on this line) |
 
 The large-value profile of G is that of L up to the bounded factor |F| ∈ [a, A]; mean squares agree with the
 limiting local-factor ratio to within 3–12% at T = 200. Fourth moments (ratio ≈ 7 vs local prediction ≈ 4) have not

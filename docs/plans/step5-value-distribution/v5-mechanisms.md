@@ -154,6 +154,8 @@ Observations:
 
 **Verdict (c):** (Z), exactly density; not stronger, not ≡ GRH.
 
+**Reviewer addition (weighted log|L| integrals on σ = 1/2).** Balazard–Saias–Yor (1999) and Volchkov-type identities (from memory) express a weighted integral of log|L(1/2+it)| as Σ_{β>1/2} log|ρ/(1−ρ)| (up to normalisation), so its vanishing is [REFORMULATION ≡ GRH]; evaluating it numerically gives only a finite window (d).
+
 ## 4. Mechanism (d): value distribution on σ = 1/2, and the Pick / Landau positivity input
 
 The missing input (`lessons/step5-lessons-from-published-proof.md` §1–2) is one of the following:
@@ -195,7 +197,7 @@ control.
 | Mechanism / statement | DH | O7 | O8 / O8′ / O8c | O8″ (line) | O-FE | Beurling (DMV/BDV) | Class |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | (a) B² + Rouché: meas{τ : zero in D+iτ} = o(T) | fails (≍ T zeros) | n/a (no continuation/growth) | **holds** (§0) | fails | fails (line Re = β₀) | holds (zeros sparse, near 1) (fm) | (c) |
-| (a′) strong recurrence at τ = 0 (Bagchi) | fails | n/a | fails | fails | fails | fails | ≡ GRH |
+| (a′) strong recurrence at τ = 0 (Bagchi) | holds (DH strongly universal, V1 T3) | n/a | fails (via BL) | ⟺ GRH(χ₋₄) (planted line recurs, V1 §2) | ⟺ GRH(χ₋₄) (V1 §2) | fails iff a zero lies in S | ≡ GRH |
 | (a″) Voronin universality (non-vanishing targets) | holds? (DH is universal (fm)) | n/a | holds | holds | holds (non-vanishing targets) | n/a | (N) |
 | (b) small-value frequency Φ_σ(ε), LLR discrepancy | fails (random model vanishes) | n/a | **holds** | fails | fails at σ = β₀ (local factor 1+X) | n/a | (c), weaker than density |
 | (c) mean (1/T)∫log\|f\| → 0 (⟺ Σ(β−σ) = o(T)) | fails | n/a | **holds** (shift 2π(β₀−σ)/T) | fails | **fails, numerically**: M_G → (β₀−σ) log 5, e.g. 0.1618 vs 0.1609 | holds | (c) = row B2 |

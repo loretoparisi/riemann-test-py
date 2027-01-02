@@ -31,6 +31,10 @@ and the B² positivity in `bochner_pd.md` (verdict BLIND).
   - L(s,X) = exp(Σ random series) is a.s. zero-free on the whole strip.
   - The set {f : f has a zero in K} is closed in H(K). By the portmanteau theorem, the fraction of τ ≤ T for which
     L has a zero in K + iτ tends to ≤ P(L(·,X) has a zero in K) = 0.
+  - (Reviewer, 02 Jan) This τ-fraction bound alone gives only N ≪ o(T)·log T (a unit box can hold ≪ log T zeros). To
+    get o(T) one adds uniform integrability of the zero count: by Jensen on a disc centred at c > 1 (where
+    log|L(c+iτ)| = O(1)) that still lies in σ > 1/2, #zeros in K+iτ ≪ 1 + log⁺ max_D |L(·+iτ)|, whose mean square is
+    bounded by the mean-square theorem. Convergence in probability + UI then gives the L¹ statement, still density-free.
   - **[PROVED-here, standard]** This is an independent, density-free proof of N(σ₁,σ₂,T) = o(T). It is the *entire*
     zero content of the random model: "the limit object has no zeros". It is exactly class (c), in Bohr's o(T) form.
 - **Discrepancy: Lamzouri–Lester–Radziwiłł 2019** [CITED, from memory]. Unconditionally for fixed σ > 1/2,
@@ -68,7 +72,7 @@ and the B² positivity in `bochner_pd.md` (verdict BLIND).
    with M ≤ T^A by convexity. A zero ρ with β ∈ [σ₁,σ₂] makes {|L| < ε} contain a disc of radius ε/M. So
    #{ρ : |γ| ≤ T, β ∈ [σ₁,σ₂]}·(ε/M)²/log T ≤ ∫_{σ₁}^{σ₂} meas{t ≤ T : |L(σ+it)| < ε} dσ [PROVED-here, elementary].
    - The Lamzouri tail makes the right side ≈ T·exp(−A V^{1/(1−σ)}) with V = log(1/ε).
-   - This beats the trivial bound only if exp(−A V^{1/(1−σ)}) < T^{−1−2A}, i.e. V ≥ C(log T)^{1−σ}. That is at or
+   - This forces N = 0 (beating the trivial bound needs only < T^{−2A}) only if exp(−A V^{1/(1−σ)}) < T^{−1−2A}, i.e. V ≥ C(log T)^{1−σ}. That is at or
      beyond the edge of the proved uniformity range.
    - In the proved range: no information, or at most (c).
    - Beyond it: "the random-model small-value tail holds for V ≫ (log T)^{1−σ}" says that log|L| is never ≪ −(log T)^{1−σ}

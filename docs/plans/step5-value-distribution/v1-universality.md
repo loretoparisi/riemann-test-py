@@ -40,7 +40,7 @@ counted by a τ-set of measure ≤ 2r. So N(σ₀ − r, T) ≥ dT/(2r) − O(1)
   - **So DH is strongly universal**, with ≫ T zeros in every substrip, consistent with its failure of BL.
 - Zero content: (Z) for those functions (positive density of zeros). For L it gives only T2, i.e. (c).
 
-**T4 Bagchi's strong recurrence** [CITED: Bagchi 1981 thesis and Math. Z. 1982 (from memory); stated for L(s, χ) in
+**T4 Bagchi's strong recurrence** [CITED: Bagchi 1981 thesis and Acta Math. Hungar. 50 (1987), "Recurrence in topological dynamics and the Riemann hypothesis" (from memory; Math. Z. 1982 is Bagchi's joint-universality paper); stated for L(s, χ) in
 Steuding LNM 1877, Ch. 8 (from memory)]. GRH for χ₋₄ holds ⟺ for every K ⊂ S and every ε > 0,
 d₋{τ : max_K |L(s+iτ) − L(s)| < ε} > 0.
 - ⇒: T1 with f = L|_K, which is non-vanishing under GRH.
@@ -59,7 +59,9 @@ Dirichlet L with α algebraic irrational (and later transcendental); Pańkowski 
 Nakamura–Pańkowski 2012–13 for the remaining real α ≠ 0 and related complex shifts; Garunkštis 2011, JNT, for
 self-approximation of Dirichlet L. The exact division of α-cases between these papers is uncertain]. For real
 α ≠ 0 (α = 1 trivial), every K and ε: d₋{τ : max_K |L(s+iατ) − L(s+iτ)| < ε} > 0, **unconditionally**.
-- For α with 1, α linearly independent over ℚ this is immediate from joint universality of (L(s+iατ), L(s+iτ)) with
+- When {log p}_p ∪ {α log p}_p is linearly independent over ℚ (true for algebraic irrational α by Baker's theorem; it can
+  fail for transcendental α, e.g. α = log 2/log 3, so "1, α independent" is not enough) this is immediate from joint
+  universality of (L(s+iατ), L(s+iτ)) with
   both targets ≡ 1, and the difference is < 2ε. The rational cases need an extra arithmetic argument (Pańkowski).
 - Zero content: **(N)**. Both shifts go to height ≍ τ, and the approximation is to a non-vanishing common target.
   α = 0 is exactly T4 (≡ GRH).
@@ -110,7 +112,10 @@ zero has a neighbourhood whose configuration does not recur with positive densit
     1 − β₀, spaced 2π/log p. So G is not strongly universal, by BL for L.
   - Self-approximation of G: take τ with p^{−iτ} ≈ 1 (exactly τ ∈ (2π/log p)ℤ), so E recurs exactly. On
     K ∋ β₀ + iπ/log p, the G-recurrence reduces to the L^{(p)}-recurrence on K.
-  - Hence **G strongly recurrent ⟺ L strongly recurrent ⟺ GRH(χ₋₄)**. T4 does not see the planted zeros of G.
+  - Hence **G strongly recurrent ⟺ L strongly recurrent ⟺ GRH(χ₋₄)**, up to one caveat (reviewer, 02 Jan): a zero of L
+    lying exactly on Re s ∈ {β₀, 1−β₀} can be masked, since L(·+iτ) may approximate the non-vanishing target
+    L·E/E(·+iτ) while an E-zero supplies the shifted zero. So precisely: GRH ⇒ G s.r. ⇒ L has no zero in S off those two
+    lines. T4 does not see the planted zeros of G.
   - T5 (α ≠ 0) and T6 hold for G [PROVED-here from the joint argument above, sketch].
   - Numerics (p = 3, β₀ = 0.8, ρ* = 0.8 + iπ/log 3; script `/workspace/claude-loop/scratch-v1/v1_ofe_recurrence.py`,
     floats):
